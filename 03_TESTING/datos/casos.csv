@@ -1,0 +1,19 @@
+﻿id;titulo;sistema;modulo;seccion_manual;tipo;precondiciones;pasos;resultado_esperado;id_anterior
+CP-001;Carga de la página de login;PWA Login Portal;Login;1;L;Navegador abierto, sin sesión previa;1) Abrir https://proud-river-0dbcd9e0f.5.azurestaticapps.net;Se muestra el formulario de login con campos Correo electrónico, Contraseña, enlace ¿Olvidó su contraseña? y botón Iniciar sesión.;
+CP-002;Inicio de sesión con credenciales válidas (Facilitador);PWA Login Portal;Login;1;L;Página de login cargada;1) Ingresar correo de prueba 2) Ingresar contraseña de prueba 3) Clic en Iniciar sesión;Se autentica correctamente y redirige a /dashboard.;
+CP-003;Inicio de sesión con credenciales válidas (Doctor);PWA Login Portal;Login;1;L;Página de login cargada;1) Ingresar correo de prueba 2) Ingresar contraseña de prueba 3) Clic en Iniciar sesión;Se autentica correctamente y redirige a /dashboard.;
+CP-004;Enlace ¿Olvidó su contraseña?;PWA Login Portal;Login;1.1;X;Página de login cargada;1) Clic en ¿Olvidó su contraseña? 2) Ingresar correo de prueba;Se muestra mensaje de recuperación o se envía correo de restablecimiento.;
+CP-005;Enlace de soporte soporte@dreamsit.cl;PWA Login Portal;Login;1;L;Página de login cargada;1) Clic en enlace de soporte;Se abre el cliente de correo predeterminado con soporte@dreamsit.cl.;
+CP-006;Pantalla de dashboard tras login;PWA Login Portal;Dashboard;2;L;Sesión autenticada;1) Iniciar sesión 2) Verificar carga de /dashboard;Se muestra el dashboard sin errores de consola ni de red.;
+CP-007;Pantalla de Perfil (Información personal);PWA Login Portal;Perfil;3;L;Sesión autenticada;1) Clic en Información personal del menú;Se carga /perfil mostrando los datos del usuario.;
+CP-008;Pantalla de Preferencias;PWA Login Portal;Preferencias;3;L;Sesión autenticada;1) Clic en Preferencias del menú;Se carga /perfil/preferencias mostrando las preferencias del usuario.;
+CP-009;Pantalla de Equipo médico;PWA Login Portal;Equipo médico;3;L;Sesión autenticada;1) Clic en Equipo médico del menú;Se carga /equipo-medico mostrando el listado de equipos.;
+CP-010;Pantalla de Ingresos;PWA Login Portal;Ingresos;4;L;Sesión autenticada;1) Clic en Ingresos del menú de usuario;Se carga /ingresos mostrando el panel de ingresos.;
+CP-011;Calendario (Doctor);PWA Login Portal;Calendar;5;L;Sesión autenticada como Doctor;1) Clic en Calendario del menú;Se carga /calendar mostrando el calendario médico.;
+CP-012;Tipos de consulta (Doctor);PWA Login Portal;Consultation types;5;L;Sesión autenticada como Doctor;1) Clic en Tipos de consulta del menú;Se carga /consultation-types mostrando los tipos de consulta.;
+CP-013;Precios consulta (Doctor);PWA Login Portal;Consultation prices;5;L;Sesión autenticada como Doctor;1) Clic en Precios consulta del menú;Se carga /consultation-prices mostrando los precios de consulta.;
+CP-014;Formularios de atención (Doctor);PWA Login Portal;Formularios;5;L;Sesión autenticada como Doctor;1) Clic en Formularios de atención del menú;Se carga /formularios/atencion mostrando el formulario de atención.;
+CP-015;Menú de usuario (trigger);PWA Login Portal;Perfil;6;L;Sesión autenticada;1) Clic en el disparador del menú de usuario (avatar o botón);Se despliega el menú con opciones: Perfil, Ingresos, Notificaciones, Soporte, Cerrar sesión.;
+CP-016;Cierre de sesión;PWA Login Portal;Cerrar sesión;7;L;Sesión autenticada;1) Clic en Cerrar sesión del menú de usuario;La sesión se cierra y retorna a /auth/login.;
+CP-017;Redirección post-logout;PWA Login Portal;Cerrar sesión;7;L;Sesión cerrada;1) Intentar acceder a /dashboard sin sesión;Se redirige a /auth/login (página pública).;
+CP-018;Consistencia de título de página en todas las rutas;PWA Login Portal;Global;1;L;Navegador en cualquier ruta;1) Verificar <title> en cada ruta;El título muestra el nombre real de la aplicación, no claves i18n sin traducir.;

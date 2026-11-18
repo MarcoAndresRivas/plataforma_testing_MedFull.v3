@@ -1,0 +1,19 @@
+﻿iteracion;caso;resultado;hallazgos;evidencias;nota
+IT-01;CP-001;Pasa con observaciones;HAL-001, HAL-005;../../evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png;Formulario de login carga correctamente (email, password, ¿Olvidó su contraseña?, Iniciar sesión, soporte@dreamsit.cl). Título muestra «🐴 titulo pagina» (clave i18n sin traducir).
+IT-01;CP-002;Pasa;;;Autenticación exitosa con perfil Facilitador (efuentealba+facilitador@json.cl). Redirección a /dashboard sin errores de consola.
+IT-01;CP-003;Pasa;;;Autenticación exitosa con perfil Doctor (munoz.luman+doctor@gmail.com). Redirección a /dashboard sin errores de consola.
+IT-01;CP-004;No ejecutado;;;Requiere envío de correo real; pendiente de autorización.
+IT-01;CP-005;No ejecutado;;;Abre cliente de correo externo; pendiente de autorización.
+IT-01;CP-006;Pasa;;;../../evidencias/EV-IT01-DASHBOARD-01_dashboard_carga.png;Dashboard carga correctamente mostrando "Base operacional" y navegación principal.
+IT-01;CP-007;Pasa;;;../../evidencias/EV-IT01-PERFIL-01_perfil_informacion_personal.png;/perfil carga correctamente mostrando datos del facilitador (nombre, apellido, género, fecha de nacimiento, correo, LinkedIn, firma, E-TOKEN).
+IT-01;CP-008;Pasa;;;../../evidencias/EV-IT01-PREFERENCIAS-01_preferencias_usuario.png;/perfil/preferencias carga correctamente mostrando Sonido en notificaciones, Abrir mensaje de chat, ¿Tienes E-Token?, Cambiar contraseña.
+IT-01;CP-009;Pasa;;;../../evidencias/EV-IT01-EQUIPO_MEDICO-01_equipo_medico.png;/equipo-medico carga correctamente mostrando tabla con columnas Nombre, Rol, Principal, Participantes y botón Agregar equipo médico.
+IT-01;CP-010;Pasa;;;../../evidencias/EV-IT01-INGRESOS-01_ingresos_panel.png;/ingresos carga correctamente mostrando Total recaudado $0, Pagado por Medfull $0, Pendiente de pago $0, filtro de fechas y tabla Sin Datos.
+IT-01;CP-011;Pasa;;;../../evidencias/EV-IT01-CALENDAR-01_calendario_doctor.png;/calendar carga correctamente (perfil Doctor).
+IT-01;CP-012;Pasa;;;../../evidencias/EV-IT01-CONSULTATION_TYPES-01_tipos_consulta.png;/consultation-types carga correctamente (perfil Doctor).
+IT-01;CP-013;Pasa;;;../../evidencias/EV-IT01-CONSULTATION_PRICES-01_precios_consulta.png;/consultation-prices carga correctamente (perfil Doctor).
+IT-01;CP-014;Pasa;;;../../evidencias/EV-IT01-FORMULARIOS-01_formularios_atencion.png;/formularios/atencion carga correctamente (perfil Doctor).
+IT-01;CP-015;Pasa con observaciones;HAL-004;;Menú de usuario se desplegó con opciones: Perfil, Ingresos, Notificaciones, Soporte, Cerrar sesión. Disparador muestra texto «F» en lugar de avatar (inconsistencia visual).
+IT-01;CP-016;Pasa;;;../../evidencias/EV-IT01-CERRAR_SESION-01_cerrar_sesion.png;Cierre de sesión exitoso; redirección a /auth/login con formulario de login visible.
+IT-01;CP-017;Pasa;;;Acceso a /dashboard sin sesión redirige correctamente a /auth/login (página pública).
+IT-01;CP-018;Falla;HAL-001, HAL-005;;Título de página es «🐴 titulo pagina» en todas las rutas, en lugar del nombre real de la aplicación.
