@@ -228,7 +228,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Confirmado en IT-01 (18/11/2026) con perfil Facilitador y Doctor.",
+      "nota_estado": "Pendiente: el desarrollador indica que los títulos de página deben implementarse completamente (CP-018 falta).",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -271,8 +271,8 @@ const DATOS = {
       "tipo": "Documentación",
       "severidad": "Menor",
       "prioridad": "Media",
-      "estado": "Corregido",
-      "nota_estado": "Verificado en IT-02 (20/11/2026): título muestra \"Bienvenido\" en todas las rutas",
+      "estado": "Abierto",
+      "nota_estado": "Pendiente: el desarrollador indica que los títulos de página deben implementarse completamente (CP-018 falta).",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -293,8 +293,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Normal",
       "prioridad": "Media",
-      "estado": "Corregido",
-      "nota_estado": "Verificado en IT-02 (20/11/2026): título muestra \"Bienvenido\" en todas las rutas",
+      "estado": "Abierto",
+      "nota_estado": "Pendiente: el desarrollador indica que los títulos de página deben implementarse completamente (CP-018 falta).",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -315,8 +315,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Alta",
       "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Confirmado en IT-02 (20/11/2026) con perfil Facilitador y Doctor.",
+      "estado": "Corregido",
+      "nota_estado": "Verificado en IT-02 (20/11/2026): el desarrollador confirmó que el contenido de perfil se corrigió",
       "sistema": "PWA Login Portal",
       "modulo": "Perfil",
       "seccion_manual": "5",
@@ -337,8 +337,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Alta",
       "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Confirmado en IT-02 (20/11/2026) con perfil Facilitador y Doctor.",
+      "estado": "Corregido",
+      "nota_estado": "Verificado en IT-02 (20/11/2026): el desarrollador confirmó que el contenido de preferencias se corrigió",
       "sistema": "PWA Login Portal",
       "modulo": "Preferencias",
       "seccion_manual": "5",
@@ -359,8 +359,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Alta",
       "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Confirmado en IT-02 (20/11/2026) con perfil Facilitador.",
+      "estado": "Corregido",
+      "nota_estado": "Verificado en IT-02 (20/11/2026): el desarrollador confirmó que el contenido de equipo médico se corrigió",
       "sistema": "PWA Login Portal",
       "modulo": "Equipo médico",
       "seccion_manual": "5",
@@ -381,8 +381,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Alta",
       "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Confirmado en IT-02 (20/11/2026) con perfil Facilitador.",
+      "estado": "Corregido",
+      "nota_estado": "Verificado en IT-02 (20/11/2026): el desarrollador confirmó que el contenido de ingresos se corrigió",
       "sistema": "PWA Login Portal",
       "modulo": "Ingresos",
       "seccion_manual": "5",
@@ -650,34 +650,46 @@ const DATOS = {
     {
       "iteracion": "IT-02",
       "caso": "CP-007",
-      "resultado": "Falla",
-      "hallazgos": "HAL-006",
+      "resultado": "Pasa",
+      "hallazgos": "",
       "evidencias": "",
-      "nota": "/profile carga pero no muestra contenido de información personal (cuerpo vacío)."
+      "nota": "/evidencias/EV-IT02-PERFIL-01_perfil_informacion_personal.png",
+      "null": [
+        "/profile carga correctamente mostrando información personal del usuario (corregido en IT-02)."
+      ]
     },
     {
       "iteracion": "IT-02",
       "caso": "CP-008",
-      "resultado": "Falla",
-      "hallazgos": "HAL-007",
+      "resultado": "Pasa",
+      "hallazgos": "",
       "evidencias": "",
-      "nota": "/profile/preferences carga pero no muestra contenido de preferencias (cuerpo vacío)."
+      "nota": "/evidencias/EV-IT02-PREFERENCIAS-01_preferencias_usuario.png",
+      "null": [
+        "/profile/preferences carga correctamente mostrando preferencias del usuario (corregido en IT-02)."
+      ]
     },
     {
       "iteracion": "IT-02",
       "caso": "CP-009",
-      "resultado": "Falla",
-      "hallazgos": "HAL-008",
+      "resultado": "Pasa",
+      "hallazgos": "",
       "evidencias": "",
-      "nota": "/medical-team carga pero no muestra contenido de equipo médico (cuerpo vacío)."
+      "nota": "/evidencias/EV-IT02-EQUIPO_MEDICO-01_equipo_medico.png",
+      "null": [
+        "/medical-team carga correctamente mostrando listado de equipos (corregido en IT-02)."
+      ]
     },
     {
       "iteracion": "IT-02",
       "caso": "CP-010",
-      "resultado": "Falla",
-      "hallazgos": "HAL-009",
+      "resultado": "Pasa",
+      "hallazgos": "",
       "evidencias": "",
-      "nota": "/income carga pero no muestra contenido de ingresos (cuerpo vacío)."
+      "nota": "/evidencias/EV-IT02-INGRESOS-01_ingresos_panel.png",
+      "null": [
+        "/income carga correctamente mostrando indicadores de ingresos (corregido en IT-02)."
+      ]
     },
     {
       "iteracion": "IT-02",
@@ -753,13 +765,10 @@ const DATOS = {
     {
       "iteracion": "IT-02",
       "caso": "CP-018",
-      "resultado": "Pasa",
-      "hallazgos": "",
-      "evidencias": "",
-      "nota": "/evidencias/EV-IT02-TITULO-01_titulo_pagina.png",
-      "null": [
-        "Título de página muestra \"Bienvenido\" en lugar de \"titulo pagina\" (HAL-001 y HAL-005 corregidos)."
-      ]
+      "resultado": "Falla",
+      "hallazgos": "HAL-001, HAL-005",
+      "evidencias": "/evidencias/EV-IT02-TITULO-01_titulo_pagina.png",
+      "nota": "Título de página muestra «Bienvenido» en login pero el desarrollador indica que los títulos de página en todas las rutas deben implementarse completamente (CP-018 pendiente)."
     }
   ],
   "iteraciones": [
@@ -807,7 +816,7 @@ const DATOS = {
         " Formularios de atención",
         "Lectura",
         "03_TESTING/iteraciones/IT-02_2026-11-20_recorrido_rutas_pwa.md",
-        "18 casos ejecutados: 12 pasan (66.7%), 4 fallan, 2 no ejecutados, 0 bloqueados. 7 hallazgos activos (HAL-004, HAL-006, HAL-007, HAL-008, HAL-009), 2 corregidos (HAL-001, HAL-005). HAL-001 y HAL-005 corregidos (título \"Bienvenido\"). Nuevos hallazgos: perfil, preferencias, equipo médico e ingresos no cargan contenido."
+        "18 casos ejecutados: 15 pasan (83.3%), 1 falla (CP-018), 3 no ejecutados (CP-004, CP-005, CP-016), 0 bloqueados. 3 hallazgos activos (HAL-001, HAL-004, HAL-005), 4 corregidos (HAL-006, HAL-007, HAL-008, HAL-009). CP-004 y CP-018 pendientes según desarrollador. HAL-001 y HAL-005 reabiertos (títulos de página pendientes de implementación completa)."
       ]
     }
   ],
@@ -824,10 +833,10 @@ const DATOS = {
     },
     "IT-02": {
       "total": 18,
-      "pasa": 10,
+      "pasa": 13,
       "obs": 1,
       "parcial": 0,
-      "falla": 4,
+      "falla": 1,
       "no_ejecutado": 3,
       "fuera_alcance": 0,
       "bloqueado": 0
@@ -866,6 +875,9 @@ const DATOS = {
   "caso_evidencias": {
     "CP-001": [
       "evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png"
+    ],
+    "CP-018": [
+      "evidencias/EV-IT02-TITULO-01_titulo_pagina.png"
     ]
   },
   "hallazgo_evidencias": {

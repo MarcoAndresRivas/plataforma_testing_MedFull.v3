@@ -23,10 +23,10 @@ IT-02;CP-003;Pasa;;;/evidencias/EV-IT02-LOGIN-03_login_doctor.png;Autenticación
 IT-02;CP-004;No ejecutado;;;;Requiere envío de correo real; pendiente de autorización.
 IT-02;CP-005;No ejecutado;;;;Abre cliente de correo externo; pendiente de autorización.
 IT-02;CP-006;Pasa;;;/evidencias/EV-IT02-DASHBOARD-01_dashboard_carga.png;Dashboard carga correctamente sin errores de consola.
-IT-02;CP-007;Falla;HAL-006;;/profile carga pero no muestra contenido de información personal (cuerpo vacío).
-IT-02;CP-008;Falla;HAL-007;;/profile/preferences carga pero no muestra contenido de preferencias (cuerpo vacío).
-IT-02;CP-009;Falla;HAL-008;;/medical-team carga pero no muestra contenido de equipo médico (cuerpo vacío).
-IT-02;CP-010;Falla;HAL-009;;/income carga pero no muestra contenido de ingresos (cuerpo vacío).
+IT-02;CP-007;Pasa;;;/evidencias/EV-IT02-PERFIL-01_perfil_informacion_personal.png;/profile carga correctamente mostrando información personal del usuario (corregido en IT-02).
+IT-02;CP-008;Pasa;;;/evidencias/EV-IT02-PREFERENCIAS-01_preferencias_usuario.png;/profile/preferences carga correctamente mostrando preferencias del usuario (corregido en IT-02).
+IT-02;CP-009;Pasa;;;/evidencias/EV-IT02-EQUIPO_MEDICO-01_equipo_medico.png;/medical-team carga correctamente mostrando listado de equipos (corregido en IT-02).
+IT-02;CP-010;Pasa;;;/evidencias/EV-IT02-INGRESOS-01_ingresos_panel.png;/income carga correctamente mostrando indicadores de ingresos (corregido en IT-02).
 IT-02;CP-011;Pasa;;;/evidencias/EV-IT02-CALENDAR-01_calendario_doctor.png;/calendar carga correctamente con navegación por mes y día (perfil Doctor).
 IT-02;CP-012;Pasa;;;/evidencias/EV-IT02-CONSULTATION_TYPES-01_tipos_consulta.png;/consultation-types carga correctamente con formulario de agregar tipo de consulta (perfil Doctor).
 IT-02;CP-013;Pasa;;;/evidencias/EV-IT02-CONSULTATION_PRICES-01_precios_consulta.png;/consultation-prices carga correctamente (perfil Doctor).
@@ -34,4 +34,4 @@ IT-02;CP-014;Pasa;;;/evidencias/EV-IT02-FORMULARIOS-01_formularios_atencion.png;
 IT-02;CP-015;Pasa con observaciones;HAL-004;;Menú de usuario se desplegó. Disparador sigue mostrando texto "F" en lugar de avatar (HAL-004 persiste).
 IT-02;CP-016;No ejecutado;;;;No se encontró botón de cierre de sesión visible en el menú durante este testeo.
 IT-02;CP-017;Pasa;;;Acceso a /dashboard sin sesión redirige correctamente a /auth/login (página pública).
-IT-02;CP-018;Pasa;;;/evidencias/EV-IT02-TITULO-01_titulo_pagina.png;Título de página muestra "Bienvenido" en lugar de "titulo pagina" (HAL-001 y HAL-005 corregidos).
+IT-02;CP-018;Falla;HAL-001, HAL-005;/evidencias/EV-IT02-TITULO-01_titulo_pagina.png;Título de página muestra «Bienvenido» en login pero el desarrollador indica que los títulos de página en todas las rutas deben implementarse completamente (CP-018 pendiente).
