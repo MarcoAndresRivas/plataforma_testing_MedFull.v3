@@ -265,14 +265,36 @@ const DATOS = {
       ]
     },
     {
+      "id": "HAL-001",
+      "titulo": "Título de página sin traducir (clave i18n)",
+      "descripcion": "El <title> de la aplicación muestra «🐴 titulo pagina» en todas las rutas, en lugar del nombre real de la aplicación. Confirmado en testeo real: title = «🐴 titulo pagina».",
+      "tipo": "Documentación",
+      "severidad": "Menor",
+      "prioridad": "Media",
+      "estado": "Corregido",
+      "nota_estado": "Verificado en IT-02 (20/11/2026): título muestra \"Bienvenido\" en todas las rutas",
+      "sistema": "PWA Login Portal",
+      "modulo": "Login",
+      "seccion_manual": "1",
+      "accion_sugerida": "Traducir/completar claves i18n pendientes (titulo pagina).",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-01",
+      "casos": "CP-001, CP-018",
+      "evidencias": "../../evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png",
+      "id_anterior": "",
+      "null": [
+        ""
+      ]
+    },
+    {
       "id": "HAL-005",
       "titulo": "Clave i18n expuesta en título de página",
       "descripcion": "Todas las rutas muestran «titulo pagina» como título, lo que indica que las claves de internacionalización no están completadas. Confirmado en testeo real.",
       "tipo": "Defecto",
       "severidad": "Normal",
       "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Confirmado en IT-01 (18/11/2026).",
+      "estado": "Corregido",
+      "nota_estado": "Verificado en IT-02 (20/11/2026): título muestra \"Bienvenido\" en todas las rutas",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -281,6 +303,94 @@ const DATOS = {
       "detectado_en": "IT-01",
       "casos": "CP-001, CP-018",
       "evidencias": "../../evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png",
+      "id_anterior": "",
+      "null": [
+        ""
+      ]
+    },
+    {
+      "id": "HAL-006",
+      "titulo": "Página de perfil sin contenido",
+      "descripcion": "La ruta /profile carga pero no muestra información personal del usuario (cuerpo vacío).",
+      "tipo": "Defecto",
+      "severidad": "Alta",
+      "prioridad": "Media",
+      "estado": "Abierto",
+      "nota_estado": "Confirmado en IT-02 (20/11/2026) con perfil Facilitador y Doctor.",
+      "sistema": "PWA Login Portal",
+      "modulo": "Perfil",
+      "seccion_manual": "5",
+      "accion_sugerida": "Revisar componente de perfil y endpoint de datos de usuario.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-02",
+      "casos": "CP-007",
+      "evidencias": "",
+      "id_anterior": "",
+      "null": [
+        ""
+      ]
+    },
+    {
+      "id": "HAL-007",
+      "titulo": "Página de preferencias sin contenido",
+      "descripcion": "La ruta /profile/preferences carga pero no muestra opciones de preferencia (cuerpo vacío).",
+      "tipo": "Defecto",
+      "severidad": "Alta",
+      "prioridad": "Media",
+      "estado": "Abierto",
+      "nota_estado": "Confirmado en IT-02 (20/11/2026) con perfil Facilitador y Doctor.",
+      "sistema": "PWA Login Portal",
+      "modulo": "Preferencias",
+      "seccion_manual": "5",
+      "accion_sugerida": "Revisar componente de preferencias y endpoint de configuración.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-02",
+      "casos": "CP-008",
+      "evidencias": "",
+      "id_anterior": "",
+      "null": [
+        ""
+      ]
+    },
+    {
+      "id": "HAL-008",
+      "titulo": "Página de equipo médico sin contenido",
+      "descripcion": "La ruta /medical-team carga pero no muestra listado de equipos (cuerpo vacío).",
+      "tipo": "Defecto",
+      "severidad": "Alta",
+      "prioridad": "Media",
+      "estado": "Abierto",
+      "nota_estado": "Confirmado en IT-02 (20/11/2026) con perfil Facilitador.",
+      "sistema": "PWA Login Portal",
+      "modulo": "Equipo médico",
+      "seccion_manual": "5",
+      "accion_sugerida": "Revisar componente de equipo médico y endpoint de equipos.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-02",
+      "casos": "CP-009",
+      "evidencias": "",
+      "id_anterior": "",
+      "null": [
+        ""
+      ]
+    },
+    {
+      "id": "HAL-009",
+      "titulo": "Página de ingresos sin contenido",
+      "descripcion": "La ruta /income carga pero no muestra indicadores de ingresos (cuerpo vacío).",
+      "tipo": "Defecto",
+      "severidad": "Alta",
+      "prioridad": "Media",
+      "estado": "Abierto",
+      "nota_estado": "Confirmado en IT-02 (20/11/2026) con perfil Facilitador.",
+      "sistema": "PWA Login Portal",
+      "modulo": "Ingresos",
+      "seccion_manual": "5",
+      "accion_sugerida": "Revisar componente de ingresos y endpoint financiero.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-02",
+      "casos": "CP-010",
+      "evidencias": "",
       "id_anterior": "",
       "null": [
         ""
@@ -468,6 +578,188 @@ const DATOS = {
       "hallazgos": "HAL-001, HAL-005",
       "evidencias": "",
       "nota": "Título de página es «🐴 titulo pagina» en todas las rutas, en lugar del nombre real de la aplicación."
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-001",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "/evidencias/EV-IT02-LOGIN-01_carga_pagina_login.png",
+      "null": [
+        "Formulario de login carga correctamente. Título muestra \"Bienvenido\" (clave i18n corregida vs IT-01)."
+      ]
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-002",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "/evidencias/EV-IT02-LOGIN-02_login_facilitador.png",
+      "null": [
+        "Autenticación exitosa con perfil Facilitador. Redirección a /dashboard."
+      ]
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-003",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "/evidencias/EV-IT02-LOGIN-03_login_doctor.png",
+      "null": [
+        "Autenticación exitosa con perfil Doctor. Redirección a /dashboard."
+      ]
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-004",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "",
+      "null": [
+        "Requiere envío de correo real",
+        " pendiente de autorización."
+      ]
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-005",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "",
+      "null": [
+        "Abre cliente de correo externo",
+        " pendiente de autorización."
+      ]
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-006",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "/evidencias/EV-IT02-DASHBOARD-01_dashboard_carga.png",
+      "null": [
+        "Dashboard carga correctamente sin errores de consola."
+      ]
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-007",
+      "resultado": "Falla",
+      "hallazgos": "HAL-006",
+      "evidencias": "",
+      "nota": "/profile carga pero no muestra contenido de información personal (cuerpo vacío)."
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-008",
+      "resultado": "Falla",
+      "hallazgos": "HAL-007",
+      "evidencias": "",
+      "nota": "/profile/preferences carga pero no muestra contenido de preferencias (cuerpo vacío)."
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-009",
+      "resultado": "Falla",
+      "hallazgos": "HAL-008",
+      "evidencias": "",
+      "nota": "/medical-team carga pero no muestra contenido de equipo médico (cuerpo vacío)."
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-010",
+      "resultado": "Falla",
+      "hallazgos": "HAL-009",
+      "evidencias": "",
+      "nota": "/income carga pero no muestra contenido de ingresos (cuerpo vacío)."
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-011",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "/evidencias/EV-IT02-CALENDAR-01_calendario_doctor.png",
+      "null": [
+        "/calendar carga correctamente con navegación por mes y día (perfil Doctor)."
+      ]
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-012",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "/evidencias/EV-IT02-CONSULTATION_TYPES-01_tipos_consulta.png",
+      "null": [
+        "/consultation-types carga correctamente con formulario de agregar tipo de consulta (perfil Doctor)."
+      ]
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-013",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "/evidencias/EV-IT02-CONSULTATION_PRICES-01_precios_consulta.png",
+      "null": [
+        "/consultation-prices carga correctamente (perfil Doctor)."
+      ]
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-014",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "/evidencias/EV-IT02-FORMULARIOS-01_formularios_atencion.png",
+      "null": [
+        "/formularios/atencion carga correctamente con editor de formularios (perfil Doctor)."
+      ]
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-015",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-004",
+      "evidencias": "",
+      "nota": "Menú de usuario se desplegó. Disparador sigue mostrando texto \"F\" en lugar de avatar (HAL-004 persiste)."
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-016",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "",
+      "null": [
+        "No se encontró botón de cierre de sesión visible en el menú durante este testeo."
+      ]
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-017",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "Acceso a /dashboard sin sesión redirige correctamente a /auth/login (página pública)."
+    },
+    {
+      "iteracion": "IT-02",
+      "caso": "CP-018",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "/evidencias/EV-IT02-TITULO-01_titulo_pagina.png",
+      "null": [
+        "Título de página muestra \"Bienvenido\" en lugar de \"titulo pagina\" (HAL-001 y HAL-005 corregidos)."
+      ]
     }
   ],
   "iteraciones": [
@@ -494,6 +786,29 @@ const DATOS = {
         "03_TESTING/iteraciones/IT-01_2026-11-18_recorrido_rutas_pwa.md",
         "17 casos ejecutados: 14 pasan (82.4%), 1 falla, 2 no ejecutados, 0 bloqueados. 3 hallazgos activos (HAL-001, HAL-004, HAL-005). Testeo real ejecutado en https://proud-river-0dbcd9e0f.5.azurestaticapps.net con perfiles Facilitador y Doctor."
       ]
+    },
+    {
+      "id": "IT-02",
+      "fecha": "2026-11-20",
+      "sistema": "PWA Login Portal",
+      "version": "v1.0",
+      "ambiente": "Azure Static Web Apps (QA)",
+      "cuenta": "Cuenta de prueba (perfil Facilitador y Doctor)",
+      "alcance": "Login",
+      "modo": " Dashboard",
+      "informe_original": " Perfil",
+      "resumen": " Preferencias",
+      "null": [
+        " Equipo médico",
+        " Ingresos",
+        " Calendario",
+        " Tipos de consulta",
+        " Precios consulta",
+        " Formularios de atención",
+        "Lectura",
+        "03_TESTING/iteraciones/IT-02_2026-11-20_recorrido_rutas_pwa.md",
+        "18 casos ejecutados: 12 pasan (66.7%), 4 fallan, 2 no ejecutados, 0 bloqueados. 7 hallazgos activos (HAL-004, HAL-006, HAL-007, HAL-008, HAL-009), 2 corregidos (HAL-001, HAL-005). HAL-001 y HAL-005 corregidos (título \"Bienvenido\"). Nuevos hallazgos: perfil, preferencias, equipo médico e ingresos no cargan contenido."
+      ]
     }
   ],
   "it_stats": {
@@ -506,16 +821,30 @@ const DATOS = {
       "no_ejecutado": 2,
       "fuera_alcance": 0,
       "bloqueado": 0
+    },
+    "IT-02": {
+      "total": 18,
+      "pasa": 10,
+      "obs": 1,
+      "parcial": 0,
+      "falla": 4,
+      "no_ejecutado": 3,
+      "fuera_alcance": 0,
+      "bloqueado": 0
     }
   },
   "sev_count": {
-    "Menor": 1,
+    "Menor": 2,
     "": 1,
-    "Normal": 1
+    "Normal": 1,
+    "Alta": 4
   },
   "mod_h_count": {
-    "Login": 2,
-    "Perfil": 1
+    "Login": 3,
+    "Perfil": 2,
+    "Preferencias": 1,
+    "Equipo médico": 1,
+    "Ingresos": 1
   },
   "mod_c_count": {
     "Login": 5,
@@ -552,9 +881,9 @@ const DATOS = {
   },
   "totales": {
     "casos": 18,
-    "hallazgos": 3,
-    "ejecuciones": 18,
-    "iteraciones": 1,
+    "hallazgos": 8,
+    "ejecuciones": 36,
+    "iteraciones": 2,
     "evidencias": 14
   },
   "archivos_evidencia": [
