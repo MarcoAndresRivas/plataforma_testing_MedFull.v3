@@ -4,7 +4,7 @@
 // Elements with data-texto="<key>" show the value of that key (arrays are joined with « · »).
 var INFORME_TEXTOS = {
     // Current version of the user manual (manual_usuario). It is not part of the testing CSVs.
-    versionManual: 'Manual de Usuario PWA Login Portal (pendiente de entrega)',
+    versionManual: 'Manual de Usuario Profesionales v.5 (borrador, 24/11/2026)',
 
     // Header and section 1.
     autor: {
@@ -38,13 +38,13 @@ var INFORME_TEXTOS = {
     // Sections 2 and 10: products excluded from the scope.
     exclusiones: [
         { elemento: 'Pruebas de carga y seguridad formales', motivo: 'exigen ambiente y autorización dedicados', razon: 'No hay ambiente de pruebas dedicado ni autorización para pruebas de carga o seguridad.' },
-        { elemento: 'Escritura en endpoints de backend', motivo: 'IT-01 fue solo de lectura; el único ambiente disponible es QA sin datos de prueba acordados para escribir', razon: 'Funcionalidad declarada fuera de alcance por ser ambiente QA sin escritura autorizada.' }
+        { elemento: 'Escritura en endpoints de backend', motivo: 'todas las iteraciones fueron de solo lectura; no hay datos de prueba acordados para escribir en QA', razon: 'Funcionalidad declarada fuera de alcance por ser ambiente QA sin escritura autorizada.' }
     ],
 
     // Section 10: other items not tested that are not test cases.
     noProbadoOtros: [
-        { elemento: 'Escrituras en producción', estado: 'Por diseño', razon: 'IT-01 fue solo de lectura: el único ambiente disponible es QA y no hay datos de prueba acordados para escribir.' },
-        { elemento: 'Inicio de sesión automatizado', estado: 'Por diseño', razon: 'El tester ingresa manualmente en el navegador de Playwright; las credenciales no se escriben en scripts ni en los datos.' }
+        { elemento: 'Escrituras en producción', estado: 'Por diseño', razon: 'Las iteraciones fueron de solo lectura: el ambiente QA usa backends compartidos (HAL-011) y no hay datos de prueba acordados para escribir.' },
+        { elemento: 'Inicio de sesión automatizado', estado: 'Por diseño', razon: 'El tester ingresa manualmente (npm run login); la suite reutiliza la sesión guardada y las credenciales no se escriben en scripts ni en los datos.' }
     ],
 
     // Section 3.
@@ -58,8 +58,9 @@ var INFORME_TEXTOS = {
     ],
     herramientas: [
         ['Chromium (Playwright)', 'Navegador de ejecución, sesión aislada'],
-        ['Playwright en navegador aislado', 'Navegación, capturas, consola y red de cada pantalla (IT-01)'],
-        ['proud-river-0dbcd9e0f.5.azurestaticapps.net', 'Ambiente probado (QA, v1.0)'],
+        ['Playwright MCP', 'Recorridos exploratorios: navegación, capturas, consola y red de cada pantalla (IT-01 a IT-04)'],
+        ['Playwright Test (03_TESTING/pruebas)', 'Suite automática de regresión: 39 pruebas en los proyectos publico, doctor y facilitador (desde IT-03)'],
+        ['proud-river-0dbcd9e0f.5.azurestaticapps.net', 'Ambiente probado (QA)'],
         ['HTML + CSS + JavaScript', 'Plataforma de reporte tipo Allure Report'],
         ['CSV', 'Fuente de datos de casos, hallazgos y ejecuciones']
     ],

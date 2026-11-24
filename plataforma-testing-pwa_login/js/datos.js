@@ -1611,22 +1611,10 @@ const DATOS = {
       "version": "v1.0",
       "ambiente": "Azure Static Web Apps (QA)",
       "cuenta": "Cuenta de prueba (perfil Facilitador y Doctor)",
-      "alcance": "Login",
-      "modo": " Dashboard",
-      "informe_original": " Perfil",
-      "resumen": " Preferencias",
-      "null": [
-        " Equipo médico",
-        " Ingresos",
-        " Calendario",
-        " Tipos de consulta",
-        " Precios consulta",
-        " Formularios de atención",
-        " Cerrar sesión",
-        "Lectura",
-        "03_TESTING/iteraciones/IT-01_2026-11-18_recorrido_rutas_pwa.md",
-        "17 casos ejecutados: 14 pasan (82.4%), 1 falla, 2 no ejecutados, 0 bloqueados. 3 hallazgos activos (HAL-001, HAL-004, HAL-005). Testeo real ejecutado en https://proud-river-0dbcd9e0f.5.azurestaticapps.net con perfiles Facilitador y Doctor."
-      ]
+      "alcance": "Login; Dashboard; Perfil; Preferencias; Equipo médico; Ingresos; Calendario; Tipos de consulta; Precios consulta; Formularios de atención; Cerrar sesión",
+      "modo": "Lectura",
+      "informe_original": "03_TESTING/iteraciones/IT-01_2026-11-18_recorrido_rutas_pwa.md",
+      "resumen": "17 casos ejecutados: 14 pasan (82.4%), 1 falla, 2 no ejecutados, 0 bloqueados. 3 hallazgos activos (HAL-001, HAL-004, HAL-005). Testeo real ejecutado en https://proud-river-0dbcd9e0f.5.azurestaticapps.net con perfiles Facilitador y Doctor."
     },
     {
       "id": "IT-02",
@@ -1635,21 +1623,10 @@ const DATOS = {
       "version": "v1.0",
       "ambiente": "Azure Static Web Apps (QA)",
       "cuenta": "Cuenta de prueba (perfil Facilitador y Doctor)",
-      "alcance": "Login",
-      "modo": " Dashboard",
-      "informe_original": " Perfil",
-      "resumen": " Preferencias",
-      "null": [
-        " Equipo médico",
-        " Ingresos",
-        " Calendario",
-        " Tipos de consulta",
-        " Precios consulta",
-        " Formularios de atención",
-        "Lectura",
-        "03_TESTING/iteraciones/IT-02_2026-11-20_recorrido_rutas_pwa.md",
-        "18 casos ejecutados: 15 pasan (83.3%), 1 falla (CP-018), 3 no ejecutados (CP-004, CP-005, CP-016), 0 bloqueados. 3 hallazgos activos (HAL-001, HAL-004, HAL-005), 4 corregidos (HAL-006, HAL-007, HAL-008, HAL-009). CP-004 y CP-018 pendientes según desarrollador. HAL-001 y HAL-005 reabiertos (títulos de página pendientes de implementación completa)."
-      ]
+      "alcance": "Login; Dashboard; Perfil; Preferencias; Equipo médico; Ingresos; Calendario; Tipos de consulta; Precios consulta; Formularios de atención",
+      "modo": "Lectura",
+      "informe_original": "03_TESTING/iteraciones/IT-02_2026-11-20_recorrido_rutas_pwa.md",
+      "resumen": "18 casos ejecutados: 15 pasan (83.3%), 1 falla (CP-018), 3 no ejecutados (CP-004, CP-005, CP-016), 0 bloqueados. 3 hallazgos activos (HAL-001, HAL-004, HAL-005), 4 corregidos (HAL-006, HAL-007, HAL-008, HAL-009). CP-004 y CP-018 pendientes según desarrollador. HAL-001 y HAL-005 reabiertos (títulos de página pendientes de implementación completa)."
     },
     {
       "id": "IT-03",
