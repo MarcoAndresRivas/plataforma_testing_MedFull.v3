@@ -1,0 +1,22 @@
+{
+  "name": "pruebas-pwa-login",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pruebas automáticas (Playwright) de Medfull Profesionales en proud-river, por módulo. Solo lectura.",
+  "scripts": {
+    "instalar": "npm install && npx playwright install chromium",
+    "login": "node login.mjs doctor",
+    "test": "playwright test",
+    "test:ver": "playwright test --headed",
+    "reporte": "playwright show-report reporte",
+    "listar": "playwright test --list",
+    "login:facilitador": "node login.mjs facilitador",
+    "test:doctor": "playwright test --project=publico --project=doctor",
+    "test:facilitador": "playwright test --project=facilitador"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,10 +1,10 @@
 ﻿iteracion;caso;resultado;hallazgos;evidencias;nota
 IT-01;CP-001;Pasa con observaciones;HAL-001, HAL-005;../../evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png;Formulario de login carga correctamente (email, password, ¿Olvidó su contraseña?, Iniciar sesión, soporte@dreamsit.cl). Título muestra «🐴 titulo pagina» (clave i18n sin traducir).
-IT-01;CP-002;Pasa;;;Autenticación exitosa con perfil Facilitador (efuentealba+facilitador@json.cl). Redirección a /dashboard sin errores de consola.
-IT-01;CP-003;Pasa;;;Autenticación exitosa con perfil Doctor (munoz.luman+doctor@gmail.com). Redirección a /dashboard sin errores de consola.
+IT-01;CP-002;Pasa;;;Autenticación exitosa con perfil Facilitador. Redirección a /dashboard sin errores de consola.
+IT-01;CP-003;Pasa;;;Autenticación exitosa con perfil Doctor. Redirección a /dashboard sin errores de consola.
 IT-01;CP-004;No ejecutado;;;Requiere envío de correo real; pendiente de autorización.
 IT-01;CP-005;No ejecutado;;;Abre cliente de correo externo; pendiente de autorización.
-IT-01;CP-006;Pasa;;;../../evidencias/EV-IT01-DASHBOARD-01_dashboard_carga.png;Dashboard carga correctamente mostrando "Base operacional" y navegación principal.
+IT-01;CP-006;Pasa;;;../../evidencias/EV-IT01-DASHBOARD-01_dashboard_carga.png;"Dashboard carga correctamente mostrando ""Base operacional"" y navegación principal."
 IT-01;CP-007;Pasa;;;../../evidencias/EV-IT01-PERFIL-01_perfil_informacion_personal.png;/perfil carga correctamente mostrando datos del facilitador (nombre, apellido, género, fecha de nacimiento, correo, LinkedIn, firma, E-TOKEN).
 IT-01;CP-008;Pasa;;;../../evidencias/EV-IT01-PREFERENCIAS-01_preferencias_usuario.png;/perfil/preferencias carga correctamente mostrando Sonido en notificaciones, Abrir mensaje de chat, ¿Tienes E-Token?, Cambiar contraseña.
 IT-01;CP-009;Pasa;;;../../evidencias/EV-IT01-EQUIPO_MEDICO-01_equipo_medico.png;/equipo-medico carga correctamente mostrando tabla con columnas Nombre, Rol, Principal, Participantes y botón Agregar equipo médico.
@@ -17,7 +17,7 @@ IT-01;CP-015;Pasa con observaciones;HAL-004;;Menú de usuario se desplegó con o
 IT-01;CP-016;Pasa;;;../../evidencias/EV-IT01-CERRAR_SESION-01_cerrar_sesion.png;Cierre de sesión exitoso; redirección a /auth/login con formulario de login visible.
 IT-01;CP-017;Pasa;;;Acceso a /dashboard sin sesión redirige correctamente a /auth/login (página pública).
 IT-01;CP-018;Falla;HAL-001, HAL-005;;Título de página es «🐴 titulo pagina» en todas las rutas, en lugar del nombre real de la aplicación.
-IT-02;CP-001;Pasa;;;/evidencias/EV-IT02-LOGIN-01_carga_pagina_login.png;Formulario de login carga correctamente. Título muestra "Bienvenido" (clave i18n corregida vs IT-01).
+IT-02;CP-001;Pasa;;;/evidencias/EV-IT02-LOGIN-01_carga_pagina_login.png;"Formulario de login carga correctamente. Título muestra ""Bienvenido"" (clave i18n corregida vs IT-01)."
 IT-02;CP-002;Pasa;;;/evidencias/EV-IT02-LOGIN-02_login_facilitador.png;Autenticación exitosa con perfil Facilitador. Redirección a /dashboard.
 IT-02;CP-003;Pasa;;;/evidencias/EV-IT02-LOGIN-03_login_doctor.png;Autenticación exitosa con perfil Doctor. Redirección a /dashboard.
 IT-02;CP-004;No ejecutado;;;;Requiere envío de correo real; pendiente de autorización.
@@ -31,7 +31,42 @@ IT-02;CP-011;Pasa;;;/evidencias/EV-IT02-CALENDAR-01_calendario_doctor.png;/calen
 IT-02;CP-012;Pasa;;;/evidencias/EV-IT02-CONSULTATION_TYPES-01_tipos_consulta.png;/consultation-types carga correctamente con formulario de agregar tipo de consulta (perfil Doctor).
 IT-02;CP-013;Pasa;;;/evidencias/EV-IT02-CONSULTATION_PRICES-01_precios_consulta.png;/consultation-prices carga correctamente (perfil Doctor).
 IT-02;CP-014;Pasa;;;/evidencias/EV-IT02-FORMULARIOS-01_formularios_atencion.png;/formularios/atencion carga correctamente con editor de formularios (perfil Doctor).
-IT-02;CP-015;Pasa con observaciones;HAL-004;;Menú de usuario se desplegó. Disparador sigue mostrando texto "F" en lugar de avatar (HAL-004 persiste).
+IT-02;CP-015;Pasa con observaciones;HAL-004;;"Menú de usuario se desplegó. Disparador sigue mostrando texto ""F"" en lugar de avatar (HAL-004 persiste)."
 IT-02;CP-016;No ejecutado;;;;No se encontró botón de cierre de sesión visible en el menú durante este testeo.
 IT-02;CP-017;Pasa;;;Acceso a /dashboard sin sesión redirige correctamente a /auth/login (página pública).
 IT-02;CP-018;Falla;HAL-001, HAL-005;/evidencias/EV-IT02-TITULO-01_titulo_pagina.png;Título de página muestra «Bienvenido» en login pero el desarrollador indica que los títulos de página en todas las rutas deben implementarse completamente (CP-018 pendiente).
+IT-03;CP-001;Pasa con observaciones;HAL-010, HAL-022;../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt;Textos traducidos. El formulario viene relleno con la cuenta facilitador.
+IT-03;CP-002;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+IT-03;CP-003;Pasa;;;El usuario ingresó con la cuenta Doctor.
+IT-03;CP-004;No ejecutado;;;Envía un correo real.
+IT-03;CP-005;Pasa;;../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png;El enlace abre un correo a soporte.
+IT-03;CP-006;Pasa con observaciones;HAL-011, HAL-013, HAL-014;../evidencias/EV-IT03-DASHBOARD-01_tarjetas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt;"Dashboard nuevo del médico; los botones llevan a Disponibilidad y Agenda."
+IT-03;CP-007;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+IT-03;CP-008;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+IT-03;CP-009;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+IT-03;CP-010;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+IT-03;CP-011;Pasa con observaciones;HAL-018, HAL-021, HAL-023, HAL-024;../evidencias/EV-IT03-DISPONIBILIDAD-01_vista_mes.png, ../evidencias/EV-IT03-DISPONIBILIDAD-02_vista_semana.png;Disponibilidad separada de la Agenda, como informó el desarrollador.
+IT-03;CP-012;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+IT-03;CP-013;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+IT-03;CP-014;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+IT-03;CP-015;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+IT-03;CP-016;No ejecutado;;;Cerrar sesión invalidaría la sesión de prueba.
+IT-03;CP-017;No ejecutado;;;Depende de CP-016.
+IT-03;CP-018;Pasa;;../evidencias/EV-IT03-DASHBOARD-01_tarjetas.png;El título es «Medfull» en todas las rutas revisadas: HAL-001 y HAL-005 verificados.
+IT-03;CP-019;Pasa con observaciones;HAL-015, HAL-016;../evidencias/EV-IT03-DISPONIBILIDAD-05_agregar_repetir.png, ../evidencias/EV-IT03-DISPONIBILIDAD-04_servicio_duplicado.png;"En vista Mes abre el diálogo (con «Repetir»); en vista Semana un clic en un hueco no lo abre. Cancelado sin guardar."
+IT-03;CP-020;Pasa;;../evidencias/EV-IT03-DISPONIBILIDAD-03_editar_semana_zindex.png;z-index corregido. Cancelado sin guardar.
+IT-03;CP-021;Pasa con observaciones;HAL-017, HAL-019;../evidencias/EV-IT03-AGENDA-01_horas_agendadas.png, ../evidencias/EV-IT03-AGENDA-02_detalle_hora.png;Solo horas agendadas. No se presionó Reagendar ni Cancelar hora.
+IT-03;CP-022;Falla;HAL-012;../evidencias/EV-IT03-CHAT-01_sin_conversaciones.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt;El host del chat no resuelve (DNS).
+IT-03;CP-023;Pasa con observaciones;HAL-020, HAL-025;../evidencias/EV-IT03-DOCUMENTOS-01_panel_lateral.png, ../evidencias/EV-IT03-ALERTAS-01_alertas.png;"Estados vacíos nuevos; el panel lateral conserva la sección anterior. /documentos y /alertas quedan en blanco."
+IT-03;CP-024;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+IT-03;CP-025;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+IT-03;CP-026;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+IT-03;CP-027;Falla;HAL-011;../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt;El dashboard usa /medfull y la Agenda /medfull-test-cus.
+IT-04;CP-001;Pasa con observaciones;HAL-010;;Título «Bienvenido | Medfull». El formulario sigue relleno con la cuenta facilitador.
+IT-04;CP-002;Pasa;;;El usuario ingresó con la cuenta Facilitador.
+IT-04;CP-018;Pasa con observaciones;HAL-031;;Cada sección tiene su título («Agenda | Medfull», «Calendario | Medfull»…).
+IT-04;CP-019;Pasa;;../evidencias/EV-IT04-DISPONIBILIDAD-01_servicio_sin_duplicados.png;"Servicio: «Consulta Presencial» y «Teleconsulta», sin duplicados; con Presencial se habilitan las instituciones. HAL-016 verificado. Cancelado sin guardar."
+IT-04;CP-028;Pasa con observaciones;HAL-030;../evidencias/EV-IT04-FACILITADOR-01_dashboard.png;"Muestra el dashboard del médico con 0 horas; el del facilitador está en desarrollo."
+IT-04;CP-029;Pasa con observaciones;HAL-029;../evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png;El panel lista los médicos representados y permite elegir uno.
+IT-04;CP-030;Pasa con observaciones;HAL-028;../evidencias/EV-IT04-FACILITADOR-03_disponibilidad_medico.png, ../evidencias/EV-IT04-FACILITADOR-04_agregar_disponibilidad.png;"Calendario del médico elegido; «Agregar Disponibilidad» sin servicios duplicados. Cancelado sin guardar."
+IT-04;CP-031;Pasa con observaciones;HAL-026, HAL-027;../evidencias/EV-IT04-FACILITADOR-05_configuracion.png, ../evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png, ../evidencias/EV-IT04-FACILITADOR-07_tipos_consulta_por_url.png;El menú muestra solo Información personal, Preferencias y Equipo médico, pero las secciones del médico se abren por URL.

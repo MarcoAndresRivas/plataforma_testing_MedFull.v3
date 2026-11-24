@@ -3,7 +3,7 @@
 **Fecha:** 2026-11-18
 **Ambiente:** https://proud-river-0dbcd9e0f.5.azurestaticapps.net (Azure Static Web Apps, QA/Prueba) · v1.0
 **Estándares aplicados:** IEEE 1012 (V&V), IEEE 1008, ISO/IEC/IEEE 29119-3, ISO/IEC 25010, Ley 21.719 (Chile) — datos de prueba únicamente, sin datos reales de usuarios.
-**Perfiles probados:** Facilitador (efuentealba+facilitador@json.cl) y Doctor (munoz.luman+doctor@gmail.com) — credenciales de prueba, no registradas en CSV ni scripts.
+**Perfiles probados:** Facilitador (cuenta de prueba [REDACTADO]) y Doctor (cuenta de prueba [REDACTADO]) — credenciales de prueba, no registradas en CSV ni scripts.
 
 ## 1. Matriz de rutas verificadas (testeo real en entorno vivo)
 

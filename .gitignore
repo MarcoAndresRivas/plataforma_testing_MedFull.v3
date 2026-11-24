@@ -49,3 +49,9 @@ Thumbs.db
 .cache/
 .tmp/
 tmp/
+# Testing: dependencias, sesión y resultados de Playwright; carpetas por borrar
+node_modules/
+.auth/
+03_TESTING/pruebas/reporte/
+03_TESTING/pruebas/resultados/
+_to_delete/

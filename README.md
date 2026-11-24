@@ -8,10 +8,10 @@ Se abre con doble clic en `Plataforma_testing_pwa_login/index.html`: no requiere
 
 | Indicador | Valor |
 |-----------|-------|
-| Iteraciones | 1 (`IT-01`, 18/11/2026) |
+| Iteraciones | 4 (`IT-01` 18/11, `IT-02` 20/11, `IT-03` y `IT-04` 24/11/2026) |
 | Ambiente | Azure Static Web Apps (QA/Prueba) · v1.0 |
-| Casos de prueba | 17 (IT-01) |
-| Hallazgos | 3 activos (HAL-001, HAL-004, HAL-005) |
+| Casos de prueba | 31 (CP-001 a CP-031), perfiles Doctor y Facilitador |
+| Hallazgos | 29 registrados: 22 abiertos (HAL-004, HAL-010 a HAL-015, HAL-017 a HAL-031), 3 verificados (HAL-001, HAL-005, HAL-016), 4 corregidos sin verificar (HAL-006 a HAL-009) |
 | Evidencias | Capturas por ruta en `03_TESTING/evidencias/` |
 
 ## Estructura
@@ -25,20 +25,8 @@ pwa_login/
 │   ├── datos/                  CSV de casos, ejecución, hallazgos, iteraciones (fuente única)
 │   ├── evidencias/             Capturas PNG, logs de consola, traces HTTP
 │   ├── iteraciones/            IT-01, IT-02… (informes trazables)
-│   └── modulos/                Scripts de prueba organizados por módulo (autocontenidos)
-│       ├── base.py             Clase base y utilidades compartidas
-│       ├── login.py            Módulo: /auth/login
-│       ├── dashboard.py        Módulo: /dashboard
-│       ├── perfil.py           Módulo: /perfil, /perfil/preferencias
-│       ├── equipo-medico.py    Módulo: /equipo-medico
-│       ├── ingresos.py         Módulo: /ingresos
-│       ├── calendar.py         Módulo: /calendar (Doctor)
-│       ├── consultation-types.py Módulo: /consultation-types (Doctor)
-│       ├── consultation-prices.py Módulo: /consultation-prices (Doctor)
-│       ├── formularios.py      Módulo: /formularios/atencion (Doctor)
-│       ├── cerrar_sesion.py    Módulo: cierre de sesión
-│       ├── global.py           Módulo: consistencia global (título)
-│       └── runner.py           Orquestador: ejecuta uno o todos los módulos de forma independiente
+│   ├── pruebas/                Suite automática de Playwright, un archivo por módulo (ver pruebas/LEEME.md)
+│   └── modulos_py_obsoleto/    Scripts antiguos de Python (no abrían el navegador; solo referencia)
 └── plataforma-testing-pwa_login/ Panel de testing (index.html, manual.html, registrador.html, css/, js/, evidencias/, herramientas/)
     ├── datos/                  CSV fuente única (iteraciones.csv, hallazgos.csv, casos.csv, ejecucion.csv)
     └── js/datos.js             Datos generados para el panel
@@ -48,14 +36,17 @@ pwa_login/
 ## Actualizar
 
 1. Editar los CSV de `03_TESTING/datos/` (ver `datos/LEEME.md`).
-2. Para ejecutar pruebas de un módulo concreto:
+2. Ejecutar la suite automática (PowerShell, en `03_TESTING\pruebas`):
 
-```bash
-cd 03_TESTING/modulos
-python runner.py --modulo login
-python runner.py --modulo dashboard
-python runner.py              # ejecuta todos los módulos en orden
+```powershell
+npm run instalar        # una vez
+npm run login           # guarda la sesión del médico (24 h); ingresas tú
+npm test                # todas las pruebas
+npx playwright test modulos/login.spec.ts   # un módulo
+$env:ITERACION="IT-04"; npm test           # además guarda evidencias EV-IT04-…
 ```
+
+3. Regenerar el panel: `python plataforma-testing-pwa_login/herramientas/actualizar_panel.py`.
 
 ## Iteraciones
 

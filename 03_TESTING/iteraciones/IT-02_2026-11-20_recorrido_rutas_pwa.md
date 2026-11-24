@@ -62,8 +62,8 @@ En esta segunda iteración se ejecutaron **18 casos de prueba** en la aplicació
 
 ### Módulo 1: Autenticación y Acceso
 - **CP-001 (Login carga):** ✅ Pasa. El formulario carga con campos Correo electrónico, Contraseña, ¿Olvidó su contraseña?, botón Iniciar sesión y enlace soporte@dreamsit.cl.
-- **CP-002 (Login Facilitador):** ✅ Pasa. Autenticación exitosa con `efuentealba+facilitador@json.cl / 123456`. Redirección a `/dashboard`.
-- **CP-003 (Login Doctor):** ✅ Pasa. Autenticación exitosa con `munoz.luman+doctor@gmail.com / 123456`. Redirección a `/dashboard`.
+- **CP-002 (Login Facilitador):** ✅ Pasa. Autenticación exitosa con cuenta de prueba [REDACTADO]. Redirección a `/dashboard`.
+- **CP-003 (Login Doctor):** ✅ Pasa. Autenticación exitosa con cuenta de prueba [REDACTADO]. Redirección a `/dashboard`.
 - **CP-004 / CP-005:** ⏭️ No ejecutados (requieren correo real / cliente externo).
 
 ### Módulo 2: Dashboard Principal

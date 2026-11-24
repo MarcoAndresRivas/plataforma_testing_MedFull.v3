@@ -1,0 +1,73 @@
+# Pruebas automáticas — PWA_LOGIN (Medfull Profesionales en proud-river)
+
+Suite de **Playwright Test** que recorre la aplicación módulo por módulo y comprueba de verdad lo que muestra:
+abre cada pantalla, revisa títulos, campos y diálogos, mira la red y toma capturas.
+Reemplaza a los scripts de Python de `03_TESTING/modulos_py_obsoleto/`, que tenían los resultados escritos de antemano.
+
+**Solo lectura.** Las pruebas abren y cancelan diálogos; nunca presionan Guardar, Eliminar, Reagendar ni Cancelar hora.
+Si una prueba llegara a enviar un POST, PUT, PATCH o DELETE, falla con el mensaje «debe ser solo lectura».
+
+## Instalación (una vez)
+
+En **PowerShell**, en la carpeta `C:\Users\ALESKADATA\OneDrive\Desktop\PROYECTOS\PWA_LOGIN\03_TESTING\pruebas`:
+
+```powershell
+cd "C:\Users\ALESKADATA\OneDrive\Desktop\PROYECTOS\PWA_LOGIN\03_TESTING\pruebas"
+npm run instalar
+```
+
+Requiere Node.js 18 o superior (ya está instalado: `node -v`).
+
+## Guardar las sesiones (cada 24 horas)
+
+```powershell
+npm run login               # cuenta de prueba del médico
+npm run login:facilitador   # cuenta de prueba del facilitador
+```
+
+Se abre un navegador en el login: **ingresa tú** con la cuenta indicada. Si el formulario viene relleno, bórralo y escribe
+la cuenta correcta. El script no escribe ni lee la contraseña; cuando sales del login copia la sesión a
+`.auth\doctor.json` o `.auth\facilitador.json` (fuera de git) y se cierra. La sesión dura 24 horas.
+Si falta la sesión de un perfil, sus pruebas se saltan («skipped») con el aviso de qué comando correr.
+
+## Ejecutar
+
+| Qué | Comando (misma carpeta) |
+|---|---|
+| Todo (login, médico y facilitador) | `npm test` |
+| Solo médico (incluye login) | `npm run test:doctor` |
+| Solo facilitador | `npm run test:facilitador` |
+| Un módulo | `npx playwright test modulos/doctor/disponibilidad.spec.ts` |
+| Viendo el navegador | `npm run test:ver` |
+| Ver el reporte HTML | `npm run reporte` |
+| Guardar evidencias de una iteración | `$env:ITERACION="IT-04"; npm test` |
+
+Con `ITERACION` definida, las capturas se guardan en `03_TESTING\evidencias\EV-IT04-<MODULO>-NN_<descripcion>.png`,
+con nombres, RUT, correos y campos del login **tapados** automáticamente.
+Los resultados quedan en `resultados\resultados.json` y el reporte en `reporte\index.html`.
+
+## Módulos
+
+| Proyecto | Archivo | Casos |
+|---|---|---|
+| publico | `modulos/publico/login.spec.ts` | CP-001, CP-005, HAL-010 |
+| doctor | `modulos/doctor/dashboard.spec.ts` | CP-006, HAL-014 |
+| doctor | `modulos/doctor/disponibilidad.spec.ts` | CP-011, CP-019, CP-020, HAL-015, HAL-016 |
+| doctor | `modulos/doctor/agenda.spec.ts` | CP-021, HAL-017 |
+| doctor | `modulos/doctor/chat.spec.ts` | CP-022, HAL-012 |
+| doctor | `modulos/doctor/documentos_alertas.spec.ts` | CP-023, HAL-020 |
+| doctor | `modulos/doctor/configuracion.spec.ts` | CP-007 a CP-010, CP-012 a CP-014, CP-024 a CP-026 |
+| doctor | `modulos/doctor/global.spec.ts` | CP-018, CP-027, HAL-011, HAL-021, HAL-024, HAL-025 |
+| facilitador | `modulos/facilitador/facilitador.spec.ts` | CP-028 a CP-031, HAL-026 |
+
+Las pruebas que empiezan con **[HAL-xxx]** comprueban el comportamiento correcto de un hallazgo abierto:
+**fallan mientras el hallazgo siga abierto** y pasan cuando el desarrollador lo corrige. Así sirven de regresión.
+
+## Mantenimiento
+
+- Si cambia una pantalla, se edita solo su archivo en `modulos/`.
+- Las utilidades comunes (sesión, red, evidencias, datos a tapar) están en `fixtures.ts`.
+- Los textos y selectores se tomaron del ambiente el 24/11/2026 (builds `index-Cot4xKhX` e `index-DfBozQDX`).
+- Variable opcional `MEDICO`: parte del nombre del médico que elige el facilitador (por defecto, el primero de la lista).
+- Casos no automatizados: CP-004 (envía correo real), CP-015 (menú de usuario),
+  CP-016 y CP-017 (cerrar sesión invalidaría la sesión guardada).

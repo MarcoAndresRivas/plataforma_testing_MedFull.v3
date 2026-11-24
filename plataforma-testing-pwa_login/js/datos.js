@@ -217,6 +217,162 @@ const DATOS = {
       "pasos": "1) Verificar <title> en cada ruta",
       "resultado_esperado": "El título muestra el nombre real de la aplicación, no claves i18n sin traducir.",
       "id_anterior": ""
+    },
+    {
+      "id": "CP-019",
+      "titulo": "Agregar disponibilidad: abrir el diálogo y cancelar",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "3.3",
+      "tipo": "L",
+      "precondiciones": "Sesión Doctor",
+      "pasos": "1) Disponibilidad, vista Mes 2) Clic en un día futuro libre 3) Revisar campos 4) Cancelar",
+      "resultado_esperado": "Diálogo «Agregar Disponibilidad» con Servicio, Institución, Fecha, Hora inicio, Hora término y Repetir",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-020",
+      "titulo": "Editar disponibilidad en vista Semana (z-index del encabezado)",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "3.3",
+      "tipo": "L",
+      "precondiciones": "Sesión Doctor; bloque futuro",
+      "pasos": "1) Vista Semana 2) Clic en un bloque 3) Comprobar que el encabezado queda bajo el oscurecido 4) Cancelar",
+      "resultado_esperado": "El diálogo «Editar disponibilidad» queda sobre el calendario; el encabezado de días no lo tapa",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-021",
+      "titulo": "Agenda: solo horas agendadas y detalle de una hora",
+      "sistema": "PWA Login Portal",
+      "modulo": "Agenda",
+      "seccion_manual": "6.1",
+      "tipo": "L",
+      "precondiciones": "Sesión Doctor",
+      "pasos": "1) Abrir Agenda 2) Abrir una hora 3) Cerrar sin Reagendar ni Cancelar hora",
+      "resultado_esperado": "Solo horas agendadas; panel con médico, bloque, paciente, Reagendar y Cancelar hora",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-022",
+      "titulo": "Chat: conversaciones y grupos",
+      "sistema": "PWA Login Portal",
+      "modulo": "Chat",
+      "seccion_manual": "5",
+      "tipo": "L",
+      "precondiciones": "Sesión Doctor",
+      "pasos": "1) Abrir Chat 2) Revisar pestañas Chat y Grupos",
+      "resultado_esperado": "Lista de conversaciones y de grupos",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-023",
+      "titulo": "Documentos y Alertas",
+      "sistema": "PWA Login Portal",
+      "modulo": "Documentos",
+      "seccion_manual": "2",
+      "tipo": "L",
+      "precondiciones": "Sesión Doctor",
+      "pasos": "1) Abrir Documentos 2) Abrir Alertas",
+      "resultado_esperado": "Contenido o estado vacío, con el panel lateral de la sección",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-024",
+      "titulo": "Cuestionario de atención (Doctor)",
+      "sistema": "PWA Login Portal",
+      "modulo": "Formularios",
+      "seccion_manual": "3.9",
+      "tipo": "L",
+      "precondiciones": "Sesión Doctor",
+      "pasos": "1) Configuración > Formularios > Cuestionario de atención",
+      "resultado_esperado": "Se carga el editor del cuestionario",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-025",
+      "titulo": "Recetas predeterminadas (Doctor)",
+      "sistema": "PWA Login Portal",
+      "modulo": "Formularios",
+      "seccion_manual": "3.9",
+      "tipo": "L",
+      "precondiciones": "Sesión Doctor",
+      "pasos": "1) Configuración > Formularios > Recetas predeterminadas",
+      "resultado_esperado": "Se carga la lista de grupos de recetas",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-026",
+      "titulo": "Exámenes predeterminados (Doctor)",
+      "sistema": "PWA Login Portal",
+      "modulo": "Formularios",
+      "seccion_manual": "3.9",
+      "tipo": "L",
+      "precondiciones": "Sesión Doctor",
+      "pasos": "1) Configuración > Formularios > Exámenes predeterminados",
+      "resultado_esperado": "Se carga la lista de grupos de exámenes",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-027",
+      "titulo": "El frontend usa un solo backend de Medfull",
+      "sistema": "PWA Login Portal",
+      "modulo": "Global",
+      "seccion_manual": "",
+      "tipo": "L",
+      "precondiciones": "Sesión Doctor",
+      "pasos": "1) Abrir Dashboard y Agenda 2) Revisar la red",
+      "resultado_esperado": "Todas las llamadas de Medfull van al mismo backend",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-028",
+      "titulo": "Facilitador: dashboard",
+      "sistema": "PWA Login Portal",
+      "modulo": "Dashboard",
+      "seccion_manual": "2",
+      "tipo": "L",
+      "precondiciones": "Sesión Facilitador",
+      "pasos": "1) Ingresar con la cuenta Facilitador",
+      "resultado_esperado": "Pantalla de inicio propia del facilitador",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-029",
+      "titulo": "Facilitador: Agenda de un médico",
+      "sistema": "PWA Login Portal",
+      "modulo": "Agenda",
+      "seccion_manual": "6.1",
+      "tipo": "L",
+      "precondiciones": "Sesión Facilitador",
+      "pasos": "1) Agenda en la barra lateral 2) Elegir un médico del panel",
+      "resultado_esperado": "Horas agendadas del médico elegido",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-030",
+      "titulo": "Facilitador: Disponibilidad de un médico (abrir «Agregar» y cancelar)",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "3.3",
+      "tipo": "L",
+      "precondiciones": "Sesión Facilitador",
+      "pasos": "1) Disponibilidad 2) Elegir un médico 3) Clic en un día libre 4) Cancelar",
+      "resultado_esperado": "Calendario de disponibilidad del médico y diálogo «Agregar Disponibilidad»",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-031",
+      "titulo": "Facilitador: Configuración y acceso a secciones del médico",
+      "sistema": "PWA Login Portal",
+      "modulo": "Configuración",
+      "seccion_manual": "3",
+      "tipo": "L",
+      "precondiciones": "Sesión Facilitador",
+      "pasos": "1) Configuración 2) Abrir por URL Ingresos, Tipos de consulta, Precios y Formularios",
+      "resultado_esperado": "Solo Información personal, Preferencias y Equipo médico; las secciones del médico no se abren",
+      "id_anterior": ""
     }
   ],
   "hallazgos": [
@@ -227,8 +383,8 @@ const DATOS = {
       "tipo": "Documentación",
       "severidad": "Menor",
       "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Pendiente: el desarrollador indica que los títulos de página deben implementarse completamente (CP-018 falta).",
+      "estado": "Verificado",
+      "nota_estado": "Corregido y verificado en IT-03 (24/11/2026): el título de la pestaña es «Medfull» en todas las rutas.",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -265,36 +421,14 @@ const DATOS = {
       ]
     },
     {
-      "id": "HAL-001",
-      "titulo": "Título de página sin traducir (clave i18n)",
-      "descripcion": "El <title> de la aplicación muestra «🐴 titulo pagina» en todas las rutas, en lugar del nombre real de la aplicación. Confirmado en testeo real: title = «🐴 titulo pagina».",
-      "tipo": "Documentación",
-      "severidad": "Menor",
-      "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Pendiente: el desarrollador indica que los títulos de página deben implementarse completamente (CP-018 falta).",
-      "sistema": "PWA Login Portal",
-      "modulo": "Login",
-      "seccion_manual": "1",
-      "accion_sugerida": "Traducir/completar claves i18n pendientes (titulo pagina).",
-      "caracteristica_calidad": "Usabilidad",
-      "detectado_en": "IT-01",
-      "casos": "CP-001, CP-018",
-      "evidencias": "../../evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png",
-      "id_anterior": "",
-      "null": [
-        ""
-      ]
-    },
-    {
       "id": "HAL-005",
       "titulo": "Clave i18n expuesta en título de página",
       "descripcion": "Todas las rutas muestran «titulo pagina» como título, lo que indica que las claves de internacionalización no están completadas. Confirmado en testeo real.",
       "tipo": "Defecto",
       "severidad": "Normal",
       "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Pendiente: el desarrollador indica que los títulos de página deben implementarse completamente (CP-018 falta).",
+      "estado": "Verificado",
+      "nota_estado": "Corregido y verificado en IT-03 (24/11/2026): el título de la pestaña es «Medfull» en todas las rutas.",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -395,6 +529,424 @@ const DATOS = {
       "null": [
         ""
       ]
+    },
+    {
+      "id": "HAL-010",
+      "titulo": "Credenciales del facilitador precargadas en el login",
+      "descripcion": "El formulario de inicio de sesión se abre relleno con el correo y la contraseña de la cuenta facilitador. Los valores están en el código público del frontend (login-DSmn3cYx.js, initialValues).",
+      "tipo": "Defecto",
+      "severidad": "Crítica",
+      "prioridad": "Alta",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). Sigue abierto en IT-04: el login viene relleno con la cuenta facilitador.",
+      "sistema": "PWA Login Portal",
+      "modulo": "Login",
+      "seccion_manual": "1",
+      "accion_sugerida": "Quitar initialValues del formulario, cambiar la contraseña de esa cuenta y revisar el historial del repositorio del frontend.",
+      "caracteristica_calidad": "Seguridad",
+      "detectado_en": "IT-03",
+      "casos": "CP-001",
+      "evidencias": "../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-011",
+      "titulo": "El frontend mezcla el backend de producción y el de prueba",
+      "descripcion": "En la misma sesión, el dashboard llama a /medfull/v2/api/MedicalCares/GetAgendaForDisplay y la Agenda a /medfull-test-cus/v2/api/.../AttendToday. El token lo emite dsalud-identity-prod y el chat apunta a dsalud-comm-prod. No queda claro con qué datos trabaja el ambiente.",
+      "tipo": "Defecto",
+      "severidad": "Normal",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Global",
+      "seccion_manual": "",
+      "accion_sugerida": "Definir una sola configuración de API por ambiente y documentar contra qué backend trabaja proud-river.",
+      "caracteristica_calidad": "Fiabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-006, CP-027",
+      "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-012",
+      "titulo": "Chat sin servicio: el host de comunicaciones no resuelve",
+      "descripcion": "GET https://dsalud-comm-prod.azurewebsites.net/Chat/User/{id}/Windows falla con ERR_NAME_NOT_RESOLVED. El Chat muestra «No se pudieron recuperar las conversaciones» y el mismo aviso queda fijo en la esquina de todas las pantallas.",
+      "tipo": "Defecto",
+      "severidad": "Normal",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Chat",
+      "seccion_manual": "5",
+      "accion_sugerida": "Corregir la URL del servicio de chat para este ambiente y mostrar el aviso solo dentro del Chat.",
+      "caracteristica_calidad": "Fiabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-022",
+      "evidencias": "../evidencias/EV-IT03-CHAT-01_sin_conversaciones.png, ../evidencias/EV-IT03-DASHBOARD-01_tarjetas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-013",
+      "titulo": "La tarjeta «Disponibilidad» del dashboard cuenta horas agendadas",
+      "descripcion": "Total y Nuevos vienen de TotalCount y NewCount de GetAgendaForDisplay, el endpoint de las horas agendadas; no reflejan los bloques de disponibilidad.",
+      "tipo": "Defecto",
+      "severidad": "Normal",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Dashboard",
+      "seccion_manual": "2",
+      "accion_sugerida": "Alimentar la tarjeta desde Availabilities o renombrarla y explicar qué cuentan Total y Nuevos.",
+      "caracteristica_calidad": "Adecuación funcional",
+      "detectado_en": "IT-03",
+      "casos": "CP-006",
+      "evidencias": "../evidencias/EV-IT03-DASHBOARD-01_tarjetas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-014",
+      "titulo": "«Últimas Agendadas» muestra horas futuras y la imagen tapa el texto",
+      "descripcion": "La lista muestra las próximas horas, no las últimas. El estetoscopio de fondo queda encima de las fechas y del botón «Ver Agenda».",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Dashboard",
+      "seccion_manual": "2",
+      "accion_sugerida": "Cambiar a «Próximas horas» y llevar la imagen detrás del contenido.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-006",
+      "evidencias": "../evidencias/EV-IT03-DASHBOARD-01_tarjetas.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-015",
+      "titulo": "En vista Semana no se puede agregar disponibilidad",
+      "descripcion": "Un clic, doble clic o arrastre en un hueco vacío de la vista Semana no abre «Agregar Disponibilidad»; solo se abre desde la vista Mes. Un clic en un bloque sí abre «Editar disponibilidad».",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "3.3",
+      "accion_sugerida": "Abrir el diálogo con la fecha y hora del hueco, o indicar que se agrega desde la vista Mes.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-019",
+      "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-02_vista_semana.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-016",
+      "titulo": "«Consulta Presencial» aparece dos veces en Servicio",
+      "descripcion": "El selector Servicio de Agregar/Editar disponibilidad lista «Consulta Presencial», «Teleconsulta» y otra vez «Consulta Presencial», sin indicar la institución.",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "",
+      "estado": "Verificado",
+      "nota_estado": "Corregido por el desarrollador y verificado en IT-04 (24/11/2026): Servicio muestra «Consulta Presencial» y «Teleconsulta» sin duplicados, con perfil Doctor y Facilitador.",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "3.3",
+      "accion_sugerida": "Mostrar la institución junto al servicio o quitar los duplicados.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-019",
+      "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-04_servicio_duplicado.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-017",
+      "titulo": "El panel de una hora agendada se titula «Agendar»",
+      "descripcion": "Al abrir una hora ya agendada, el panel se titula «Agendar» aunque muestra una hora existente con Reagendar y Cancelar hora.",
+      "tipo": "Defecto",
+      "severidad": "Trivial",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Agenda",
+      "seccion_manual": "6.1",
+      "accion_sugerida": "Titular el panel «Detalle de la hora».",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-021",
+      "evidencias": "../evidencias/EV-IT03-AGENDA-02_detalle_hora.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-018",
+      "titulo": "La escala horaria de la vista Semana parte en 1 y sin formato de hora",
+      "descripcion": "Las etiquetas son 1, 2, 3… sin la hora 0 ni formato HH:MM, mientras los bloques usan 24 horas.",
+      "tipo": "Defecto",
+      "severidad": "Trivial",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "3.3",
+      "accion_sugerida": "Mostrar 00:00 a 23:00.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-011",
+      "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-02_vista_semana.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-019",
+      "titulo": "Horas agendadas cercanas se superponen y el texto queda cortado",
+      "descripcion": "En la Agenda semanal, las horas de 04:00 y 04:15 del mismo día se dibujan una sobre otra y su texto queda cortado.",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Agenda",
+      "seccion_manual": "6.1",
+      "accion_sugerida": "Altura mínima para los eventos o mostrarlos lado a lado.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-021",
+      "evidencias": "../evidencias/EV-IT03-AGENDA-01_horas_agendadas.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-020",
+      "titulo": "El panel lateral conserva la sección anterior",
+      "descripcion": "Al pasar de Agenda (o Chat) a Documentos o Alertas, el panel lateral sigue mostrando el título y el contenido de la sección anterior.",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Documentos",
+      "seccion_manual": "2",
+      "accion_sugerida": "Actualizar el panel lateral según la sección activa.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-023",
+      "evidencias": "../evidencias/EV-IT03-DOCUMENTOS-01_panel_lateral.png, ../evidencias/EV-IT03-ALERTAS-01_alertas.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-021",
+      "titulo": "Botones de ícono sin nombre accesible",
+      "descripcion": "Los íconos de la barra lateral, el botón para mostrar u ocultar el panel y la papelera de cada bloque no tienen texto ni aria-label. La papelera está anidada dentro del botón del bloque.",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Global",
+      "seccion_manual": "2",
+      "accion_sugerida": "Agregar aria-label o tooltip a cada botón de ícono y sacar la papelera del botón del bloque.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-011",
+      "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-01_vista_mes.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-022",
+      "titulo": "El panel derecho del login es un bloque azul vacío",
+      "descripcion": "La mitad derecha del login es un rectángulo azul sin imagen ni texto.",
+      "tipo": "Defecto",
+      "severidad": "Trivial",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Login",
+      "seccion_manual": "1",
+      "accion_sugerida": "Agregar la imagen o el contenido previsto, o quitar el panel.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-001",
+      "evidencias": "../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-023",
+      "titulo": "La primera carga de Disponibilidad pide el rango en UTC",
+      "descripcion": "Al abrir Disponibilidad, Availabilities se pide con initDate=…T00:00:00.000Z (21:00 del día anterior en Chile). Al cambiar de vista el rango se corrige (T03:00:00.000Z).",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "3.3",
+      "accion_sugerida": "Calcular el rango inicial con la zona horaria local.",
+      "caracteristica_calidad": "Fiabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-011",
+      "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-024",
+      "titulo": "Peticiones repetidas al abrir Disponibilidad y Agenda",
+      "descripcion": "Cada cambio de vista vuelve a pedir Services?types=1, Users/{id}/GetServices y Staffs/User/{id}?size=99999999 (Staffs, 4 veces en la sesión).",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "",
+      "accion_sugerida": "Guardar en caché los catálogos durante la sesión y paginar Staffs.",
+      "caracteristica_calidad": "Eficiencia de desempeño",
+      "detectado_en": "IT-03",
+      "casos": "CP-011",
+      "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-025",
+      "titulo": "Las rutas antiguas /documentos y /alertas quedan en blanco",
+      "descripcion": "Tras el cambio a /documents y /alerts, abrir /documentos o /alertas muestra la estructura de la app sin contenido ni aviso.",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Documentos",
+      "seccion_manual": "2",
+      "accion_sugerida": "Redirigir las rutas antiguas o mostrar una página «no encontrada».",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-03",
+      "casos": "CP-023",
+      "evidencias": "",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-026",
+      "titulo": "El facilitador abre por URL las secciones exclusivas del médico",
+      "descripcion": "El menú de Configuración del facilitador muestra solo Información personal, Preferencias y Equipo médico, pero /ingresos, /consultation-types, /consultation-prices y /formularios/atencion se abren escribiendo la URL (con datos vacíos de la propia cuenta del facilitador).",
+      "tipo": "Defecto",
+      "severidad": "Normal",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-04 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Configuración",
+      "seccion_manual": "3",
+      "accion_sugerida": "Proteger las rutas por rol (guardia de rutas) y redirigir al dashboard o mostrar «sin acceso».",
+      "caracteristica_calidad": "Seguridad",
+      "detectado_en": "IT-04",
+      "casos": "CP-031",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png, ../evidencias/EV-IT04-FACILITADOR-07_tipos_consulta_por_url.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-027",
+      "titulo": "Ingresos abre con un rango de fechas antiguo",
+      "descripcion": "Ingresos abre con el rango 19/10/2026 – 25/10/2026 en vez del período actual. Se observó en la cuenta del médico (17/11) y en la del facilitador (24/11).",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-04 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Ingresos",
+      "seccion_manual": "3.6",
+      "accion_sugerida": "Abrir Ingresos con la semana o el mes en curso.",
+      "caracteristica_calidad": "Adecuación funcional",
+      "detectado_en": "IT-04",
+      "casos": "CP-031",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-028",
+      "titulo": "Disponibilidad del facilitador pide médico «para ver sus pacientes»",
+      "descripcion": "Antes de elegir un médico, Calendario (Disponibilidad) muestra «Selecciona un médico para ver sus pacientes», el mismo texto de la Agenda, aunque esa vista muestra disponibilidad y no pacientes.",
+      "tipo": "Defecto",
+      "severidad": "Trivial",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-04 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "3.3",
+      "accion_sugerida": "Usar «Selecciona un médico para ver su disponibilidad».",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-04",
+      "casos": "CP-030",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-05_configuracion.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-029",
+      "titulo": "El facilitador aparece en su propia lista de médicos",
+      "descripcion": "El panel de médicos de Agenda, Disponibilidad y Chat incluye la cuenta del propio facilitador («Facilitador Clinic») junto a los médicos que representa. Los botones de la lista no indican cuál está elegido a un lector de pantalla.",
+      "tipo": "Observación",
+      "severidad": "",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-04 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Agenda",
+      "seccion_manual": "6.1",
+      "accion_sugerida": "Confirmar si el facilitador debe aparecer; marcar el médico elegido con aria-pressed o aria-current.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-04",
+      "casos": "CP-029",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-030",
+      "titulo": "El facilitador ve el dashboard del médico",
+      "descripcion": "Al ingresar, el facilitador ve las tarjetas Disponibilidad (0/0) y Agenda («Sin agendas próximas») pensadas para el médico, sin elegir médico. El desarrollador informó que el dashboard del facilitador está en definición.",
+      "tipo": "Observación",
+      "severidad": "",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-04 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Dashboard",
+      "seccion_manual": "2",
+      "accion_sugerida": "Definir el dashboard del facilitador (por ejemplo, resumen por médico representado).",
+      "caracteristica_calidad": "Adecuación funcional",
+      "detectado_en": "IT-04",
+      "casos": "CP-028",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-01_dashboard.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-031",
+      "titulo": "El título de Tipos y Precios de consulta no coincide con su encabezado",
+      "descripcion": "Las pestañas dicen «Tipos de consulta configurados | Medfull» y «Precios de consulta configurados | Medfull», mientras el menú y el encabezado dicen «Tipos de consulta» y «Precios consulta».",
+      "tipo": "Defecto",
+      "severidad": "Trivial",
+      "prioridad": "",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-04 (24/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Configuración",
+      "seccion_manual": "3",
+      "accion_sugerida": "Usar el mismo nombre en menú, encabezado y título.",
+      "caracteristica_calidad": "Usabilidad",
+      "detectado_en": "IT-04",
+      "casos": "CP-018",
+      "evidencias": "",
+      "id_anterior": ""
     }
   ],
   "ejecucion": [
@@ -412,7 +964,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "Autenticación exitosa con perfil Facilitador (efuentealba+facilitador@json.cl). Redirección a /dashboard sin errores de consola."
+      "nota": "Autenticación exitosa con perfil Facilitador. Redirección a /dashboard sin errores de consola."
     },
     {
       "iteracion": "IT-01",
@@ -420,7 +972,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "Autenticación exitosa con perfil Doctor (munoz.luman+doctor@gmail.com). Redirección a /dashboard sin errores de consola."
+      "nota": "Autenticación exitosa con perfil Doctor. Redirección a /dashboard sin errores de consola."
     },
     {
       "iteracion": "IT-01",
@@ -769,6 +1321,286 @@ const DATOS = {
       "hallazgos": "HAL-001, HAL-005",
       "evidencias": "/evidencias/EV-IT02-TITULO-01_titulo_pagina.png",
       "nota": "Título de página muestra «Bienvenido» en login pero el desarrollador indica que los títulos de página en todas las rutas deben implementarse completamente (CP-018 pendiente)."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-001",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-010, HAL-022",
+      "evidencias": "../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "nota": "Textos traducidos. El formulario viene relleno con la cuenta facilitador."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-002",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-003",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "El usuario ingresó con la cuenta Doctor."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-004",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "Envía un correo real."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-005",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png",
+      "nota": "El enlace abre un correo a soporte."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-006",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-011, HAL-013, HAL-014",
+      "evidencias": "../evidencias/EV-IT03-DASHBOARD-01_tarjetas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "nota": "Dashboard nuevo del médico; los botones llevan a Disponibilidad y Agenda."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-007",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-008",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-009",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-010",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-011",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-018, HAL-021, HAL-023, HAL-024",
+      "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-01_vista_mes.png, ../evidencias/EV-IT03-DISPONIBILIDAD-02_vista_semana.png",
+      "nota": "Disponibilidad separada de la Agenda, como informó el desarrollador."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-012",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-013",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-014",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-015",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-016",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "Cerrar sesión invalidaría la sesión de prueba."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-017",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "Depende de CP-016."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-018",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT03-DASHBOARD-01_tarjetas.png",
+      "nota": "El título es «Medfull» en todas las rutas revisadas: HAL-001 y HAL-005 verificados."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-019",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-015, HAL-016",
+      "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-05_agregar_repetir.png, ../evidencias/EV-IT03-DISPONIBILIDAD-04_servicio_duplicado.png",
+      "nota": "En vista Mes abre el diálogo (con «Repetir»); en vista Semana un clic en un hueco no lo abre. Cancelado sin guardar."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-020",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-03_editar_semana_zindex.png",
+      "nota": "z-index corregido. Cancelado sin guardar."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-021",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-017, HAL-019",
+      "evidencias": "../evidencias/EV-IT03-AGENDA-01_horas_agendadas.png, ../evidencias/EV-IT03-AGENDA-02_detalle_hora.png",
+      "nota": "Solo horas agendadas. No se presionó Reagendar ni Cancelar hora."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-022",
+      "resultado": "Falla",
+      "hallazgos": "HAL-012",
+      "evidencias": "../evidencias/EV-IT03-CHAT-01_sin_conversaciones.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "nota": "El host del chat no resuelve (DNS)."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-023",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-020, HAL-025",
+      "evidencias": "../evidencias/EV-IT03-DOCUMENTOS-01_panel_lateral.png, ../evidencias/EV-IT03-ALERTAS-01_alertas.png",
+      "nota": "Estados vacíos nuevos; el panel lateral conserva la sección anterior. /documentos y /alertas quedan en blanco."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-024",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-025",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-026",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
+    },
+    {
+      "iteracion": "IT-03",
+      "caso": "CP-027",
+      "resultado": "Falla",
+      "hallazgos": "HAL-011",
+      "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "nota": "El dashboard usa /medfull y la Agenda /medfull-test-cus."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-001",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-010",
+      "evidencias": "",
+      "nota": "Título «Bienvenido | Medfull». El formulario sigue relleno con la cuenta facilitador."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-002",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "El usuario ingresó con la cuenta Facilitador."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-018",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-031",
+      "evidencias": "",
+      "nota": "Cada sección tiene su título («Agenda | Medfull», «Calendario | Medfull»…)."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-019",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT04-DISPONIBILIDAD-01_servicio_sin_duplicados.png",
+      "nota": "Servicio: «Consulta Presencial» y «Teleconsulta», sin duplicados; con Presencial se habilitan las instituciones. HAL-016 verificado. Cancelado sin guardar."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-028",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-030",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-01_dashboard.png",
+      "nota": "Muestra el dashboard del médico con 0 horas; el del facilitador está en desarrollo."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-029",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-029",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png",
+      "nota": "El panel lista los médicos representados y permite elegir uno."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-030",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-028",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-03_disponibilidad_medico.png, ../evidencias/EV-IT04-FACILITADOR-04_agregar_disponibilidad.png",
+      "nota": "Calendario del médico elegido; «Agregar Disponibilidad» sin servicios duplicados. Cancelado sin guardar."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-031",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-026, HAL-027",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-05_configuracion.png, ../evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png, ../evidencias/EV-IT04-FACILITADOR-07_tipos_consulta_por_url.png",
+      "nota": "El menú muestra solo Información personal, Preferencias y Equipo médico, pero las secciones del médico se abren por URL."
     }
   ],
   "iteraciones": [
@@ -818,6 +1650,30 @@ const DATOS = {
         "03_TESTING/iteraciones/IT-02_2026-11-20_recorrido_rutas_pwa.md",
         "18 casos ejecutados: 15 pasan (83.3%), 1 falla (CP-018), 3 no ejecutados (CP-004, CP-005, CP-016), 0 bloqueados. 3 hallazgos activos (HAL-001, HAL-004, HAL-005), 4 corregidos (HAL-006, HAL-007, HAL-008, HAL-009). CP-004 y CP-018 pendientes según desarrollador. HAL-001 y HAL-005 reabiertos (títulos de página pendientes de implementación completa)."
       ]
+    },
+    {
+      "id": "IT-03",
+      "fecha": "2026-11-24",
+      "sistema": "PWA Login Portal",
+      "version": "build index-Cot4xKhX",
+      "ambiente": "Azure Static Web Apps (QA)",
+      "cuenta": "Cuenta de prueba (perfil Doctor)",
+      "alcance": "Login; Dashboard del médico; Disponibilidad (vista Mes y Semana, Agregar y Editar); Agenda; Chat; Documentos; Alertas; título de página. Verificación de los cambios informados por el desarrollador el 24/11/2026.",
+      "modo": "Lectura",
+      "informe_original": "03_TESTING/iteraciones/IT-03_2026-11-24_regresion_disponibilidad_dashboard.md",
+      "resumen": "Regresión de solo lectura con Playwright MCP. Se verifican los tres cambios informados: Disponibilidad separada de la Agenda, z-index del encabezado en vista Semana y dashboard del médico. 12 casos ejecutados: 4 pasan, 6 pasan con observaciones y 2 fallan (Chat y backend único). 16 hallazgos nuevos (HAL-010 a HAL-025); los más graves: credenciales del facilitador precargadas en el login, backends de producción y prueba mezclados y Chat sin servicio. HAL-001 y HAL-005 quedan verificados (título «Medfull»). Se agrega la suite automática de Playwright (03_TESTING/pruebas)."
+    },
+    {
+      "id": "IT-04",
+      "fecha": "2026-11-24",
+      "sistema": "PWA Login Portal",
+      "version": "build index-DfBozQDX",
+      "ambiente": "Azure Static Web Apps (QA)",
+      "cuenta": "Cuenta de prueba (perfiles Doctor y Facilitador)",
+      "alcance": "Verificación de las correcciones informadas el 24/11 (títulos de página y servicios duplicados); recorrido del perfil Facilitador: dashboard, Agenda y Disponibilidad de un médico, Configuración y rutas del médico.",
+      "modo": "Lectura",
+      "informe_original": "03_TESTING/iteraciones/IT-04_2026-11-24_titulos_servicios_y_facilitador.md",
+      "resumen": "Las dos correcciones se verifican: cada sección tiene su título («Agenda | Medfull») y el selector Servicio ya no repite «Consulta Presencial» (HAL-016 verificado). Primer recorrido del perfil Facilitador en el nuevo diseño: elige un médico y ve su Agenda y su Disponibilidad. 8 casos ejecutados: 3 pasan y 5 pasan con observaciones. 6 hallazgos nuevos (HAL-026 a HAL-031); el principal: el facilitador abre por URL secciones exclusivas del médico. HAL-010 (credenciales en el login) sigue abierto."
     }
   ],
   "it_stats": {
@@ -840,24 +1696,53 @@ const DATOS = {
       "no_ejecutado": 3,
       "fuera_alcance": 0,
       "bloqueado": 0
+    },
+    "IT-03": {
+      "total": 27,
+      "pasa": 4,
+      "obs": 6,
+      "parcial": 0,
+      "falla": 2,
+      "no_ejecutado": 15,
+      "fuera_alcance": 0,
+      "bloqueado": 0
+    },
+    "IT-04": {
+      "total": 8,
+      "pasa": 2,
+      "obs": 6,
+      "parcial": 0,
+      "falla": 0,
+      "no_ejecutado": 0,
+      "fuera_alcance": 0,
+      "bloqueado": 0
     }
   },
   "sev_count": {
-    "Menor": 2,
-    "": 1,
-    "Normal": 1,
-    "Alta": 4
+    "Menor": 11,
+    "": 3,
+    "Normal": 5,
+    "Alta": 4,
+    "Crítica": 1,
+    "Trivial": 5
   },
   "mod_h_count": {
-    "Login": 3,
+    "Login": 4,
     "Perfil": 2,
     "Preferencias": 1,
     "Equipo médico": 1,
-    "Ingresos": 1
+    "Ingresos": 2,
+    "Global": 2,
+    "Chat": 1,
+    "Dashboard": 3,
+    "Disponibilidad": 6,
+    "Agenda": 3,
+    "Documentos": 2,
+    "Configuración": 2
   },
   "mod_c_count": {
     "Login": 5,
-    "Dashboard": 1,
+    "Dashboard": 2,
     "Perfil": 2,
     "Preferencias": 1,
     "Equipo médico": 1,
@@ -865,19 +1750,72 @@ const DATOS = {
     "Calendar": 1,
     "Consultation types": 1,
     "Consultation prices": 1,
-    "Formularios": 1,
+    "Formularios": 4,
     "Cerrar sesión": 2,
-    "Global": 1
+    "Global": 2,
+    "Disponibilidad": 3,
+    "Agenda": 2,
+    "Chat": 1,
+    "Documentos": 1,
+    "Configuración": 1
   },
   "sys_c_count": {
-    "PWA Login Portal": 18
+    "PWA Login Portal": 31
   },
   "caso_evidencias": {
     "CP-001": [
-      "evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png"
+      "evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png",
+      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
     ],
     "CP-018": [
-      "evidencias/EV-IT02-TITULO-01_titulo_pagina.png"
+      "evidencias/EV-IT03-DASHBOARD-01_tarjetas.png"
+    ],
+    "CP-005": [
+      "evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png"
+    ],
+    "CP-006": [
+      "evidencias/EV-IT03-DASHBOARD-01_tarjetas.png",
+      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+    ],
+    "CP-011": [
+      "evidencias/EV-IT03-DISPONIBILIDAD-01_vista_mes.png",
+      "evidencias/EV-IT03-DISPONIBILIDAD-02_vista_semana.png"
+    ],
+    "CP-019": [
+      "evidencias/EV-IT04-DISPONIBILIDAD-01_servicio_sin_duplicados.png"
+    ],
+    "CP-020": [
+      "evidencias/EV-IT03-DISPONIBILIDAD-03_editar_semana_zindex.png"
+    ],
+    "CP-021": [
+      "evidencias/EV-IT03-AGENDA-01_horas_agendadas.png",
+      "evidencias/EV-IT03-AGENDA-02_detalle_hora.png"
+    ],
+    "CP-022": [
+      "evidencias/EV-IT03-CHAT-01_sin_conversaciones.png",
+      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+    ],
+    "CP-023": [
+      "evidencias/EV-IT03-DOCUMENTOS-01_panel_lateral.png",
+      "evidencias/EV-IT03-ALERTAS-01_alertas.png"
+    ],
+    "CP-027": [
+      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+    ],
+    "CP-028": [
+      "evidencias/EV-IT04-FACILITADOR-01_dashboard.png"
+    ],
+    "CP-029": [
+      "evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png"
+    ],
+    "CP-030": [
+      "evidencias/EV-IT04-FACILITADOR-03_disponibilidad_medico.png",
+      "evidencias/EV-IT04-FACILITADOR-04_agregar_disponibilidad.png"
+    ],
+    "CP-031": [
+      "evidencias/EV-IT04-FACILITADOR-05_configuracion.png",
+      "evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png",
+      "evidencias/EV-IT04-FACILITADOR-07_tipos_consulta_por_url.png"
     ]
   },
   "hallazgo_evidencias": {
@@ -889,14 +1827,80 @@ const DATOS = {
     ],
     "HAL-005": [
       "evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png"
+    ],
+    "HAL-010": [
+      "evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png",
+      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+    ],
+    "HAL-011": [
+      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+    ],
+    "HAL-012": [
+      "evidencias/EV-IT03-CHAT-01_sin_conversaciones.png",
+      "evidencias/EV-IT03-DASHBOARD-01_tarjetas.png",
+      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+    ],
+    "HAL-013": [
+      "evidencias/EV-IT03-DASHBOARD-01_tarjetas.png",
+      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+    ],
+    "HAL-014": [
+      "evidencias/EV-IT03-DASHBOARD-01_tarjetas.png"
+    ],
+    "HAL-015": [
+      "evidencias/EV-IT03-DISPONIBILIDAD-02_vista_semana.png"
+    ],
+    "HAL-016": [
+      "evidencias/EV-IT03-DISPONIBILIDAD-04_servicio_duplicado.png"
+    ],
+    "HAL-017": [
+      "evidencias/EV-IT03-AGENDA-02_detalle_hora.png"
+    ],
+    "HAL-018": [
+      "evidencias/EV-IT03-DISPONIBILIDAD-02_vista_semana.png"
+    ],
+    "HAL-019": [
+      "evidencias/EV-IT03-AGENDA-01_horas_agendadas.png"
+    ],
+    "HAL-020": [
+      "evidencias/EV-IT03-DOCUMENTOS-01_panel_lateral.png",
+      "evidencias/EV-IT03-ALERTAS-01_alertas.png"
+    ],
+    "HAL-021": [
+      "evidencias/EV-IT03-DISPONIBILIDAD-01_vista_mes.png"
+    ],
+    "HAL-022": [
+      "evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png"
+    ],
+    "HAL-023": [
+      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+    ],
+    "HAL-024": [
+      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+    ],
+    "HAL-026": [
+      "evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png",
+      "evidencias/EV-IT04-FACILITADOR-07_tipos_consulta_por_url.png"
+    ],
+    "HAL-027": [
+      "evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png"
+    ],
+    "HAL-028": [
+      "evidencias/EV-IT04-FACILITADOR-05_configuracion.png"
+    ],
+    "HAL-029": [
+      "evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png"
+    ],
+    "HAL-030": [
+      "evidencias/EV-IT04-FACILITADOR-01_dashboard.png"
     ]
   },
   "totales": {
-    "casos": 18,
-    "hallazgos": 8,
-    "ejecuciones": 36,
-    "iteraciones": 2,
-    "evidencias": 14
+    "casos": 31,
+    "hallazgos": 29,
+    "ejecuciones": 71,
+    "iteraciones": 4,
+    "evidencias": 34
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -912,6 +1916,27 @@ const DATOS = {
     "EV-IT01-LOGIN-01_carga_pagina_login.png",
     "EV-IT01-LOGIN-02_pagina_login_final.png",
     "EV-IT01-PERFIL-01_perfil_informacion_personal.png",
-    "EV-IT01-PREFERENCIAS-01_preferencias_usuario.png"
+    "EV-IT01-PREFERENCIAS-01_preferencias_usuario.png",
+    "EV-IT03-AGENDA-01_horas_agendadas.png",
+    "EV-IT03-AGENDA-02_detalle_hora.png",
+    "EV-IT03-ALERTAS-01_alertas.png",
+    "EV-IT03-CHAT-01_sin_conversaciones.png",
+    "EV-IT03-DASHBOARD-01_tarjetas.png",
+    "EV-IT03-DISPONIBILIDAD-01_vista_mes.png",
+    "EV-IT03-DISPONIBILIDAD-02_vista_semana.png",
+    "EV-IT03-DISPONIBILIDAD-03_editar_semana_zindex.png",
+    "EV-IT03-DISPONIBILIDAD-04_servicio_duplicado.png",
+    "EV-IT03-DISPONIBILIDAD-05_agregar_repetir.png",
+    "EV-IT03-DOCUMENTOS-01_panel_lateral.png",
+    "EV-IT03-LOGIN-01_credenciales_precargadas.png",
+    "EV-IT03-RED-01_backends_y_credenciales.txt",
+    "EV-IT04-DISPONIBILIDAD-01_servicio_sin_duplicados.png",
+    "EV-IT04-FACILITADOR-01_dashboard.png",
+    "EV-IT04-FACILITADOR-02_agenda_medico.png",
+    "EV-IT04-FACILITADOR-03_disponibilidad_medico.png",
+    "EV-IT04-FACILITADOR-04_agregar_disponibilidad.png",
+    "EV-IT04-FACILITADOR-05_configuracion.png",
+    "EV-IT04-FACILITADOR-06_ingresos_por_url.png",
+    "EV-IT04-FACILITADOR-07_tipos_consulta_por_url.png"
   ]
 };
