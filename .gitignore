@@ -55,3 +55,6 @@ node_modules/
 03_TESTING/pruebas/reporte/
 03_TESTING/pruebas/resultados/
 _to_delete/
+
+# Paquetes de entrega (se generan desde el repositorio)
+03_TESTING/entregables/Entrega_*
