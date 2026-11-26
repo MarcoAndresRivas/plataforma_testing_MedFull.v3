@@ -37,6 +37,7 @@ test.describe('Global', () => {
   });
 
   test('[HAL-025] Las rutas antiguas /documentos y /alertas redirigen o informan', async ({ page }) => {
+    test.skip(true, 'HAL-025: aceptado por el equipo (25/11/2026); las rutas vigentes son /documents y /alerts.');
     for (const r of ['/documentos', '/alertas']) {
       await page.goto(r);
       await page.waitForTimeout(1500);

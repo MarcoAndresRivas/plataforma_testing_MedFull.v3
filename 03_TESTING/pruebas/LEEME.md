@@ -63,6 +63,10 @@ Los resultados quedan en `resultados\resultados.json` y el reporte en `reporte\i
 Las pruebas que empiezan con **[HAL-xxx]** comprueban el comportamiento correcto de un hallazgo abierto:
 **fallan mientras el hallazgo siga abierto** y pasan cuando el desarrollador lo corrige. Así sirven de regresión.
 
+Las pruebas de hallazgos **aceptados por el equipo sin corregir** se saltan («skipped») con el motivo:
+HAL-010 (credenciales precargadas en QA), HAL-012 (Chat no disponible en QA) y HAL-025 (rutas antiguas).
+Antes de pasar a producción, revisar esos `test.skip` en `login.spec.ts`, `chat.spec.ts` y `global.spec.ts`.
+
 ## Mantenimiento
 
 - Si cambia una pantalla, se edita solo su archivo en `modulos/`.

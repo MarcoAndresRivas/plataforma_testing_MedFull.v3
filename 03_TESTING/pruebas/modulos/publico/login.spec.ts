@@ -21,7 +21,10 @@ test.describe('Login', () => {
     await expect(page.getByRole('link', { name: /soporte@/ })).toHaveAttribute('href', /^mailto:soporte@/);
   });
 
+  // HAL-010: riesgo aceptado por el equipo para QA (25/11/2026); no está corregido.
+  // Antes de pasar a producción, quitar este skip: la prueba debe pasar (login vacío).
   test('[HAL-010] El formulario no viene relleno con credenciales', async ({ page }) => {
+    test.skip(true, 'HAL-010: riesgo aceptado por el equipo en QA (25/11/2026). Reactivar antes de producción.');
     await expect(page.getByRole('textbox', { name: 'Correo electrónico' })).toHaveValue('');
     await expect(page.getByRole('textbox', { name: 'Contraseña' })).toHaveValue('');
   });

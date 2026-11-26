@@ -11,6 +11,7 @@ test.describe('Chat', () => {
   });
 
   test('[HAL-012] Las conversaciones cargan y el servicio de chat responde', async ({ page, red }) => {
+    test.skip(true, 'HAL-012: el equipo acepta que el Chat no está disponible en QA (25/11/2026). Reactivar en un ambiente con servicio de chat.');
     await entrar(page, '/chat', 'Chat');
     await page.waitForTimeout(3000);
     await expect(page.getByText('No se pudieron recuperar las conversaciones.').first()).toBeHidden();

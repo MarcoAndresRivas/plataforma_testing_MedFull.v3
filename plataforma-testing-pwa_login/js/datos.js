@@ -384,7 +384,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Verificado",
-      "nota_estado": "Corregido y verificado en IT-03 (24/11/2026): el título de la pestaña es «Medfull» en todas las rutas.",
+      "nota_estado": "IT-03 (24/11/2026): Corregido: el título de la pestaña es «Medfull» en todas las rutas; en IT-04 cada sección tiene su título («Agenda | Medfull»).",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -400,21 +400,21 @@ const DATOS = {
     },
     {
       "id": "HAL-004",
-      "titulo": "Inconsistencia de trigger del menú de usuario entre perfiles",
-      "descripcion": "El disparador del menú de usuario es un botón con texto «F» en el perfil Facilitador. Inconsistencia de UI en el patrón de navegación vs avatar en otros perfiles.",
+      "titulo": "Menú de usuario del facilitador: inicial «F» en lugar de foto",
+      "descripcion": "El disparador del menú de usuario del facilitador muestra la inicial «F» en un recuadro, mientras el médico ve su foto. En IT-01 el popover del menú se veía desvanecido (texto gris claro sobre fondo gris). El desarrollador cambió los colores y en IT-04 se verifica que es legible. La inicial sin foto es el comportamiento esperado. Mejora menor pendiente: el botón no tiene aria-label (un lector de pantalla lo anuncia solo como «F»).",
       "tipo": "Observación",
       "severidad": "",
       "prioridad": "",
-      "estado": "Abierto",
-      "nota_estado": "Confirmado en IT-01 (18/11/2026): trigger muestra «F» en lugar de avatar.",
+      "estado": "Descartado",
+      "nota_estado": "IT-01 (18/11/2026): Confirmado: el disparador muestra «F» en lugar de avatar. IT-04 (24/11/2026): Corregido: el desarrollador cambió los colores y el popover ahora es legible. La inicial «F» cuando la cuenta no tiene foto es el comportamiento esperado, aceptado por el equipo; se cierra como Descartado.",
       "sistema": "PWA Login Portal",
       "modulo": "Perfil",
       "seccion_manual": "5",
-      "accion_sugerida": "Unificar el componente trigger del menú de usuario entre todos los perfiles.",
+      "accion_sugerida": "Ninguna obligatoria. Opcional: agregar aria-label «Menú de usuario» al disparador.",
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-01",
       "casos": "CP-015",
-      "evidencias": "../../evidencias/EV-IT01-PERFIL-01_perfil_informacion_personal.png",
+      "evidencias": "../evidencias/EV-IT01-PERFIL-01_perfil_informacion_personal.png, ../evidencias/EV-IT04-FACILITADOR-08_menu_usuario_popover.png",
       "id_anterior": "",
       "null": [
         ""
@@ -428,7 +428,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Media",
       "estado": "Verificado",
-      "nota_estado": "Corregido y verificado en IT-03 (24/11/2026): el título de la pestaña es «Medfull» en todas las rutas.",
+      "nota_estado": "IT-03 (24/11/2026): Corregido: el título de la pestaña es «Medfull» en todas las rutas; en IT-04 cada sección tiene su título («Agenda | Medfull»).",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -449,8 +449,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Alta",
       "prioridad": "Media",
-      "estado": "Corregido",
-      "nota_estado": "Verificado en IT-02 (20/11/2026): el desarrollador confirmó que el contenido de perfil se corrigió",
+      "estado": "Verificado",
+      "nota_estado": "IT-02 (20/11/2026): Corregido según el desarrollador. IT-04 (24/11/2026): Corregido: la suite automática de Playwright abrió Perfil (Información personal) con contenido y sin errores de servidor (perfil Doctor); verificado.",
       "sistema": "PWA Login Portal",
       "modulo": "Perfil",
       "seccion_manual": "5",
@@ -471,8 +471,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Alta",
       "prioridad": "Media",
-      "estado": "Corregido",
-      "nota_estado": "Verificado en IT-02 (20/11/2026): el desarrollador confirmó que el contenido de preferencias se corrigió",
+      "estado": "Verificado",
+      "nota_estado": "IT-02 (20/11/2026): Corregido según el desarrollador. IT-04 (24/11/2026): Corregido: la suite automática de Playwright abrió Preferencias con contenido y sin errores de servidor (perfil Doctor); verificado.",
       "sistema": "PWA Login Portal",
       "modulo": "Preferencias",
       "seccion_manual": "5",
@@ -493,8 +493,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Alta",
       "prioridad": "Media",
-      "estado": "Corregido",
-      "nota_estado": "Verificado en IT-02 (20/11/2026): el desarrollador confirmó que el contenido de equipo médico se corrigió",
+      "estado": "Verificado",
+      "nota_estado": "IT-02 (20/11/2026): Corregido según el desarrollador. IT-04 (24/11/2026): Corregido: la suite automática de Playwright abrió Equipo médico con contenido y sin errores de servidor (perfil Doctor); verificado.",
       "sistema": "PWA Login Portal",
       "modulo": "Equipo médico",
       "seccion_manual": "5",
@@ -515,8 +515,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Alta",
       "prioridad": "Media",
-      "estado": "Corregido",
-      "nota_estado": "Verificado en IT-02 (20/11/2026): el desarrollador confirmó que el contenido de ingresos se corrigió",
+      "estado": "Verificado",
+      "nota_estado": "IT-02 (20/11/2026): Corregido según el desarrollador. IT-04 (24/11/2026): Corregido: la suite automática de Playwright abrió Ingresos con contenido y sin errores de servidor (perfil Doctor); verificado.",
       "sistema": "PWA Login Portal",
       "modulo": "Ingresos",
       "seccion_manual": "5",
@@ -537,12 +537,12 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Crítica",
       "prioridad": "Alta",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). Sigue abierto en IT-04: el login viene relleno con la cuenta facilitador.",
+      "estado": "Descartado",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-04 (24/11/2026): Aceptado: el login sigue viniendo relleno con la cuenta facilitador; el equipo acepta el riesgo en el ambiente QA con cuentas de prueba (25/11/2026). No está corregido.",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
-      "accion_sugerida": "Quitar initialValues del formulario, cambiar la contraseña de esa cuenta y revisar el historial del repositorio del frontend.",
+      "accion_sugerida": "Riesgo aceptado para QA. Antes de pasar a producción: quitar initialValues del formulario de login y cambiar la contraseña de la cuenta facilitador.",
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-03",
       "casos": "CP-001",
@@ -575,12 +575,12 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Normal",
       "prioridad": "",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "estado": "Descartado",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-04 (24/11/2026): Aceptado: el servicio de chat (dsalud-comm-prod) no está disponible en QA; el equipo lo acepta como limitación del ambiente (25/11/2026). No está corregido.",
       "sistema": "PWA Login Portal",
       "modulo": "Chat",
       "seccion_manual": "5",
-      "accion_sugerida": "Corregir la URL del servicio de chat para este ambiente y mostrar el aviso solo dentro del Chat.",
+      "accion_sugerida": "Limitación aceptada en QA. Probar el Chat en un ambiente donde el servicio exista y mostrar el aviso de error solo dentro del Chat.",
       "caracteristica_calidad": "Fiabilidad",
       "detectado_en": "IT-03",
       "casos": "CP-022",
@@ -652,7 +652,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "",
       "estado": "Verificado",
-      "nota_estado": "Corregido por el desarrollador y verificado en IT-04 (24/11/2026): Servicio muestra «Consulta Presencial» y «Teleconsulta» sin duplicados, con perfil Doctor y Facilitador.",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-04 (24/11/2026): Corregido: Servicio muestra «Consulta Presencial» y «Teleconsulta» sin duplicados, con perfil Doctor y Facilitador.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "3.3",
@@ -822,12 +822,12 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "estado": "Descartado",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-04 (24/11/2026): Aceptado: las rutas antiguas /documentos y /alertas siguen en blanco; el equipo lo acepta porque las rutas vigentes son /documents y /alerts (25/11/2026). No está corregido.",
       "sistema": "PWA Login Portal",
       "modulo": "Documentos",
       "seccion_manual": "2",
-      "accion_sugerida": "Redirigir las rutas antiguas o mostrar una página «no encontrada».",
+      "accion_sugerida": "Aceptado por el equipo. Opcional: redirigir las rutas antiguas o mostrar una página «no encontrada».",
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-03",
       "casos": "CP-023",
@@ -1601,6 +1601,46 @@ const DATOS = {
       "hallazgos": "HAL-026, HAL-027",
       "evidencias": "../evidencias/EV-IT04-FACILITADOR-05_configuracion.png, ../evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png, ../evidencias/EV-IT04-FACILITADOR-07_tipos_consulta_por_url.png",
       "nota": "El menú muestra solo Información personal, Preferencias y Equipo médico, pero las secciones del médico se abren por URL."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-015",
+      "resultado": "Pasa",
+      "hallazgos": "HAL-004",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-08_menu_usuario_popover.png",
+      "nota": "El menú abre con Perfil, Ingresos, Notificaciones, Soporte y Cerrar sesión y ahora es legible (contraste 19,9:1 en las opciones). El disparador muestra la inicial «F» porque la cuenta no tiene foto: comportamiento esperado. El menú ofrece «Ingresos», que no está en Configuración del facilitador (ver HAL-026)."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-007",
+      "resultado": "Pasa",
+      "hallazgos": "HAL-006",
+      "evidencias": "",
+      "nota": "Suite automática de Playwright (24/11/2026, perfil Doctor): Información personal abre con contenido y sin errores de servidor. Verifica la corrección."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-008",
+      "resultado": "Pasa",
+      "hallazgos": "HAL-007",
+      "evidencias": "",
+      "nota": "Suite automática de Playwright (24/11/2026, perfil Doctor): Preferencias abre con contenido y sin errores de servidor. Verifica la corrección."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-009",
+      "resultado": "Pasa",
+      "hallazgos": "HAL-008",
+      "evidencias": "",
+      "nota": "Suite automática de Playwright (24/11/2026, perfil Doctor): Equipo médico abre con contenido y sin errores de servidor. Verifica la corrección."
+    },
+    {
+      "iteracion": "IT-04",
+      "caso": "CP-010",
+      "resultado": "Pasa",
+      "hallazgos": "HAL-009",
+      "evidencias": "",
+      "nota": "Suite automática de Playwright (24/11/2026, perfil Doctor): Ingresos abre con contenido y sin errores de servidor. Verifica la corrección."
     }
   ],
   "iteraciones": [
@@ -1647,10 +1687,10 @@ const DATOS = {
       "version": "build index-DfBozQDX",
       "ambiente": "Azure Static Web Apps (QA)",
       "cuenta": "Cuenta de prueba (perfiles Doctor y Facilitador)",
-      "alcance": "Verificación de las correcciones informadas el 24/11 (títulos de página y servicios duplicados); recorrido del perfil Facilitador: dashboard, Agenda y Disponibilidad de un médico, Configuración y rutas del médico.",
+      "alcance": "Verificación de las correcciones informadas el 24/11 (títulos de página y servicios duplicados); recorrido del perfil Facilitador: dashboard, Agenda y Disponibilidad de un médico, Configuración y rutas del médico. Menú de usuario del facilitador (HAL-004).",
       "modo": "Lectura",
       "informe_original": "03_TESTING/iteraciones/IT-04_2026-11-24_titulos_servicios_y_facilitador.md",
-      "resumen": "Las dos correcciones se verifican: cada sección tiene su título («Agenda | Medfull») y el selector Servicio ya no repite «Consulta Presencial» (HAL-016 verificado). Primer recorrido del perfil Facilitador en el nuevo diseño: elige un médico y ve su Agenda y su Disponibilidad. 8 casos ejecutados: 3 pasan y 5 pasan con observaciones. 6 hallazgos nuevos (HAL-026 a HAL-031); el principal: el facilitador abre por URL secciones exclusivas del médico. HAL-010 (credenciales en el login) sigue abierto."
+      "resumen": "Las dos correcciones se verifican: cada sección tiene su título («Agenda | Medfull») y el selector Servicio ya no repite «Consulta Presencial» (HAL-016 verificado). El popover del menú de usuario ya es legible y la inicial «F» sin foto se acepta como comportamiento esperado: HAL-004 se cierra como Descartado. Primer recorrido del perfil Facilitador en el nuevo diseño: elige un médico y ve su Agenda y su Disponibilidad. 13 casos ejecutados (4 con la suite automática): 8 pasan y 5 pasan con observaciones. 6 hallazgos nuevos (HAL-026 a HAL-031); el principal: el facilitador abre por URL secciones exclusivas del médico. HAL-010 (credenciales en el login) no está corregido: el equipo acepta el riesgo en QA (25/11/2026) y se registra como Descartado. Con la suite automática se verifican HAL-006 a HAL-009. El equipo acepta como limitación o riesgo HAL-012 (Chat no disponible en QA) y HAL-025 (rutas antiguas), que se registran como Descartado sin corregir."
     }
   ],
   "it_stats": {
@@ -1685,8 +1725,8 @@ const DATOS = {
       "bloqueado": 0
     },
     "IT-04": {
-      "total": 8,
-      "pasa": 2,
+      "total": 13,
+      "pasa": 7,
       "obs": 6,
       "parcial": 0,
       "falla": 0,
@@ -1793,6 +1833,9 @@ const DATOS = {
       "evidencias/EV-IT04-FACILITADOR-05_configuracion.png",
       "evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png",
       "evidencias/EV-IT04-FACILITADOR-07_tipos_consulta_por_url.png"
+    ],
+    "CP-015": [
+      "evidencias/EV-IT04-FACILITADOR-08_menu_usuario_popover.png"
     ]
   },
   "hallazgo_evidencias": {
@@ -1800,7 +1843,8 @@ const DATOS = {
       "evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png"
     ],
     "HAL-004": [
-      "evidencias/EV-IT01-PERFIL-01_perfil_informacion_personal.png"
+      "evidencias/EV-IT01-PERFIL-01_perfil_informacion_personal.png",
+      "evidencias/EV-IT04-FACILITADOR-08_menu_usuario_popover.png"
     ],
     "HAL-005": [
       "evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png"
@@ -1875,9 +1919,9 @@ const DATOS = {
   "totales": {
     "casos": 31,
     "hallazgos": 29,
-    "ejecuciones": 71,
+    "ejecuciones": 76,
     "iteraciones": 4,
-    "evidencias": 34
+    "evidencias": 35
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -1914,6 +1958,7 @@ const DATOS = {
     "EV-IT04-FACILITADOR-04_agregar_disponibilidad.png",
     "EV-IT04-FACILITADOR-05_configuracion.png",
     "EV-IT04-FACILITADOR-06_ingresos_por_url.png",
-    "EV-IT04-FACILITADOR-07_tipos_consulta_por_url.png"
+    "EV-IT04-FACILITADOR-07_tipos_consulta_por_url.png",
+    "EV-IT04-FACILITADOR-08_menu_usuario_popover.png"
   ]
 };

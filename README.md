@@ -11,7 +11,7 @@ Se abre con doble clic en `Plataforma_testing_pwa_login/index.html`: no requiere
 | Iteraciones | 4 (`IT-01` 18/11, `IT-02` 20/11, `IT-03` y `IT-04` 24/11/2026) |
 | Ambiente | Azure Static Web Apps (QA/Prueba) · v1.0 |
 | Casos de prueba | 31 (CP-001 a CP-031), perfiles Doctor y Facilitador |
-| Hallazgos | 29 registrados: 22 abiertos (HAL-004, HAL-010 a HAL-015, HAL-017 a HAL-031), 3 verificados (HAL-001, HAL-005, HAL-016), 4 corregidos sin verificar (HAL-006 a HAL-009) |
+| Hallazgos | 29 registrados: 18 abiertos (HAL-011, HAL-013 a HAL-015, HAL-017 a HAL-024, HAL-026 a HAL-031), 7 verificados (HAL-001, HAL-005 a HAL-009, HAL-016), 4 descartados (HAL-004; HAL-010, HAL-012 y HAL-025 aceptados por el equipo sin corregir) |
 | Evidencias | Capturas por ruta en `03_TESTING/evidencias/` |
 
 ## Estructura
