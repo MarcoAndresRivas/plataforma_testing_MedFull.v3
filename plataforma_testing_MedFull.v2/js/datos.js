@@ -505,6 +505,102 @@ const DATOS = {
       "pasos": "1) Dashboard 2) Agenda 3) Revisar los mensajes de consola",
       "resultado_esperado": "Sin console.log de depuración ni objetos con datos del usuario",
       "id_anterior": ""
+    },
+    {
+      "id": "CP-043",
+      "titulo": "Formulario de atención: crear, editar y eliminar",
+      "sistema": "PWA Login Portal",
+      "modulo": "Configuración",
+      "seccion_manual": "",
+      "tipo": "E",
+      "precondiciones": "Sesión Doctor; datos marcados «PRUEBA QA»",
+      "pasos": "1) Formularios de atención → Agregar 2) Nombre «PRUEBA QA …» → Guardar 3) Editar formulario: agregar un campo → Guardar 4) Eliminar y confirmar",
+      "resultado_esperado": "El formulario se crea, se edita y se elimina con avisos claros; la lista vuelve a su estado original",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-044",
+      "titulo": "Recetas predeterminadas: crear y eliminar un grupo",
+      "sistema": "PWA Login Portal",
+      "modulo": "Configuración",
+      "seccion_manual": "",
+      "tipo": "E",
+      "precondiciones": "Sesión Doctor; datos marcados «PRUEBA QA»",
+      "pasos": "1) Agregar sin nombre 2) Agregar con nombre «PRUEBA QA …» 3) Eliminar y confirmar",
+      "resultado_esperado": "Se avisa qué falta, el grupo se crea y se elimina con la confirmación propia de la app",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-045",
+      "titulo": "Exámenes predeterminados: crear y eliminar un grupo",
+      "sistema": "PWA Login Portal",
+      "modulo": "Configuración",
+      "seccion_manual": "",
+      "tipo": "E",
+      "precondiciones": "Sesión Doctor; datos marcados «PRUEBA QA»",
+      "pasos": "1) Agregar sin nombre 2) Agregar con nombre «PRUEBA QA …» 3) Eliminar y confirmar",
+      "resultado_esperado": "Se avisa qué falta, el grupo se crea y se elimina con la confirmación propia de la app",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-046",
+      "titulo": "Disponibilidad: crear, editar y eliminar un bloque",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "",
+      "tipo": "E",
+      "precondiciones": "Sesión Doctor; día futuro libre",
+      "pasos": "1) Agregar Teleconsulta 2) Agregar presencial en cada institución 3) Editar la hora de término 4) Eliminar",
+      "resultado_esperado": "Se crean bloques de Teleconsulta y presenciales; si falta configuración, se explica qué falta; se editan y eliminan",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-047",
+      "titulo": "Disponibilidad: término anterior al inicio",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "",
+      "tipo": "E",
+      "precondiciones": "Sesión Doctor; un bloque de prueba",
+      "pasos": "1) Editar el bloque 2) Elegir un término anterior al inicio 3) Guardar",
+      "resultado_esperado": "La interfaz impide la combinación o informa el rechazo; nunca informa éxito",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-048",
+      "titulo": "Preferencias: cambiar y revertir",
+      "sistema": "PWA Login Portal",
+      "modulo": "Perfil",
+      "seccion_manual": "",
+      "tipo": "E",
+      "precondiciones": "Sesión Doctor",
+      "pasos": "1) Cambiar «Sonido en notificaciones» 2) Recargar 3) Volver al valor original",
+      "resultado_esperado": "El cambio persiste y se revierte",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-049",
+      "titulo": "API de usuarios: campos protegidos (SEG-1.3/SEG-1.4)",
+      "sistema": "PWA Login Portal",
+      "modulo": "Seguridad",
+      "seccion_manual": "",
+      "tipo": "E",
+      "precondiciones": "Sesión Doctor; petición directa con su propia sesión",
+      "pasos": "1) PATCH de Users/{id} con un campo permitido y CreatedAt 2) Leer el usuario 3) Restaurar si cambió",
+      "resultado_esperado": "La actualización que incluye un campo de auditoría se rechaza completa o el campo se ignora",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-050",
+      "titulo": "Registro de un usuario de prueba en el servidor de identidad",
+      "sistema": "PWA Login Portal",
+      "modulo": "Seguridad",
+      "seccion_manual": "",
+      "tipo": "E",
+      "precondiciones": "Navegador sin sesión; correo controlado por el tester",
+      "pasos": "1) Abrir /Account/Register 2) Completar correo y contraseña (tester) 3) Register",
+      "resultado_esperado": "El usuario se crea o la página informa el error; el registro tiene CAPTCHA y límites",
+      "id_anterior": ""
     }
   ],
   "hallazgos": [
@@ -860,7 +956,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: el panel lateral de Documentos sigue mostrando «Pacientes hoy» de la Agenda.",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: el panel lateral de Documentos sigue mostrando «Pacientes hoy» de la Agenda. Visto también en IT-07 en el editor de formularios (no fue una ronda de regresión).",
       "sistema": "PWA Login Portal",
       "modulo": "Documentos",
       "seccion_manual": "2",
@@ -1249,6 +1345,177 @@ const DATOS = {
       "detectado_en": "IT-06",
       "casos": "CP-042",
       "evidencias": "../evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-041",
+      "titulo": "El código público del frontend trae el identityClientSecret",
+      "descripcion": "La configuración del bundle index-C8kCgWpM.js incluye identityClientSecret junto a adminUrl y medfullUrl. Cualquiera que abra la página puede leer la clave del cliente frente al servidor de identidad, que además acepta los flujos client_credentials y password. No se copió el valor ni se probó usarlo.",
+      "tipo": "Defecto",
+      "severidad": "Crítica",
+      "prioridad": "Alta",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-07 (27/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Seguridad",
+      "seccion_manual": "",
+      "accion_sugerida": "Rotar el secreto de inmediato y pasar el frontend a un cliente público con authorization_code + PKCE, sin secreto; revisar qué permite hoy ese cliente con client_credentials.",
+      "caracteristica_calidad": "Seguridad",
+      "detectado_en": "IT-07",
+      "casos": "CP-039",
+      "evidencias": "../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-042",
+      "titulo": "La API de usuarios acepta cambiar campos de auditoría (CreatedAt)",
+      "descripcion": "PATCH /admin/v2/api/Users/{id} acepta JSON Patch sobre cualquier ruta: un cambio que mezcla un campo permitido (IsNotificationSoundActive) y uno de auditoría (CreatedAt) respondió 200 y CreatedAt quedó en 1999-12-31. Se restauró. No se probaron roles, identificadores ni membresías, que podrían estar igual de expuestos.",
+      "tipo": "Defecto",
+      "severidad": "Normal",
+      "prioridad": "Alta",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-07 (27/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Seguridad",
+      "seccion_manual": "",
+      "accion_sugerida": "Aplicar en el backend una lista blanca de rutas editables por el titular; rechazar completo un patch con rutas prohibidas (auditoría, identidad, roles, membresías) y probarlo con una prueba automática del equipo.",
+      "caracteristica_calidad": "Seguridad",
+      "detectado_en": "IT-07",
+      "casos": "CP-049",
+      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-043",
+      "titulo": "No se puede crear disponibilidad de Teleconsulta",
+      "descripcion": "Con Servicio = Teleconsulta, el selector Institución queda vacío y deshabilitado; al presionar Guardar, handleSubmit sale sin enviar nada porque falta staffId. No hay aviso: el diálogo queda abierto como si no se hubiera presionado.",
+      "tipo": "Defecto",
+      "severidad": "Normal",
+      "prioridad": "Alta",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-07 (27/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "",
+      "accion_sugerida": "Para Teleconsulta, tomar el staff de teleconsulta del médico (sin sucursal) o mostrar por qué no se puede guardar.",
+      "caracteristica_calidad": "Adecuación funcional",
+      "detectado_en": "IT-07",
+      "casos": "CP-046",
+      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-044",
+      "titulo": "Crear disponibilidad sin precios configurados muestra un error genérico",
+      "descripcion": "En Clínica Biobío (Consulta Presencial con precio 0), POST Availabilities responde 400 «Function charge values must be configured before creating availability.», pero la interfaz solo dice «No se pudo crear Disponibilidad. Intenta nuevamente.»; reintentar no sirve.",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "Media",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-07 (27/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "",
+      "accion_sugerida": "Mostrar el motivo («Configura los precios de esta institución en Precios consulta») o impedir elegir instituciones sin precios.",
+      "caracteristica_calidad": "Capacidad de interacción",
+      "detectado_en": "IT-07",
+      "casos": "CP-046",
+      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-04_presencial_sin_precio_error_400.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-045",
+      "titulo": "Editar disponibilidad con término anterior al inicio informa éxito sin guardar",
+      "descripcion": "El selector Hora término ofrece todas las horas. Con término 21:00 e inicio 22:00 se envía el PATCH, el backend responde 204 sin cambiar el bloque y la interfaz dice «Disponibilidad se actualizó correctamente.».",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "Media",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-07 (27/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Disponibilidad",
+      "seccion_manual": "",
+      "accion_sugerida": "Filtrar las horas de término posteriores al inicio y tratar el 204 sin cambios como error con su mensaje.",
+      "caracteristica_calidad": "Adecuación funcional",
+      "detectado_en": "IT-07",
+      "casos": "CP-047",
+      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-046",
+      "titulo": "El registro público del servidor de identidad está roto y abierto",
+      "descripcion": "https://dsalud-identity-prod.azurewebsites.net/Account/Register es una plantilla de 2018 pública. Su formulario responde 415, por lo que el registro web no funciona; detrás, el mismo endpoint acepta JSON sin sesión ni antiforgery y responde 500 «error when registering» ante datos vacíos. No se ve CAPTCHA ni límites.",
+      "tipo": "Defecto",
+      "severidad": "Normal",
+      "prioridad": "Alta",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-07 (27/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Seguridad",
+      "seccion_manual": "",
+      "accion_sugerida": "Quitar la página de registro si no se usa; si el registro de pacientes debe existir, protegerlo con CAPTCHA validado en el backend, límites por correo y origen, validación con 400 y verificación de correo.",
+      "caracteristica_calidad": "Seguridad",
+      "detectado_en": "IT-07",
+      "casos": "CP-050",
+      "evidencias": "../evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png, ../evidencias/EV-IT07-IDENTIDAD-02_registro_error_415.png, ../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-047",
+      "titulo": "El servidor de identidad no tiene encabezados de seguridad y acepta flujos antiguos",
+      "descripcion": "dsalud-identity-prod responde sin Strict-Transport-Security, Content-Security-Policy ni X-Frame-Options, expone X-Powered-By: ASP.NET y Kestrel, usa jQuery 2.2.0 y Bootstrap 3.3.7, y anuncia los flujos implicit y password (desaconsejados). La cookie de TempData no es Secure ni HttpOnly.",
+      "tipo": "Defecto",
+      "severidad": "Normal",
+      "prioridad": "Media",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-07 (27/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Seguridad",
+      "seccion_manual": "",
+      "accion_sugerida": "Agregar HSTS, CSP y frame-ancestors, quitar X-Powered-By, actualizar o quitar las librerías de la plantilla y deshabilitar implicit y password si ningún cliente los necesita.",
+      "caracteristica_calidad": "Seguridad",
+      "detectado_en": "IT-07",
+      "casos": "CP-050",
+      "evidencias": "../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-048",
+      "titulo": "Los botones de acción de Recetas y Exámenes predeterminados no tienen nombre accesible",
+      "descripcion": "Cada fila tiene tres botones de ícono (editar, información, eliminar) sin aria-label ni texto; un lector de pantalla los anuncia solo como «botón». En Formularios de atención sí tienen nombre.",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "Baja",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-07 (27/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Configuración",
+      "seccion_manual": "",
+      "accion_sugerida": "Agregar aria-label a los botones de ícono, como en Formularios de atención.",
+      "caracteristica_calidad": "Capacidad de interacción",
+      "detectado_en": "IT-07",
+      "casos": "CP-044, CP-045",
+      "evidencias": "../evidencias/EV-IT07-EXAMENES-01_grupo_creado.png",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-049",
+      "titulo": "Avisos y confirmaciones inconsistentes en Configuración",
+      "descripcion": "Los avisos dicen «formulario se creó/actualizó/eliminó correctamente.» (minúscula, sin artículo); Preferencias avisa «Perfil se actualizó correctamente.»; crear un grupo de Exámenes no muestra aviso; con nombre vacío solo aparece la burbuja del navegador; y eliminar un grupo usa confirm() nativo, mientras Formularios y Disponibilidad usan el diálogo propio de la app.",
+      "tipo": "Defecto",
+      "severidad": "Trivial",
+      "prioridad": "Baja",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-07 (27/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Configuración",
+      "seccion_manual": "",
+      "accion_sugerida": "Unificar los textos («El formulario se creó correctamente.»), avisar al crear grupos y usar el mismo diálogo de confirmación en todas las eliminaciones.",
+      "caracteristica_calidad": "Capacidad de interacción",
+      "detectado_en": "IT-07",
+      "casos": "CP-043, CP-044, CP-045, CP-048",
+      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
       "id_anterior": ""
     }
   ],
@@ -2296,6 +2563,78 @@ const DATOS = {
       "hallazgos": "HAL-040",
       "evidencias": "../evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt",
       "nota": "Suite automática (27/11/2026). La consola muestra «getUser response» con el objeto del usuario y mensajes de depuración «:>>»."
+    },
+    {
+      "iteracion": "IT-07",
+      "caso": "CP-041",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "nota": "La app de Profesionales no crea pacientes ni horas (sus únicas escrituras de horas son Reschedule, CancelForMedic y la atención), la app de pacientes es la app móvil de producción y el registro de usuarios está roto (CP-050). Sin paciente de prueba no hay hora para abrir."
+    },
+    {
+      "iteracion": "IT-07",
+      "caso": "CP-043",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-020, HAL-049",
+      "evidencias": "../evidencias/EV-IT07-FORMULARIOS-01_creado.png, ../evidencias/EV-IT07-FORMULARIOS-02_editor.png, ../evidencias/EV-IT07-FORMULARIOS-03_campo_agregado.png, ../evidencias/EV-IT07-FORMULARIOS-04_confirmar_eliminar.png, ../evidencias/EV-IT07-FORMULARIOS-05_eliminado.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "nota": "Crear (POST Forms/AddFormUser 200), editar con un campo Texto (PUT Forms/{id}/Update 200) y eliminar con confirmación propia (DELETE 200). El editor abre bien («Editar formulario | Medfull»). Avisos en minúscula sin artículo («formulario se creó correctamente.») y el panel lateral de la Agenda sigue visible en el editor (HAL-020)."
+    },
+    {
+      "iteracion": "IT-07",
+      "caso": "CP-044",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-048, HAL-049",
+      "evidencias": "../evidencias/EV-IT07-RECETAS-01_grupo_creado.png, ../evidencias/EV-IT07-RECETAS-02_grupo_eliminado.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "nota": "El grupo se creó y se eliminó (dos ciclos); la eliminación usa confirm() nativo del navegador y los botones de la fila no tienen nombre accesible."
+    },
+    {
+      "iteracion": "IT-07",
+      "caso": "CP-045",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-048, HAL-049",
+      "evidencias": "../evidencias/EV-IT07-EXAMENES-00_nombre_vacio.png, ../evidencias/EV-IT07-EXAMENES-01_grupo_creado.png, ../evidencias/EV-IT07-EXAMENES-02_grupo_eliminado.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "nota": "Sin nombre, Guardar no envía nada y el navegador marca el campo; crear (POST ExamGroups 200) no muestra aviso; eliminar usa confirm() nativo (DELETE 200). Botones de la fila sin nombre accesible."
+    },
+    {
+      "iteracion": "IT-07",
+      "caso": "CP-046",
+      "resultado": "Falla",
+      "hallazgos": "HAL-043, HAL-044",
+      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-01_teleconsulta_lleno.png, ../evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png, ../evidencias/EV-IT07-DISPONIBILIDAD-03_presencial_sin_precio_lleno.png, ../evidencias/EV-IT07-DISPONIBILIDAD-04_presencial_sin_precio_error_400.png, ../evidencias/EV-IT07-DISPONIBILIDAD-05_bloque_creado.png, ../evidencias/EV-IT07-DISPONIBILIDAD-06_editar.png, ../evidencias/EV-IT07-DISPONIBILIDAD-07_editado.png, ../evidencias/EV-IT07-DISPONIBILIDAD-09_confirmar_eliminar.png, ../evidencias/EV-IT07-DISPONIBILIDAD-10_eliminado.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "nota": "Teleconsulta no se puede crear: Guardar no hace nada ni avisa (HAL-043). Presencial en Clínica Biobío: 400 «Function charge values must be configured…», con aviso genérico (HAL-044). En Clínica Universitaria se creó (POST 200), se editó a 22:00-23:00 (PATCH 200) y se eliminó (DELETE 200)."
+    },
+    {
+      "iteracion": "IT-07",
+      "caso": "CP-047",
+      "resultado": "Falla",
+      "hallazgos": "HAL-045",
+      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "nota": "El selector ofrece todas las horas de término; con 21:00 (anterior a las 22:00) envía el PATCH, el backend responde 204 sin cambiar nada y la interfaz informa «Disponibilidad se actualizó correctamente.»."
+    },
+    {
+      "iteracion": "IT-07",
+      "caso": "CP-048",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-049",
+      "evidencias": "../evidencias/EV-IT07-PREFERENCIAS-01_cambiada.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "nota": "PATCH Users/{id} 200; el cambio persiste tras recargar y se revirtió. El aviso dice «Perfil se actualizó correctamente.» para una preferencia."
+    },
+    {
+      "iteracion": "IT-07",
+      "caso": "CP-049",
+      "resultado": "Falla",
+      "hallazgos": "HAL-042",
+      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "nota": "PATCH Users/{id} con /IsNotificationSoundActive y /CreatedAt respondió 200 y CreatedAt cambió (2020-04-21 → 1999-12-31). Restaurado de inmediato. No se probaron roles ni identificadores."
+    },
+    {
+      "iteracion": "IT-07",
+      "caso": "CP-050",
+      "resultado": "Falla",
+      "hallazgos": "HAL-046, HAL-047",
+      "evidencias": "../evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png, ../evidencias/EV-IT07-IDENTIDAD-02_registro_error_415.png, ../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",
+      "nota": "El formulario público responde 415 (HTTP ERROR 415): el usuario de prueba no se creó. Detrás hay una API de registro en JSON sin autenticación ni antiforgery que responde 500 «error when registering» con datos vacíos."
     }
   ],
   "iteraciones": [
@@ -2370,6 +2709,18 @@ const DATOS = {
       "modo": "Lectura",
       "informe_original": "03_TESTING/iteraciones/IT-06_2026-11-27_regresion_completa_y_ficha_clinica.md",
       "resumen": "Regresión completa sobre el mismo build de IT-05 con la suite actualizada: 51 pruebas, 34 pasan, 14 fallan (todas por hallazgos abiertos) y 3 se saltan por riesgo aceptado. 5 hallazgos verificados como corregidos: HAL-015 (agregar en vista Semana), HAL-017 (título del panel de una hora), HAL-021 (botones sin nombre accesible), HAL-027 (rango de Ingresos) y HAL-030 (dashboard propio del facilitador). 3 hallazgos nuevos: HAL-038 (la Ficha clínica se abre en una pestaña nueva sin sesión), HAL-039 (404 sin manejar en la ficha) y HAL-040 (datos del usuario y depuración en la consola). HAL-011 persiste (la Agenda pide GetAgendaForDisplay a producción) y HAL-026 se amplía a Cuestionarios, Recetas y Exámenes predeterminados. Atención médica no se abrió: es la teleconsulta y podría iniciar una atención real."
+    },
+    {
+      "id": "IT-07",
+      "fecha": "2026-11-27",
+      "sistema": "PWA Login Portal",
+      "version": "build index-C8kCgWpM",
+      "ambiente": "Azure Static Web Apps (QA) con backends de dsaludprod",
+      "cuenta": "Cuenta de prueba (perfil Doctor); intento de usuario de prueba nuevo en el servidor de identidad",
+      "alcance": "Primera ronda con escritura, aprobada por el tester con cuentas de prueba aunque quede en producción: Formularios de atención (crear, editar en /formularios/:id/editar y eliminar), grupos de Recetas y Exámenes predeterminados, Disponibilidad (crear, editar, validación y eliminar), Preferencias (cambiar y revertir), campos protegidos de la API de usuarios (SEG-1.3/SEG-1.4) y registro de un usuario de prueba.",
+      "modo": "Lectura y escritura",
+      "informe_original": "03_TESTING/iteraciones/IT-07_2026-11-27_escrituras_con_datos_de_prueba.md",
+      "resumen": "Primera iteración con escritura: 19 escrituras registradas, todo marcado «PRUEBA QA IT-07» y borrado; ninguna escritura a producción por medfull/v2 (bloqueadas por el navegador de pruebas). 8 casos nuevos (CP-043 a CP-050): 4 pasan con observaciones y 4 fallan; CP-041 (Atención médica) sigue sin ejecutar porque la app de Profesionales no crea pacientes ni horas y el registro de usuarios está roto. 9 hallazgos nuevos (HAL-041 a HAL-049); los más graves: identityClientSecret en el código público, la API de usuarios acepta cambiar campos de auditoría (CreatedAt), no se puede crear disponibilidad de Teleconsulta y el registro público del servidor de identidad responde 415/500."
     }
   ],
   "controles": [
@@ -2419,19 +2770,19 @@ const DATOS = {
       "control": "Autoría y trazabilidad",
       "funcionalidad_recurso": "Creación y edición de disponibilidad, horas agendadas y documentos",
       "regla_esperada": "El servidor asigna autor y fecha desde la identidad autenticada e ignora o rechaza los campos de auditoría que envía el cliente.",
-      "version_entorno": "Build index-DfBozQDX (IT-04, 24/11/2026) y index-C8kCgWpM (IT-05, 27/11/2026) · QA proud-river",
-      "caso_permitido": "No se probó.",
-      "caso_denegado": "No se probó. Exige escribir en el backend.",
-      "evidencia": "",
-      "codigo": "Pendiente",
-      "automatizada": "No aplica",
-      "desplegado": "Pendiente",
-      "estado": "Pendiente de verificación",
-      "accion_criterio_cierre": "Crear un bloque de disponibilidad de prueba enviando un autor distinto: el registro guarda el autor real. Requiere ambiente con escritura autorizada.",
-      "requiere": "Datos de prueba y escritura autorizada en QA (hoy fuera de alcance; QA usa backends compartidos, HAL-011)",
-      "casos": "",
-      "hallazgos": "HAL-011",
-      "revisado_en": "IT-05"
+      "version_entorno": "Build index-C8kCgWpM (IT-05 a IT-07, 27/11/2026) · QA proud-river con backends de dsaludprod",
+      "caso_permitido": "El médico crea, edita y elimina formularios, grupos y bloques de disponibilidad de prueba (IT-07).",
+      "caso_denegado": "El cliente envía el autor en el cuerpo (UserId en Forms/AddFormUser y en Availabilities) y la API de usuarios aceptó cambiar CreatedAt, un campo de auditoría (HAL-042; restaurado).",
+      "evidencia": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "codigo": "Hallazgo",
+      "automatizada": "Pendiente",
+      "desplegado": "Hallazgo",
+      "estado": "Hallazgo",
+      "accion_criterio_cierre": "El servidor toma el autor de la sesión e ignora o rechaza los campos de auditoría enviados por el cliente. Cierre: repetir CP-049 y que CreatedAt no cambie; crear un formulario con otro UserId en el cuerpo y que quede a nombre del médico de la sesión (con datos de prueba).",
+      "requiere": "Corrección del equipo",
+      "casos": "CP-043, CP-049",
+      "hallazgos": "HAL-042",
+      "revisado_en": "IT-07"
     },
     {
       "id": "SEG-1.4",
@@ -2439,19 +2790,19 @@ const DATOS = {
       "control": "Perfil, preferencias y archivos personales",
       "funcionalidad_recurso": "Información personal, Preferencias, foto y firma del profesional",
       "regla_esperada": "El titular edita solo los campos permitidos; nadie sin delegación modifica otro perfil; una actualización que mezcla campos prohibidos se rechaza completa.",
-      "version_entorno": "Build index-DfBozQDX (IT-04, 24/11/2026) y index-C8kCgWpM (IT-05, 27/11/2026) · QA proud-river",
-      "caso_permitido": "El titular ve su Información personal y Preferencias (CP-007, CP-008, CP-031).",
-      "caso_denegado": "No se probó. Exige escribir en el backend.",
-      "evidencia": "",
-      "codigo": "Pendiente",
-      "automatizada": "No aplica",
-      "desplegado": "Pendiente",
-      "estado": "Pendiente de verificación",
-      "accion_criterio_cierre": "Con datos de prueba: el facilitador intenta editar el perfil del médico y recibe 403; una edición con un campo de rol se rechaza completa.",
-      "requiere": "Datos de prueba y escritura autorizada en QA",
-      "casos": "CP-007, CP-008, CP-031",
-      "hallazgos": "",
-      "revisado_en": "IT-05"
+      "version_entorno": "Build index-C8kCgWpM (IT-05 a IT-07, 27/11/2026) · QA proud-river con backends de dsaludprod",
+      "caso_permitido": "El titular cambia y revierte una preferencia (CP-048).",
+      "caso_denegado": "Un PATCH que mezcla un campo permitido y CreatedAt se aceptó completo (HAL-042). No se probaron roles, identificadores ni la edición de otro perfil.",
+      "evidencia": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
+      "codigo": "No aplica",
+      "automatizada": "Pendiente",
+      "desplegado": "Hallazgo",
+      "estado": "Hallazgo",
+      "accion_criterio_cierre": "Lista blanca de rutas editables; un patch con una ruta prohibida se rechaza completo. Cierre: CP-049 rechazado y prueba con un segundo usuario de prueba que intente editar el perfil del médico.",
+      "requiere": "Corrección del equipo; un segundo usuario de prueba para el caso «otro perfil»",
+      "casos": "CP-048, CP-049",
+      "hallazgos": "HAL-042",
+      "revisado_en": "IT-07"
     },
     {
       "id": "SEG-1.5",
@@ -2460,18 +2811,18 @@ const DATOS = {
       "funcionalidad_recurso": "Cambio de contraseña desde la cuenta autenticada",
       "regla_esperada": "El cambio afecta solo a la cuenta de la sesión y exige la contraseña actual; el restablecimiento administrativo es otra operación con su propio permiso.",
       "version_entorno": "Build index-DfBozQDX (IT-04, 24/11/2026) y index-C8kCgWpM (IT-05, 27/11/2026) · QA proud-river",
-      "caso_permitido": "No se encontró la opción en los recorridos del médico ni del facilitador (IT-01 a IT-04).",
+      "caso_permitido": "No se encontró la opción en los recorridos del médico ni del facilitador (IT-01 a IT-04). En IT-07 se vio el botón «Cambiar contraseña» en Preferencias; no se abrió.",
       "caso_denegado": "No se probó.",
       "evidencia": "",
       "codigo": "Pendiente",
       "automatizada": "No aplica",
       "desplegado": "Pendiente",
       "estado": "Pendiente de verificación",
-      "accion_criterio_cierre": "Que el equipo confirme si la función existe. Si no existe, pasa a «No aplica» con ese motivo; si existe, probar con una cuenta de prueba.",
-      "requiere": "Confirmación del equipo de desarrollo",
+      "accion_criterio_cierre": "La función existe (Preferencias → Cambiar contraseña). Probar con una cuenta de prueba: exige la contraseña actual, afecta solo a la cuenta de la sesión y una contraseña actual errónea conserva la anterior.",
+      "requiere": "Una cuenta de prueba cuya contraseña se pueda cambiar (no la del médico de prueba compartido)",
       "casos": "",
       "hallazgos": "",
-      "revisado_en": "IT-05"
+      "revisado_en": "IT-07"
     },
     {
       "id": "SEG-1.6",
@@ -2561,7 +2912,7 @@ const DATOS = {
       "regla_esperada": "Límite por cuenta y por origen; el backend valida el CAPTCHA y su dominio antes de enviar; un CAPTCHA inválido o un límite agotado producen cero envíos.",
       "version_entorno": "Build index-C8kCgWpM · QA proud-river · 27/11/2026",
       "caso_permitido": "No se probó.",
-      "caso_denegado": "La página se abre con el aviso «No pudimos procesar tu solicitud» y el reCAPTCHA no se dibuja: la clave de sitio está vacía en el build. No se sabe si el backend exige el CAPTCHA.",
+      "caso_denegado": "La página se abre con el aviso «No pudimos procesar tu solicitud» y el reCAPTCHA no se dibuja: la clave de sitio está vacía en el build. No se sabe si el backend exige el CAPTCHA. En IT-07: el registro de usuarios del servidor de identidad es público, sin CAPTCHA visible, y su API responde 500 ante datos vacíos (HAL-046).",
       "evidencia": "../evidencias/EV-IT05-RECUPERACION-01_error_al_cargar_sin_recaptcha.png, ../evidencias/EV-IT05-RECUPERACION-02_recaptcha_sin_clave.txt",
       "codigo": "Hallazgo",
       "automatizada": "Hallazgo",
@@ -2569,9 +2920,9 @@ const DATOS = {
       "estado": "Hallazgo",
       "accion_criterio_cierre": "Configurar la clave de sitio y registrar el dominio. Cierre: el widget se dibuja sin aviso de error (prueba [HAL-036] de la suite) y el equipo muestra, con un proveedor de correo simulado, que un CAPTCHA inválido o reutilizado no envía correos.",
       "requiere": "Corrección del equipo; luego buzón de prueba para la verificación desplegada",
-      "casos": "CP-037",
-      "hallazgos": "HAL-036",
-      "revisado_en": "IT-05"
+      "casos": "CP-037, CP-050",
+      "hallazgos": "HAL-036, HAL-046",
+      "revisado_en": "IT-07"
     },
     {
       "id": "SEG-3.1",
@@ -2621,7 +2972,7 @@ const DATOS = {
       "regla_esperada": "La sesión no se duplica en JSON, HTML, almacenamiento accesible a scripts ni URLs; las cookies de sesión son Secure, HttpOnly y con SameSite.",
       "version_entorno": "Build index-C8kCgWpM · QA proud-river · 27/11/2026",
       "caso_permitido": "La app no usa cookies de sesión en su origen. Las cookies del emisor de identidad son de afinidad del balanceador (HttpOnly; Secure).",
-      "caso_denegado": "sessionStorage.authState guarda accessToken (24 h), refreshToken y datos personales (HAL-033). El chunk de login trae la cuenta facilitador en initialValues (HAL-010, riesgo aceptado).",
+      "caso_denegado": "sessionStorage.authState guarda accessToken (24 h), refreshToken y datos personales (HAL-033). El chunk de login trae la cuenta facilitador en initialValues (HAL-010, riesgo aceptado). En IT-07 se encontró además el identityClientSecret en la configuración pública del frontend (HAL-041).",
       "evidencia": "../evidencias/EV-IT05-SESION-01_estructura_authState.txt, ../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png",
       "codigo": "Hallazgo",
       "automatizada": "Hallazgo",
@@ -2630,8 +2981,8 @@ const DATOS = {
       "accion_criterio_cierre": "Mover el refresh token a una cookie HttpOnly (o a un backend-for-frontend), acortar el access token y quitar los datos personales del almacenamiento. Cierre: las pruebas [HAL-033] y [HAL-010] de la suite pasan.",
       "requiere": "Corrección del equipo",
       "casos": "CP-001, CP-038, CP-039",
-      "hallazgos": "HAL-033, HAL-010",
-      "revisado_en": "IT-05"
+      "hallazgos": "HAL-033, HAL-010, HAL-041",
+      "revisado_en": "IT-07"
     },
     {
       "id": "SEG-4.1",
@@ -2639,19 +2990,19 @@ const DATOS = {
       "control": "HTTPS y HSTS",
       "funcionalidad_recurso": "Sitio público proud-river y API",
       "regla_esperada": "Acceso solo por HTTPS; las respuestas HTTPS traen Strict-Transport-Security con la duración acordada.",
-      "version_entorno": "Build index-C8kCgWpM · QA proud-river · 27/11/2026",
+      "version_entorno": "Build index-C8kCgWpM (IT-05 a IT-07, 27/11/2026) · QA proud-river con backends de dsaludprod",
       "caso_permitido": "http:// responde 301 a https://; HSTS max-age=10886400 (126 días); includeSubDomains; preload.",
-      "caso_denegado": "Por http://, la API responde 404 en vez de redirigir; sus respuestas no traen HSTS (HAL-035).",
+      "caso_denegado": "Por http://, la API responde 404 en vez de redirigir; sus respuestas no traen HSTS (HAL-035). El servidor de identidad (dsalud-identity-prod) no entrega HSTS (HAL-047).",
       "evidencia": "../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt",
       "codigo": "No aplica",
       "automatizada": "Verificado",
-      "desplegado": "Verificado",
-      "estado": "Verificado",
-      "accion_criterio_cierre": "Que el equipo confirme la duración acordada de HSTS. La prueba CP-033 de la suite vigila que se mantenga.",
+      "desplegado": "Hallazgo",
+      "estado": "Hallazgo",
+      "accion_criterio_cierre": "HSTS también en el servidor de identidad y en la API; que el equipo confirme la duración acordada. La prueba CP-033 vigila el sitio.",
       "requiere": "Confirmación del equipo (duración acordada)",
       "casos": "CP-033",
-      "hallazgos": "HAL-035",
-      "revisado_en": "IT-05"
+      "hallazgos": "HAL-035, HAL-047",
+      "revisado_en": "IT-07"
     },
     {
       "id": "SEG-4.2",
@@ -2661,7 +3012,7 @@ const DATOS = {
       "regla_esperada": "El HTML entrega una Content-Security-Policy efectiva (no solo Report-Only) que restringe scripts; login, CAPTCHA y adjuntos siguen funcionando.",
       "version_entorno": "Build index-C8kCgWpM · QA proud-river · 27/11/2026",
       "caso_permitido": "No se probó.",
-      "caso_denegado": "No hay CSP en encabezados ni en <meta>, ni X-Frame-Options o frame-ancestors (HAL-032).",
+      "caso_denegado": "No hay CSP en encabezados ni en <meta>, ni X-Frame-Options o frame-ancestors (HAL-032). El servidor de identidad tampoco tiene CSP ni X-Frame-Options (HAL-047).",
       "evidencia": "../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt",
       "codigo": "Hallazgo",
       "automatizada": "Hallazgo",
@@ -2670,8 +3021,8 @@ const DATOS = {
       "accion_criterio_cierre": "Publicar la CSP en staticwebapp.config.json. Cierre: la prueba [HAL-032] pasa y login, reCAPTCHA y documentos funcionan sin violaciones en consola.",
       "requiere": "Corrección del equipo",
       "casos": "CP-032",
-      "hallazgos": "HAL-032",
-      "revisado_en": "IT-05"
+      "hallazgos": "HAL-032, HAL-047",
+      "revisado_en": "IT-07"
     },
     {
       "id": "SEG-4.3",
@@ -2741,8 +3092,8 @@ const DATOS = {
       "regla_esperada": "Las pruebas usan cuentas, datos y servicios de prueba; la revisión no envía mensajes a usuarios reales ni cambia infraestructura.",
       "version_entorno": "Build index-DfBozQDX (IT-04, 24/11/2026) y index-C8kCgWpM (IT-05, 27/11/2026) · QA proud-river",
       "caso_permitido": "Las cuentas son de prueba y todas las iteraciones fueron de solo lectura (la suite falla si hace un POST, PUT, PATCH o DELETE).",
-      "caso_denegado": "El frontend de QA usa a la vez el backend de producción (/medfull/v2) y el de prueba (HAL-011); las credenciales de prueba están en el código público (HAL-010, riesgo aceptado). En IT-06 la Agenda sigue pidiendo GetAgendaForDisplay a producción.",
-      "evidencia": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "caso_denegado": "El frontend de QA usa a la vez el backend de producción (/medfull/v2) y el de prueba (HAL-011); las credenciales de prueba están en el código público (HAL-010, riesgo aceptado). En IT-06 la Agenda sigue pidiendo GetAgendaForDisplay a producción. En IT-07 las escrituras de prueba en admin/v2 (disponibilidad, preferencias y usuario) quedan en la base compartida con producción, con aprobación del tester; ninguna fue a medfull/v2.",
+      "evidencia": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
       "codigo": "Hallazgo",
       "automatizada": "Hallazgo",
       "desplegado": "Hallazgo",
@@ -2751,7 +3102,7 @@ const DATOS = {
       "requiere": "Corrección del equipo",
       "casos": "CP-027",
       "hallazgos": "HAL-011, HAL-010",
-      "revisado_en": "IT-06"
+      "revisado_en": "IT-07"
     },
     {
       "id": "SEG-5.2",
@@ -2854,15 +3205,25 @@ const DATOS = {
       "no_ejecutado": 1,
       "fuera_alcance": 0,
       "bloqueado": 0
+    },
+    "IT-07": {
+      "total": 9,
+      "pasa": 0,
+      "obs": 4,
+      "parcial": 0,
+      "falla": 4,
+      "no_ejecutado": 1,
+      "fuera_alcance": 0,
+      "bloqueado": 0
     }
   },
   "sev_count": {
-    "Menor": 15,
+    "Menor": 18,
     "": 3,
-    "Normal": 9,
+    "Normal": 13,
     "Alta": 4,
-    "Crítica": 1,
-    "Trivial": 6
+    "Crítica": 2,
+    "Trivial": 7
   },
   "mod_h_count": {
     "Login": 4,
@@ -2873,17 +3234,17 @@ const DATOS = {
     "Global": 3,
     "Chat": 1,
     "Dashboard": 3,
-    "Disponibilidad": 6,
+    "Disponibilidad": 9,
     "Agenda": 3,
     "Documentos": 2,
-    "Configuración": 2,
-    "Seguridad": 6,
+    "Configuración": 4,
+    "Seguridad": 10,
     "Ficha clínica": 2
   },
   "mod_c_count": {
     "Login": 5,
     "Dashboard": 2,
-    "Perfil": 2,
+    "Perfil": 3,
     "Preferencias": 1,
     "Equipo médico": 1,
     "Ingresos": 1,
@@ -2893,17 +3254,17 @@ const DATOS = {
     "Formularios": 4,
     "Cerrar sesión": 2,
     "Global": 3,
-    "Disponibilidad": 3,
+    "Disponibilidad": 5,
     "Agenda": 2,
     "Chat": 1,
     "Documentos": 1,
-    "Configuración": 1,
-    "Seguridad": 8,
+    "Configuración": 4,
+    "Seguridad": 10,
     "Ficha clínica": 1,
     "Atención médica": 1
   },
   "sys_c_count": {
-    "PWA Login Portal": 42
+    "PWA Login Portal": 50
   },
   "caso_evidencias": {
     "CP-001": [
@@ -3017,6 +3378,56 @@ const DATOS = {
     ],
     "CP-042": [
       "evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt"
+    ],
+    "CP-041": [
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+    ],
+    "CP-043": [
+      "evidencias/EV-IT07-FORMULARIOS-01_creado.png",
+      "evidencias/EV-IT07-FORMULARIOS-02_editor.png",
+      "evidencias/EV-IT07-FORMULARIOS-03_campo_agregado.png",
+      "evidencias/EV-IT07-FORMULARIOS-04_confirmar_eliminar.png",
+      "evidencias/EV-IT07-FORMULARIOS-05_eliminado.png",
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+    ],
+    "CP-044": [
+      "evidencias/EV-IT07-RECETAS-01_grupo_creado.png",
+      "evidencias/EV-IT07-RECETAS-02_grupo_eliminado.png",
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+    ],
+    "CP-045": [
+      "evidencias/EV-IT07-EXAMENES-00_nombre_vacio.png",
+      "evidencias/EV-IT07-EXAMENES-01_grupo_creado.png",
+      "evidencias/EV-IT07-EXAMENES-02_grupo_eliminado.png",
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+    ],
+    "CP-046": [
+      "evidencias/EV-IT07-DISPONIBILIDAD-01_teleconsulta_lleno.png",
+      "evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png",
+      "evidencias/EV-IT07-DISPONIBILIDAD-03_presencial_sin_precio_lleno.png",
+      "evidencias/EV-IT07-DISPONIBILIDAD-04_presencial_sin_precio_error_400.png",
+      "evidencias/EV-IT07-DISPONIBILIDAD-05_bloque_creado.png",
+      "evidencias/EV-IT07-DISPONIBILIDAD-06_editar.png",
+      "evidencias/EV-IT07-DISPONIBILIDAD-07_editado.png",
+      "evidencias/EV-IT07-DISPONIBILIDAD-09_confirmar_eliminar.png",
+      "evidencias/EV-IT07-DISPONIBILIDAD-10_eliminado.png",
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+    ],
+    "CP-047": [
+      "evidencias/EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png",
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+    ],
+    "CP-048": [
+      "evidencias/EV-IT07-PREFERENCIAS-01_cambiada.png",
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+    ],
+    "CP-049": [
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+    ],
+    "CP-050": [
+      "evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png",
+      "evidencias/EV-IT07-IDENTIDAD-02_registro_error_415.png",
+      "evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt"
     ]
   },
   "hallazgo_evidencias": {
@@ -3124,14 +3535,46 @@ const DATOS = {
     ],
     "HAL-040": [
       "evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt"
+    ],
+    "HAL-041": [
+      "evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt"
+    ],
+    "HAL-042": [
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+    ],
+    "HAL-043": [
+      "evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png",
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+    ],
+    "HAL-044": [
+      "evidencias/EV-IT07-DISPONIBILIDAD-04_presencial_sin_precio_error_400.png",
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+    ],
+    "HAL-045": [
+      "evidencias/EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png",
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+    ],
+    "HAL-046": [
+      "evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png",
+      "evidencias/EV-IT07-IDENTIDAD-02_registro_error_415.png",
+      "evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt"
+    ],
+    "HAL-047": [
+      "evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt"
+    ],
+    "HAL-048": [
+      "evidencias/EV-IT07-EXAMENES-01_grupo_creado.png"
+    ],
+    "HAL-049": [
+      "evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
     ]
   },
   "totales": {
-    "casos": 42,
-    "hallazgos": 38,
-    "ejecuciones": 120,
-    "iteraciones": 6,
-    "evidencias": 64
+    "casos": 50,
+    "hallazgos": 47,
+    "ejecuciones": 129,
+    "iteraciones": 7,
+    "evidencias": 87
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -3204,6 +3647,31 @@ const DATOS = {
     "EV-IT06-RECETAS-01_seccion.png",
     "EV-IT06-RECUPERACION-01_pagina_recuperar_contrasena.png",
     "EV-IT06-SUITE-01_resultados.txt",
-    "EV-IT06-TIPOS_CONSULTA-01_seccion.png"
+    "EV-IT06-TIPOS_CONSULTA-01_seccion.png",
+    "EV-IT07-DISPONIBILIDAD-01_teleconsulta_lleno.png",
+    "EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png",
+    "EV-IT07-DISPONIBILIDAD-03_presencial_sin_precio_lleno.png",
+    "EV-IT07-DISPONIBILIDAD-04_presencial_sin_precio_error_400.png",
+    "EV-IT07-DISPONIBILIDAD-05_bloque_creado.png",
+    "EV-IT07-DISPONIBILIDAD-06_editar.png",
+    "EV-IT07-DISPONIBILIDAD-07_editado.png",
+    "EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png",
+    "EV-IT07-DISPONIBILIDAD-09_confirmar_eliminar.png",
+    "EV-IT07-DISPONIBILIDAD-10_eliminado.png",
+    "EV-IT07-ESCRITURAS-01_registro.txt",
+    "EV-IT07-EXAMENES-00_nombre_vacio.png",
+    "EV-IT07-EXAMENES-01_grupo_creado.png",
+    "EV-IT07-EXAMENES-02_grupo_eliminado.png",
+    "EV-IT07-FORMULARIOS-01_creado.png",
+    "EV-IT07-FORMULARIOS-02_editor.png",
+    "EV-IT07-FORMULARIOS-03_campo_agregado.png",
+    "EV-IT07-FORMULARIOS-04_confirmar_eliminar.png",
+    "EV-IT07-FORMULARIOS-05_eliminado.png",
+    "EV-IT07-IDENTIDAD-01_registro_publico.png",
+    "EV-IT07-IDENTIDAD-02_registro_error_415.png",
+    "EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",
+    "EV-IT07-PREFERENCIAS-01_cambiada.png",
+    "EV-IT07-RECETAS-01_grupo_creado.png",
+    "EV-IT07-RECETAS-02_grupo_eliminado.png"
   ]
 };

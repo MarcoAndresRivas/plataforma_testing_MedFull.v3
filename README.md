@@ -8,11 +8,11 @@ Se abre con doble clic en `plataforma_testing_MedFull.v2/index.html`: no requier
 
 | Indicador | Valor |
 |-----------|-------|
-| Iteraciones | 6 (`IT-01` 18/11, `IT-02` 20/11, `IT-03` y `IT-04` 24/11, `IT-05` e `IT-06` 27/11/2026) |
-| Ambiente | Azure Static Web Apps (QA) · build `index-C8kCgWpM` |
-| Casos de prueba | 42 (CP-001 a CP-042), perfiles Doctor, Facilitador y sin sesión |
-| Hallazgos | 38 registrados: 22 abiertos, 12 verificados (HAL-001, HAL-005 a HAL-009, HAL-015 a HAL-017, HAL-021, HAL-027, HAL-030) y 4 descartados (HAL-004; HAL-010, HAL-012 y HAL-025 aceptados por el equipo sin corregir) |
-| Controles de seguridad | 21 de la [Guía de seguridad](docs/GUIA_SEGURIDAD_DESARROLLO.md): 3 verificados, 6 con hallazgo y 12 pendientes de verificación (`03_TESTING/datos/controles.csv`, sección 10 del Informe Final) |
+| Iteraciones | 7 (`IT-01` 18/11, `IT-02` 20/11, `IT-03` y `IT-04` 24/11, `IT-05` a `IT-07` 27/11/2026) |
+| Ambiente | Azure Static Web Apps (QA) · build `index-C8kCgWpM` · backends de `dsaludprod` |
+| Casos de prueba | 50 (CP-001 a CP-050), perfiles Doctor, Facilitador y sin sesión; desde IT-07 también casos con escritura (tipo E) |
+| Hallazgos | 47 registrados: 31 abiertos (1 crítico activo: HAL-041), 12 verificados y 4 descartados (HAL-004; HAL-010, HAL-012 y HAL-025 aceptados por el equipo sin corregir) |
+| Controles de seguridad | 21 de la [Guía de seguridad](docs/GUIA_SEGURIDAD_DESARROLLO.md): 2 verificados, 9 con hallazgo y 10 pendientes de verificación (`03_TESTING/datos/controles.csv`, sección 10 del Informe Final) |
 | Suite automática | 51 pruebas de Playwright (`03_TESTING/pruebas`) |
 | Evidencias | Capturas y registros en `03_TESTING/evidencias/` |
 
@@ -65,6 +65,7 @@ $env:ITERACION="IT-06"; npm test           # además guarda evidencias EV-IT06-�
 | IT-04 | 24/11/2026 | Títulos de página, servicios duplicados y perfil Facilitador | `03_TESTING/iteraciones/IT-04_2026-11-24_titulos_servicios_y_facilitador.md` |
 | IT-05 | 27/11/2026 | Controles de la Guía de seguridad (encabezados, CORS, recuperación de contraseña, sesión) | `03_TESTING/iteraciones/IT-05_2026-11-27_controles_seguridad.md` |
 | IT-06 | 27/11/2026 | Regresión completa con la suite actualizada (51 pruebas), Ficha clínica y perfil Facilitador | `03_TESTING/iteraciones/IT-06_2026-11-27_regresion_completa_y_ficha_clinica.md` |
+| IT-07 | 27/11/2026 | Primera ronda con escritura: Formularios, Recetas, Exámenes, Disponibilidad, Preferencias, API de usuarios y registro de usuario | `03_TESTING/iteraciones/IT-07_2026-11-27_escrituras_con_datos_de_prueba.md` |
 
 ## Datos sensibles
 

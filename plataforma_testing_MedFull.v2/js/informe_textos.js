@@ -39,13 +39,13 @@ var INFORME_TEXTOS = {
     // Sections 2 and 10: products excluded from the scope.
     exclusiones: [
         { elemento: 'Pruebas de carga', motivo: 'exigen un ambiente dedicado', razon: 'No hay ambiente de pruebas dedicado para carga o estrés.' },
-        { elemento: 'Pruebas de seguridad que escriben, envían correos o usan tokens de otro rol', motivo: 'exigen autorización y datos de prueba acordados con el equipo (quedan como controles pendientes en la sección 10)', razon: 'La guía de seguridad indica que la revisión no autoriza por sí sola escrituras, envíos a usuarios reales ni cambios de infraestructura. Desde IT-05 los controles de seguridad de solo lectura sí están en alcance (sección 10).' },
-        { elemento: 'Escritura en endpoints de backend', motivo: 'todas las iteraciones fueron de solo lectura; no hay datos de prueba acordados para escribir en QA', razon: 'Funcionalidad declarada fuera de alcance por ser ambiente QA sin escritura autorizada.' }
+        { elemento: 'Pruebas de seguridad que envían correos o usan tokens de otro rol', motivo: 'exigen datos de prueba acordados (buzón de prueba, segundo usuario) y quedan como controles pendientes en la sección 10', razon: 'La guía de seguridad indica que la revisión no autoriza por sí sola envíos a usuarios reales ni cambios de infraestructura. Desde IT-05 los controles de solo lectura están en alcance y desde IT-07 también las escrituras con la cuenta de prueba.' },
+        { elemento: 'Atención médica, Reagendar y Cancelar hora', motivo: 'necesitan un paciente de prueba con una hora agendada, y la app de Profesionales no crea pacientes ni horas (el registro de usuarios está roto, HAL-046)', razon: 'Pendiente hasta contar con un paciente de prueba creado desde la app de pacientes o por el equipo.' }
     ],
 
     // Section 10: other items not tested that are not test cases.
     noProbadoOtros: [
-        { elemento: 'Escrituras en producción', estado: 'Por diseño', razon: 'Las iteraciones fueron de solo lectura: el ambiente QA usa backends compartidos (HAL-011) y no hay datos de prueba acordados para escribir.' },
+        { elemento: 'Escrituras (desde IT-07)', estado: 'Por diseño', razon: 'IT-01 a IT-06 fueron de solo lectura. Desde IT-07 el tester autoriza escrituras con la cuenta de prueba aunque queden en producción: todo se marca «PRUEBA QA», se borra en la misma prueba, se registra en EV-IT07-ESCRITURAS-01 y el navegador bloquea cualquier escritura a medfull/v2.' },
         { elemento: 'Inicio de sesión automatizado', estado: 'Por diseño', razon: 'El tester ingresa manualmente (npm run login); la suite reutiliza la sesión guardada y las credenciales no se escriben en scripts ni en los datos.' }
     ],
 
@@ -58,6 +58,7 @@ var INFORME_TEXTOS = {
         'Trazabilidad caso → hallazgo → evidencia',
         'Revisión de controles según la Guía de seguridad para desarrollo y revisión (desde IT-05): por control, un caso permitido, un caso denegado y, si corresponde, la falla de la dependencia; registro separado de lo verificado en código del frontend publicado, en la suite automática y en el entorno desplegado',
         'Evidencia mínima: rutas, estados HTTP y efecto observado; nunca contraseñas, tokens, cookies ni datos personales (revisar_secretos.py antes de cada commit)',
+        'Pruebas con escritura (desde IT-07): cuenta de prueba, datos marcados «PRUEBA QA IT-0X», limpieza en la misma prueba, registro de cada petición de escritura y bloqueo en el navegador de toda escritura al backend de producción (medfull/v2)',
         'Normas de referencia: {normas}'
     ],
     herramientas: [
