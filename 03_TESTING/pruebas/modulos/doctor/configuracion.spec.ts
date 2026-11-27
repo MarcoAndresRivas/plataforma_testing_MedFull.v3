@@ -5,7 +5,12 @@
 import { test, expect, abrir, evidencia, type Page } from '../../fixtures';
 
 const SECCIONES: { caso: string; ruta: string; titulo: string; modulo: string; tapar?: (p: Page) => ReturnType<Page['locator']>[] }[] = [
-  { caso: 'CP-007', ruta: '/perfil', titulo: 'Información personal', modulo: 'perfil', tapar: (p) => [p.getByRole('main').getByRole('textbox'), p.getByRole('main').locator('img')] },
+  { caso: 'CP-007', ruta: '/perfil', titulo: 'Información personal', modulo: 'perfil', tapar: (p) => [
+    p.getByRole('main').getByRole('textbox'),
+    p.getByRole('main').locator('img'),
+    p.getByRole('main').locator('[data-slot="popover-trigger"]'), // fecha de nacimiento
+    p.getByRole('main').locator('div').filter({ has: p.getByRole('main').locator('img') }).filter({ hasText: /\S/ }).last(), // nombre y especialidad junto a la foto
+  ] },
   { caso: 'CP-008', ruta: '/perfil/preferencias', titulo: 'Preferencias', modulo: 'preferencias' },
   { caso: 'CP-010', ruta: '/ingresos', titulo: 'Ingresos', modulo: 'ingresos', tapar: (p) => [p.getByRole('main').locator('table')] },
   { caso: 'CP-012', ruta: '/consultation-types', titulo: 'Tipos de consulta', modulo: 'tipos_consulta' },

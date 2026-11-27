@@ -59,9 +59,10 @@ Los resultados quedan en `resultados\resultados.json` y el reporte en `reporte\i
 | doctor | `modulos/doctor/chat.spec.ts` | CP-022, HAL-012 |
 | doctor | `modulos/doctor/documentos_alertas.spec.ts` | CP-023, HAL-020 |
 | doctor | `modulos/doctor/configuracion.spec.ts` | CP-007 a CP-010, CP-012 a CP-014, CP-024 a CP-026 |
-| doctor | `modulos/doctor/global.spec.ts` | CP-018, CP-027, HAL-011, HAL-021, HAL-024, HAL-025 |
+| doctor | `modulos/doctor/global.spec.ts` | CP-018 (incluye Cuestionarios, Recetas y Exámenes predeterminados), CP-027, CP-042, HAL-011, HAL-021, HAL-024, HAL-025, HAL-040 |
+| doctor | `modulos/doctor/ficha_clinica.spec.ts` | CP-040, HAL-038, HAL-039 (Agenda → «Ver datos del paciente» → «Ver ficha clínica»; la captura tapa toda la ficha) |
 | doctor | `modulos/doctor/sesion.spec.ts` | CP-038, HAL-033 (solo informa nombres de campos, nunca valores) |
-| facilitador | `modulos/facilitador/facilitador.spec.ts` | CP-028 a CP-031, HAL-026 |
+| facilitador | `modulos/facilitador/facilitador.spec.ts` | CP-028 a CP-031, HAL-026 (incluye Cuestionarios, Recetas y Exámenes predeterminados) |
 
 Las pruebas que empiezan con **[HAL-xxx]** comprueban el comportamiento correcto de un hallazgo abierto:
 **fallan mientras el hallazgo siga abierto** y pasan cuando el desarrollador lo corrige. Así sirven de regresión.
@@ -79,4 +80,7 @@ Antes de pasar a producción, revisar esos `test.skip` en `login.spec.ts`, `chat
 - Cuando se corrija HAL-033 (sesión fuera del alcance de scripts), `login.mjs` y `fixtures.ts` tendrán que guardar e inyectar la sesión con el mecanismo nuevo.
 - Variable opcional `MEDICO`: parte del nombre del médico que elige el facilitador (por defecto, el primero de la lista).
 - Casos no automatizados: CP-004 (envía correo real), CP-015 (menú de usuario),
-  CP-016 y CP-017 (cerrar sesión invalidaría la sesión guardada).
+  CP-016 y CP-017 (cerrar sesión invalidaría la sesión guardada) y CP-041 (Atención médica, `/mc/:id`: es la teleconsulta,
+  activa cámara y micrófono y podría iniciar una atención real; requiere una hora de prueba acordada con el equipo).
+- Revisión del 27/11/2026 (IT-06, build `index-C8kCgWpM`): se recorrieron todas las rutas del router de la app y se
+  agregaron las que faltaban. La Ficha clínica no se abre como facilitador (sería pedir datos de salud con el token de otro rol: control SEG-1.2, pendiente de autorización).

@@ -1,10 +1,12 @@
-/** Módulo: consistencia global. Casos CP-018 y CP-027. */
+/** Módulo: consistencia global. Casos CP-018, CP-027 y CP-042. */
 import { test, expect, abrir, entrar } from '../../fixtures';
 
 const RUTAS: [string, string][] = [
   ['/dashboard', 'Inicio'], ['/chat', 'Chat'], ['/agenda', 'Agenda'], ['/calendar', 'Calendario'],
   ['/documents', 'Documentos'], ['/alerts', 'Alertas'], ['/perfil', 'Perfil'], ['/perfil/preferencias', 'Preferencias'],
   ['/ingresos', 'Ingresos'], ['/equipo-medico', 'Equipo médico'], ['/formularios/atencion', 'Formularios de atención'],
+  ['/formularios/cuestionarios', 'Cuestionario de atención'], ['/formularios/recetas-predeterminadas', 'Recetas predeterminadas'],
+  ['/formularios/examenes-predeterminados', 'Exámenes predeterminados'],
 ];
 
 test.describe('Global', () => {
@@ -15,25 +17,40 @@ test.describe('Global', () => {
     }
   });
 
-  test('CP-027 [HAL-011] El frontend usa un solo backend de Medfull', async ({ page, red }) => {
+  // Desde IT-06 falla ante cualquier petición al backend de producción (/medfull/v2): en IT-06 la Agenda
+  // pedía GetAgendaForDisplay a producción y, si en ese recorrido no se tocaba el de prueba, la versión anterior pasaba igual.
+  test('CP-027 [HAL-011] El frontend de QA usa solo el backend de prueba de Medfull', async ({ page, red }) => {
     await entrar(page, '/agenda', 'Agenda'); // pasa por el Dashboard y carga el panel de la Agenda
-    const backends = new Set(
-      red.peticiones.map((p) => p.url.match(/azure-api\.net\/(medfull[^/]*)\//)?.[1]).filter(Boolean),
-    );
-    expect([...backends], 'Backends de Medfull usados en la misma sesión').toHaveLength(1);
+    const backends = [...new Set(red.peticiones.map((p) => p.url.match(/azure-api\.net\/(medfull[^/]*)\//)?.[1]).filter(Boolean))];
+    const produccion = red.peticiones
+      .filter((p) => /azure-api\.net\/medfull\/v2\//.test(p.url))
+      .map((p) => p.url.replace(/[0-9a-f-]{36}/g, '{id}').replace(/\?.*/, ''));
+    expect(produccion, `Peticiones al backend de producción (backends usados: ${backends.join(', ')})`).toEqual([]);
   });
 
-  test('[HAL-021] Los botones de la barra lateral tienen nombre accesible', async ({ page }) => {
+  // Desde IT-06 revisa todos los botones visibles del Dashboard y de Disponibilidad (no solo la barra lateral),
+  // y que ningún botón esté anidado dentro de otro.
+  test('[HAL-021] Los botones de ícono tienen nombre accesible y no están anidados', async ({ page }) => {
+    const revisar = async () =>
+      page.evaluate(() => {
+        const nombre = (b: Element) =>
+          (b.getAttribute('aria-label') || b.getAttribute('title') || (b as HTMLElement).innerText || '').trim() ||
+          (b.querySelector('img[alt]')?.getAttribute('alt') ?? '') ||
+          (b.getAttribute('aria-labelledby') ? 'etiquetado' : '');
+        const visibles = [...document.querySelectorAll('button, [role=button]')].filter((b) => (b as HTMLElement).offsetParent !== null);
+        return {
+          sinNombre: visibles.filter((b) => !nombre(b)).map((b) => (b.className || b.tagName).toString().slice(0, 40)),
+          anidados: document.querySelectorAll('button button, button [role=button], [role=button] button').length,
+        };
+      });
     await abrir(page, '/dashboard', '¡Bienvenido a Medfull!');
-    const botones = page.getByRole('complementary').first().getByRole('button');
-    const n = await botones.count();
-    const sinNombre: number[] = [];
-    for (let i = 0; i < n; i++) {
-      const b = botones.nth(i);
-      const nombre = ((await b.getAttribute('aria-label')) ?? (await b.getAttribute('title')) ?? (await b.innerText())).trim();
-      if (!nombre && (await b.locator('img[alt]').count()) === 0) sinNombre.push(i + 1);
-    }
-    expect(sinNombre, `Botones sin nombre (posición): ${sinNombre.join(', ')}`).toEqual([]);
+    const dashboard = await revisar();
+    await entrar(page, '/calendar', 'Calendario');
+    const disponibilidad = await revisar();
+    expect({ dashboard, disponibilidad }).toEqual({
+      dashboard: { sinNombre: [], anidados: 0 },
+      disponibilidad: { sinNombre: [], anidados: 0 },
+    });
   });
 
   test('[HAL-025] Las rutas antiguas /documentos y /alertas redirigen o informan', async ({ page }) => {
@@ -49,5 +66,15 @@ test.describe('Global', () => {
   test('[HAL-024] Equipo médico no se pide con size=99999999', async ({ page, red }) => {
     await entrar(page, '/calendar', 'Calendario');
     expect(red.peticiones.filter((p) => p.url.includes('size=99999999')).map((p) => p.url)).toEqual([]);
+  });
+
+  // Solo informa cuántos mensajes hay y de qué tipo: nunca imprime su contenido (puede traer datos personales).
+  test('CP-042 [HAL-040] La consola no muestra datos del usuario ni mensajes de depuración', async ({ page }) => {
+    const mensajes: string[] = [];
+    page.on('console', (m) => mensajes.push(m.text()));
+    await abrir(page, '/dashboard', '¡Bienvenido a Medfull!');
+    await entrar(page, '/agenda', 'Agenda');
+    const depuracion = mensajes.filter((t) => /getUser response|:>>|UserId|LastName/.test(t));
+    expect(depuracion.length, `Mensajes de depuración o con datos del usuario en la consola (${depuracion.length})`).toBe(0);
   });
 });

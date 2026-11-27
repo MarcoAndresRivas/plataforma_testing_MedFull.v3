@@ -469,6 +469,42 @@ const DATOS = {
       "pasos": "1) Descargar index.html y los chunks de login 2) Buscar initialValues, correos y metas de desarrollo",
       "resultado_esperado": "Sin credenciales ni restos de configuración local",
       "id_anterior": ""
+    },
+    {
+      "id": "CP-040",
+      "titulo": "Ficha clínica de un paciente desde la Agenda",
+      "sistema": "PWA Login Portal",
+      "modulo": "Ficha clínica",
+      "seccion_manual": "",
+      "tipo": "L",
+      "precondiciones": "Sesión Doctor; una hora agendada en la semana",
+      "pasos": "1) Agenda 2) Clic en una hora 3) Ver datos del paciente 4) Ver ficha clínica",
+      "resultado_esperado": "La ficha abre en la misma sesión con su título, resumen y atenciones previas, sin errores",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-041",
+      "titulo": "Atención médica (teleconsulta) de una hora",
+      "sistema": "PWA Login Portal",
+      "modulo": "Atención médica",
+      "seccion_manual": "",
+      "tipo": "L",
+      "precondiciones": "Sesión Doctor; hora de prueba acordada con el equipo",
+      "pasos": "1) Abrir la atención médica de una hora de prueba (/mc/:id) 2) Revisar ficha, recetas y exámenes sin guardar",
+      "resultado_esperado": "La atención carga sus datos sin iniciar la teleconsulta ni modificar la hora",
+      "id_anterior": ""
+    },
+    {
+      "id": "CP-042",
+      "titulo": "La consola del navegador no expone datos personales ni depuración",
+      "sistema": "PWA Login Portal",
+      "modulo": "Global",
+      "seccion_manual": "",
+      "tipo": "L",
+      "precondiciones": "Sesión Doctor",
+      "pasos": "1) Dashboard 2) Agenda 3) Revisar los mensajes de consola",
+      "resultado_esperado": "Sin console.log de depuración ni objetos con datos del usuario",
+      "id_anterior": ""
     }
   ],
   "hallazgos": [
@@ -653,7 +689,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: la Agenda pide MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) y AttendToday al de prueba; la prueba CP-027 ahora falla ante cualquier petición a producción.",
       "sistema": "PWA Login Portal",
       "modulo": "Global",
       "seccion_manual": "",
@@ -710,7 +746,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: «Últimas Agendadas» sigue mostrando horas futuras.",
       "sistema": "PWA Login Portal",
       "modulo": "Dashboard",
       "seccion_manual": "2",
@@ -728,8 +764,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Corregido: en vista Semana, un clic en un espacio vacío abre «Agregar Disponibilidad» (prueba [HAL-015] pasa).",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "3.3",
@@ -766,8 +802,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Trivial",
       "prioridad": "",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Corregido: el panel de una hora se titula «Detalle de la hora» (prueba [HAL-017] pasa).",
       "sistema": "PWA Login Portal",
       "modulo": "Agenda",
       "seccion_manual": "6.1",
@@ -786,7 +822,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Parcial: las etiquetas ya tienen formato H:MM, pero la escala sigue partiendo en 1:00 sin la hora 0.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "3.3",
@@ -824,7 +860,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: el panel lateral de Documentos sigue mostrando «Pacientes hoy» de la Agenda.",
       "sistema": "PWA Login Portal",
       "modulo": "Documentos",
       "seccion_manual": "2",
@@ -842,8 +878,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). El 26/11/2026, a pedido del responsable de testing, se preparó una captura con los 8 botones marcados y numerados para el desarrollador, para precisar el alcance del hallazgo (EV-IT04-ACCESIBILIDAD-01). Sin cambios en la aplicación (build index-DfBozQDX).",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). El 26/11/2026, a pedido del responsable de testing, se preparó una captura con los 8 botones marcados y numerados para el desarrollador, para precisar el alcance del hallazgo (EV-IT04-ACCESIBILIDAD-01). Sin cambios en la aplicación (build index-DfBozQDX). IT-06 (27/11/2026): Corregido: los íconos tienen aria-label (Dashboard, Chat, Agenda, Disponibilidad, Configuración), la papelera dice «Eliminar disponibilidad» y ya no hay botones anidados; la prueba ampliada a toda la pantalla pasa en Dashboard y Disponibilidad.",
       "sistema": "PWA Login Portal",
       "modulo": "Global",
       "seccion_manual": "2",
@@ -862,7 +898,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: el panel derecho del login sigue vacío.",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -900,7 +936,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: Staffs se sigue pidiendo con size=99999999 y repetido.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "",
@@ -933,12 +969,12 @@ const DATOS = {
     {
       "id": "HAL-026",
       "titulo": "El facilitador abre por URL las secciones exclusivas del médico",
-      "descripcion": "El menú de Configuración del facilitador muestra solo Información personal, Preferencias y Equipo médico, pero /ingresos, /consultation-types, /consultation-prices y /formularios/atencion se abren escribiendo la URL (con datos vacíos de la propia cuenta del facilitador).",
+      "descripcion": "El menú de Configuración del facilitador muestra solo Información personal, Preferencias y Equipo médico, pero /ingresos, /consultation-types, /consultation-prices y /formularios/atencion se abren escribiendo la URL (con datos vacíos de la propia cuenta del facilitador). En IT-06 también abre Cuestionarios, Recetas y Exámenes predeterminados.",
       "tipo": "Defecto",
       "severidad": "Normal",
       "prioridad": "",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026).",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: por URL el facilitador abre las 4 secciones anteriores y además Cuestionarios, Recetas y Exámenes predeterminados (7 en total).",
       "sistema": "PWA Login Portal",
       "modulo": "Configuración",
       "seccion_manual": "3",
@@ -956,8 +992,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026).",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Corregido: Ingresos abre con el período actual (27/10/2026 a 27/11/2026).",
       "sistema": "PWA Login Portal",
       "modulo": "Ingresos",
       "seccion_manual": "3.6",
@@ -976,7 +1012,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026).",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: Disponibilidad del facilitador sigue diciendo «Selecciona un médico para ver sus pacientes».",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "3.3",
@@ -995,7 +1031,7 @@ const DATOS = {
       "severidad": "",
       "prioridad": "",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026).",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad).",
       "sistema": "PWA Login Portal",
       "modulo": "Agenda",
       "seccion_manual": "6.1",
@@ -1013,8 +1049,8 @@ const DATOS = {
       "tipo": "Observación",
       "severidad": "",
       "prioridad": "",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026).",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Corregido: el facilitador tiene su propio dashboard (tarjetas Agenda y Equipo médico) y el ícono Dashboard en la barra.",
       "sistema": "PWA Login Portal",
       "modulo": "Dashboard",
       "seccion_manual": "2",
@@ -1033,7 +1069,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026).",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: las pestañas siguen diciendo «Tipos de consulta configurados» y «Precios de consulta configurados».",
       "sistema": "PWA Login Portal",
       "modulo": "Configuración",
       "seccion_manual": "3",
@@ -1052,7 +1088,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: sin Content-Security-Policy (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1071,7 +1107,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1090,7 +1126,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: CORS * en la API (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1109,7 +1145,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1128,7 +1164,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: aviso de error al abrir Recuperar contraseña y sin reCAPTCHA (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1147,7 +1183,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: index.html conserva la meta de localhost (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1156,6 +1192,63 @@ const DATOS = {
       "detectado_en": "IT-05",
       "casos": "CP-039",
       "evidencias": "../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-038",
+      "titulo": "«Ver ficha clínica» abre una pestaña nueva que cae en el login",
+      "descripcion": "En Agenda → hora → «Ver datos del paciente», el enlace «Ver ficha clínica» tiene target=\"_blank\" y rel=\"noopener noreferrer\". La pestaña nueva no recibe la sesión (vive en sessionStorage, que es por pestaña) y llega a /auth/login. El médico no puede abrir la ficha desde la Agenda; abierta en la misma pestaña sí carga.",
+      "tipo": "Defecto",
+      "severidad": "Normal",
+      "prioridad": "Alta",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-06 (27/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Ficha clínica",
+      "seccion_manual": "",
+      "accion_sugerida": "Abrir la ficha en la misma pestaña (navegación del router) o, si se mantiene la pestaña nueva, resolver la sesión en un mecanismo compartido entre pestañas sin exponer tokens a scripts (ver HAL-033).",
+      "caracteristica_calidad": "Adecuación funcional",
+      "detectado_en": "IT-06",
+      "casos": "CP-040",
+      "evidencias": "../evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-039",
+      "titulo": "La Ficha clínica deja un 404 sin manejar",
+      "descripcion": "Al abrir la ficha, GET Forms/Type/5/User/{id}/Default responde 404 y la consola muestra «AxiosError: Request failed with status code 404» sin capturar. El resto de la ficha carga.",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "Media",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-06 (27/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Ficha clínica",
+      "seccion_manual": "",
+      "accion_sugerida": "Tratar la ausencia de formulario predeterminado como un caso normal (respuesta vacía o 204, o capturar el 404 en el frontend).",
+      "caracteristica_calidad": "Fiabilidad",
+      "detectado_en": "IT-06",
+      "casos": "CP-040",
+      "evidencias": "../evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt",
+      "id_anterior": ""
+    },
+    {
+      "id": "HAL-040",
+      "titulo": "La consola del navegador muestra datos del usuario y mensajes de depuración",
+      "descripcion": "El build publicado deja console.log de depuración: «this.authStore.userDoctor :>>» en cada pantalla y «getUser response» con el objeto del usuario (nombre, apellidos, género…). El código de Atención médica tiene más («this.prescriptions :>>»).",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "Media",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-06 (27/11/2026).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Global",
+      "seccion_manual": "",
+      "accion_sugerida": "Quitar los console.log del build (por ejemplo, con esbuild drop: ['console', 'debugger'] en vite.config) y no registrar objetos con datos personales.",
+      "caracteristica_calidad": "Seguridad",
+      "detectado_en": "IT-06",
+      "casos": "CP-042",
+      "evidencias": "../evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt",
       "id_anterior": ""
     }
   ],
@@ -1915,6 +2008,294 @@ const DATOS = {
       "hallazgos": "HAL-010, HAL-037",
       "evidencias": "../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt",
       "nota": "El chunk login-Cpg53cvx.js sigue trayendo initialValues con la cuenta facilitador (HAL-010, riesgo aceptado para QA). index.html conserva una meta Access-Control-Allow-Origin «http://localhost»."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-001",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-010, HAL-022",
+      "evidencias": "../evidencias/EV-IT06-LOGIN-01_pagina_login.png",
+      "nota": "Suite automática (27/11/2026). Login con textos traducidos. Sigue relleno con la cuenta facilitador (HAL-010, aceptado) y el panel derecho vacío (HAL-022)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-005",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-SUITE-01_resultados.txt",
+      "nota": "Suite automática (27/11/2026). El enlace de soporte abre un correo."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-006",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-014",
+      "evidencias": "../evidencias/EV-IT06-DASHBOARD-01_tarjetas.png",
+      "nota": "Suite automática (27/11/2026). Tarjetas Disponibilidad y Agenda con sus enlaces. «Últimas Agendadas» sigue mostrando horas futuras (HAL-014)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-007",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-PERFIL-01_seccion.png",
+      "nota": "Suite automática (27/11/2026). Información personal abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-008",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-PREFERENCIAS-01_seccion.png",
+      "nota": "Suite automática (27/11/2026). Preferencias abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-009",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-EQUIPO_MEDICO-01_seccion.png",
+      "nota": "Suite automática (27/11/2026). Equipo médico abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-010",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-INGRESOS-01_seccion.png",
+      "nota": "Suite automática (27/11/2026). Ingresos abre con el período actual (27/10 a 27/11): HAL-027 corregido."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-011",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-018, HAL-024",
+      "evidencias": "../evidencias/EV-IT06-DISPONIBILIDAD-01_vista_mes.png, ../evidencias/EV-IT06-DISPONIBILIDAD-02_vista_semana.png",
+      "nota": "Suite automática (27/11/2026). Calendario carga y cambia de vista. La escala de la vista Semana parte en 1:00 (HAL-018) y Staffs se sigue pidiendo con size=99999999 (HAL-024)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-012",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-031",
+      "evidencias": "../evidencias/EV-IT06-TIPOS_CONSULTA-01_seccion.png",
+      "nota": "Suite automática (27/11/2026). Abre sin errores de servidor; el título de la pestaña sigue siendo «Tipos de consulta configurados» (HAL-031)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-013",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-031",
+      "evidencias": "../evidencias/EV-IT06-PRECIOS_CONSULTA-01_seccion.png",
+      "nota": "Suite automática (27/11/2026). Abre sin errores de servidor; el título de la pestaña sigue siendo «Precios de consulta configurados» (HAL-031)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-014",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-FORMULARIOS-01_seccion.png",
+      "nota": "Suite automática (27/11/2026). Formularios de atención abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-018",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-SUITE-01_resultados.txt",
+      "nota": "Suite automática (27/11/2026). Cada ruta, incluidas Cuestionarios, Recetas y Exámenes predeterminados, tiene su título «<Sección> | Medfull»."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-019",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-DISPONIBILIDAD-03_agregar.png",
+      "nota": "Suite automática (27/11/2026). «Agregar Disponibilidad» abre con todos sus campos y se cancela; Servicio sin opciones repetidas."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-020",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-DISPONIBILIDAD-04_editar_semana.png",
+      "nota": "Suite automática (27/11/2026). «Editar disponibilidad» queda sobre el encabezado. En vista Semana, un clic en un espacio vacío ya abre «Agregar Disponibilidad» (HAL-015 corregido)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-021",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-AGENDA-01_horas_agendadas.png, ../evidencias/EV-IT06-AGENDA-02_detalle_hora.png",
+      "nota": "Suite automática (27/11/2026). Solo horas agendadas; el panel de una hora se titula «Detalle de la hora» (HAL-017 corregido) y suma «Ver datos del paciente»."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-022",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-012",
+      "evidencias": "../evidencias/EV-IT06-CHAT-01_chat.png",
+      "nota": "Suite automática (27/11/2026). Pestañas Chat y Grupos; el servicio de chat sigue sin responder (HAL-012, aceptado)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-023",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-020",
+      "evidencias": "../evidencias/EV-IT06-DOCUMENTOS-01_documentos.png, ../evidencias/EV-IT06-ALERTAS-01_alertas.png",
+      "nota": "Suite automática (27/11/2026). Documentos y Alertas cargan; el panel lateral conserva la sección anterior (HAL-020)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-024",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-CUESTIONARIO-01_seccion.png",
+      "nota": "Suite automática (27/11/2026). Cuestionario de atención abre sin errores de servidor (editor; no se presionó Guardar)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-025",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-RECETAS-01_seccion.png",
+      "nota": "Suite automática (27/11/2026). Recetas predeterminadas abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-026",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-EXAMENES-01_seccion.png",
+      "nota": "Suite automática (27/11/2026). Exámenes predeterminados abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-027",
+      "resultado": "Falla",
+      "hallazgos": "HAL-011",
+      "evidencias": "../evidencias/EV-IT06-SUITE-01_resultados.txt",
+      "nota": "Suite automática (27/11/2026). La Agenda pide MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) y AttendToday al de prueba."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-028",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-FACILITADOR-01_dashboard.png",
+      "nota": "Suite automática (27/11/2026). El facilitador tiene su propio dashboard (tarjetas Agenda y Equipo médico) y el ícono Dashboard en la barra: HAL-030 corregido."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-029",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-029",
+      "evidencias": "../evidencias/EV-IT06-FACILITADOR-02_agenda_medico.png",
+      "nota": "Suite automática (27/11/2026). Elige un médico y ve sus horas. La cuenta del facilitador sigue en su lista de médicos (HAL-029)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-030",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-028",
+      "evidencias": "../evidencias/EV-IT06-FACILITADOR-03_disponibilidad_medico.png",
+      "nota": "Suite automática (27/11/2026). Disponibilidad del médico y «Agregar» se abre y se cancela. Sigue el texto «para ver sus pacientes» (HAL-028)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-031",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-026",
+      "evidencias": "../evidencias/EV-IT06-FACILITADOR-04_configuracion.png",
+      "nota": "Suite automática (27/11/2026). Menú con Información personal, Preferencias y Equipo médico; por URL abre las 7 secciones del médico (HAL-026)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-032",
+      "resultado": "Falla",
+      "hallazgos": "HAL-032",
+      "evidencias": "../evidencias/EV-IT06-SUITE-01_resultados.txt",
+      "nota": "Suite automática (27/11/2026). Sigue sin Content-Security-Policy ni protección contra framing."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-033",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-SUITE-01_resultados.txt",
+      "nota": "Suite automática (27/11/2026). http:// redirige a https:// y HSTS se mantiene."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-034",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-035",
+      "evidencias": "../evidencias/EV-IT06-SUITE-01_resultados.txt",
+      "nota": "Suite automática (27/11/2026). El 404 del sitio y la API siguen sin nosniff."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-035",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT06-SUITE-01_resultados.txt",
+      "nota": "Suite automática (27/11/2026). La API responde 401 sin token."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-036",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-034",
+      "evidencias": "../evidencias/EV-IT06-SUITE-01_resultados.txt",
+      "nota": "Suite automática (27/11/2026). La API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-037",
+      "resultado": "Falla",
+      "hallazgos": "HAL-036",
+      "evidencias": "../evidencias/EV-IT06-RECUPERACION-01_pagina_recuperar_contrasena.png",
+      "nota": "Suite automática (27/11/2026). Recuperar contraseña sigue mostrando el aviso de error al abrirse y sin reCAPTCHA."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-038",
+      "resultado": "Falla",
+      "hallazgos": "HAL-033",
+      "evidencias": "../evidencias/EV-IT06-SUITE-01_resultados.txt",
+      "nota": "Suite automática (27/11/2026). sessionStorage sigue guardando refreshToken y datos personales."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-039",
+      "resultado": "Falla",
+      "hallazgos": "HAL-010, HAL-037",
+      "evidencias": "../evidencias/EV-IT06-SUITE-01_resultados.txt",
+      "nota": "Suite automática (27/11/2026). index.html conserva la meta de localhost (HAL-037); la prueba de HAL-010 se salta por riesgo aceptado."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-040",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-038, HAL-039",
+      "evidencias": "../evidencias/EV-IT06-FICHA_CLINICA-01_ficha.png, ../evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt",
+      "nota": "Suite automática (27/11/2026). Abierta en la misma pestaña, la ficha carga con su título. El enlace «Ver ficha clínica» la abre en una pestaña nueva que cae en el login (HAL-038) y queda un 404 sin manejar (HAL-039)."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-041",
+      "resultado": "No ejecutado",
+      "hallazgos": "",
+      "evidencias": "",
+      "nota": "Atención médica (/mc/:id) es la teleconsulta: al cargar pide cámara y micrófono y carga recetas y exámenes de la atención. Abrirla con una hora real podría iniciar o marcar una atención; requiere una hora de prueba acordada con el equipo."
+    },
+    {
+      "iteracion": "IT-06",
+      "caso": "CP-042",
+      "resultado": "Falla",
+      "hallazgos": "HAL-040",
+      "evidencias": "../evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt",
+      "nota": "Suite automática (27/11/2026). La consola muestra «getUser response» con el objeto del usuario y mensajes de depuración «:>>»."
     }
   ],
   "iteraciones": [
@@ -1977,6 +2358,18 @@ const DATOS = {
       "modo": "Lectura",
       "informe_original": "03_TESTING/iteraciones/IT-05_2026-11-27_controles_seguridad.md",
       "resumen": "Primera revisión con la Guía de seguridad. 21 controles revisados: 3 verificados, 6 con hallazgo y 12 pendientes de verificación (exigen autorización, datos de prueba o evidencia del equipo). 8 casos nuevos (CP-032 a CP-039): 2 pasan, 2 pasan con observaciones y 4 fallan. 6 hallazgos nuevos (HAL-032 a HAL-037); los principales: sin Content-Security-Policy, tokens y datos personales en sessionStorage y Recuperar contraseña con el reCAPTCHA sin clave de sitio (la página muestra un error al abrirse). HAL-010 sigue en el build nuevo (riesgo aceptado para QA)."
+    },
+    {
+      "id": "IT-06",
+      "fecha": "2026-11-27",
+      "sistema": "PWA Login Portal",
+      "version": "build index-C8kCgWpM",
+      "ambiente": "Azure Static Web Apps (QA)",
+      "cuenta": "Cuenta de prueba (perfiles Doctor y Facilitador; sesiones ingresadas por el tester)",
+      "alcance": "Regresión completa con la suite automática (51 pruebas) y recorrido de las rutas del router que la suite no cubría: Ficha clínica (desde la Agenda), Atención médica (identificada, no abierta) y la edición de formularios. Perfil Facilitador sobre las pantallas nuevas de Formularios. Actualización de los scripts al build vigente.",
+      "modo": "Lectura",
+      "informe_original": "03_TESTING/iteraciones/IT-06_2026-11-27_regresion_completa_y_ficha_clinica.md",
+      "resumen": "Regresión completa sobre el mismo build de IT-05 con la suite actualizada: 51 pruebas, 34 pasan, 14 fallan (todas por hallazgos abiertos) y 3 se saltan por riesgo aceptado. 5 hallazgos verificados como corregidos: HAL-015 (agregar en vista Semana), HAL-017 (título del panel de una hora), HAL-021 (botones sin nombre accesible), HAL-027 (rango de Ingresos) y HAL-030 (dashboard propio del facilitador). 3 hallazgos nuevos: HAL-038 (la Ficha clínica se abre en una pestaña nueva sin sesión), HAL-039 (404 sin manejar en la ficha) y HAL-040 (datos del usuario y depuración en la consola). HAL-011 persiste (la Agenda pide GetAgendaForDisplay a producción) y HAL-026 se amplía a Cuestionarios, Recetas y Exámenes predeterminados. Atención médica no se abrió: es la teleconsulta y podría iniciar una atención real."
     }
   ],
   "controles": [
@@ -1986,9 +2379,9 @@ const DATOS = {
       "control": "Acciones privilegiadas y reportes",
       "funcionalidad_recurso": "Secciones exclusivas del médico (Ingresos, Tipos y Precios de consulta, Formularios de atención) y sus APIs en /medfull y /admin",
       "regla_esperada": "El backend exige sesión y el permiso del médico para consultar o exportar esa información; el facilitador sin delegación recibe una denegación aunque llame directo a la API.",
-      "version_entorno": "Build index-DfBozQDX (IT-04, 24/11/2026) y index-C8kCgWpM (IT-05, 27/11/2026) · QA proud-river",
+      "version_entorno": "Build index-C8kCgWpM (IT-05 e IT-06, 27/11/2026) · QA proud-river",
       "caso_permitido": "El médico abre Ingresos con datos y sin errores de servidor (CP-010, IT-04).",
-      "caso_denegado": "Sin sesión la API responde 401 (CP-035). El facilitador abre por URL las secciones del médico en la interfaz (HAL-026); no se probó si la API le entrega los datos.",
+      "caso_denegado": "Sin sesión la API responde 401 (CP-035). El facilitador abre por URL las secciones del médico en la interfaz (HAL-026); no se probó si la API le entrega los datos. En IT-06 el facilitador abre por URL 7 secciones del médico, incluidas Cuestionarios, Recetas y Exámenes predeterminados.",
       "evidencia": "../evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png, ../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt",
       "codigo": "Pendiente",
       "automatizada": "Hallazgo",
@@ -1998,7 +2391,7 @@ const DATOS = {
       "requiere": "Autorización para llamar la API directo con el token del facilitador (solo GET)",
       "casos": "CP-010, CP-031, CP-035",
       "hallazgos": "HAL-026",
-      "revisado_en": "IT-05"
+      "revisado_en": "IT-06"
     },
     {
       "id": "SEG-1.2",
@@ -2348,7 +2741,7 @@ const DATOS = {
       "regla_esperada": "Las pruebas usan cuentas, datos y servicios de prueba; la revisión no envía mensajes a usuarios reales ni cambia infraestructura.",
       "version_entorno": "Build index-DfBozQDX (IT-04, 24/11/2026) y index-C8kCgWpM (IT-05, 27/11/2026) · QA proud-river",
       "caso_permitido": "Las cuentas son de prueba y todas las iteraciones fueron de solo lectura (la suite falla si hace un POST, PUT, PATCH o DELETE).",
-      "caso_denegado": "El frontend de QA usa a la vez el backend de producción (/medfull/v2) y el de prueba (HAL-011); las credenciales de prueba están en el código público (HAL-010, riesgo aceptado).",
+      "caso_denegado": "El frontend de QA usa a la vez el backend de producción (/medfull/v2) y el de prueba (HAL-011); las credenciales de prueba están en el código público (HAL-010, riesgo aceptado). En IT-06 la Agenda sigue pidiendo GetAgendaForDisplay a producción.",
       "evidencia": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
       "codigo": "Hallazgo",
       "automatizada": "Hallazgo",
@@ -2358,7 +2751,7 @@ const DATOS = {
       "requiere": "Corrección del equipo",
       "casos": "CP-027",
       "hallazgos": "HAL-011, HAL-010",
-      "revisado_en": "IT-05"
+      "revisado_en": "IT-06"
     },
     {
       "id": "SEG-5.2",
@@ -2368,8 +2761,8 @@ const DATOS = {
       "regla_esperada": "Se conserva ruta, estado HTTP y efecto observado; se omiten contraseñas, códigos, tokens, cookies y datos personales.",
       "version_entorno": "Repositorio plataforma_testing_MedFull.v2 · 27/11/2026",
       "caso_permitido": "Las capturas tapan los datos personales (máscara de la suite) y las evidencias de sesión solo listan nombres de campos.",
-      "caso_denegado": "La herramienta revisar_secretos.py rechaza correos, RUT, JWT, tokens y contraseñas en los archivos del repositorio; el gancho pre-commit la ejecuta antes de cada commit. La sesión guardada (.auth/) está en .gitignore.",
-      "evidencia": "../evidencias/EV-IT05-SESION-01_estructura_authState.txt",
+      "caso_denegado": "La herramienta revisar_secretos.py rechaza correos, RUT, JWT, tokens y contraseñas en los archivos del repositorio; el gancho pre-commit la ejecuta antes de cada commit. La sesión guardada (.auth/) está en .gitignore. En IT-06 la revisión manual de las 27 capturas detectó nombres de pacientes (panel «Pacientes hoy») y el nombre y la fecha de nacimiento del médico (Perfil) sin tapar: se taparon antes de subirlas y la suite ahora los tapa sola.",
+      "evidencia": "../evidencias/EV-IT05-SESION-01_estructura_authState.txt, ../evidencias/EV-IT06-AGENDA-01_horas_agendadas.png",
       "codigo": "Verificado",
       "automatizada": "Verificado",
       "desplegado": "No aplica",
@@ -2378,7 +2771,7 @@ const DATOS = {
       "requiere": "",
       "casos": "",
       "hallazgos": "",
-      "revisado_en": "IT-05"
+      "revisado_en": "IT-06"
     },
     {
       "id": "SEG-5.3",
@@ -2451,12 +2844,22 @@ const DATOS = {
       "no_ejecutado": 0,
       "fuera_alcance": 0,
       "bloqueado": 0
+    },
+    "IT-06": {
+      "total": 36,
+      "pasa": 16,
+      "obs": 13,
+      "parcial": 0,
+      "falla": 6,
+      "no_ejecutado": 1,
+      "fuera_alcance": 0,
+      "bloqueado": 0
     }
   },
   "sev_count": {
-    "Menor": 13,
+    "Menor": 15,
     "": 3,
-    "Normal": 8,
+    "Normal": 9,
     "Alta": 4,
     "Crítica": 1,
     "Trivial": 6
@@ -2467,14 +2870,15 @@ const DATOS = {
     "Preferencias": 1,
     "Equipo médico": 1,
     "Ingresos": 2,
-    "Global": 2,
+    "Global": 3,
     "Chat": 1,
     "Dashboard": 3,
     "Disponibilidad": 6,
     "Agenda": 3,
     "Documentos": 2,
     "Configuración": 2,
-    "Seguridad": 6
+    "Seguridad": 6,
+    "Ficha clínica": 2
   },
   "mod_c_count": {
     "Login": 5,
@@ -2488,99 +2892,131 @@ const DATOS = {
     "Consultation prices": 1,
     "Formularios": 4,
     "Cerrar sesión": 2,
-    "Global": 2,
+    "Global": 3,
     "Disponibilidad": 3,
     "Agenda": 2,
     "Chat": 1,
     "Documentos": 1,
     "Configuración": 1,
-    "Seguridad": 8
+    "Seguridad": 8,
+    "Ficha clínica": 1,
+    "Atención médica": 1
   },
   "sys_c_count": {
-    "PWA Login Portal": 39
+    "PWA Login Portal": 42
   },
   "caso_evidencias": {
     "CP-001": [
-      "evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png",
-      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+      "evidencias/EV-IT06-LOGIN-01_pagina_login.png"
     ],
     "CP-018": [
-      "evidencias/EV-IT03-DASHBOARD-01_tarjetas.png"
+      "evidencias/EV-IT06-SUITE-01_resultados.txt"
     ],
     "CP-005": [
-      "evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png"
+      "evidencias/EV-IT06-SUITE-01_resultados.txt"
     ],
     "CP-006": [
-      "evidencias/EV-IT03-DASHBOARD-01_tarjetas.png",
-      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+      "evidencias/EV-IT06-DASHBOARD-01_tarjetas.png"
     ],
     "CP-011": [
-      "evidencias/EV-IT03-DISPONIBILIDAD-01_vista_mes.png",
-      "evidencias/EV-IT03-DISPONIBILIDAD-02_vista_semana.png"
+      "evidencias/EV-IT06-DISPONIBILIDAD-01_vista_mes.png",
+      "evidencias/EV-IT06-DISPONIBILIDAD-02_vista_semana.png"
     ],
     "CP-019": [
-      "evidencias/EV-IT04-DISPONIBILIDAD-01_servicio_sin_duplicados.png"
+      "evidencias/EV-IT06-DISPONIBILIDAD-03_agregar.png"
     ],
     "CP-020": [
-      "evidencias/EV-IT03-DISPONIBILIDAD-03_editar_semana_zindex.png"
+      "evidencias/EV-IT06-DISPONIBILIDAD-04_editar_semana.png"
     ],
     "CP-021": [
-      "evidencias/EV-IT03-AGENDA-01_horas_agendadas.png",
-      "evidencias/EV-IT03-AGENDA-02_detalle_hora.png"
+      "evidencias/EV-IT06-AGENDA-01_horas_agendadas.png",
+      "evidencias/EV-IT06-AGENDA-02_detalle_hora.png"
     ],
     "CP-022": [
-      "evidencias/EV-IT03-CHAT-01_sin_conversaciones.png",
-      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+      "evidencias/EV-IT06-CHAT-01_chat.png"
     ],
     "CP-023": [
-      "evidencias/EV-IT03-DOCUMENTOS-01_panel_lateral.png",
-      "evidencias/EV-IT03-ALERTAS-01_alertas.png"
+      "evidencias/EV-IT06-DOCUMENTOS-01_documentos.png",
+      "evidencias/EV-IT06-ALERTAS-01_alertas.png"
     ],
     "CP-027": [
-      "evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+      "evidencias/EV-IT06-SUITE-01_resultados.txt"
     ],
     "CP-028": [
-      "evidencias/EV-IT04-FACILITADOR-01_dashboard.png"
+      "evidencias/EV-IT06-FACILITADOR-01_dashboard.png"
     ],
     "CP-029": [
-      "evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png"
+      "evidencias/EV-IT06-FACILITADOR-02_agenda_medico.png"
     ],
     "CP-030": [
-      "evidencias/EV-IT04-FACILITADOR-03_disponibilidad_medico.png",
-      "evidencias/EV-IT04-FACILITADOR-04_agregar_disponibilidad.png"
+      "evidencias/EV-IT06-FACILITADOR-03_disponibilidad_medico.png"
     ],
     "CP-031": [
-      "evidencias/EV-IT04-FACILITADOR-05_configuracion.png",
-      "evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png",
-      "evidencias/EV-IT04-FACILITADOR-07_tipos_consulta_por_url.png"
+      "evidencias/EV-IT06-FACILITADOR-04_configuracion.png"
     ],
     "CP-015": [
       "evidencias/EV-IT04-FACILITADOR-08_menu_usuario_popover.png"
     ],
     "CP-032": [
-      "evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt"
+      "evidencias/EV-IT06-SUITE-01_resultados.txt"
     ],
     "CP-033": [
-      "evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt"
+      "evidencias/EV-IT06-SUITE-01_resultados.txt"
     ],
     "CP-034": [
-      "evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt"
+      "evidencias/EV-IT06-SUITE-01_resultados.txt"
     ],
     "CP-035": [
-      "evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt"
+      "evidencias/EV-IT06-SUITE-01_resultados.txt"
     ],
     "CP-036": [
-      "evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt"
+      "evidencias/EV-IT06-SUITE-01_resultados.txt"
     ],
     "CP-037": [
-      "evidencias/EV-IT05-RECUPERACION-01_error_al_cargar_sin_recaptcha.png",
-      "evidencias/EV-IT05-RECUPERACION-02_recaptcha_sin_clave.txt"
+      "evidencias/EV-IT06-RECUPERACION-01_pagina_recuperar_contrasena.png"
     ],
     "CP-038": [
-      "evidencias/EV-IT05-SESION-01_estructura_authState.txt"
+      "evidencias/EV-IT06-SUITE-01_resultados.txt"
     ],
     "CP-039": [
-      "evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt"
+      "evidencias/EV-IT06-SUITE-01_resultados.txt"
+    ],
+    "CP-007": [
+      "evidencias/EV-IT06-PERFIL-01_seccion.png"
+    ],
+    "CP-008": [
+      "evidencias/EV-IT06-PREFERENCIAS-01_seccion.png"
+    ],
+    "CP-009": [
+      "evidencias/EV-IT06-EQUIPO_MEDICO-01_seccion.png"
+    ],
+    "CP-010": [
+      "evidencias/EV-IT06-INGRESOS-01_seccion.png"
+    ],
+    "CP-012": [
+      "evidencias/EV-IT06-TIPOS_CONSULTA-01_seccion.png"
+    ],
+    "CP-013": [
+      "evidencias/EV-IT06-PRECIOS_CONSULTA-01_seccion.png"
+    ],
+    "CP-014": [
+      "evidencias/EV-IT06-FORMULARIOS-01_seccion.png"
+    ],
+    "CP-024": [
+      "evidencias/EV-IT06-CUESTIONARIO-01_seccion.png"
+    ],
+    "CP-025": [
+      "evidencias/EV-IT06-RECETAS-01_seccion.png"
+    ],
+    "CP-026": [
+      "evidencias/EV-IT06-EXAMENES-01_seccion.png"
+    ],
+    "CP-040": [
+      "evidencias/EV-IT06-FICHA_CLINICA-01_ficha.png",
+      "evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt"
+    ],
+    "CP-042": [
+      "evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt"
     ]
   },
   "hallazgo_evidencias": {
@@ -2679,14 +3115,23 @@ const DATOS = {
     ],
     "HAL-037": [
       "evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt"
+    ],
+    "HAL-038": [
+      "evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt"
+    ],
+    "HAL-039": [
+      "evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt"
+    ],
+    "HAL-040": [
+      "evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt"
     ]
   },
   "totales": {
-    "casos": 39,
-    "hallazgos": 35,
-    "ejecuciones": 84,
-    "iteraciones": 5,
-    "evidencias": 37
+    "casos": 42,
+    "hallazgos": 38,
+    "ejecuciones": 120,
+    "iteraciones": 6,
+    "evidencias": 64
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -2729,6 +3174,36 @@ const DATOS = {
     "EV-IT05-RECUPERACION-01_error_al_cargar_sin_recaptcha.png",
     "EV-IT05-RECUPERACION-02_recaptcha_sin_clave.txt",
     "EV-IT05-SEGURIDAD-01_encabezados_http.txt",
-    "EV-IT05-SESION-01_estructura_authState.txt"
+    "EV-IT05-SESION-01_estructura_authState.txt",
+    "EV-IT06-AGENDA-01_horas_agendadas.png",
+    "EV-IT06-AGENDA-02_detalle_hora.png",
+    "EV-IT06-ALERTAS-01_alertas.png",
+    "EV-IT06-CHAT-01_chat.png",
+    "EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt",
+    "EV-IT06-CUESTIONARIO-01_seccion.png",
+    "EV-IT06-DASHBOARD-01_tarjetas.png",
+    "EV-IT06-DISPONIBILIDAD-01_vista_mes.png",
+    "EV-IT06-DISPONIBILIDAD-02_vista_semana.png",
+    "EV-IT06-DISPONIBILIDAD-03_agregar.png",
+    "EV-IT06-DISPONIBILIDAD-04_editar_semana.png",
+    "EV-IT06-DOCUMENTOS-01_documentos.png",
+    "EV-IT06-EQUIPO_MEDICO-01_seccion.png",
+    "EV-IT06-EXAMENES-01_seccion.png",
+    "EV-IT06-FACILITADOR-01_dashboard.png",
+    "EV-IT06-FACILITADOR-02_agenda_medico.png",
+    "EV-IT06-FACILITADOR-03_disponibilidad_medico.png",
+    "EV-IT06-FACILITADOR-04_configuracion.png",
+    "EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt",
+    "EV-IT06-FICHA_CLINICA-01_ficha.png",
+    "EV-IT06-FORMULARIOS-01_seccion.png",
+    "EV-IT06-INGRESOS-01_seccion.png",
+    "EV-IT06-LOGIN-01_pagina_login.png",
+    "EV-IT06-PERFIL-01_seccion.png",
+    "EV-IT06-PRECIOS_CONSULTA-01_seccion.png",
+    "EV-IT06-PREFERENCIAS-01_seccion.png",
+    "EV-IT06-RECETAS-01_seccion.png",
+    "EV-IT06-RECUPERACION-01_pagina_recuperar_contrasena.png",
+    "EV-IT06-SUITE-01_resultados.txt",
+    "EV-IT06-TIPOS_CONSULTA-01_seccion.png"
   ]
 };

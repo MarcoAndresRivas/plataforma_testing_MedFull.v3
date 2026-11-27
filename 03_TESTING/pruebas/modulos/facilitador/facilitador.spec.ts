@@ -4,14 +4,14 @@
  * Solo lectura: «Agregar Disponibilidad» se abre y se cancela.
  * MEDICO (variable de entorno, opcional): parte del nombre del médico a elegir; por defecto, el primero de la lista.
  */
-import { test, expect, abrir, evidencia, datosPersonales, type Page } from '../../fixtures';
+import { test, expect, abrir, evidencia, datosPersonales, iconoBarra, type Page } from '../../fixtures';
 
 const barra = (page: Page) => page.getByRole('complementary').first();
 const panel = (page: Page) => page.getByRole('complementary').nth(1);
 
-/** Botones de la barra lateral del facilitador: 0 Chat, 1 Agenda, 2 Disponibilidad, 3 Configuración, 4 menú (F). */
-async function irPorBarra(page: Page, indice: number) {
-  await barra(page).getByRole('button').nth(indice).click();
+/** Íconos de la barra lateral del facilitador (por nombre): Dashboard, Chat, Agenda, Disponibilidad, Configuración y el menú (F). */
+async function irPorBarra(page: Page, nombre: 'Dashboard' | 'Chat' | 'Agenda' | 'Disponibilidad' | 'Configuración') {
+  await iconoBarra(page, nombre).click();
 }
 
 async function elegirMedico(page: Page) {
@@ -36,7 +36,7 @@ test.describe('Facilitador', () => {
 
   test('CP-029 Agenda: pide elegir un médico y luego muestra sus horas agendadas', async ({ page }, info) => {
     await abrir(page, '/dashboard', '¡Bienvenido a Medfull!');
-    await irPorBarra(page, 1);
+    await irPorBarra(page, 'Agenda');
     await expect(page).toHaveURL(/\/agenda$/);
     await expect(panel(page).getByPlaceholder('Buscar médico')).toBeVisible();
     await elegirMedico(page);
@@ -48,7 +48,7 @@ test.describe('Facilitador', () => {
 
   test('CP-030 Disponibilidad del médico: «Agregar Disponibilidad» se abre y se cancela', async ({ page }, info) => {
     await abrir(page, '/dashboard', '¡Bienvenido a Medfull!');
-    await irPorBarra(page, 2);
+    await irPorBarra(page, 'Disponibilidad');
     await expect(page).toHaveURL(/\/calendar$/);
     await elegirMedico(page);
     await expect(page.getByRole('button', { name: 'Hoy' })).toBeVisible();
@@ -74,7 +74,7 @@ test.describe('Facilitador', () => {
 
   test('CP-031 Configuración del facilitador: Información personal, Preferencias y Equipo médico', async ({ page }, info) => {
     await abrir(page, '/dashboard', '¡Bienvenido a Medfull!');
-    await irPorBarra(page, 3);
+    await irPorBarra(page, 'Configuración');
     const nav = panel(page);
     for (const s of ['Información personal', 'Preferencias', 'Equipo médico'])
       await expect(nav.getByRole('link', { name: s })).toBeVisible();
@@ -90,6 +90,9 @@ test.describe('Facilitador', () => {
       ['/consultation-types', 'Tipos de consulta'],
       ['/consultation-prices', 'Precios consulta'],
       ['/formularios/atencion', 'Formularios de atención'],
+      ['/formularios/cuestionarios', 'Cuestionario de atención'],
+      ['/formularios/recetas-predeterminadas', 'Recetas predeterminadas'],
+      ['/formularios/examenes-predeterminados', 'Exámenes predeterminados'],
     ]) {
       await page.goto(ruta);
       await page.waitForTimeout(1500);

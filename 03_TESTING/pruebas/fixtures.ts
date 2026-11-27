@@ -96,21 +96,27 @@ export async function abrir(page: Page, ruta: string, titulo?: string | RegExp) 
 /**
  * Entra a una sección como lo hace el usuario: desde el Dashboard, con el ícono de la barra lateral.
  * Así se carga también el panel lateral de la sección (al abrir por URL, el panel queda en la sección anterior: HAL-020).
- * Íconos del médico: Inicio, Chat, Agenda, Disponibilidad, Configuración.
+ * Íconos de la barra (por su nombre accesible, desde el build index-C8kCgWpM): Dashboard, Chat, Agenda, Disponibilidad, Configuración.
+ * Se buscan por nombre y no por posición: el facilitador ganó el ícono Dashboard en IT-06 y corrió las posiciones.
  */
-const ICONOS_MEDICO: Record<string, number> = { '/dashboard': 0, '/chat': 1, '/agenda': 2, '/calendar': 3 };
+const ICONOS_MEDICO: Record<string, string> = { '/dashboard': 'Dashboard', '/chat': 'Chat', '/agenda': 'Agenda', '/calendar': 'Disponibilidad' };
 /** Petición que cada sección hace al abrirse: se espera para no terminar la prueba antes de que cargue. */
 const PETICION_SECCION: Record<string, RegExp> = {
   '/agenda': /Appointment\/Scheduler/,
   '/calendar': /\/Availabilities\?/,
   '/chat': /\/Chat\/User\//,
 };
+/** Ícono de la barra lateral por su nombre accesible (aria-label). */
+export function iconoBarra(page: Page, nombre: string) {
+  return page.getByRole('complementary').first().getByRole('button', { name: nombre, exact: true });
+}
+
 export async function entrar(page: Page, ruta: keyof typeof ICONOS_MEDICO, titulo: string | RegExp) {
   await abrir(page, '/dashboard', '¡Bienvenido a Medfull!');
   const carga = PETICION_SECCION[ruta]
     ? page.waitForRequest((q) => PETICION_SECCION[ruta].test(q.url()), { timeout: 15_000 }).catch(() => null)
     : Promise.resolve(null);
-  await page.getByRole('complementary').first().getByRole('button').nth(ICONOS_MEDICO[ruta]).click();
+  await iconoBarra(page, ICONOS_MEDICO[ruta]).click();
   await carga;
   await expect(page).toHaveURL(new RegExp(`${ruta}$`));
   await expect(page.getByRole('main').getByRole('heading', { name: titulo }).first()).toBeVisible();
@@ -133,7 +139,8 @@ export async function evidencia(
   descripcion: string,
   tapar: Locator[] = [],
 ) {
-  const it = process.env.ITERACION;
+  // «IT-06» o «IT06» dan el mismo prefijo: EV-IT06-… (convención de las evidencias).
+  const it = process.env.ITERACION?.replace(/^IT-?/i, 'IT');
   const n = (contadores.get(modulo) ?? 0) + 1;
   contadores.set(modulo, n);
   const nombre = `EV-${it ?? 'SIN-IT'}-${modulo.toUpperCase()}-${String(n).padStart(2, '0')}_${descripcion}.png`;
@@ -154,4 +161,5 @@ export const datosPersonales = (page: Page): Locator[] => [
   page.getByRole('menu').getByText(/@/), // correo en el menú de usuario
   page.getByRole('textbox', { name: 'Correo electrónico' }),
   page.getByRole('textbox', { name: 'Contraseña' }),
+  page.locator('.mc-item'), // pacientes del panel lateral de la Agenda («Pacientes hoy»), desde IT-06
 ];
