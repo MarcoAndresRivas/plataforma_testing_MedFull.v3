@@ -1,6 +1,6 @@
-# PWA_LOGIN — Plataforma de Testing
+# plataforma_testing_MedFull.v2 — Plataforma de Testing
 
-Panel de resultados del testing de **PWA Login Portal** (Azure Static Web Apps), con el *Informe de Testing* embebido. Es una copia de la plataforma de testing de AleskaDATA adaptada a este proyecto.
+Panel de resultados del testing de **PWA Login Portal** (Azure Static Web Apps), con el *Informe de Testing* embebido. El proyecto se llamaba **PWA_LOGIN** (repositorio `plataforma-testing-pwa_login`) hasta el 27/11/2026; GitHub redirige el nombre antiguo. Es una copia de la plataforma de testing de AleskaDATA adaptada a este proyecto.
 
 Se abre con doble clic en `Plataforma_testing_pwa_login/index.html`: no requiere instalación ni servidor.
 
@@ -19,7 +19,7 @@ Se abre con doble clic en `Plataforma_testing_pwa_login/index.html`: no requiere
 ## Estructura
 
 ```text
-pwa_login/
+plataforma_testing_MedFull.v2/
 ├── 00_FUENTES/                 Reuniones y documentos recibidos
 ├── 01_MANUAL_USUARIO/          Manual de usuario del producto (pendiente)
 ├── 02_BITACORA/                Avances por día (entradas/AAAA/MM/AAAA-MM-DD.md)
@@ -51,7 +51,7 @@ npx playwright test modulos/login.spec.ts   # un módulo
 $env:ITERACION="IT-04"; npm test           # además guarda evidencias EV-IT04-…
 ```
 
-3. Regenerar el panel (PowerShell, en la carpeta `PWA_LOGIN`): `python plataforma-testing-pwa_login/herramientas/actualizar_panel.py`.
+3. Regenerar el panel (PowerShell, en la carpeta `plataforma_testing_MedFull.v2`): `python plataforma-testing-pwa_login/herramientas/actualizar_panel.py`.
 4. Antes de subir a GitHub, revisar secretos (misma carpeta): `python plataforma-testing-pwa_login/herramientas/revisar_secretos.py`.
    Para que se revise solo en cada commit, una vez por clon: `git config core.hooksPath .githooks`.
 

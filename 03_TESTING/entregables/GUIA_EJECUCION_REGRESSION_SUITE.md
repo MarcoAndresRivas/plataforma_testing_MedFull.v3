@@ -43,7 +43,7 @@ Antes de ejecutar, asegúrate de tener instalado en tu máquina:
 Desde una terminal de Windows (PowerShell o CMD), sitúate en la carpeta de entregables:
 
 ```bash
-cd "C:/Users/ALESKADATA/OneDrive/Desktop/PROYECTOS/PWA_LOGIN/03_TESTING/entregables"
+cd "C:/Users/ALESKADATA/OneDrive/Desktop/PROYECTOS/plataforma_testing_MedFull.v2/03_TESTING/entregables"
 ```
 
 Inicializa el proyecto e instala Playwright:
@@ -167,7 +167,7 @@ El reporte queda en la carpeta `playwright-report/`.
 
 ```bash
 # Ir a la carpeta de entregables
-cd "C:/Users/ALESKADATA/OneDrive/Desktop/PROYECTOS/PWA_LOGIN/03_TESTING/entregables"
+cd "C:/Users/ALESKADATA/OneDrive/Desktop/PROYECTOS/plataforma_testing_MedFull.v2/03_TESTING/entregables"
 
 # Instalar Playwright (primera vez)
 npm init -y
