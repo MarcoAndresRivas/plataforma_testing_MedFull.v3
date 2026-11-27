@@ -742,12 +742,12 @@ const DATOS = {
     {
       "id": "HAL-021",
       "titulo": "Botones de ícono sin nombre accesible",
-      "descripcion": "Los íconos de la barra lateral, el botón para mostrar u ocultar el panel y la papelera de cada bloque no tienen texto ni aria-label. La papelera está anidada dentro del botón del bloque.",
+      "descripcion": "Ocho botones de ícono no tienen texto ni aria-label; un lector de pantalla (y las pruebas automáticas) los anuncian solo como «botón»: (1) Inicio, (2) Chat, (3) Agenda, (4) Disponibilidad y (5) Configuración en la barra lateral; (6) mostrar u ocultar el panel lateral; (7) la X que cierra el panel lateral; (8) la papelera de cada bloque de disponibilidad, que además está anidada dentro del botón del bloque (botón dentro de botón).",
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). El 26/11/2026, a pedido del responsable de testing, se preparó una captura con los 8 botones marcados y numerados para el desarrollador, para precisar el alcance del hallazgo (EV-IT04-ACCESIBILIDAD-01). Sin cambios en la aplicación (build index-DfBozQDX).",
       "sistema": "PWA Login Portal",
       "modulo": "Global",
       "seccion_manual": "2",
@@ -755,7 +755,7 @@ const DATOS = {
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-03",
       "casos": "CP-011",
-      "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-01_vista_mes.png",
+      "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-01_vista_mes.png, ../evidencias/EV-IT04-ACCESIBILIDAD-01_HAL-021_botones_marcados.png",
       "id_anterior": ""
     },
     {
@@ -1888,7 +1888,8 @@ const DATOS = {
       "evidencias/EV-IT03-ALERTAS-01_alertas.png"
     ],
     "HAL-021": [
-      "evidencias/EV-IT03-DISPONIBILIDAD-01_vista_mes.png"
+      "evidencias/EV-IT03-DISPONIBILIDAD-01_vista_mes.png",
+      "evidencias/EV-IT04-ACCESIBILIDAD-01_HAL-021_botones_marcados.png"
     ],
     "HAL-022": [
       "evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png"
@@ -1921,7 +1922,7 @@ const DATOS = {
     "hallazgos": 29,
     "ejecuciones": 76,
     "iteraciones": 4,
-    "evidencias": 35
+    "evidencias": 36
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -1951,6 +1952,7 @@ const DATOS = {
     "EV-IT03-DOCUMENTOS-01_panel_lateral.png",
     "EV-IT03-LOGIN-01_credenciales_precargadas.png",
     "EV-IT03-RED-01_backends_y_credenciales.txt",
+    "EV-IT04-ACCESIBILIDAD-01_HAL-021_botones_marcados.png",
     "EV-IT04-DISPONIBILIDAD-01_servicio_sin_duplicados.png",
     "EV-IT04-FACILITADOR-01_dashboard.png",
     "EV-IT04-FACILITADOR-02_agenda_medico.png",
