@@ -176,6 +176,7 @@ function severidadesPresentes(activos) {
         return { sev: s, n: c[s] || 0, items: activos.filter(function(h) { return h.severidad === s; }) };
     });
 }
+var SIN_PROBAR = ['Sin ejecutar', 'No ejecutado', 'Bloqueado', 'Fuera de alcance'];
 function semaforoModulos(d) {
     var u = ultimosResultados(d), m = {};
     function mod(n) {
@@ -204,7 +205,8 @@ function semaforoModulos(d) {
         var x = m[k];
         if (x.abiertos['Bloqueante'] || x.abiertos['Crítica']) x.color = 'rojo';
         else if (x.abiertos['Normal']) x.color = 'amarillo';
-        else if (x.casos) x.color = 'verde';
+        // Verde solo si algún caso del módulo se ejecutó de verdad; si ninguno, «Sin probar».
+        else if (Object.keys(x.resultados).some(function(r) { return SIN_PROBAR.indexOf(r) === -1; })) x.color = 'verde';
         else x.color = 'gris';
         return x;
     }).sort(function(a, b) {

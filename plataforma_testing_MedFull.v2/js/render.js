@@ -448,7 +448,7 @@ function renderInformeControles(d) {
         return;
     }
     var n = function(e) { return r.estados[e] || 0; };
-    var fechas = r.lista.map(function(c) { return c.revisado_en; }).filter(function(x, i, a) { return x && a.indexOf(x) === i; });
+    var fechas = r.lista.map(function(c) { return c.revisado_en; }).filter(function(x, i, a) { return x && a.indexOf(x) === i; }).sort(function(x, y) { return numIteracion(x) - numIteracion(y); });
     setHTML('r-inf-seg-intro', 'Revisión de los controles de la <strong>Guía de seguridad para desarrollo y revisión</strong> ' +
         '(autorización y aislamiento, recuperación de contraseña, sesión, navegador y transporte, evidencia y entrega). ' +
         'Cada control tiene un caso permitido, un caso denegado y su evidencia, en el formato «Control revisado» de la guía. ' +
