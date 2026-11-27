@@ -8,11 +8,13 @@ Se abre con doble clic en `Plataforma_testing_pwa_login/index.html`: no requiere
 
 | Indicador | Valor |
 |-----------|-------|
-| Iteraciones | 4 (`IT-01` 18/11, `IT-02` 20/11, `IT-03` y `IT-04` 24/11/2026) |
-| Ambiente | Azure Static Web Apps (QA/Prueba) · v1.0 |
-| Casos de prueba | 31 (CP-001 a CP-031), perfiles Doctor y Facilitador |
-| Hallazgos | 29 registrados: 18 abiertos (HAL-011, HAL-013 a HAL-015, HAL-017 a HAL-024, HAL-026 a HAL-031), 7 verificados (HAL-001, HAL-005 a HAL-009, HAL-016), 4 descartados (HAL-004; HAL-010, HAL-012 y HAL-025 aceptados por el equipo sin corregir) |
-| Evidencias | Capturas por ruta en `03_TESTING/evidencias/` |
+| Iteraciones | 5 (`IT-01` 18/11, `IT-02` 20/11, `IT-03` y `IT-04` 24/11, `IT-05` 27/11/2026) |
+| Ambiente | Azure Static Web Apps (QA) · build `index-C8kCgWpM` |
+| Casos de prueba | 39 (CP-001 a CP-039), perfiles Doctor, Facilitador y sin sesión |
+| Hallazgos | 35 registrados: 24 abiertos (HAL-011, HAL-013 a HAL-015, HAL-017 a HAL-024, HAL-026 a HAL-037), 7 verificados (HAL-001, HAL-005 a HAL-009, HAL-016), 4 descartados (HAL-004; HAL-010, HAL-012 y HAL-025 aceptados por el equipo sin corregir) |
+| Controles de seguridad | 21 de la [Guía de seguridad](docs/GUIA_SEGURIDAD_DESARROLLO.md): 3 verificados, 6 con hallazgo y 12 pendientes de verificación (`03_TESTING/datos/controles.csv`, sección 10 del Informe Final) |
+| Suite automática | 47 pruebas de Playwright (`03_TESTING/pruebas`) |
+| Evidencias | Capturas y registros en `03_TESTING/evidencias/` |
 
 ## Estructura
 
@@ -21,8 +23,11 @@ pwa_login/
 ├── 00_FUENTES/                 Reuniones y documentos recibidos
 ├── 01_MANUAL_USUARIO/          Manual de usuario del producto (pendiente)
 ├── 02_BITACORA/                Avances por día (entradas/AAAA/MM/AAAA-MM-DD.md)
+├── .githooks/pre-commit        Revisa secretos y datos personales antes de cada commit
+├── docs/                       Guía de seguridad para desarrollo y revisión (base de los controles SEG-*)
+├── SECURITY.md                 Qué se puede y qué no se puede subir al repositorio
 ├── 03_TESTING/                 Datos, evidencias e iteraciones de testing
-│   ├── datos/                  CSV de casos, ejecución, hallazgos, iteraciones (fuente única)
+│   ├── datos/                  CSV de casos, ejecución, hallazgos, iteraciones y controles de seguridad (fuente única)
 │   ├── evidencias/             Capturas PNG, logs de consola, traces HTTP
 │   ├── iteraciones/            IT-01, IT-02… (informes trazables)
 │   ├── pruebas/                Suite automática de Playwright, un archivo por módulo (ver pruebas/LEEME.md)
@@ -46,14 +51,20 @@ npx playwright test modulos/login.spec.ts   # un módulo
 $env:ITERACION="IT-04"; npm test           # además guarda evidencias EV-IT04-…
 ```
 
-3. Regenerar el panel: `python plataforma-testing-pwa_login/herramientas/actualizar_panel.py`.
+3. Regenerar el panel (PowerShell, en la carpeta `PWA_LOGIN`): `python plataforma-testing-pwa_login/herramientas/actualizar_panel.py`.
+4. Antes de subir a GitHub, revisar secretos (misma carpeta): `python plataforma-testing-pwa_login/herramientas/revisar_secretos.py`.
+   Para que se revise solo en cada commit, una vez por clon: `git config core.hooksPath .githooks`.
 
 ## Iteraciones
 
 | ID | Fecha | Alcance | Informe |
 |----|-------|---------|---------|
 | IT-01 | 18/11/2026 | Recorrido de rutas: login, dashboard, perfil, preferencias, equipo médico, ingresos, calendario, tipos de consulta, precios consulta, formularios, cerrar sesión (ambos perfiles: Facilitador y Doctor) | `03_TESTING/iteraciones/IT-01_2026-11-18_recorrido_rutas_pwa.md` |
+| IT-02 | 20/11/2026 | Reprueba del recorrido de rutas | `03_TESTING/iteraciones/IT-02_2026-11-20_recorrido_rutas_pwa.md` |
+| IT-03 | 24/11/2026 | Disponibilidad, dashboard del médico y suite automática | `03_TESTING/iteraciones/IT-03_2026-11-24_regresion_disponibilidad_dashboard.md` |
+| IT-04 | 24/11/2026 | Títulos de página, servicios duplicados y perfil Facilitador | `03_TESTING/iteraciones/IT-04_2026-11-24_titulos_servicios_y_facilitador.md` |
+| IT-05 | 27/11/2026 | Controles de la Guía de seguridad (encabezados, CORS, recuperación de contraseña, sesión) | `03_TESTING/iteraciones/IT-05_2026-11-27_controles_seguridad.md` |
 
 ## Datos sensibles
 
-Nunca registrar credenciales, RUT, nombres, correos ni teléfonos de personas reales (Ley 21.719). Las credenciales de prueba se mantienen fuera del repositorio.
+Nunca registrar credenciales, RUT, nombres, correos ni teléfonos de personas reales (Ley 21.719). Las credenciales de prueba se mantienen fuera del repositorio. Las reglas completas están en [SECURITY.md](SECURITY.md).

@@ -1,6 +1,6 @@
 """Actualiza los datos del panel (js/datos.js) desde la fuente única.
 
-Lee los CSV de datos, copia a evidencias/ las evidencias
+Lee los CSV de datos (y controles.csv, si existe: controles de la Guía de seguridad), copia a evidencias/ las evidencias
 nuevas citadas en los CSV y reescribe el bloque DATOS de js/datos.js.
 index.html, css/ y el resto de js/ no se tocan: la página arma todas las tablas,
 tarjetas, contadores y el informe a partir de DATOS al abrirse.
@@ -23,6 +23,14 @@ EVIDENCIAS = PANEL / "evidencias"
 FUENTE = PANEL.parent / "03_TESTING" / "datos"
 DATOS_CSV = FUENTE
 TABLAS = ["casos", "hallazgos", "ejecucion", "iteraciones"]
+# Tablas que pueden faltar: el panel funciona igual sin ellas.
+OPCIONALES = ["controles"]
+COLUMNAS_CONTROLES = ["id", "seccion", "control", "funcionalidad_recurso", "regla_esperada", "version_entorno",
+                      "caso_permitido", "caso_denegado", "evidencia", "codigo", "automatizada", "desplegado", "estado",
+                      "accion_criterio_cierre", "requiere", "casos", "hallazgos", "revisado_en"]
+# Estados de la ficha «Control revisado» de la guía y de cada vía de verificación.
+ESTADOS_CONTROL = ["Verificado", "Hallazgo", "Pendiente de verificación", "No aplica"]
+ESTADOS_VIA = ["Verificado", "Hallazgo", "Pendiente", "No aplica"]
 IMAGENES = (".png", ".jpg", ".jpeg", ".gif", ".webp")
 MARCA = "const DATOS = "
 
@@ -49,6 +57,48 @@ def validar() -> list:
                  "informe_original", "resumen"]
     if columnas != esperadas:
         errores.append(f"Columnas de iteraciones.csv: {columnas} (se esperaban {esperadas}).")
+    return errores
+
+
+def validar_controles(tablas: dict) -> list:
+    """controles.csv: columnas, estados válidos y referencias a casos, hallazgos e iteraciones existentes."""
+    errores = []
+    if "controles" not in tablas:
+        return errores
+    with (DATOS_CSV / "controles.csv").open(encoding="utf-8-sig", newline="") as fh:
+        columnas = csv.DictReader(fh, delimiter=";").fieldnames
+    if columnas != COLUMNAS_CONTROLES:
+        return [f"Columnas de controles.csv: {columnas} (se esperaban {COLUMNAS_CONTROLES})."]
+    casos = {c["id"] for c in tablas["casos"]}
+    hallazgos = {h["id"] for h in tablas["hallazgos"]}
+    iteraciones = {i["id"] for i in tablas["iteraciones"]}
+    vistos = set()
+    for c in tablas["controles"]:
+        cid = c["id"] or "(sin id)"
+        if cid in vistos:
+            errores.append(f"{cid}: id repetido en controles.csv.")
+        vistos.add(cid)
+        if c["estado"] not in ESTADOS_CONTROL:
+            errores.append(f"{cid}: estado «{c['estado']}» (válidos: {', '.join(ESTADOS_CONTROL)}).")
+        for via in ("codigo", "automatizada", "desplegado"):
+            if c[via] not in ESTADOS_VIA:
+                errores.append(f"{cid}: {via} «{c[via]}» (válidos: {', '.join(ESTADOS_VIA)}).")
+        if not c["version_entorno"].strip():
+            errores.append(f"{cid}: falta la versión y el entorno comprobados (guía, sección 5).")
+        if c["estado"] in ("Hallazgo", "Pendiente de verificación", "No aplica") and not c["accion_criterio_cierre"].strip():
+            errores.append(f"{cid}: estado «{c['estado']}» sin acción ni criterio de cierre (o motivo).")
+        if c["estado"] == "Hallazgo" and not rutas(c["hallazgos"]):
+            errores.append(f"{cid}: estado «Hallazgo» sin hallazgos asociados.")
+        if c["estado"] == "Verificado" and "Verificado" not in (c["codigo"], c["automatizada"], c["desplegado"]):
+            errores.append(f"{cid}: «Verificado» sin ninguna vía verificada (código, prueba automatizada o entorno).")
+        for x in rutas(c["casos"]):
+            if x not in casos:
+                errores.append(f"{cid}: el caso {x} no existe en casos.csv.")
+        for x in rutas(c["hallazgos"]):
+            if x not in hallazgos:
+                errores.append(f"{cid}: el hallazgo {x} no existe en hallazgos.csv.")
+        if c["revisado_en"] and c["revisado_en"] not in iteraciones:
+            errores.append(f"{cid}: la iteración {c['revisado_en']} no existe en iteraciones.csv.")
     return errores
 
 
@@ -104,6 +154,7 @@ def evidencias_por_copiar(tablas: dict) -> tuple:
     nuevas, faltantes, origen = [], [], {}
     referencias = [p for e in tablas["ejecucion"] for p in rutas(e["evidencias"])]
     referencias += [p for h in tablas["hallazgos"] for p in rutas(h["evidencias"])]
+    referencias += [p for c in tablas.get("controles", []) for p in rutas(c["evidencia"])]
     for ruta in referencias:
         nombre = Path(ruta.replace("\\", "/")).name
         if nombre in origen or (EVIDENCIAS / nombre).exists():
@@ -127,6 +178,15 @@ def main() -> int:
         return 1
 
     tablas = {t: leer_csv(t) for t in TABLAS}
+    for t in OPCIONALES:
+        if (DATOS_CSV / f"{t}.csv").is_file():
+            tablas[t] = leer_csv(t)
+    errores = validar_controles(tablas)
+    if errores:
+        print(f"controles.csv tiene {len(errores)} errores; corrígelos antes de actualizar el panel:")
+        for e in errores:
+            print("  -", e)
+        return 1
     nuevas, faltantes = evidencias_por_copiar(tablas)
     for nombre, fuente in faltantes:
         print(f"Aviso: no existe la evidencia {fuente} (referenciada como {nombre}).")
@@ -140,11 +200,11 @@ def main() -> int:
     archivos = sorted({p.name for p in EVIDENCIAS.iterdir() if p.is_file()} | {n for n, _ in nuevas})
     datos = construir(tablas, archivos)
 
-    for clave in ("casos", "hallazgos", "ejecucion", "iteraciones", "archivos_evidencia"):
+    for clave in ("casos", "hallazgos", "ejecucion", "iteraciones", "controles", "archivos_evidencia"):
         antes, ahora = len(anterior.get(clave, [])), len(datos[clave])
         if antes != ahora:
             print(f"{clave}: {antes} -> {ahora}")
-    cambios = [t for t in TABLAS if anterior.get(t) != datos[t]]
+    cambios = [t for t in TABLAS + OPCIONALES if anterior.get(t) != datos.get(t)]
     print(f"Tablas con cambios: {', '.join(cambios) if cambios else 'ninguna'} · evidencias nuevas: {len(nuevas)}")
     if revisar:
         print("Modo revisión: no se escribió nada.")

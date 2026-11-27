@@ -5,7 +5,8 @@ abre cada pantalla, revisa títulos, campos y diálogos, mira la red y toma capt
 Reemplaza a los scripts de Python de `03_TESTING/modulos_py_obsoleto/`, que tenían los resultados escritos de antemano.
 
 **Solo lectura.** Las pruebas abren y cancelan diálogos; nunca presionan Guardar, Eliminar, Reagendar ni Cancelar hora.
-Si una prueba llegara a enviar un POST, PUT, PATCH o DELETE, falla con el mensaje «debe ser solo lectura».
+Si una prueba llegara a enviar un POST, PUT, PATCH o DELETE a Medfull (sitio, API o identidad), falla con el mensaje «debe ser solo lectura».
+Las pruebas de seguridad solo hacen GET y OPTIONS sin token y nunca envían el formulario de Recuperar contraseña.
 
 ## Instalación (una vez)
 
@@ -51,6 +52,7 @@ Los resultados quedan en `resultados\resultados.json` y el reporte en `reporte\i
 | Proyecto | Archivo | Casos |
 |---|---|---|
 | publico | `modulos/publico/login.spec.ts` | CP-001, CP-005, HAL-010 |
+| publico | `modulos/publico/seguridad.spec.ts` | CP-033, CP-035, HAL-032, HAL-034 a HAL-037 (guía de seguridad, sin sesión) |
 | doctor | `modulos/doctor/dashboard.spec.ts` | CP-006, HAL-014 |
 | doctor | `modulos/doctor/disponibilidad.spec.ts` | CP-011, CP-019, CP-020, HAL-015, HAL-016 |
 | doctor | `modulos/doctor/agenda.spec.ts` | CP-021, HAL-017 |
@@ -58,6 +60,7 @@ Los resultados quedan en `resultados\resultados.json` y el reporte en `reporte\i
 | doctor | `modulos/doctor/documentos_alertas.spec.ts` | CP-023, HAL-020 |
 | doctor | `modulos/doctor/configuracion.spec.ts` | CP-007 a CP-010, CP-012 a CP-014, CP-024 a CP-026 |
 | doctor | `modulos/doctor/global.spec.ts` | CP-018, CP-027, HAL-011, HAL-021, HAL-024, HAL-025 |
+| doctor | `modulos/doctor/sesion.spec.ts` | CP-038, HAL-033 (solo informa nombres de campos, nunca valores) |
 | facilitador | `modulos/facilitador/facilitador.spec.ts` | CP-028 a CP-031, HAL-026 |
 
 Las pruebas que empiezan con **[HAL-xxx]** comprueban el comportamiento correcto de un hallazgo abierto:
@@ -71,7 +74,9 @@ Antes de pasar a producción, revisar esos `test.skip` en `login.spec.ts`, `chat
 
 - Si cambia una pantalla, se edita solo su archivo en `modulos/`.
 - Las utilidades comunes (sesión, red, evidencias, datos a tapar) están en `fixtures.ts`.
-- Los textos y selectores se tomaron del ambiente el 24/11/2026 (builds `index-Cot4xKhX` e `index-DfBozQDX`).
+- Los textos y selectores se tomaron del ambiente el 24/11/2026 (builds `index-Cot4xKhX` e `index-DfBozQDX`); las pruebas de seguridad, el 27/11/2026 (build `index-C8kCgWpM`).
+- `HSTS_MINIMO` en `seguridad.spec.ts` es la duración de HSTS vigente en IT-05 (126 días); cámbiala por la que acuerde el equipo.
+- Cuando se corrija HAL-033 (sesión fuera del alcance de scripts), `login.mjs` y `fixtures.ts` tendrán que guardar e inyectar la sesión con el mecanismo nuevo.
 - Variable opcional `MEDICO`: parte del nombre del médico que elige el facilitador (por defecto, el primero de la lista).
 - Casos no automatizados: CP-004 (envía correo real), CP-015 (menú de usuario),
   CP-016 y CP-017 (cerrar sesión invalidaría la sesión guardada).

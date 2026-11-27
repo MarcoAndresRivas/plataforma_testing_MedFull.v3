@@ -1,0 +1,14 @@
+EV-IT05-SESION-01 · Estructura de la sesión en el navegador (sin valores)
+Fuente: sesiones guardadas por login.mjs el 24/11/2026 (perfiles Doctor y Facilitador), copiadas por el propio script desde sessionStorage.authState.
+Solo se listan nombres de campos y la vida de los tokens; no se registra ningún valor.
+
+sessionStorage.authState (JSON, legible por cualquier script de la página)
+- accessToken: JWT, vida 24,0 h (exp - nbf). Claims: amr, aud, auth_time, client_id, email, exp, fatherUserId, given_name, idp, isMedicalStaff, iss, lastname, name, nbf, role…
+- refreshToken: token opaco de 64 caracteres.
+- expiresAt, remember, applicationFunctions, facilitatorDoctors, userSignature
+- userInfo: sub, preferred_username, given_name, lastname, secondLastname, email, role, userId, fatherUserId, isMedicalStaff
+- user: UserId, Name, LastName, SecondLastName, Gender, BirthDate, IC (documento de identidad), ICTypeId, EmailPrimary (Value…), Country, TimeZoneId, PhotoUrl, CreatedAt…
+
+Consecuencia
+- Un script inyectado (no hay CSP: HAL-032) puede leer el accessToken y el refreshToken y renovar la sesión fuera del navegador.
+- La misma clave guarda datos personales (documento de identidad, fecha de nacimiento, correo) que la interfaz no necesita tener en almacenamiento.

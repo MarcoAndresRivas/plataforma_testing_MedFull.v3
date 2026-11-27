@@ -1,0 +1,31 @@
+EV-IT05-SEGURIDAD-01 · Encabezados HTTP del sitio y de la API
+Iteración: IT-05 (27/11/2026) · Build index-C8kCgWpM · Sitio: https://proud-river-0dbcd9e0f.5.azurestaticapps.net
+Método: Playwright APIRequest (page.request), sin sesión, solo GET y OPTIONS. Sin cookies, tokens ni datos personales.
+
+1. Sitio (Azure Static Web Apps)
+| Recurso                         | Estado | HSTS | nosniff | CSP | X-Frame-Options / frame-ancestors | Content-Type |
+|---------------------------------|--------|------|---------|-----|-----------------------------------|--------------|
+| /  (index.html)                 | 200    | sí   | sí      | NO  | NO                                | text/html |
+| /assets/index-C8kCgWpM.js       | 200    | sí   | sí      | —   | —                                 | text/javascript |
+| /assets/index-*.css             | 200    | sí   | sí      | —   | —                                 | text/css |
+| /assets/no-existe.js (error)    | 404    | NO   | NO      | —   | —                                 | text/html |
+| /favicon.ico (error)            | 404    | NO   | NO      | —   | —                                 | text/html |
+| http://… (sin TLS)              | 301 → https                                                                    |
+HSTS: max-age=10886400 (126 días); includeSubDomains; preload
+Referrer-Policy: same-origin
+CSP en <meta>: no existe.
+index.html contiene: <meta http-equiv="Access-Control-Allow-Origin" content="http://localhost" /> (sobrante; no tiene efecto en el navegador).
+Rutas inexistentes del SPA: responden 200 con index.html (relacionado con HAL-025).
+
+2. API (Azure API Management, dsaludprod.azure-api.net)
+| Petición                                                  | Estado | Encabezados relevantes |
+|-----------------------------------------------------------|--------|------------------------|
+| GET /admin/v2/api/Services?types=1 sin token              | 401    | WWW-Authenticate: Bearer · Access-Control-Allow-Origin: * · X-Powered-By: ASP.NET · sin HSTS · sin nosniff |
+| OPTIONS mismo recurso, Origin: https://ejemplo-ajeno.com   | 200    | Access-Control-Allow-Origin: * · Allow-Methods: GET · Allow-Headers: authorization |
+| GET http:// (sin TLS) mismo recurso                        | 404    | JSON «Resource not found» (no redirige a https) |
+| GET /identity/.well-known/openid-configuration            | 200    | público por diseño (metadatos OpenID) |
+
+3. Emisor de identidad
+El campo issuer de los metadatos es https://dsalud-identity-prod.azurewebsites.net: el emisor se publica directo en App Service.
+Cookies que emite: ARRAffinity y ARRAffinitySameSite (afinidad del balanceador; HttpOnly; Secure; SameSite=None en la segunda). No son cookies de sesión de la aplicación.
+La aplicación no usa cookies de sesión en su origen: la sesión vive en sessionStorage (ver EV-IT05-SESION-01).

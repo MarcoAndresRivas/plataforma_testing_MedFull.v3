@@ -1,0 +1,79 @@
+/**
+ * Módulo: Seguridad (Guía de seguridad para desarrollo y revisión, docs/GUIA_SEGURIDAD_DESARROLLO.md) — sin sesión.
+ * Casos CP-033 y CP-035; hallazgos HAL-032, HAL-034, HAL-035, HAL-036 y HAL-037 (controles SEG-2.4, SEG-4.1 a SEG-4.3).
+ *
+ * Solo GET y OPTIONS sin token, y una página abierta sin escribir ni enviar nada.
+ * Las pruebas solo leen nombres y valores de encabezados públicos; no registran tokens ni cookies.
+ */
+import { testPublico as test, expect, evidencia } from '../../fixtures';
+
+const API = 'https://dsaludprod.azure-api.net/admin/v2/api/Services?types=1';
+const ORIGEN_AJENO = 'https://ejemplo-ajeno.com';
+/** Duración de HSTS vigente en IT-05 (126 días). Reemplazar por la duración que acuerde el equipo. */
+const HSTS_MINIMO = 10_886_400;
+
+test.describe('Seguridad', () => {
+  test('CP-033 HTTP redirige a HTTPS y el sitio entrega HSTS', async ({ request, baseURL }) => {
+    const sinTls = await request.get(baseURL!.replace(/^https:/, 'http:') + '/', { maxRedirects: 0 });
+    expect([301, 302, 307, 308], 'Respuesta por http://').toContain(sinTls.status());
+    expect(sinTls.headers()['location'] ?? '').toMatch(/^https:\/\//);
+    const hsts = (await request.get('/')).headers()['strict-transport-security'] ?? '';
+    expect(hsts, 'Strict-Transport-Security').toMatch(/max-age=\d+/);
+    expect(Number(/max-age=(\d+)/.exec(hsts)?.[1] ?? 0)).toBeGreaterThanOrEqual(HSTS_MINIMO);
+  });
+
+  test('CP-035 La API rechaza peticiones sin sesión', async ({ request }) => {
+    const r = await request.get(API);
+    expect(r.status()).toBe(401);
+    expect(r.headers()['www-authenticate'] ?? '').toMatch(/Bearer/i);
+  });
+
+  test('[HAL-032] El HTML entrega Content-Security-Policy y prohíbe incrustar la app', async ({ request }) => {
+    const h = (await request.get('/')).headers();
+    const csp = h['content-security-policy'] ?? '';
+    expect(csp, 'Content-Security-Policy efectiva (una política solo Report-Only no cuenta)').not.toBe('');
+    expect(csp).toMatch(/(script-src|default-src)/);
+    const sinFraming = /frame-ancestors/.test(csp) || /^(DENY|SAMEORIGIN)$/i.test(h['x-frame-options'] ?? '');
+    expect(sinFraming, 'frame-ancestors en la CSP o X-Frame-Options').toBe(true);
+  });
+
+  test('[HAL-035] Todas las respuestas traen nosniff, también las de error y la API', async ({ request }) => {
+    const html = await (await request.get('/')).text();
+    const script = /src="(\/assets\/[^"]+\.js)"/.exec(html)?.[1] ?? '/';
+    const sinNosniff: string[] = [];
+    for (const ruta of ['/', script, '/assets/no-existe.js', API]) {
+      const r = await request.get(ruta, { maxRedirects: 0 });
+      if ((r.headers()['x-content-type-options'] ?? '').toLowerCase() !== 'nosniff') sinNosniff.push(`${ruta} (${r.status()})`);
+    }
+    expect(sinNosniff, 'Respuestas sin X-Content-Type-Options: nosniff').toEqual([]);
+  });
+
+  test('[HAL-034] La API no autoriza a un origen ajeno (CORS)', async ({ request }) => {
+    const r = await request.fetch(API, {
+      method: 'OPTIONS',
+      headers: { Origin: ORIGEN_AJENO, 'Access-Control-Request-Method': 'GET', 'Access-Control-Request-Headers': 'authorization' },
+    });
+    const permitido = r.headers()['access-control-allow-origin'] ?? '';
+    expect(permitido, 'Access-Control-Allow-Origin ante un origen ajeno').not.toBe('*');
+    expect(permitido).not.toBe(ORIGEN_AJENO);
+  });
+
+  test('[HAL-036] Recuperar contraseña carga con reCAPTCHA y sin avisos de error (sin enviar)', async ({ page }, info) => {
+    await page.goto('/auth/forgot-password');
+    await expect(page.getByText('Recuperar contraseña', { exact: true }).first()).toBeVisible();
+    const aviso = await page
+      .getByText('No pudimos procesar tu solicitud')
+      .waitFor({ state: 'visible', timeout: 5_000 })
+      .then(() => true)
+      .catch(() => false);
+    await evidencia(page, info, 'recuperacion', 'pagina_recuperar_contrasena');
+    expect(aviso, 'Aviso de error al abrir la página, sin haber enviado nada').toBe(false);
+    await expect(page.locator('iframe[src*="recaptcha"]').first(), 'Widget de reCAPTCHA dibujado').toBeVisible();
+  });
+
+  test('[HAL-037] index.html no trae restos de configuración de desarrollo', async ({ request }) => {
+    const html = await (await request.get('/')).text();
+    expect(html).not.toMatch(/http-equiv=["']Access-Control-Allow-Origin/i);
+    expect(html).not.toMatch(/localhost/i);
+  });
+});

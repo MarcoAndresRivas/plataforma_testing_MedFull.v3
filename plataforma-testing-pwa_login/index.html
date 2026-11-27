@@ -233,14 +233,30 @@ Este resumen presenta el estado global del testing de PWA Login Portal.
 </section>
 
 <section id="sec-inf-10" class="seccion-informe">
-<h2>❌ 10. Qué No Se Probó y Por Qué</h2>
+<h2>🔐 10. Controles de Seguridad (Guía de seguridad)</h2>
 <p class="norma-ref" data-texto="norma.s10"></p>
-<table class="tabla-informe"><thead><tr><th style="width:25%">Elemento</th><th style="width:55%">Razón</th><th style="width:20%">Estado</th></tr></thead><tbody id="r-inf-no-probado"></tbody></table>
+<p id="r-inf-seg-intro" style="margin-bottom: 16px;"></p>
+<div class="stats-grid-inf" id="r-inf-seg-tarjetas"></div>
+<h3>10.1 Estado por sección de la guía</h3>
+<table class="tabla-informe"><thead><tr><th style="width:36%">Sección de la guía</th><th style="width:12%">Controles</th><th style="width:13%">Verificado</th><th style="width:13%">Hallazgo</th><th style="width:14%">Pendiente</th><th style="width:12%">No aplica</th></tr></thead><tbody id="r-inf-seg-secciones"></tbody></table>
+<h3>10.2 Matriz de verificación: código, prueba automatizada y entorno desplegado</h3>
+<p class="nota-seg">La guía pide registrar por separado lo verificado en código, en pruebas automatizadas y en el entorno desplegado. «Código» es el código público del frontend publicado (el del backend no está disponible para esta revisión).</p>
+<table class="tabla-informe tabla-seg"><thead><tr><th style="width:9%">ID</th><th style="width:27%">Control</th><th style="width:13%">Código</th><th style="width:13%">Prueba autom.</th><th style="width:13%">Entorno desplegado</th><th style="width:13%">Estado</th><th style="width:12%">Hallazgos</th></tr></thead><tbody id="r-inf-seg-matriz"></tbody></table>
+<div id="r-inf-seg-alerta"></div>
+<h3>10.3 Fichas «Control revisado»</h3>
+<p class="nota-seg">Una ficha por control, con los campos del bloque «Control revisado» de la guía (sección 5). Las evidencias omiten contraseñas, tokens, cookies y datos personales.</p>
+<div id="r-inf-seg-fichas"></div>
 </section>
 
 <section id="sec-inf-11" class="seccion-informe">
-<h2>✅ 11. Conclusión contra los Criterios de Salida</h2>
+<h2>❌ 11. Qué No Se Probó y Por Qué</h2>
 <p class="norma-ref" data-texto="norma.s11"></p>
+<table class="tabla-informe"><thead><tr><th style="width:25%">Elemento</th><th style="width:55%">Razón</th><th style="width:20%">Estado</th></tr></thead><tbody id="r-inf-no-probado"></tbody></table>
+</section>
+
+<section id="sec-inf-12" class="seccion-informe">
+<h2>✅ 12. Conclusión contra los Criterios de Salida</h2>
+<p class="norma-ref" data-texto="norma.s12"></p>
 <div class="conclusion-inf">
 <h3>Evaluación final</h3>
 <p style="margin-bottom: 16px;">
@@ -267,4 +283,4 @@ Informe generado por la Plataforma de Testing · Datos desde datos/ · Estándar
 <script src="js/interaccion.js"></script>
 <script src="js/calculos.js"></script>
 <script src="js/render.js"></script>
-</body></html>"
+</body></html>

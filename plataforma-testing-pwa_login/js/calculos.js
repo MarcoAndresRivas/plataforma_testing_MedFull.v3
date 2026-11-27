@@ -43,7 +43,10 @@ function ultimaReprueba(h) {
 }
 function resultadoBase(r) { return String(r || '').replace(/\s*\(.*\)\s*$/, '').trim(); }
 function movimientosUltimaIteracion(d) {
-    var orden = iteracionesOrdenadas(d), it = orden[orden.length - 1] || {};
+    var orden = iteracionesOrdenadas(d);
+    return movimientosIteracion(d, orden[orden.length - 1] || {});
+}
+function movimientosIteracion(d, it) {
     var reprobados = [], conteo = {};
     d.hallazgos.forEach(function(h) {
         historialReprueba(h).forEach(function(x) {
@@ -63,15 +66,94 @@ function desgloseReprueba(conteo) {
         .map(function(k) { return k + ': ' + conteo[k]; }).join(' · ');
 }
 var REPRUEBA_CORREGIDO = ['Corregido', 'No se reproduce'], REPRUEBA_PERSISTE = ['Persiste', 'Reaparece'];
+// A Descartado finding that persists is an accepted risk: it is reported, but it does not fail the regression.
+// «Aceptado» (team decision) also counts as an accepted risk.
+function esRiesgoAceptado(r) {
+    return r.resultado === 'Aceptado' || (r.hallazgo.estado === 'Descartado' && REPRUEBA_PERSISTE.indexOf(r.resultado) !== -1);
+}
+function evaluarRegresion(d, it) {
+    var m = movimientosIteracion(d, it);
+    var aceptados = m.reprobados.filter(esRiesgoAceptado);
+    var evaluables = m.reprobados.filter(function(r) { return !esRiesgoAceptado(r); });
+    var conteo = contar(evaluables, function(r) { return r.resultado; });
+    var cuenta = function(lista) { return lista.reduce(function(s, k) { return s + (conteo[k] || 0); }, 0); };
+    var n = evaluables.length, ok = cuenta(REPRUEBA_CORREGIDO), persisten = cuenta(REPRUEBA_PERSISTE);
+    return { it: it, n: n, ok: ok, conteo: conteo, aceptados: aceptados,
+             estado: !n ? null : (ok === n ? 'CUMPLE' : (persisten && !ok ? 'NO CUMPLE' : 'PARCIAL')) };
+}
 function criterioRegresion(d) {
-    var m = movimientosUltimaIteracion(d), n = m.reprobados.length;
-    if (!n) return null;
-    var cuenta = function(lista) { return lista.reduce(function(s, k) { return s + (m.conteo[k] || 0); }, 0); };
-    var ok = cuenta(REPRUEBA_CORREGIDO), persisten = cuenta(REPRUEBA_PERSISTE);
-    var estado = ok === n ? 'CUMPLE' : (persisten && !ok ? 'NO CUMPLE' : 'PARCIAL');
-    var fecha = (m.iteracion.fecha || '').split('-').reverse().join('/');
-    return { estado: estado, evidencia: m.iteracion.id + ' (' + fecha + ') reprobó ' + n + ' hallazgos: ' + desgloseReprueba(m.conteo) +
-             '. Corregidos: ' + ok + '.' };
+    var orden = iteracionesOrdenadas(d), ultima = orden[orden.length - 1];
+    if (!ultima) return null;
+    var fecha = function(it) { return (it.fecha || '').split('-').reverse().join('/'); };
+    var nota = function(r) {
+        return r.aceptados.length ? ' Riesgos aceptados que siguen igual: ' + r.aceptados.map(function(x) { return x.hallazgo.id; }).join(', ') + '.' : '';
+    };
+    var r = evaluarRegresion(d, ultima);
+    if (r.n) return { estado: r.estado, evidencia: ultima.id + ' (' + fecha(ultima) + ') reprobó ' + r.n + ' hallazgos: ' +
+                      desgloseReprueba(r.conteo) + '. Corregidos: ' + r.ok + '.' + nota(r) };
+    // The last iteration re-tested no corrections: report the most recent one that did.
+    for (var i = orden.length - 2; i >= 0; i--) {
+        var p = evaluarRegresion(d, orden[i]);
+        if (!p.n) continue;
+        return { estado: p.estado, evidencia: ultima.id + ' no reprobó correcciones.' + nota(r) + ' Última regresión: ' + p.it.id + ' (' + fecha(p.it) +
+                 ') reprobó ' + p.n + ' hallazgos: ' + desgloseReprueba(p.conteo) + '. Corregidos: ' + p.ok + '.' +
+                 (p.aceptados.length ? ' Además, ' + p.aceptados.length + ' riesgos aceptados por el equipo (' + p.aceptados.map(function(x) { return x.hallazgo.id; }).join(', ') + ').' : '') };
+    }
+    return null;
+}
+
+// ===== Security controls (controles.csv, Guía de seguridad para desarrollo y revisión) =====
+var ESTADOS_CONTROL = ['Verificado', 'Hallazgo', 'Pendiente de verificación', 'No aplica'];
+function controles(d) { return (d.controles || []).slice().sort(function(a, b) { return comparar(a.id, b.id); }); }
+function resumenControles(d) {
+    var lista = controles(d), secciones = [], porSeccion = {};
+    lista.forEach(function(c) {
+        if (!porSeccion[c.seccion]) { porSeccion[c.seccion] = { seccion: c.seccion, total: 0, estados: {} }; secciones.push(porSeccion[c.seccion]); }
+        var s = porSeccion[c.seccion];
+        s.total++;
+        s.estados[c.estado] = (s.estados[c.estado] || 0) + 1;
+    });
+    var vias = {};
+    ['codigo', 'automatizada', 'desplegado'].forEach(function(v) { vias[v] = contar(lista, function(c) { return c[v]; }); });
+    return { lista: lista, total: lista.length, estados: contar(lista, function(c) { return c.estado; }), secciones: secciones, vias: vias };
+}
+// Active security findings: those linked to controls with «Hallazgo» plus any active finding classified as Seguridad.
+function hallazgosDeControles(d) {
+    var porId = {}, vistos = {};
+    d.hallazgos.forEach(function(h) { porId[h.id] = h; });
+    var hs = d.hallazgos.filter(function(h) { return esHallazgoActivo(h) && h.caracteristica_calidad === 'Seguridad'; });
+    hs.forEach(function(h) { vistos[h.id] = true; });
+    controles(d).filter(function(c) { return c.estado === 'Hallazgo'; }).forEach(function(c) {
+        rutasLista(c.hallazgos).forEach(function(id) {
+            var h = porId[id];
+            if (h && !vistos[id] && esHallazgoActivo(h)) { vistos[id] = true; hs.push(h); }
+        });
+    });
+    return hs.sort(function(a, b) { return ORDEN_SEVERIDAD.indexOf(a.severidad) - ORDEN_SEVERIDAD.indexOf(b.severidad) || comparar(a.id, b.id); });
+}
+function rutasLista(v) { return String(v || '').split(',').map(function(x) { return x.trim(); }).filter(Boolean); }
+function criterioSeguridad(d) {
+    var r = resumenControles(d);
+    if (!r.total) return null;
+    var n = function(e) { return r.estados[e] || 0; };
+    var hs = hallazgosDeControles(d);
+    var graves = hs.filter(function(h) { return ['Bloqueante', 'Crítica', 'Normal'].indexOf(h.severidad) !== -1; });
+    var estado = graves.length ? 'NO CUMPLE' : (n('Hallazgo') || n('Pendiente de verificación') ? 'PARCIAL' : 'CUMPLE');
+    return { estado: estado, graves: graves, resumen: r,
+             evidencia: r.total + ' controles de la guía: ' + n('Verificado') + ' verificados, ' + n('Hallazgo') + ' con hallazgo, ' +
+                        n('Pendiente de verificación') + ' pendientes de verificación y ' + n('No aplica') + ' no aplican' +
+                        (graves.length ? '. Hallazgos de severidad Normal o mayor: ' + graves.map(function(h) { return h.id; }).join(', ') : '') + ' (sección 10)' };
+}
+// Pending controls grouped by guide section (for section 11).
+function controlesPendientesPorSeccion(d) {
+    var grupos = {}, orden = [];
+    controles(d).filter(function(c) { return c.estado === 'Pendiente de verificación'; }).forEach(function(c) {
+        var k = c.seccion;
+        if (!grupos[k]) { grupos[k] = { seccion: k, ids: [], controles: [] }; orden.push(k); }
+        grupos[k].ids.push(c.id);
+        grupos[k].controles.push(c);
+    });
+    return orden.map(function(k) { return grupos[k]; });
 }
 function esImagen(ruta) { return EXTENSIONES_IMAGEN.test(ruta); }
 function fechaDDMMAAAA(f) {

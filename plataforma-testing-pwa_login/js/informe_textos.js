@@ -15,7 +15,7 @@ var INFORME_TEXTOS = {
     plataformaEntorno: 'proud-river-0dbcd9e0f.5.azurestaticapps.net (Azure Static Web Apps, QA)',
 
     // Standards: section 1, section 3, report footnote and page footer.
-    normas: ['ISO/IEC/IEEE 29119 (partes 2 y 3)', 'ISO/IEC 25010:2023', 'IEEE 1012', 'Ley 21.719 (Chile)'],
+    normas: ['ISO/IEC/IEEE 29119 (partes 2 y 3)', 'ISO/IEC 25010:2023', 'IEEE 1012', 'Ley 21.719 (Chile)', 'Guía de seguridad para desarrollo y revisión'],
 
     // Section 1: document type according to ISO/IEC/IEEE 29119-3.
     tipoDocumento: 'Informe de finalización de pruebas (Test Completion Report, ISO/IEC/IEEE 29119-3)',
@@ -31,13 +31,15 @@ var INFORME_TEXTOS = {
         s7: 'ISO/IEC/IEEE 29119-3 · Medidas de prueba (incidentes) · ISO/IEC 25010 · Características de calidad del producto',
         s8: 'ISO/IEC/IEEE 29119-3 · Medidas de prueba: incidentes de documentación, separados de los defectos del producto',
         s9: 'ISO/IEC 25010 · Flexibilidad (adaptabilidad a distintos dispositivos y tamaños de pantalla)',
-        s10: 'ISO/IEC/IEEE 29119-3 · Informe de finalización: desviaciones respecto de lo planificado, factores que bloquearon el avance y riesgos residuales',
-        s11: 'ISO/IEC/IEEE 29119-3 · Informe de finalización: evaluación frente a los criterios de salida del plan de pruebas'
+        s10: 'Guía de seguridad para desarrollo y revisión (secciones 1 a 5 y ficha «Control revisado») · ISO/IEC 25010 · Seguridad (confidencialidad, integridad, autenticidad y responsabilidad)',
+        s11: 'ISO/IEC/IEEE 29119-3 · Informe de finalización: desviaciones respecto de lo planificado, factores que bloquearon el avance y riesgos residuales',
+        s12: 'ISO/IEC/IEEE 29119-3 · Informe de finalización: evaluación frente a los criterios de salida del plan de pruebas'
     },
 
     // Sections 2 and 10: products excluded from the scope.
     exclusiones: [
-        { elemento: 'Pruebas de carga y seguridad formales', motivo: 'exigen ambiente y autorización dedicados', razon: 'No hay ambiente de pruebas dedicado ni autorización para pruebas de carga o seguridad.' },
+        { elemento: 'Pruebas de carga', motivo: 'exigen un ambiente dedicado', razon: 'No hay ambiente de pruebas dedicado para carga o estrés.' },
+        { elemento: 'Pruebas de seguridad que escriben, envían correos o usan tokens de otro rol', motivo: 'exigen autorización y datos de prueba acordados con el equipo (quedan como controles pendientes en la sección 10)', razon: 'La guía de seguridad indica que la revisión no autoriza por sí sola escrituras, envíos a usuarios reales ni cambios de infraestructura. Desde IT-05 los controles de seguridad de solo lectura sí están en alcance (sección 10).' },
         { elemento: 'Escritura en endpoints de backend', motivo: 'todas las iteraciones fueron de solo lectura; no hay datos de prueba acordados para escribir en QA', razon: 'Funcionalidad declarada fuera de alcance por ser ambiente QA sin escritura autorizada.' }
     ],
 
@@ -54,12 +56,16 @@ var INFORME_TEXTOS = {
         'Clasificación de hallazgos por tipo ({tipos}) y severidad ({severidades})',
         'Clasificación de los defectos por característica de calidad del producto (ISO/IEC 25010)',
         'Trazabilidad caso → hallazgo → evidencia',
+        'Revisión de controles según la Guía de seguridad para desarrollo y revisión (desde IT-05): por control, un caso permitido, un caso denegado y, si corresponde, la falla de la dependencia; registro separado de lo verificado en código del frontend publicado, en la suite automática y en el entorno desplegado',
+        'Evidencia mínima: rutas, estados HTTP y efecto observado; nunca contraseñas, tokens, cookies ni datos personales (revisar_secretos.py antes de cada commit)',
         'Normas de referencia: {normas}'
     ],
     herramientas: [
         ['Chromium (Playwright)', 'Navegador de ejecución, sesión aislada'],
         ['Playwright MCP', 'Recorridos exploratorios: navegación, capturas, consola y red de cada pantalla (IT-01 a IT-04)'],
-        ['Playwright Test (03_TESTING/pruebas)', 'Suite automática de regresión: 39 pruebas en los proyectos publico, doctor y facilitador (desde IT-03)'],
+        ['Playwright Test (03_TESTING/pruebas)', 'Suite automática de regresión: 47 pruebas en los proyectos publico, doctor y facilitador (desde IT-03); desde IT-05 incluye las pruebas de seguridad de encabezados, CORS, recuperación de contraseña y sesión'],
+        ['Playwright APIRequest', 'Encabezados HTTP del sitio y de la API (HSTS, CSP, nosniff, CORS) con GET y OPTIONS sin sesión (IT-05)'],
+        ['herramientas/revisar_secretos.py', 'Revisión del repositorio antes de cada commit: correos, RUT, JWT, tokens y contraseñas (gancho .githooks/pre-commit)'],
         ['proud-river-0dbcd9e0f.5.azurestaticapps.net', 'Ambiente probado (QA)'],
         ['HTML + CSS + JavaScript', 'Plataforma de reporte tipo Allure Report'],
         ['CSV', 'Fuente de datos de casos, hallazgos y ejecuciones']
@@ -78,8 +84,9 @@ var INFORME_TEXTOS = {
         regresion: {
             nombre: 'Pruebas de regresión aprobadas',
             estado: 'NO APLICA',
-            evidencia: 'IT-01 es la primera iteración: aún no hay correcciones que reprobar'
+            evidencia: 'Ninguna iteración reprobó correcciones todavía'
         },
+        seguridad: 'Controles de seguridad de la guía sin hallazgos graves',
         documentacion: 'Documentación actualizada',
         evidencias: 'Evidencias archivadas'
     },
@@ -88,6 +95,7 @@ var INFORME_TEXTOS = {
     pasosLiberacion: [
         'corrección de los defectos críticos',
         're-prueba de los casos que fallan',
+        'corrección de los controles de seguridad con hallazgo y verificación de los pendientes que requieren autorización (sección 10)',
         'validación de los defectos normales abiertos',
         'nueva ronda de regresión completa'
     ]

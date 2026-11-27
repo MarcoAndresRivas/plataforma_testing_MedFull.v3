@@ -132,6 +132,28 @@ table.data tr:hover { background: #f8fafc; }
 .alert-verde-inf { background: #dcfce7; border: 1px solid #bbf7d0; color: #166534; padding: 16px; border-radius: var(--radius); margin-top: 16px; }
 .alert-rojo-inf { background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; padding: 16px; border-radius: var(--radius); margin-top: 16px; }
 .alert-amarillo-inf { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; padding: 16px; border-radius: var(--radius); margin-top: 16px; }
+/* Sección 10: controles de seguridad */
+.nota-seg { font-size: 13px; color: var(--text-muted); margin-bottom: 8px; }
+.tabla-seg td { font-size: 12px; padding: 8px 10px; }
+.tabla-seg { table-layout: fixed; }
+.tabla-seg th { padding: 8px 6px; font-size: 10px; }
+.tabla-seg td { padding: 7px 6px; }
+.tabla-seg td:first-child { white-space: nowrap; }
+.tabla-seg .badge { font-size: 10px; padding: 2px 6px; }
+.seg-seccion-titulo { font-size: 14px; font-weight: 700; color: var(--primary-dark); margin: 20px 0 8px; }
+.ficha-control { border: 1px solid var(--border); border-left: 4px solid var(--text-muted); border-radius: var(--radius); padding: 10px 14px; margin-bottom: 10px; background: #fff; }
+.ficha-control.est-verificado { border-left-color: var(--success); }
+.ficha-control.est-hallazgo { border-left-color: var(--danger); }
+.ficha-control.est-pendiente { border-left-color: var(--warning); }
+.ficha-control .ficha-cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+.ficha-control .via { font-size: 11px; color: var(--text-muted); white-space: nowrap; }
+.ficha-control .via .badge { font-size: 10px; padding: 1px 6px; }
+.ficha-control .ficha-cab strong { font-size: 14px; color: var(--text-main); }
+.ficha-control table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.ficha-control th { width: 24%; text-align: left; vertical-align: top; color: var(--text-muted); font-weight: 600; padding: 3px 10px 3px 0; }
+.ficha-control td { vertical-align: top; padding: 3px 0; color: var(--text-main); }
+.ficha-control .vias { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.ficha-control .ev-list { font-family: ui-monospace, Consolas, monospace; font-size: 11px; word-break: break-all; }
 .nota-pie-inf { font-size: 11px; color: var(--text-muted); margin-top: 24px; border-top: 1px solid var(--border); padding-top: 16px; }
 
 /* ===== IMPRESIÓN PDF ===== */
@@ -143,7 +165,10 @@ table.data tr:hover { background: #f8fafc; }
     .tabla-informe tr { break-inside: avoid; }
     .stats-grid-inf { break-inside: avoid; }
     .semaforo-item-inf { break-inside: avoid; }
-    .conclusion-inf { break-inside: avoid; }
+    .conclusion-inf { break-inside: auto; }
+    #sec-inf-10, #sec-inf-11, #sec-inf-12 { break-inside: auto; }
+    .ficha-control { break-inside: avoid; }
+    .seg-seccion-titulo { break-after: avoid; }
     .btn-exportar-pdf { display: none !important; }
     a { color: inherit; text-decoration: none; }
     .page-section { display: block !important; }

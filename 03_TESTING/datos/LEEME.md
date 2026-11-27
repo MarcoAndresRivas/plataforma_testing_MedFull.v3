@@ -76,3 +76,28 @@ Estos archivos son la **única fuente** de los informes y del panel de testing. 
 ## Archivos generados (no editar a mano)
 
 Ninguno en esta iteración. Los CSV se editan directamente desde IT-02 en adelante.
+
+## `controles.csv` — controles de la Guía de seguridad (opcional)
+
+Una fila por control de `docs/GUIA_SEGURIDAD_DESARROLLO.md` (`SEG-<sección>.<n>`). Las columnas siguen el bloque «Control revisado» de la guía (sección 5). El Informe Final los muestra en la sección 10 y suma un criterio de salida en la sección 12.
+
+| Columna | Contenido |
+|---|---|
+| `id` | `SEG-1.1`… (fijo) |
+| `seccion` | Sección de la guía: `1. Autorización y aislamiento`, `2. Recuperación de contraseña`, `3. Sesión y cierre de sesión`, `4. Navegador, transporte y origen`, `5. Evidencia y entrega` |
+| `control` | Nombre del control en la guía |
+| `funcionalidad_recurso` | Funcionalidad, entrada y recurso protegido |
+| `regla_esperada` | Permiso o regla esperada |
+| `version_entorno` | Versión y entorno comprobados (obligatorio) |
+| `caso_permitido` | Caso permitido y resultado (`No se probó.` si no se probó) |
+| `caso_denegado` | Caso denegado o falla de la dependencia, y efecto observado |
+| `evidencia` | Evidencias, igual que en `ejecucion.csv` (`../evidencias/EV-…`). Nunca contraseñas, tokens, cookies ni datos personales |
+| `codigo` / `automatizada` / `desplegado` | Lo verificado por cada vía, por separado (guía, «Cómo aplicarla», paso 4): `Verificado`, `Hallazgo`, `Pendiente` o `No aplica`. «Código» es el código público del frontend publicado |
+| `estado` | `Verificado`, `Hallazgo`, `Pendiente de verificación` o `No aplica` |
+| `accion_criterio_cierre` | Acción pendiente y criterio para cerrarla; si `No aplica`, el motivo (obligatorio salvo en `Verificado`) |
+| `requiere` | Qué hace falta para cerrarlo: autorización, datos de prueba o evidencia del equipo |
+| `casos` / `hallazgos` | IDs relacionados (`CP-032, CP-033` / `HAL-032`); un control en `Hallazgo` debe tener al menos uno |
+| `revisado_en` | Iteración de la última revisión (`IT-05`) |
+
+`actualizar_panel.py` rechaza el archivo si falta una columna, si un estado no es válido o si cita casos, hallazgos o iteraciones que no existen.
+

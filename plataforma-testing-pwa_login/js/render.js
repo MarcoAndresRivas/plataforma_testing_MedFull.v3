@@ -12,7 +12,8 @@ var BADGE_RESULTADO = {
     'Falla': ['badge-rojo', 'Falla'],
     'Bloqueado': ['badge-gris', 'Bloq.'],
     'No ejecutado': ['badge-gris', 'No ejec.'],
-    'Fuera de alcance': ['badge-gris', 'Fuera']
+    'Fuera de alcance': ['badge-gris', 'Fuera'],
+    'Pendiente': ['badge-amarillo', 'Pendiente']
 };
 var SEMAFORO = {
     rojo: { badge: 'badge-rojo', texto: '🔴 Crítico', mayus: '🔴 CRÍTICO', color: 'var(--danger)' },
@@ -277,14 +278,20 @@ function renderInformeConclusion(d) {
          c.graves.length ? lista(c.graves) + ' sin resolver' : 'Sin defectos críticos activos'],
         (function() { var r = criterioRegresion(d); return [t.regresion.nombre, r ? r.estado : t.regresion.estado, r ? r.evidencia : t.regresion.evidencia]; })(),
         [t.documentacion, doc.activos.length ? 'PARCIAL' : 'CUMPLE',
-         'Manual ' + INFORME_TEXTOS.versionManual + ': ' + (doc.total - doc.activos.length) + ' de ' + doc.total + ' diferencias resueltas' +
+         INFORME_TEXTOS.versionManual + ': ' + (doc.total - doc.activos.length) + ' de ' + doc.total + ' diferencias resueltas' +
          (doc.activos.length ? ', ' + doc.activos.length + ' pendientes (sección 8)' : '')],
         [t.evidencias, 'CUMPLE', '<span data-stat="ev.total"></span> capturas en carpeta evidencias/']
     ];
+    var seg = criterioSeguridad(d);
+    if (seg) filas.splice(2, 0, [t.seguridad, seg.estado, seg.evidencia]);
     setHTML('r-inf-criterios', filas.map(function(f) {
         var evidencia = f[2].indexOf('<span') === 0 ? f[2] : esc(f[2]);
         return '<tr><td>' + esc(f[0]) + '</td><td><span class="badge ' + badge[f[1]] + '">' + esc(f[1]) + '</span></td><td>' + evidencia + '</td></tr>';
     }).join('\n'));
+    var textoSeg = seg && seg.estado !== 'CUMPLE'
+        ? ' Controles de seguridad: ' + (seg.resumen.estados['Hallazgo'] || 0) + ' con hallazgo y ' + (seg.resumen.estados['Pendiente de verificación'] || 0) +
+          ' pendientes de verificación (sección 10)' + (seg.graves.length ? '; requieren corrección ' + seg.graves.map(function(h) { return h.id; }).join(', ') : '') + '.'
+        : '';
     var p = INFORME_TEXTOS.pasosLiberacion.map(function(x, i) { return '(' + (i + 1) + ') ' + esc(x); });
     var pasos = p.length > 1 ? p.slice(0, -1).join(', ') + ' y ' + p[p.length - 1] : p.join('');
     var html;
@@ -292,11 +299,14 @@ function renderInformeConclusion(d) {
         html = '<div class="alert-rojo-inf" style="margin-top: 20px;"><strong>🔴 RECOMENDACIÓN: NO LIBERAR A PRODUCCIÓN</strong><br>' +
             (c.graves.length === 1 ? 'El defecto crítico ' : 'Los defectos críticos ') +
             c.graves.map(function(h) { return esc(h.id + ' (' + recortar(h.titulo, 80) + ')'); }).join('; ') +
-            (c.graves.length === 1 ? ' impide' : ' impiden') + ' el despliegue.' + (pasos ? ' Se requiere: ' + pasos + '.' : '') + '</div>';
+            (c.graves.length === 1 ? ' impide' : ' impiden') + ' el despliegue.' + esc(textoSeg) + (pasos ? ' Se requiere: ' + pasos + '.' : '') + '</div>';
     } else if (c.normales || c.fallan) {
         html = '<div class="alert-amarillo-inf" style="margin-top: 20px;"><strong>🟡 RECOMENDACIÓN: LIBERAR CON CONDICIONES</strong><br>' +
             'No hay defectos críticos activos, pero quedan ' + c.normales + ' defectos normales activos y ' + c.fallan +
-            ' casos con «Falla» como último resultado.' + (pasos ? ' Se recomienda: ' + pasos + '.' : '') + '</div>';
+            ' casos con «Falla» como último resultado.' + esc(textoSeg) + (pasos ? ' Se recomienda: ' + pasos + '.' : '') + '</div>';
+    } else if (seg && seg.estado === 'NO CUMPLE') {
+        html = '<div class="alert-amarillo-inf" style="margin-top: 20px;"><strong>🟡 RECOMENDACIÓN: LIBERAR CON CONDICIONES</strong><br>' +
+            'No hay defectos críticos ni normales activos, pero hay controles de seguridad con hallazgo.' + esc(textoSeg) + '</div>';
     } else {
         html = '<div class="alert-verde-inf" style="margin-top: 20px;"><strong>🟢 RECOMENDACIÓN: APTO PARA LIBERAR</strong><br>' +
             'No hay defectos críticos ni normales activos, y ningún caso tiene «Falla» como último resultado.</div>';
@@ -355,7 +365,7 @@ function renderInformeUltimaIteracion(d) {
     setHTML('r-inf-reprueba', detalle);
     var reg = criterioRegresion(d);
     setHTML('r-inf-conclusion-ultima', it.id ? 'La última iteración, <strong>' + esc(it.id) + '</strong>, ' +
-        (m.reprobados.length ? 'reprobó ' + m.reprobados.length + ' hallazgos (' + esc(desgloseReprueba(m.conteo)) + ')' : 'no registró reprueba de hallazgos') +
+        (m.reprobados.length ? 'reprobó ' + m.reprobados.length + (m.reprobados.length === 1 ? ' hallazgo (' : ' hallazgos (') + esc(desgloseReprueba(m.conteo)) + ')' : 'no registró reprueba de hallazgos') +
         ', registró ' + m.ejecuciones + ' ejecuciones de casos y ' + m.nuevos.length + ' hallazgos nuevos' +
         (reg ? '; criterio de regresión: <strong>' + esc(reg.estado) + '</strong>.' : '.') : '');
 }
@@ -413,8 +423,94 @@ function renderInformeNoProbado(d) {
         .concat(movimientosUltimaIteracion(d).reprobados.filter(function(r) { return r.resultado === 'No probado'; }).map(function(r) {
             return fila(r.hallazgo.id + ' (' + r.hallazgo.modulo + ')', 'Reprueba de ' + r.reprueba.it + ': ' + r.reprueba.texto, 'No probado');
         }))
+        .concat(controlesPendientesPorSeccion(d).map(function(g) {
+            return fila('Seguridad: ' + g.seccion.replace(/^\d+\.\s*/, '') + ' (' + g.ids.join(', ') + ')',
+                'Controles pendientes de verificación: ' + g.controles.map(function(c) { var t = c.control; return /^[A-ZÁÉÍÓÚ][a-záéíóú]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; }).join('; ') +
+                '. No se probaron porque necesitan autorización, datos de prueba o evidencia del equipo; lo que requiere cada uno está en su ficha (sección 10.3).', 'Pendiente');
+        }))
         .concat(t.noProbadoOtros.map(function(x) { return fila(x.elemento, x.razon, x.estado); }))
         .join('\n'));
+}
+// ===== Section 10: security controls (controles.csv) =====
+var BADGE_CONTROL = { 'Verificado': 'badge-verde', 'Hallazgo': 'badge-rojo', 'Pendiente de verificación': 'badge-amarillo', 'Pendiente': 'badge-amarillo', 'No aplica': 'badge-gris' };
+var CLASE_FICHA = { 'Verificado': 'est-verificado', 'Hallazgo': 'est-hallazgo', 'Pendiente de verificación': 'est-pendiente' };
+function badgeControl(e) {
+    return '<span class="badge ' + (BADGE_CONTROL[e] || 'badge-gris') + '">' + esc(e === 'Pendiente de verificación' ? 'Pendiente' : (e || '—')) + '</span>';
+}
+function listaHallazgos(v) {
+    var ids = rutasLista(v);
+    return ids.length ? ids.map(function(id) { return '<strong>' + esc(id) + '</strong>'; }).join(', ') : '—';
+}
+function renderInformeControles(d) {
+    var r = resumenControles(d);
+    if (!r.total) {
+        setHTML('r-inf-seg-intro', 'No hay controles registrados (03_TESTING/datos/controles.csv).');
+        return;
+    }
+    var n = function(e) { return r.estados[e] || 0; };
+    var fechas = r.lista.map(function(c) { return c.revisado_en; }).filter(function(x, i, a) { return x && a.indexOf(x) === i; });
+    setHTML('r-inf-seg-intro', 'Revisión de los controles de la <strong>Guía de seguridad para desarrollo y revisión</strong> ' +
+        '(autorización y aislamiento, recuperación de contraseña, sesión, navegador y transporte, evidencia y entrega). ' +
+        'Cada control tiene un caso permitido, un caso denegado y su evidencia, en el formato «Control revisado» de la guía. ' +
+        'Revisado en ' + esc(unirConY(fechas)) + '. Los controles pendientes no se probaron a propósito: exigen autorización, datos de prueba o evidencia del equipo, y cada uno indica qué hace falta.');
+    var tarjeta = function(valor, color, etiqueta, sub) {
+        return '<div class="stat-card-inf"><div class="valor" style="color:' + color + ';">' + valor + '</div><div class="etiqueta">' + etiqueta + '</div><div class="sub">' + sub + '</div></div>';
+    };
+    setHTML('r-inf-seg-tarjetas',
+        tarjeta(r.total, 'var(--primary-dark)', 'Controles revisados', r.secciones.length + ' secciones de la guía') +
+        tarjeta(n('Verificado'), 'var(--success)', 'Verificados', 'con evidencia reproducible') +
+        tarjeta(n('Hallazgo'), 'var(--danger)', 'Con hallazgo', hallazgosDeControles(d).length + ' hallazgos activos asociados') +
+        tarjeta(n('Pendiente de verificación'), 'var(--warning)', 'Pendientes', 'requieren autorización o al equipo') +
+        tarjeta(n('No aplica'), 'var(--text-muted)', 'No aplican', 'con motivo'));
+    var total = { total: 0, estados: {} };
+    setHTML('r-inf-seg-secciones', r.secciones.map(function(s) {
+        total.total += s.total;
+        var celda = function(e) { total.estados[e] = (total.estados[e] || 0) + (s.estados[e] || 0); return '<td>' + (s.estados[e] ? badgeControl(e).replace(/>[^<]*</, '>' + s.estados[e] + '<') : '—') + '</td>'; };
+        return '<tr><td><strong>' + esc(s.seccion) + '</strong></td><td>' + s.total + '</td>' + ESTADOS_CONTROL.map(celda).join('') + '</tr>';
+    }).join('\n') + '<tr><td><strong>Total</strong></td><td><strong>' + total.total + '</strong></td>' +
+        ESTADOS_CONTROL.map(function(e) { return '<td><strong>' + (total.estados[e] || 0) + '</strong></td>'; }).join('') + '</tr>');
+    var seccionActual = '';
+    setHTML('r-inf-seg-matriz', r.lista.map(function(c) {
+        var cab = '';
+        if (c.seccion !== seccionActual) {
+            seccionActual = c.seccion;
+            cab = '<tr><td colspan="7" style="background:#f8fafc;"><strong>' + esc(c.seccion) + '</strong></td></tr>';
+        }
+        return cab + '<tr><td><strong>' + esc(c.id) + '</strong></td><td>' + esc(c.control) + '</td><td>' + badgeControl(c.codigo) + '</td><td>' +
+            badgeControl(c.automatizada) + '</td><td>' + badgeControl(c.desplegado) + '</td><td>' + badgeControl(c.estado) + '</td><td>' + listaHallazgos(c.hallazgos) + '</td></tr>';
+    }).join('\n'));
+    var vias = function(v) {
+        var x = r.vias[v], k = function(e) { return x[e] || 0; };
+        return k('Verificado') + ' verificado' + (k('Verificado') === 1 ? '' : 's') + ', ' + k('Hallazgo') + ' con hallazgo, ' + k('Pendiente') + ' pendiente' + (k('Pendiente') === 1 ? '' : 's') + ' y ' + k('No aplica') + ' no aplica' + (k('No aplica') === 1 ? '' : 'n');
+    };
+    var hs = hallazgosDeControles(d);
+    setHTML('r-inf-seg-alerta',
+        '<div class="alert-amarillo-inf"><strong>Lectura de la matriz.</strong> Código: ' + vias('codigo') + '. Prueba automatizada: ' + vias('automatizada') +
+        '. Entorno desplegado: ' + vias('desplegado') + '.</div>' +
+        (hs.length ? '<div class="alert-rojo-inf"><strong>Hallazgos de seguridad activos (' + hs.length + '):</strong> ' + hs.map(function(h) {
+            return esc(h.id) + ' ' + (h.severidad ? '(' + esc(h.severidad) + ')' : '') + ': ' + esc(recortar(h.titulo, 90));
+        }).join('; ') + '.</div>' : ''));
+    var fila = function(campo, valor) { return '<tr><th>' + esc(campo) + '</th><td>' + valor + '</td></tr>'; };
+    seccionActual = '';
+    setHTML('r-inf-seg-fichas', r.lista.map(function(c) {
+        var cab = '';
+        if (c.seccion !== seccionActual) { seccionActual = c.seccion; cab = '<div class="seg-seccion-titulo">' + esc(c.seccion) + '</div>'; }
+        var ev = rutasLista(c.evidencia).map(function(x) { return x.replace(/^.*\//, ''); });
+        var evid = (ev.length ? '<div class="ev-list">' + ev.map(esc).join('<br>') + '</div>' : '') +
+            (c.casos ? 'Casos: ' + esc(c.casos) + '. ' : '') + (c.hallazgos ? 'Hallazgos: ' + esc(c.hallazgos) + '.' : '') ||
+            '—';
+        return cab + '<div class="ficha-control ' + (CLASE_FICHA[c.estado] || '') + '"><div class="ficha-cab"><strong>' + esc(c.id + ' · ' + c.control) + '</strong>' +
+            '<span class="vias"><span class="via">Código ' + badgeControl(c.codigo) + '</span><span class="via">Automatizada ' + badgeControl(c.automatizada) +
+            '</span><span class="via">Entorno ' + badgeControl(c.desplegado) + '</span><span class="via"><strong>Estado</strong> ' + badgeControl(c.estado) + '</span></span></div><table>' +
+            fila('Funcionalidad, entrada y recurso protegido', esc(c.funcionalidad_recurso)) +
+            fila('Permiso o regla esperada', esc(c.regla_esperada)) +
+            fila('Versión y entorno comprobados', esc(c.version_entorno)) +
+            fila('Caso permitido y resultado', esc(c.caso_permitido)) +
+            fila('Caso denegado o fallo de dependencia y efecto observado', esc(c.caso_denegado)) +
+            fila('Evidencia reproducible', evid) +
+            fila('Acción pendiente y criterio para cerrarla', esc(c.accion_criterio_cierre || '—') + (c.requiere ? '<br><em>Requiere: ' + esc(c.requiere) + '</em>' : '')) +
+            '</table></div>';
+    }).join('\n'));
 }
 function aplicarTextos() {
     if (typeof INFORME_TEXTOS === 'undefined') return;
@@ -427,7 +523,7 @@ function renderizarPanel() {
     if (typeof DATOS === 'undefined' || !DATOS) return;
     [renderFiltros, renderSemaforoOverview, renderSeveridades, renderIteraciones, renderSuites, renderHallazgos,
      renderBehaviors, renderEntornos, renderGaleria, renderInformeModulos, renderInformeUltimaIteracion, renderInformeAlcanceMetodo, renderInformeSeveridadEjemplos, renderInformeCalidad,
-     renderInformeDocumentacion, renderInformeMovil, renderInformeNoProbado, renderInformeConclusion].forEach(function(fn) {
+     renderInformeDocumentacion, renderInformeMovil, renderInformeControles, renderInformeNoProbado, renderInformeConclusion].forEach(function(fn) {
         try { fn(DATOS); } catch (err) { console.error('Error al generar el panel (' + fn.name + '):', err); }
     });
     if (typeof aplicarFiltrosHallazgos === 'function') aplicarFiltrosHallazgos();

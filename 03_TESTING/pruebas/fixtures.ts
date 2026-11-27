@@ -19,6 +19,8 @@ export { expect };
 export type { Page, Locator };
 
 const CARPETA_EVIDENCIAS = path.join(__dirname, '..', 'evidencias');
+/** Hosts de la aplicación y de sus backends: la salvaguarda de solo lectura vigila las escrituras a estos. */
+const HOSTS_MEDFULL = /azure-api\.net|azurewebsites\.net|azurestaticapps\.net/;
 
 export type Peticion = { metodo: string; url: string; estado: number | 'FALLÓ'; error?: string };
 export type Red = { peticiones: Peticion[]; erroresConsola: string[] };
@@ -55,9 +57,13 @@ const conRed = base.extend<Fixtures>({
       body: JSON.stringify(red, null, 2),
       contentType: 'application/json',
     });
-    // Salvaguarda de solo lectura: ninguna prueba debe escribir en el backend.
+    // Salvaguarda de solo lectura: ninguna prueba debe escribir en el backend de Medfull.
+    // Solo cuentan los hosts de Medfull (las peticiones propias de reCAPTCHA o de Google no son escrituras de la app).
     const escrituras = red.peticiones.filter(
-      (p) => ['POST', 'PUT', 'PATCH', 'DELETE'].includes(p.metodo) && !p.url.includes('/identity/connect/'),
+      (p) =>
+        ['POST', 'PUT', 'PATCH', 'DELETE'].includes(p.metodo) &&
+        HOSTS_MEDFULL.test(p.url) &&
+        !p.url.includes('/identity/connect/'),
     );
     expect(escrituras, 'La prueba hizo peticiones de escritura (debe ser solo lectura)').toEqual([]);
   },
