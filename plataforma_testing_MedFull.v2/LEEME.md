@@ -1,4 +1,4 @@
-# Plataforma de testing PWA_LOGIN
+# Plataforma de testing MedFull.v2
 
 `index.html` muestra el estado del testing de PWA Login Portal, incluido el **Informe Final de Testing** embebido. Al abrirse, la página arma todas las tablas, tarjetas, gráficos, contadores y el informe a partir del bloque `DATOS`, que es una copia de los datos de `datos/`.
 

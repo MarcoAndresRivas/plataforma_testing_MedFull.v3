@@ -12,8 +12,8 @@ Busca en los archivos de texto que git subiría (versionados y nuevos no ignorad
   - claves privadas
 
 Uso (desde la raíz del repositorio o desde la carpeta de la plataforma):
-    python plataforma-testing-pwa_login/herramientas/revisar_secretos.py           # todo el repositorio
-    python plataforma-testing-pwa_login/herramientas/revisar_secretos.py --staged  # solo lo que va en el commit
+    python plataforma_testing_MedFull.v2/herramientas/revisar_secretos.py           # todo el repositorio
+    python plataforma_testing_MedFull.v2/herramientas/revisar_secretos.py --staged  # solo lo que va en el commit
 
 Devuelve 1 si encuentra algo (el gancho .githooks/pre-commit detiene el commit) y 0 si está limpio.
 Los valores encontrados se muestran tapados para no repetir el secreto en la consola.

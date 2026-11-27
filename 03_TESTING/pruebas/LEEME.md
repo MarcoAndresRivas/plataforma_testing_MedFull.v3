@@ -1,4 +1,4 @@
-# Pruebas automáticas — PWA_LOGIN (Medfull Profesionales en proud-river)
+# Pruebas automáticas — MedFull.v2 (Medfull Profesionales en proud-river)
 
 Suite de **Playwright Test** que recorre la aplicación módulo por módulo y comprueba de verdad lo que muestra:
 abre cada pantalla, revisa títulos, campos y diálogos, mira la red y toma capturas.

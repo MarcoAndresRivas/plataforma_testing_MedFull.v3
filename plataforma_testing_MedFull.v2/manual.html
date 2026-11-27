@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manual de Uso · Plataforma de Testing PWA_LOGIN</title>
+<title>Manual de Uso · Plataforma de Testing MedFull.v2</title>
 <style>
     :root {
         --primary: #1e3a8a; --primary-dark: #172a52; --success: #10b981; --warning: #f59e0b; --danger: #dc2626;
@@ -63,7 +63,7 @@
 <div class="manual">
 
 <header>
-    <h1>📘 Manual de Uso — Plataforma de Testing PWA_LOGIN</h1>
+    <h1>📘 Manual de Uso — Plataforma de Testing MedFull.v2</h1>
     <p>Guía operativa para registrar pruebas, repasar hallazgos y mantener el panel al día. Actualizado el 18/11/2026.</p>
 </header>
 
@@ -193,7 +193,7 @@
 
 <section id="actualizar">
     <h2>8. Actualizar el panel</h2>
-    <pre>cd Plataforma_testing_pwa_login
+    <pre>cd plataforma_testing_MedFull.v2
 python herramientas/actualizar_panel.py --revisar
 python herramientas/actualizar_panel.py</pre>
     <p>El primer comando valida los datos y muestra qué cambiaría, sin escribir. El segundo copia las evidencias nuevas a <code>evidencias/</code> y reescribe <code>js/datos.js</code>. Si falta un CSV o una columna esperada, lo indica y no modifica nada.</p>
@@ -211,7 +211,7 @@ python herramientas/actualizar_panel.py</pre>
         <li><strong>Exportar.</strong> Descarga los archivos (<code>iteracion_itNN.csv</code>, <code>ejecucion_itNN.csv</code>, <code>reprueba_hallazgos_itNN.csv</code>, <code>hallazgos_nuevos_itNN.csv</code>) y copia sus filas en los CSV de <code>datos/</code>.</li>
         <li><strong>Actualiza el panel</strong> desde la carpeta de la plataforma:</li>
     </ol>
-    <pre>cd Plataforma_testing_pwa_login
+    <pre>cd plataforma_testing_MedFull.v2
 python herramientas/actualizar_panel.py --revisar
 python herramientas/actualizar_panel.py</pre>
     <p>Las evidencias citadas se copian a <code>evidencias/</code>. El primer comando solo valida; el segundo escribe <code>js/datos.js</code>.</p>
@@ -239,7 +239,7 @@ python herramientas/actualizar_panel.py</pre>
     <p><strong>¿Necesito saber programar?</strong><br>No. Basta con editar CSV en Excel y ejecutar un comando.</p>
 </section>
 
-<footer>Manual de Uso · Plataforma de Testing PWA_LOGIN · Datos en <code>datos/</code> · Evidencias en <code>evidencias/</code></footer>
+<footer>Manual de Uso · Plataforma de Testing MedFull.v2 · Datos en <code>datos/</code> · Evidencias en <code>evidencias/</code></footer>
 </div>
 </body>
 </html>

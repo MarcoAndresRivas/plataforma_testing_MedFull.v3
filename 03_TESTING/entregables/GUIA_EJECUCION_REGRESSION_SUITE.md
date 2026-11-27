@@ -1,4 +1,4 @@
-# Guía de Ejecución — Suite de Regresión PWA_LOGIN
+# Guía de Ejecución — Suite de Regresión MedFull.v2
 
 **Archivo:** `regression_suite.spec.ts`  
 **Ubicación:** `03_TESTING/entregables/regression_suite.spec.ts`  
@@ -284,7 +284,7 @@ npx playwright test regression_suite.spec.ts --grep "Módulo 9"
 | `03_TESTING/datos/hallazgos.csv` | Registro de hallazgos (HAL-001 a HAL-005) |
 | `03_TESTING/iteraciones/IT-01_2026-11-18_recorrido_rutas_pwa.md` | Informe de la iteración IT-01 |
 | `03_TESTING/modulos/` | Scripts modulares de prueba en Python |
-| `plataforma-testing-pwa_login/index.html` | Panel HTML de testing (abrir con doble clic) |
+| `plataforma_testing_MedFull.v2/index.html` | Panel HTML de testing (abrir con doble clic) |
 
 ---
 

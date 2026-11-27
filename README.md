@@ -2,7 +2,7 @@
 
 Panel de resultados del testing de **PWA Login Portal** (Azure Static Web Apps), con el *Informe de Testing* embebido. El proyecto se llamaba **PWA_LOGIN** (repositorio `plataforma-testing-pwa_login`) hasta el 27/11/2026; GitHub redirige el nombre antiguo. Es una copia de la plataforma de testing de AleskaDATA adaptada a este proyecto.
 
-Se abre con doble clic en `Plataforma_testing_pwa_login/index.html`: no requiere instalación ni servidor.
+Se abre con doble clic en `plataforma_testing_MedFull.v2/index.html`: no requiere instalación ni servidor.
 
 ## Estado actual
 
@@ -32,7 +32,7 @@ plataforma_testing_MedFull.v2/
 │   ├── iteraciones/            IT-01, IT-02… (informes trazables)
 │   ├── pruebas/                Suite automática de Playwright, un archivo por módulo (ver pruebas/LEEME.md)
 │   └── modulos_py_obsoleto/    Scripts antiguos de Python (no abrían el navegador; solo referencia)
-└── plataforma-testing-pwa_login/ Panel de testing (index.html, manual.html, registrador.html, css/, js/, evidencias/, herramientas/)
+└── plataforma_testing_MedFull.v2/ Panel de testing (index.html, manual.html, registrador.html, css/, js/, evidencias/, herramientas/)
     ├── datos/                  CSV fuente única (iteraciones.csv, hallazgos.csv, casos.csv, ejecucion.csv)
     └── js/datos.js             Datos generados para el panel
 └── README.md
@@ -51,8 +51,8 @@ npx playwright test modulos/login.spec.ts   # un módulo
 $env:ITERACION="IT-04"; npm test           # además guarda evidencias EV-IT04-…
 ```
 
-3. Regenerar el panel (PowerShell, en la carpeta `plataforma_testing_MedFull.v2`): `python plataforma-testing-pwa_login/herramientas/actualizar_panel.py`.
-4. Antes de subir a GitHub, revisar secretos (misma carpeta): `python plataforma-testing-pwa_login/herramientas/revisar_secretos.py`.
+3. Regenerar el panel (PowerShell, en la carpeta `plataforma_testing_MedFull.v2`): `python plataforma_testing_MedFull.v2/herramientas/actualizar_panel.py`.
+4. Antes de subir a GitHub, revisar secretos (misma carpeta): `python plataforma_testing_MedFull.v2/herramientas/revisar_secretos.py`.
    Para que se revise solo en cada commit, una vez por clon: `git config core.hooksPath .githooks`.
 
 ## Iteraciones

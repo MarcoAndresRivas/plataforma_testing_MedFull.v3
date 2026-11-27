@@ -1,4 +1,4 @@
-﻿# Ejecuta la suite de Playwright de PWA_LOGIN de principio a fin.
+﻿# Ejecuta la suite de Playwright de MedFull.v2 de principio a fin.
 # Uso (PowerShell, en esta carpeta):
 #   powershell -ExecutionPolicy Bypass -File .\ejecutar_pruebas.ps1
 # Opcional: -Iteracion IT-05  (guarda las evidencias EV-IT05-… en 03_TESTING\evidencias)

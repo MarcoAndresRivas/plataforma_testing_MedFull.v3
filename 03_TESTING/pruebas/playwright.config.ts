@@ -2,7 +2,7 @@ import { defineConfig } from '@playwright/test';
 import type { Opciones } from './fixtures';
 
 /**
- * Configuración de la suite de pruebas de PWA_LOGIN (Medfull Profesionales en proud-river).
+ * Configuración de la suite de pruebas de MedFull.v2 (Medfull Profesionales en proud-river).
  *
  * - Solo lectura: las pruebas abren pantallas y diálogos y los cancelan; nunca guardan.
  * - Proyectos: publico (login), doctor y facilitador. Cada perfil usa su sesión en .auth/<perfil>.json

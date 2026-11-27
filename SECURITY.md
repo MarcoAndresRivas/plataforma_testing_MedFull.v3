@@ -1,6 +1,6 @@
 # Seguridad del repositorio de testing
 
-Este repositorio es **privado** y guarda la evidencia del testing de Medfull Profesionales (PWA_LOGIN). Sigue la sección 5 de la [Guía de seguridad para desarrollo y revisión](docs/GUIA_SEGURIDAD_DESARROLLO.md) y la Ley 21.719 (Chile).
+Este repositorio es **privado** y guarda la evidencia del testing de Medfull Profesionales (proyecto MedFull.v2, antes PWA_LOGIN). Sigue la sección 5 de la [Guía de seguridad para desarrollo y revisión](docs/GUIA_SEGURIDAD_DESARROLLO.md) y la Ley 21.719 (Chile).
 
 ## Qué se sube
 
@@ -19,7 +19,7 @@ Este repositorio es **privado** y guarda la evidencia del testing de Medfull Pro
 
 | Control | Dónde |
 |---|---|
-| Revisión de texto (correos, RUT, JWT, tokens de GitHub o Azure, contraseñas escritas, claves privadas) | `plataforma-testing-pwa_login/herramientas/revisar_secretos.py` |
+| Revisión de texto (correos, RUT, JWT, tokens de GitHub o Azure, contraseñas escritas, claves privadas) | `plataforma_testing_MedFull.v2/herramientas/revisar_secretos.py` |
 | Revisión automática en cada commit | `.githooks/pre-commit` (se activa una vez por clon con `git config core.hooksPath .githooks`) |
 | Pruebas de solo lectura | `03_TESTING/pruebas/fixtures.ts`: una prueba que escriba en Medfull falla |
 | Capturas | Se revisan a mano antes de subirlas: la revisión automática no lee imágenes |

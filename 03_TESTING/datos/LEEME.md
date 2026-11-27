@@ -1,4 +1,4 @@
-# Datos de testing — fuente única (PWA_LOGIN)
+# Datos de testing — fuente única (MedFull.v2)
 
 Estos archivos son la **única fuente** de los informes y del panel de testing. La estructura sigue ISO/IEC/IEEE 29119-3 (documentación de pruebas): plan, casos, ejecución, hallazgos (incidentes) e informes de cierre.
 

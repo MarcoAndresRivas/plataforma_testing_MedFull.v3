@@ -1,4 +1,4 @@
-# Plan de pruebas — PWA_LOGIN
+# Plan de pruebas — MedFull.v2
 
 Plan de pruebas de PWA Login Portal (Azure Static Web Apps) según ISO/IEC/IEEE 29119-3. Se edita a mano; el panel no lo renderiza.
 
