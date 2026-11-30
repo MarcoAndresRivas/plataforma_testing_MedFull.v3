@@ -1,0 +1,13 @@
+EV-IT06-CONSOLA-01 · Mensajes de depuración y datos personales en la consola del navegador
+Iteración: IT-06 (27/11/2026) · Build index-C8kCgWpM · Perfil Doctor.
+Solo se registra el tipo de mensaje; los valores no se copian.
+
+Mensajes observados (console.log del build publicado)
+- «this.authStore.userDoctor :>> true/false» al cargar cada pantalla.
+- «getUser response {UserId, Name, LastName, SecondLastName, Gender, …}»: el objeto completo del usuario, con nombre y apellidos.
+- En el código de Atención médica (chunk medical-care-DKk_bc2o.js): «this.prescriptions :>>» y «error loading prescriptions :>>».
+
+Errores repetidos en todas las pantallas (ya registrados)
+- ERR_NAME_NOT_RESOLVED a dsalud-comm-prod.azurewebsites.net/Chat/User/{id}/Windows (HAL-012, aceptado para QA).
+
+Prueba automática: CP-042 [HAL-040] cuenta los mensajes con «getUser response», «:>>», «UserId» o «LastName»: 2 en Dashboard → Agenda.

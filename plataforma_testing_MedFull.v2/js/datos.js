@@ -622,9 +622,9 @@ const DATOS = {
       "casos": "CP-001, CP-018",
       "evidencias": "../../evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png",
       "id_anterior": "",
-      "null": [
-        ""
-      ]
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-004",
@@ -644,9 +644,9 @@ const DATOS = {
       "casos": "CP-015",
       "evidencias": "../evidencias/EV-IT01-PERFIL-01_perfil_informacion_personal.png, ../evidencias/EV-IT04-FACILITADOR-08_menu_usuario_popover.png",
       "id_anterior": "",
-      "null": [
-        ""
-      ]
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-005",
@@ -666,9 +666,9 @@ const DATOS = {
       "casos": "CP-001, CP-018",
       "evidencias": "../../evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png",
       "id_anterior": "",
-      "null": [
-        ""
-      ]
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-006",
@@ -688,9 +688,9 @@ const DATOS = {
       "casos": "CP-007",
       "evidencias": "",
       "id_anterior": "",
-      "null": [
-        ""
-      ]
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-007",
@@ -710,9 +710,9 @@ const DATOS = {
       "casos": "CP-008",
       "evidencias": "",
       "id_anterior": "",
-      "null": [
-        ""
-      ]
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-008",
@@ -732,9 +732,9 @@ const DATOS = {
       "casos": "CP-009",
       "evidencias": "",
       "id_anterior": "",
-      "null": [
-        ""
-      ]
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-009",
@@ -754,9 +754,9 @@ const DATOS = {
       "casos": "CP-010",
       "evidencias": "",
       "id_anterior": "",
-      "null": [
-        ""
-      ]
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-010",
@@ -775,7 +775,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-001, CP-039",
       "evidencias": "../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-011",
@@ -794,7 +797,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-006, CP-027",
       "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "En QA, parte de la app lee y escribe en el backend de producción. Los resultados de las pruebas no muestran un solo ambiente y una acción de prueba puede tocar datos reales.",
+      "corrige_en": "Frontend (configuración del build)"
     },
     {
       "id": "HAL-012",
@@ -813,7 +819,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-022",
       "evidencias": "../evidencias/EV-IT03-CHAT-01_sin_conversaciones.png, ../evidencias/EV-IT03-DASHBOARD-01_tarjetas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-013",
@@ -832,7 +841,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-006",
       "evidencias": "../evidencias/EV-IT03-DASHBOARD-01_tarjetas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-014",
@@ -851,7 +863,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-006",
       "evidencias": "../evidencias/EV-IT03-DASHBOARD-01_tarjetas.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-015",
@@ -870,7 +885,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-019",
       "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-02_vista_semana.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-016",
@@ -889,7 +907,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-019",
       "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-04_servicio_duplicado.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-017",
@@ -908,7 +929,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-021",
       "evidencias": "../evidencias/EV-IT03-AGENDA-02_detalle_hora.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-018",
@@ -927,7 +951,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-011",
       "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-02_vista_semana.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-019",
@@ -946,7 +973,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-021",
       "evidencias": "../evidencias/EV-IT03-AGENDA-01_horas_agendadas.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-020",
@@ -965,7 +995,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-023",
       "evidencias": "../evidencias/EV-IT03-DOCUMENTOS-01_panel_lateral.png, ../evidencias/EV-IT03-ALERTAS-01_alertas.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-021",
@@ -984,7 +1017,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-011",
       "evidencias": "../evidencias/EV-IT03-DISPONIBILIDAD-01_vista_mes.png, ../evidencias/EV-IT04-ACCESIBILIDAD-01_HAL-021_botones_marcados.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-022",
@@ -1003,7 +1039,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-001",
       "evidencias": "../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-023",
@@ -1022,7 +1061,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-011",
       "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-024",
@@ -1041,7 +1083,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-011",
       "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-025",
@@ -1060,7 +1105,10 @@ const DATOS = {
       "detectado_en": "IT-03",
       "casos": "CP-023",
       "evidencias": "",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-026",
@@ -1079,7 +1127,10 @@ const DATOS = {
       "detectado_en": "IT-04",
       "casos": "CP-031",
       "evidencias": "../evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png, ../evidencias/EV-IT04-FACILITADOR-07_tipos_consulta_por_url.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "El facilitador entra a secciones exclusivas del médico escribiendo la URL. Hoy solo ve datos vacíos de su propia cuenta; si el backend tampoco valida el rol, la misma vía mostraría datos del médico.",
+      "corrige_en": "Frontend y Backend (API)"
     },
     {
       "id": "HAL-027",
@@ -1098,7 +1149,10 @@ const DATOS = {
       "detectado_en": "IT-04",
       "casos": "CP-031",
       "evidencias": "../evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-028",
@@ -1117,7 +1171,10 @@ const DATOS = {
       "detectado_en": "IT-04",
       "casos": "CP-030",
       "evidencias": "../evidencias/EV-IT04-FACILITADOR-05_configuracion.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-029",
@@ -1136,7 +1193,10 @@ const DATOS = {
       "detectado_en": "IT-04",
       "casos": "CP-029",
       "evidencias": "../evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-030",
@@ -1155,7 +1215,10 @@ const DATOS = {
       "detectado_en": "IT-04",
       "casos": "CP-028",
       "evidencias": "../evidencias/EV-IT04-FACILITADOR-01_dashboard.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "",
+      "fundamento": "",
+      "corrige_en": ""
     },
     {
       "id": "HAL-031",
@@ -1174,7 +1237,10 @@ const DATOS = {
       "detectado_en": "IT-04",
       "casos": "CP-018",
       "evidencias": "",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-032",
@@ -1193,7 +1259,10 @@ const DATOS = {
       "detectado_en": "IT-05",
       "casos": "CP-032",
       "evidencias": "../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "Sin Content-Security-Policy, un script inyectado corre sin restricciones y puede leer la sesión guardada (HAL-033). Sin protección de framing, la app se puede incrustar en otro sitio para engañar al usuario.",
+      "corrige_en": "Infraestructura (Azure)"
     },
     {
       "id": "HAL-033",
@@ -1212,7 +1281,10 @@ const DATOS = {
       "detectado_en": "IT-05",
       "casos": "CP-038",
       "evidencias": "../evidencias/EV-IT05-SESION-01_estructura_authState.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "Cualquier script que corra en la página puede copiar el token y el refresh token y seguir usando la sesión desde otro equipo. También deja expuestos datos personales del usuario.",
+      "corrige_en": "Frontend y Backend (API)"
     },
     {
       "id": "HAL-034",
@@ -1231,7 +1303,10 @@ const DATOS = {
       "detectado_en": "IT-05",
       "casos": "CP-036",
       "evidencias": "../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Infraestructura (Azure)"
     },
     {
       "id": "HAL-035",
@@ -1250,7 +1325,10 @@ const DATOS = {
       "detectado_en": "IT-05",
       "casos": "CP-034",
       "evidencias": "../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Infraestructura (Azure)"
     },
     {
       "id": "HAL-036",
@@ -1269,7 +1347,10 @@ const DATOS = {
       "detectado_en": "IT-05",
       "casos": "CP-037",
       "evidencias": "../evidencias/EV-IT05-RECUPERACION-01_error_al_cargar_sin_recaptcha.png, ../evidencias/EV-IT05-RECUPERACION-02_recaptcha_sin_clave.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Impacto por confirmar",
+      "fundamento": "La página de recuperar contraseña falla al abrirse. Si además el backend no valida el CAPTCHA, cualquiera podría pedir códigos de recuperación en masa; eso no se comprobó porque no se envió ninguna solicitud.",
+      "corrige_en": "Frontend y Backend (API)"
     },
     {
       "id": "HAL-037",
@@ -1288,7 +1369,10 @@ const DATOS = {
       "detectado_en": "IT-05",
       "casos": "CP-039",
       "evidencias": "../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-038",
@@ -1307,7 +1391,10 @@ const DATOS = {
       "detectado_en": "IT-06",
       "casos": "CP-040",
       "evidencias": "../evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-039",
@@ -1326,7 +1413,10 @@ const DATOS = {
       "detectado_en": "IT-06",
       "casos": "CP-040",
       "evidencias": "../evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-040",
@@ -1345,12 +1435,15 @@ const DATOS = {
       "detectado_en": "IT-06",
       "casos": "CP-042",
       "evidencias": "../evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-041",
       "titulo": "El código público del frontend trae el identityClientSecret",
-      "descripcion": "La configuración del bundle index-C8kCgWpM.js incluye identityClientSecret junto a adminUrl y medfullUrl. Cualquiera que abra la página puede leer la clave del cliente frente al servidor de identidad, que además acepta los flujos client_credentials y password. No se copió el valor ni se probó usarlo.",
+      "descripcion": "La configuración del bundle index-C8kCgWpM.js incluye identityClientSecret junto a adminUrl y medfullUrl. Cualquiera que abra la página puede leer la clave del cliente WebMedicClient, y el login la envía en cada inicio y renovación de sesión. Confirmado: la clave es pública. Por confirmar: qué permite por sí sola; el servidor anuncia client_credentials en sus metadatos, pero no se verificó si este cliente lo tiene habilitado. No se copió el valor ni se probó usarlo.",
       "tipo": "Defecto",
       "severidad": "Crítica",
       "prioridad": "Alta",
@@ -1359,12 +1452,15 @@ const DATOS = {
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
-      "accion_sugerida": "Rotar el secreto de inmediato y pasar el frontend a un cliente público con authorization_code + PKCE, sin secreto; revisar qué permite hoy ese cliente con client_credentials.",
+      "accion_sugerida": "Servidor de identidad: convertir WebMedicClient en cliente público con authorization_code + PKCE y revisar si tiene client_credentials. Frontend: cambiar el login a ese flujo y quitar el secreto de la configuración. Después, rotar el secreto.",
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-07",
       "casos": "CP-039",
-      "evidencias": "../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",
-      "id_anterior": ""
+      "evidencias": "../evidencias/EV-IT07-HAL-041_secreto_cliente_identidad.txt, ../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",
+      "id_anterior": "",
+      "verificacion": "Impacto por confirmar",
+      "fundamento": "Una app que corre en el navegador no puede guardar secretos: cualquiera que abra la página lee la clave y puede presentarse como la aplicación ante el servidor de identidad. Si ese cliente admite client_credentials, la clave daría acceso a las APIs sin usuario; eso no se ha comprobado.",
+      "corrige_en": "Servidor de identidad y Frontend"
     },
     {
       "id": "HAL-042",
@@ -1383,7 +1479,10 @@ const DATOS = {
       "detectado_en": "IT-07",
       "casos": "CP-049",
       "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "El backend aplica cualquier cambio que el usuario envíe sobre su propio registro, incluso en campos que solo el sistema debería tocar. Si lo mismo vale para roles o membresías, un usuario podría darse permisos; eso no se probó.",
+      "corrige_en": "Backend (API)"
     },
     {
       "id": "HAL-043",
@@ -1402,7 +1501,10 @@ const DATOS = {
       "detectado_en": "IT-07",
       "casos": "CP-046",
       "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-044",
@@ -1421,7 +1523,10 @@ const DATOS = {
       "detectado_en": "IT-07",
       "casos": "CP-046",
       "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-04_presencial_sin_precio_error_400.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-045",
@@ -1440,7 +1545,10 @@ const DATOS = {
       "detectado_en": "IT-07",
       "casos": "CP-047",
       "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend y Backend (API)"
     },
     {
       "id": "HAL-046",
@@ -1459,7 +1567,10 @@ const DATOS = {
       "detectado_en": "IT-07",
       "casos": "CP-050",
       "evidencias": "../evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png, ../evidencias/EV-IT07-IDENTIDAD-02_registro_error_415.png, ../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "Hay un endpoint público que crea usuarios sin CAPTCHA ni sesión. Hoy falla con error 500; si se arregla tal como está, quedaría abierto a registros automáticos.",
+      "corrige_en": "Servidor de identidad"
     },
     {
       "id": "HAL-047",
@@ -1478,7 +1589,10 @@ const DATOS = {
       "detectado_en": "IT-07",
       "casos": "CP-050",
       "evidencias": "../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "El servidor que entrega las sesiones de todos los usuarios no tiene las protecciones básicas del navegador y mantiene flujos de login que las guías actuales desaconsejan.",
+      "corrige_en": "Servidor de identidad"
     },
     {
       "id": "HAL-048",
@@ -1497,7 +1611,10 @@ const DATOS = {
       "detectado_en": "IT-07",
       "casos": "CP-044, CP-045",
       "evidencias": "../evidencias/EV-IT07-EXAMENES-01_grupo_creado.png",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     },
     {
       "id": "HAL-049",
@@ -1516,7 +1633,10 @@ const DATOS = {
       "detectado_en": "IT-07",
       "casos": "CP-043, CP-044, CP-045, CP-048",
       "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
-      "id_anterior": ""
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "",
+      "corrige_en": "Frontend"
     }
   ],
   "ejecucion": [
@@ -3537,6 +3657,7 @@ const DATOS = {
       "evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt"
     ],
     "HAL-041": [
+      "evidencias/EV-IT07-HAL-041_secreto_cliente_identidad.txt",
       "evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt"
     ],
     "HAL-042": [
@@ -3667,6 +3788,7 @@ const DATOS = {
     "EV-IT07-FORMULARIOS-03_campo_agregado.png",
     "EV-IT07-FORMULARIOS-04_confirmar_eliminar.png",
     "EV-IT07-FORMULARIOS-05_eliminado.png",
+    "EV-IT07-HAL-041_secreto_cliente_identidad.txt",
     "EV-IT07-IDENTIDAD-01_registro_publico.png",
     "EV-IT07-IDENTIDAD-02_registro_error_415.png",
     "EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",

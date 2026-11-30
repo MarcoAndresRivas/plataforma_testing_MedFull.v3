@@ -1,0 +1,35 @@
+EV-IT03-RED-01 — Red y código del frontend (IT-03, 24/11/2026)
+Ambiente: https://proud-river-0dbcd9e0f.5.azurestaticapps.net — perfil Médico (cuenta de prueba)
+Fuente: Playwright MCP, pestaña de red (solo peticiones GET, salvo el POST del login hecho por el usuario).
+Datos personales y tokens omitidos. userId y GUID técnicos se conservan para reproducir.
+
+1) Credenciales en el código público (HAL-010)
+   Archivo: /assets/login-DSmn3cYx.js
+   Fragmento: initialValues:{email:"[REDACTADO]",password:"[CLAVE]"}
+   Efecto: el formulario de login se abre relleno con la cuenta facilitador.
+
+2) Backends usados en la misma sesión (HAL-011)
+   POST https://dsaludprod.azure-api.net/identity/connect/token            -> 200 (emisor dsalud-identity-prod)
+   GET  https://dsaludprod.azure-api.net/admin/v2/api/Users/Token          -> 200
+   GET  https://dsaludprod.azure-api.net/medfull/v2/api/MedicalCares/GetAgendaForDisplay -> 200   (dashboard, backend "medfull")
+   GET  https://dsaludprod.azure-api.net/medfull-test-cus/v2/api/MedicalCares/MedicalUser/63093309-…/AttendToday?startDate=2026-11-24T03:00:00.000Z&endDate=2026-11-25T03:00:00.000Z -> 200   (agenda, backend "medfull-test-cus")
+   GET  https://dsaludprod.azure-api.net/admin/v2/api/Appointment/Scheduler/63093309-…?initDate=2026-10-26T00:00:00Z&endDate=2026-12-07T00:00:00Z&offset=-3 -> 200
+
+3) Chat sin servicio (HAL-012)
+   GET https://dsalud-comm-prod.azurewebsites.net/Chat/User/63093309-…/Windows?status=1,3 -> net::ERR_NAME_NOT_RESOLVED (x4)
+
+4) Tarjeta "Disponibilidad" del dashboard (HAL-013)
+   GetAgendaForDisplay responde {"TotalCount":6,"NewCount":4,"Available":[3 horas con MedicalCareId y ScheduledDate]}
+   La tarjeta muestra Total=6 y Nuevos=4; la lista "Últimas Agendadas" usa "Available" (28/11 01:31, 27/11 04:15, 27/11 04:00).
+
+5) Rango de Availabilities (HAL-023)
+   Primera carga:   initDate=2026-10-27T00:00:00.000Z&endDate=2026-12-08T00:00:00.000Z
+   Cambio de vista: initDate=2026-11-23T03:00:00.000Z&endDate=2026-11-30T02:59:00.000Z
+                    initDate=2026-10-26T03:00:00.000Z&endDate=2026-12-07T02:59:00.000Z
+
+6) Peticiones repetidas (HAL-024)
+   Staffs/User/63093309-…?page=1&size=99999999  -> 4 veces
+   Services?types=1                               -> 3 veces
+   Users/63093309-…/GetServices                   -> 3 veces
+
+Sin peticiones PUT/PATCH/DELETE en toda la sesión: los diálogos de disponibilidad se abrieron y cancelaron sin guardar.

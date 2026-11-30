@@ -2,7 +2,12 @@
 
 Panel de resultados del testing de **PWA Login Portal** (Azure Static Web Apps), con el *Informe de Testing* embebido. El proyecto se llamaba **PWA_LOGIN** (repositorio `plataforma-testing-pwa_login`) hasta el 27/11/2026; GitHub redirige el nombre antiguo. Es una copia de la plataforma de testing de AleskaDATA adaptada a este proyecto.
 
-Se abre con doble clic en `plataforma_testing_MedFull.v2/index.html`: no requiere instalación ni servidor.
+Se abre con doble clic, sin instalación ni servidor:
+
+- **Panel v3** (recomendado): `plataforma_testing_MedFull.v3/index.html`. Abre en Hallazgos, con las alertas que requieren atención arriba. Ver `plataforma_testing_MedFull.v3/LEEME.md`.
+- **Panel v2** (anterior, se mantiene igual): `plataforma_testing_MedFull.v2/index.html`.
+
+Los dos leen los mismos CSV de `03_TESTING/datos/`.
 
 ## Estado actual
 
@@ -11,7 +16,7 @@ Se abre con doble clic en `plataforma_testing_MedFull.v2/index.html`: no requier
 | Iteraciones | 7 (`IT-01` 18/11, `IT-02` 20/11, `IT-03` y `IT-04` 24/11, `IT-05` a `IT-07` 27/11/2026) |
 | Ambiente | Azure Static Web Apps (QA) · build `index-C8kCgWpM` · backends de `dsaludprod` |
 | Casos de prueba | 50 (CP-001 a CP-050), perfiles Doctor, Facilitador y sin sesión; desde IT-07 también casos con escritura (tipo E) |
-| Hallazgos | 47 registrados: 31 abiertos (1 crítico activo: HAL-041), 12 verificados y 4 descartados (HAL-004; HAL-010, HAL-012 y HAL-025 aceptados por el equipo sin corregir) |
+| Hallazgos | 47 registrados: 31 abiertos (1 crítico activo: HAL-041, impacto por confirmar), 12 verificados y 4 descartados (HAL-004; HAL-010, HAL-012 y HAL-025 aceptados por el equipo sin corregir) |
 | Controles de seguridad | 21 de la [Guía de seguridad](docs/GUIA_SEGURIDAD_DESARROLLO.md): 2 verificados, 9 con hallazgo y 10 pendientes de verificación (`03_TESTING/datos/controles.csv`, sección 10 del Informe Final) |
 | Suite automática | 51 pruebas de Playwright (`03_TESTING/pruebas`) |
 | Evidencias | Capturas y registros en `03_TESTING/evidencias/` |
@@ -32,7 +37,8 @@ plataforma_testing_MedFull.v2/
 │   ├── iteraciones/            IT-01, IT-02… (informes trazables)
 │   ├── pruebas/                Suite automática de Playwright, un archivo por módulo (ver pruebas/LEEME.md)
 │   └── modulos_py_obsoleto/    Scripts antiguos de Python (no abrían el navegador; solo referencia)
-└── plataforma_testing_MedFull.v2/ Panel de testing (index.html, manual.html, registrador.html, css/, js/, evidencias/, herramientas/)
+├── plataforma_testing_MedFull.v3/ Panel v3: portada en Hallazgos, alertas y reglas de verificación (mismas carpetas que la v2)
+└── plataforma_testing_MedFull.v2/ Panel v2 (index.html, manual.html, registrador.html, css/, js/, evidencias/, herramientas/)
     ├── datos/                  CSV fuente única (iteraciones.csv, hallazgos.csv, casos.csv, ejecucion.csv)
     └── js/datos.js             Datos generados para el panel
 └── README.md
@@ -51,7 +57,7 @@ npx playwright test modulos/login.spec.ts   # un módulo
 $env:ITERACION="IT-06"; npm test           # además guarda evidencias EV-IT06-…
 ```
 
-3. Regenerar el panel (PowerShell, en la carpeta `plataforma_testing_MedFull.v2`): `python plataforma_testing_MedFull.v2/herramientas/actualizar_panel.py`.
+3. Regenerar los paneles (PowerShell, en la carpeta raíz `plataforma_testing_MedFull.v2`): `python plataforma_testing_MedFull.v3/herramientas/actualizar_panel.py` y, si se sigue usando la v2, `python plataforma_testing_MedFull.v2/herramientas/actualizar_panel.py`. La v3 rechaza hallazgos graves o de seguridad sin verificación, fundamento, quién corrige o evidencia (ver su LEEME).
 4. Antes de subir a GitHub, revisar secretos (misma carpeta): `python plataforma_testing_MedFull.v2/herramientas/revisar_secretos.py`.
    Para que se revise solo en cada commit, una vez por clon: `git config core.hooksPath .githooks`.
 
