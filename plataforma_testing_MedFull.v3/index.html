@@ -73,6 +73,7 @@
 <section id="sec-categories" class="page-section active">
 <div class="page-header"><h2 class="page-title">Hallazgos</h2><p class="page-sub"><span data-stat="hal.activos"></span> activos de <span data-stat="hal.total"></span> registrados · <span data-stat="hal.inactivos"></span> corregidos o descartados · <span data-stat="hal.sin_reprueba"></span> nunca reprobados · última iteración <span data-stat="it.ultima"></span></p></div>
 <div id="r-alertas"></div>
+<section class="hal-bloque" aria-labelledby="titulo-plan" id="r-para-revisar"></section>
 <section class="hal-bloque" aria-labelledby="titulo-dist">
 <h3 class="bloque-titulo" id="titulo-dist">Activos por severidad</h3>
 <div class="hal-dist" id="r-hal-dist"></div>
@@ -84,13 +85,16 @@
 <label>Módulo<select id="filtro-hal-mod"><option>Todos</option></select></label>
 <label>Quién corrige<select id="filtro-hal-corrige"><option>Todos</option></select></label>
 <label>Verificación<select id="filtro-hal-verif"><option>Todas</option></select></label>
+<label>Subestado<select id="filtro-hal-sub"><option>Todos</option></select></label>
 <label>Estado<select id="filtro-hal-estado"><option>Todos</option></select></label>
 <label>Última reprueba<select id="filtro-hal-reprueba"><option>Todas</option></select></label>
 <label class="filtro-buscar">Buscar<input type="search" id="filtro-hal-buscar" placeholder="HAL-041, título, texto…"></label>
 <button type="button" class="btn-sec" onclick="limpiarFiltrosHallazgos()">Limpiar filtros</button>
+<button type="button" class="btn-sec" onclick="copiarEnlace(this)">Copiar enlace de esta vista</button>
 </div>
 <div class="hal-lista-cab" aria-hidden="true"><span>Severidad</span><span>ID</span><span>Hallazgo</span><span>Verificación</span><span>Última reprueba</span><span>Evid.</span></div>
 <div class="hal-lista" id="lista-hallazgos"></div>
+<p class="aviso-copia" id="aviso-copia" role="status" hidden></p>
 <p class="hal-vacio" id="hal-vacio" hidden>Ningún hallazgo coincide con estos filtros. Prueba con «Limpiar filtros».</p>
 </section>
 </section>

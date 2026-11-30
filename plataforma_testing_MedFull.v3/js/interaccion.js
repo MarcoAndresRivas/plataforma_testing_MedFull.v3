@@ -13,6 +13,7 @@ function goto(seccion) {
         if (activo) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current');
     });
     document.getElementById('sec-' + seccion).classList.add('active');
+    if (!restaurandoVista) escribirHash(seccion === 'categories' ? hashHallazgos() : '#' + (NOMBRE_SECCION[seccion] || seccion));
     var main = document.querySelector('.main');
     if (main) main.scrollTop = 0;
     window.scrollTo(0, 0);
@@ -86,7 +87,7 @@ document.getElementById('filtro-buscar').addEventListener('input', function() {
 // Findings filters compare the item's data-* attributes, so words inside titles or retest notes never match a filter by accident.
 // Only the free-text search looks at the item text.
 var FILTROS_HAL = { sev: ['filtro-hal-sev', 'Todas'], mod: ['filtro-hal-mod', 'Todos'], corrige: ['filtro-hal-corrige', 'Todos'],
-    verif: ['filtro-hal-verif', 'Todas'], estado: ['filtro-hal-estado', 'Activos'], reprueba: ['filtro-hal-reprueba', 'Todas'], buscar: ['filtro-hal-buscar', ''] };
+    verif: ['filtro-hal-verif', 'Todas'], sub: ['filtro-hal-sub', 'Todos'], estado: ['filtro-hal-estado', 'Activos'], reprueba: ['filtro-hal-reprueba', 'Todas'], buscar: ['filtro-hal-buscar', ''] };
 function aplicarFiltrosHallazgos() {
     var v = {};
     Object.keys(FILTROS_HAL).forEach(function(k) { var el = document.getElementById(FILTROS_HAL[k][0]); v[k] = el ? el.value.trim() : FILTROS_HAL[k][1]; });
@@ -94,8 +95,9 @@ function aplicarFiltrosHallazgos() {
     document.querySelectorAll('#lista-hallazgos .hal-item').forEach(function(item) {
         var ok = (v.sev === 'Todas' || item.dataset.sev === v.sev) &&
             (v.mod === 'Todos' || item.dataset.mod === v.mod) &&
-            (v.corrige === 'Todos' || item.dataset.corrige === v.corrige) &&
+            (v.corrige === 'Todos' || item.dataset.corrige.split('|').indexOf(v.corrige) !== -1) &&
             (v.verif === 'Todas' || item.dataset.verif === v.verif) &&
+            (v.sub === 'Todos' || item.dataset.sub === v.sub) &&
             (v.estado === 'Todos' || (v.estado === 'Activos' ? item.dataset.activo === '1' : item.dataset.estado === v.estado)) &&
             (v.reprueba === 'Todas' || item.dataset.reprueba === v.reprueba) &&
             (!buscar || item.textContent.toLowerCase().indexOf(buscar) !== -1);
@@ -107,6 +109,7 @@ function aplicarFiltrosHallazgos() {
     if (cuenta) cuenta.textContent = 'Mostrando ' + visibles + ' de ' + total;
     var vacio = document.getElementById('hal-vacio');
     if (vacio) vacio.hidden = visibles > 0;
+    if (!restaurandoVista) guardarVistaEnUrl();
 }
 function fijarFiltrosHallazgos(valores) {
     Object.keys(FILTROS_HAL).forEach(function(k) {
@@ -146,6 +149,7 @@ function abrirHallazgo(id, preferirAlerta) {
     var item = document.getElementById('hal-' + id);
     if (!item) return;
     item.open = true;
+    escribirHash('#hallazgos/' + id);
     item.scrollIntoView({ block: 'start' });
     var fila = item.querySelector('summary');
     if (fila) fila.focus({ preventScroll: true });
@@ -179,3 +183,70 @@ function filtrarHallazgosPorModuloDesdeFila(element) {
         filtrarHallazgosPorModulo(modulo);
     }
 }
+
+// ===== v3, fase 1: vistas compartibles por URL =====
+// #hallazgos?sev=Normal&corrige=Backend%20(API) aplica filtros; #hallazgos/HAL-041 abre una ficha; #resumen, #informe… abren secciones.
+var NOMBRE_SECCION = { categories: 'hallazgos', overview: 'resumen', suites: 'casos', timeline: 'cronologia', behaviors: 'comportamientos',
+    evidencias: 'evidencias', graphs: 'graficos', executors: 'ejecutores', environment: 'entorno', 'informe-final': 'informe' };
+// true hasta que la página lee la URL al abrirse: así el primer render no borra los filtros del enlace.
+var restaurandoVista = true;
+function escribirHash(h) {
+    if (location.hash === h) return;
+    try { history.replaceState(null, '', h || location.pathname); } catch (e) { location.hash = h; }
+}
+function hashHallazgos() {
+    var partes = [];
+    Object.keys(FILTROS_HAL).forEach(function(k) {
+        var el = document.getElementById(FILTROS_HAL[k][0]);
+        if (el && el.value.trim() !== FILTROS_HAL[k][1]) partes.push(k + '=' + encodeURIComponent(el.value.trim()));
+    });
+    return '#hallazgos' + (partes.length ? '?' + partes.join('&') : '');
+}
+function guardarVistaEnUrl() {
+    var sec = document.getElementById('sec-categories');
+    if (sec && sec.classList.contains('active')) escribirHash(hashHallazgos());
+}
+function restaurarVistaDesdeUrl() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    if (!h) { restaurandoVista = false; return; }
+    restaurandoVista = true;
+    try {
+        var ficha = /^hallazgos\/(HAL-\d+)$/.exec(h);
+        if (ficha) { restaurandoVista = false; abrirHallazgo(ficha[1]); return; }
+        var m = /^([a-z-]+)(?:\?(.*))?$/.exec(h);
+        if (!m) return;
+        var seccion = Object.keys(NOMBRE_SECCION).find(function(k) { return NOMBRE_SECCION[k] === m[1]; });
+        if (!seccion) return;
+        goto(seccion);
+        if (seccion === 'categories') {
+            var valores = {};
+            (location.hash.split('?')[1] || '').split('&').filter(Boolean).forEach(function(par) {
+                var kv = par.split('='); if (FILTROS_HAL[kv[0]]) valores[kv[0]] = decodeURIComponent(kv[1] || '');
+            });
+            fijarFiltrosHallazgos(valores);
+            if (Object.keys(valores).length) irALista();
+        }
+    } finally { restaurandoVista = false; }
+}
+function avisar(texto) {
+    var a = document.getElementById('aviso-copia');
+    if (!a) return;
+    a.textContent = texto; a.hidden = false;
+    clearTimeout(avisar.t); avisar.t = setTimeout(function() { a.hidden = true; }, 4000);
+}
+function copiarTexto(texto, ok) {
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(texto).then(function() { avisar(ok); }, function() { avisar('No se pudo copiar. Copia el texto desde la barra de direcciones.'); });
+    } else {
+        avisar('Este navegador no permite copiar desde la página. Copia la dirección desde la barra del navegador.');
+    }
+}
+function copiarEnlace() {
+    guardarVistaEnUrl();
+    copiarTexto(location.href, 'Enlace de esta vista copiado. Quien lo abra verá los mismos filtros.');
+}
+function copiarPlan() {
+    if (typeof DATOS === 'undefined' || !DATOS) return;
+    copiarTexto(textoPlan(DATOS), 'Plan de reprueba copiado como texto.');
+}
+window.addEventListener('hashchange', restaurarVistaDesdeUrl);

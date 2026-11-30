@@ -522,7 +522,7 @@ function aplicarTextos() {
 }
 function renderizarPanel() {
     if (typeof DATOS === 'undefined' || !DATOS) return;
-    [renderFiltros, renderFiltrosV3, renderAlertas, renderDistribucion, renderListaHallazgos, renderSemaforoOverview, renderSeveridades, renderIteraciones, renderSuites,
+    [renderFiltros, renderFiltrosV3, renderAlertas, renderParaRevisar, renderDistribucion, renderListaHallazgos, renderSemaforoOverview, renderSeveridades, renderIteraciones, renderSuites,
      renderBehaviors, renderEntornos, renderGaleria, renderInformeModulos, renderInformeUltimaIteracion, renderInformeAlcanceMetodo, renderInformeSeveridadEjemplos, renderInformeCalidad,
      renderInformeDocumentacion, renderInformeMovil, renderInformeControles, renderInformeNoProbado, renderInformeConclusion].forEach(function(fn) {
         try { fn(DATOS); } catch (err) { console.error('Error al generar el panel (' + fn.name + '):', err); }
@@ -661,6 +661,7 @@ window.addEventListener('DOMContentLoaded', function() {
     renderizarPanel();
     aplicarEstadisticas();
     aplicarTextos();
+    if (typeof restaurarVistaDesdeUrl === 'function') restaurarVistaDesdeUrl();
     setTimeout(function() {
         if (typeof DATOS !== 'undefined' && DATOS) {
             generarGraficos();
@@ -770,10 +771,10 @@ function renderDistribucion(d) {
 function renderListaHallazgos(d) {
     var ev = d.hallazgo_evidencias || {};
     setHTML('lista-hallazgos', hallazgosOrdenados(d).map(function(h) {
-        var u = ultimaReprueba(h), activo = esHallazgoActivo(h), evs = ev[h.id] || [], hist = historialReprueba(h);
+        var u = ultimaReprueba(h), activo = esHallazgoActivo(h), evs = ev[h.id] || [], hist = historialReprueba(h), sub = subestado(d, h);
         var attrs = ' data-sev="' + esc(h.severidad || 'Sin severidad') + '" data-mod="' + esc(h.modulo) + '" data-estado="' + esc(h.estado) +
             '" data-activo="' + (activo ? '1' : '0') + '" data-reprueba="' + esc(u ? u.it : 'Sin reprueba') +
-            '" data-corrige="' + esc(h.corrige_en || 'Sin indicar') + '" data-verif="' + esc(h.verificacion || 'Sin indicar') + '"';
+            '" data-corrige="' + esc(rolesCorrige(h).join('|')) + '" data-verif="' + esc(h.verificacion || 'Sin indicar') + '" data-sub="' + esc(sub) + '"';
         var bloque = function(t, v) { return v ? '<div class="det-bloque"><h5>' + t + '</h5>' + v + '</div>' : ''; };
         var historial = hist.length ? '<ol class="det-hist">' + hist.slice().reverse().map(function(x) {
             return '<li><strong>' + esc(x.it) + '</strong> <span class="det-fecha">' + esc(x.fecha) + '</span>' + (x.resultado ? ' · ' + esc(x.resultado) : '') + '<br>' + esc(x.texto) + '</li>';
@@ -784,8 +785,8 @@ function renderListaHallazgos(d) {
         var sinEv = activo && !evs.length && h.tipo === 'Defecto';
         return '<details class="hal-item' + (activo ? '' : ' hal-cerrado') + (esGrave(h) && activo ? ' hal-grave' : '') + '" id="hal-' + esc(h.id) + '"' + attrs + '>' +
             '<summary class="hal-fila"><span class="hal-c-sev">' + badgeSev(h.severidad) + '</span><code class="hal-c-id">' + esc(h.id) + '</code>' +
-            '<span class="hal-c-tit"><span class="hal-tit">' + esc(h.titulo) + '</span><span class="hal-meta">' + esc(h.modulo) +
-            (h.corrige_en ? ' · ' + esc(h.corrige_en) : '') + (activo ? '' : ' · ' + esc(h.estado)) + '</span></span>' +
+            '<span class="hal-c-tit"><span class="hal-tit">' + esc(h.titulo) + '</span><span class="hal-meta"><span class="sub sub-' + claseSub(sub) + '">' + esc(sub) + '</span> · ' + esc(h.modulo) +
+            (h.corrige_en ? ' · ' + esc(h.corrige_en) : '') + '</span></span>' +
             '<span class="hal-c-verif">' + (h.tipo === 'Defecto' || h.verificacion ? badgeVerif(h.verificacion) : '<span class="badge badge-tenue">' + esc(h.tipo) + '</span>') + '</span>' +
             '<span class="hal-c-rep">' + celdaRepruebaCorta(h) + '</span>' +
             '<span class="hal-c-ev' + (sinEv ? ' ev-falta' : '') + '" title="' + (sinEv ? 'Defecto activo sin evidencia' : evs.length + ' evidencias') + '">' + (sinEv ? 'Falta' : evs.length) + '</span></summary>' +
@@ -816,8 +817,40 @@ function renderFiltrosV3(d) {
     }
     opciones('filtro-hal-sev', distintos(function(h) { return h.severidad || 'Sin severidad'; })
         .sort(function(a, b) { return rango(ORDEN_SEVERIDAD_LISTA, a === 'Sin severidad' ? '' : a) - rango(ORDEN_SEVERIDAD_LISTA, b === 'Sin severidad' ? '' : b); }));
-    opciones('filtro-hal-corrige', distintos(function(h) { return h.corrige_en || 'Sin indicar'; }).sort(comparar));
+    var roles = {};
+    d.hallazgos.forEach(function(h) { rolesCorrige(h).forEach(function(r) { roles[r] = true; }); });
+    opciones('filtro-hal-corrige', Object.keys(roles).sort(comparar));
     opciones('filtro-hal-verif', distintos(function(h) { return h.verificacion || 'Sin indicar'; }).sort(comparar));
+    opciones('filtro-hal-sub', distintos(function(h) { return subestado(d, h); }).sort(function(a, b) { return SUBESTADOS.indexOf(a) - SUBESTADOS.indexOf(b); }));
     var estado = document.getElementById('filtro-hal-estado');
     if (estado) { estado.innerHTML = '<option>Activos</option><option>Todos</option>' + distintos(function(h) { return h.estado; }).sort(comparar).map(function(v) { return '<option>' + esc(v) + '</option>'; }).join(''); }
 }
+
+function claseSub(s) { return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, '-'); }
+// Vista «Para revisar»: el plan de reprueba de la próxima iteración, en orden.
+function renderParaRevisar(d) {
+    var grupos = planParaRevisar(d), its = iteracionesOrdenadas(d), ultima = (its[its.length - 1] || {}).id || '';
+    var total = grupos.reduce(function(n, g) { return n + g.items.length; }, 0);
+    var filas = grupos.filter(function(g) { return g.items.length; }).map(function(g, i) {
+        return '<li class="plan-grupo"><span class="plan-orden">' + (i + 1) + '</span><div class="plan-cuerpo"><div class="plan-cab"><strong>' + esc(g.nombre) +
+            '</strong><span class="plan-n">' + g.items.length + '</span><span class="plan-motivo">' + esc(g.motivo) + '</span></div><div class="plan-ids">' +
+            g.items.map(function(h) {
+                return '<button type="button" class="plan-id" title="' + esc(h.titulo) + '" onclick="abrirHallazgo(\'' + esc(h.id) + '\')">' + esc(h.id) + '</button>';
+            }).join('') + '</div></div></li>';
+    }).join('');
+    setHTML('r-para-revisar', '<div class="lista-cab"><h3 class="bloque-titulo" id="titulo-plan">Para revisar en la próxima iteración</h3>' +
+        '<button type="button" class="btn-sec" onclick="copiarPlan()">Copiar plan como texto</button></div>' +
+        '<p class="plan-intro">' + total + ' hallazgos, en el orden en que conviene reprobarlos después de ' + esc(ultima) + '. Clic en un ID para abrir su ficha.</p>' +
+        '<ol class="plan">' + filas + '</ol>');
+}
+function textoPlan(d) {
+    var its = iteracionesOrdenadas(d), ultima = (its[its.length - 1] || {}).id || '';
+    return 'Plan de reprueba después de ' + ultima + '\n' + planParaRevisar(d).filter(function(g) { return g.items.length; }).map(function(g, i) {
+        return '\n' + (i + 1) + '. ' + g.nombre + ' (' + g.items.length + ')\n' + g.items.map(function(h) {
+            return '   [ ] ' + h.id + ' · ' + (h.severidad || 'Sin severidad') + ' · ' + h.titulo;
+        }).join('\n');
+    }).join('\n') + '\n';
+}
+
+// «Frontend y Backend (API)» cuenta para los dos: el filtro Quién corrige muestra cada rol por separado.
+function rolesCorrige(h) { return h.corrige_en ? h.corrige_en.split(/\s+y\s+/).map(function(r) { return r.trim(); }) : ['Sin indicar']; }

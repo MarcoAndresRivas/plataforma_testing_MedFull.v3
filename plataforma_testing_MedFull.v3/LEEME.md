@@ -10,6 +10,10 @@ Versión del panel centrada en los hallazgos. Vive junto a la v2 (`../plataforma
 - **Alertas también en el Resumen** (versión corta) y en la **sección 5 del Informe Final** (versión imprimible).
 - **Menú sin el resumen duplicado** («Datos todas las iteraciones» repetía los chips del encabezado). El chip «N críticos» se marca en rojo cuando hay alguno y lleva a las alertas.
 - **Escala de severidad coherente**: Crítica en rojo, Normal en ámbar, Menor en gris, Trivial tenue.
+- **Subestados calculados** (fase 1 de la propuesta basada en Sentry): Nuevo, En curso, Sin reprobar, Regresión, Verificado, Aceptado y Descartado. Se calculan de las repruebas; el estado guardado no cambia. Filtro «Subestado» en la lista.
+- **Para revisar en la próxima iteración**: el plan de reprueba en orden (críticos, regresiones, seguridad Normal, nuevos, sin reprobar), cada hallazgo una vez. «Copiar plan como texto» lo deja listo para pegar en la bitácora o en un mensaje.
+- **Vistas compartibles por URL**: los filtros quedan en la dirección (`index.html#hallazgos?corrige=Backend%20(API)`), `#hallazgos/HAL-041` abre una ficha y `#resumen`, `#casos`, `#informe`… abren cada sección. «Copiar enlace de esta vista» copia la dirección.
+- **Prioridad obligatoria** (Alta, Media o Baja) en todo hallazgo activo.
 
 ## Columnas nuevas de `hallazgos.csv`
 
@@ -86,6 +90,9 @@ Solo reescribe `js/datos.js`: `index.html`, los estilos, el código y los textos
 - **Filtros de la lista de hallazgos**: Severidad, Módulo, Quién corrige, Verificación, Estado («Activos» = `Abierto` o `Por confirmar`, el valor inicial) y Última reprueba comparan atributos del hallazgo, no su texto. Solo «Buscar» busca en el texto. La barra por severidad filtra los activos de esa severidad.
 - **Orden de la lista**: activos primero; luego severidad (Bloqueante, Crítica, Alta, Normal, Menor, Trivial, sin severidad), prioridad (Alta, Media, Baja) e ID.
 - **Requieren atención** (`alertasAtencion`): hallazgos activos `Bloqueante` o `Crítica`, de cualquier tipo. **Seguridad en observación** (`seguridadEnObservacion`): activos de `Seguridad` con severidad `Normal`.
+- **Subestado** (`subestado`): Regresión si la última reprueba es Reaparece; en un Descartado, Aceptado si alguna reprueba lo dejó como riesgo aceptado; Verificado si no está activo; Nuevo si `detectado_en` es la última iteración; En curso si tiene reprueba en una de las dos últimas iteraciones; si no, Sin reprobar.
+- **Para revisar** (`planParaRevisar`): grupos en orden y cada hallazgo en el primero que le corresponde: críticos y bloqueantes, regresiones, seguridad Normal, nuevos, sin reprobar.
+- **Quién corrige**: «Frontend y Backend (API)» cuenta para los dos roles en el filtro.
 - **Revisión de una alerta** (`revisionEnUltimaIteracion`): «Reprobado en IT-NN» si tiene reprueba en la última iteración; «Detectado en IT-NN» si nació en ella; si no, «No se volvió a probar en IT-NN», en rojo.
 - **Evidencias**: las imágenes se muestran como miniaturas; los demás archivos (PDF, TXT, MD…) como un enlace que los abre. La galería de Evidencias muestra las imágenes; los demás archivos se abren desde la ficha de cada hallazgo.
 - **Último resultado de un caso**: el resultado de la ejecución con el número de iteración más alto. Lo usan Casos, Comportamientos y las secciones 5, 6, 12 y «Casos que fallan» del informe.

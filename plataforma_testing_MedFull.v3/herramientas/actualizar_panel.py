@@ -34,6 +34,7 @@ ESTADOS_VIA = ["Verificado", "Hallazgo", "Pendiente", "No aplica"]
 # Hallazgos (v3): columnas obligatorias y reglas para los hallazgos graves.
 COLUMNAS_HALLAZGOS_V3 = ["verificacion", "fundamento", "corrige_en"]
 VERIFICACIONES = ["Confirmado", "Impacto por confirmar"]
+PRIORIDADES = ["Alta", "Media", "Baja"]
 ESTADOS_ACTIVOS = ["Abierto", "Por confirmar"]
 SEVERIDADES_GRAVES = ["Bloqueante", "Crítica"]
 SEVERIDAD_MINIMA_SEGURIDAD = ["Bloqueante", "Crítica", "Alta", "Normal"]
@@ -119,7 +120,7 @@ def es_seguridad_relevante(h: dict) -> bool:
 def validar_hallazgos(tablas: dict) -> list:
     """Reglas de la v3 para hallazgos activos.
 
-    Todo defecto activo indica su verificación (Confirmado o Impacto por confirmar).
+    Todo defecto activo indica su verificación (Confirmado o Impacto por confirmar) y todo hallazgo activo su prioridad.
     Los Bloqueantes y Críticos, y los de Seguridad de severidad Normal o mayor, necesitan fundamento
     (por qué importa, en palabras simples), acción sugerida, quién corrige y al menos una evidencia.
     Los Bloqueantes y Críticos además necesitan una evidencia propia: un archivo cuyo nombre lleve su id.
@@ -140,6 +141,8 @@ def validar_hallazgos(tablas: dict) -> list:
             errores.append(f"{hid}: verificación «{h['verificacion']}» (válidas: {', '.join(VERIFICACIONES)}).")
         if h["tipo"] == "Defecto" and not h["verificacion"]:
             errores.append(f"{hid}: defecto activo sin verificación (Confirmado o Impacto por confirmar).")
+        if h["prioridad"] not in PRIORIDADES:
+            errores.append(f"{hid}: hallazgo activo sin prioridad válida («{h['prioridad']}»; válidas: {', '.join(PRIORIDADES)}).")
         if not (es_grave(h) or es_seguridad_relevante(h)):
             continue
         motivo = h["severidad"] if es_grave(h) else f"Seguridad {h['severidad']}"

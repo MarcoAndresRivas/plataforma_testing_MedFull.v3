@@ -417,3 +417,41 @@ function revisionEnUltimaIteracion(d, h) {
     return { estado: 'pendiente', texto: 'No se volvió a probar en ' + ultima + (u ? '; última reprueba ' + u.it : '; nunca reprobado') };
 }
 function textoGraves(n) { return n === 0 ? 'Sin críticos' : n + (n === 1 ? ' crítico' : ' críticos'); }
+
+// ===== v3, fase 1: subestados calculados y plan «Para revisar» =====
+// El estado guardado (Abierto, Verificado, Descartado) no cambia; el subestado se calcula de las repruebas.
+var SUBESTADOS = ['Regresión', 'Nuevo', 'En curso', 'Sin reprobar', 'Verificado', 'Aceptado', 'Descartado'];
+function subestado(d, h) {
+    var its = iteracionesOrdenadas(d), ultima = its[its.length - 1] || {}, penultima = its[its.length - 2] || {};
+    var u = ultimaReprueba(h), base = u ? resultadoBase(u.resultado) : '';
+    if (base === 'Reaparece') return 'Regresión';
+    if (h.estado === 'Descartado') {
+        var aceptado = historialReprueba(h).some(function(x) { return esRiesgoAceptado({ resultado: resultadoBase(x.resultado), hallazgo: h }); });
+        return aceptado ? 'Aceptado' : 'Descartado';
+    }
+    if (!esHallazgoActivo(h)) return 'Verificado';
+    if (h.detectado_en === ultima.id) return 'Nuevo';
+    var reciente = historialReprueba(h).some(function(x) { return x.it === ultima.id || x.it === penultima.id; });
+    return reciente ? 'En curso' : 'Sin reprobar';
+}
+// Orden en que se reprueba al empezar una iteración. Cada hallazgo aparece una vez, en el primer grupo que le corresponde.
+function planParaRevisar(d) {
+    var grupos = [
+        { grupo: 'graves', nombre: 'Críticos y bloqueantes', motivo: 'Se reprueban primero.', items: [] },
+        { grupo: 'regresion', nombre: 'Regresiones', motivo: 'Estaban corregidos y volvieron.', items: [] },
+        { grupo: 'seguridad', nombre: 'Seguridad, severidad normal', motivo: 'Riesgo abierto sin demostrar que sea crítico.', items: [] },
+        { grupo: 'nuevo', nombre: 'Nuevos de la última iteración', motivo: 'Confirmar que se reproducen.', items: [] },
+        { grupo: 'sinreprobar', nombre: 'Sin reprobar', motivo: 'Nadie los ha vuelto a mirar en las dos últimas iteraciones.', items: [] }
+    ];
+    var por = {}; grupos.forEach(function(g) { por[g.grupo] = g; });
+    d.hallazgos.slice().sort(compararHallazgos).forEach(function(h) {
+        var s = subestado(d, h);
+        if (s === 'Regresión') por.regresion.items.push(h);
+        else if (!esHallazgoActivo(h)) return;
+        else if (esGrave(h)) por.graves.items.push(h);
+        else if (esSeguridad(h) && h.severidad === 'Normal') por.seguridad.items.push(h);
+        else if (s === 'Nuevo') por.nuevo.items.push(h);
+        else if (s === 'Sin reprobar') por.sinreprobar.items.push(h);
+    });
+    return grupos;
+}

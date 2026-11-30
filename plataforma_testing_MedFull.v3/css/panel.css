@@ -417,3 +417,26 @@ table.data th, .tabla-informe th, .tabla-seg th { font-size: 11.5px; }
 .badge, .tabla-seg .badge, .ficha-control .via .badge { font-size: 11px; }
 .stat-sub, .stat-card-inf .sub, .reprueba-fecha, .reprueba-hist summary, .ev-more, .ev-none, .ev-col, .ev-file, .seg-titulo,
 .reprueba-texto, .seg-col, .ficha-control .via, .ficha-control .ev-list, .nota-pie-inf, .ev-card-tipo { font-size: 12px; }
+
+/* v3, fase 1: plan «Para revisar», subestados y aviso de copia */
+.plan-intro { font-size: 13px; color: var(--text-muted); margin: -4px 0 var(--s3); }
+.plan { list-style: none; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); }
+.plan-grupo { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s3); padding: var(--s3) var(--s4); }
+.plan-grupo + .plan-grupo { border-top: 1px solid var(--border); }
+.plan-orden { width: 24px; height: 24px; border-radius: 50%; background: #eef2ff; color: var(--primary); font-size: 12px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; }
+.plan-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2); font-size: 14px; }
+.plan-n { font-size: 12px; font-weight: 700; color: var(--text-muted); background: #f3f4f6; border-radius: 10px; padding: 0 8px; font-variant-numeric: tabular-nums; }
+.plan-motivo { font-size: 12.5px; color: var(--text-muted); }
+.plan-ids { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s2); }
+.plan-id { font: inherit; font-family: ui-monospace, Consolas, monospace; font-size: 12px; color: var(--primary); background: #fff; border: 1px solid #d1d5db;
+    border-radius: 6px; padding: 3px 8px; cursor: pointer; transition: border-color 150ms ease-out, background 150ms ease-out; }
+.plan-id:hover { border-color: var(--primary); background: #f5f7ff; }
+.sub { font-weight: 600; }
+.sub-regresion { color: var(--danger-ink); }
+.sub-nuevo { color: #1e40af; }
+.sub-sin-reprobar { color: var(--amber-ink); }
+.sub-en-curso { color: #374151; }
+.aviso-copia { position: fixed; right: 24px; bottom: 96px; z-index: 60; max-width: 360px; font-size: 13px; color: #166534; background: #f0fdf4; border: 1px solid #bbf7d0;
+    border-radius: 8px; padding: var(--s2) var(--s3); box-shadow: 0 6px 16px -4px rgba(0,0,0,0.15); }
+@media print { #r-para-revisar { display: none; } }
