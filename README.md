@@ -1,19 +1,14 @@
-# plataforma_testing_MedFull.v2 — Plataforma de Testing
+# plataforma_testing_MedFull.v3 — Plataforma de Testing de MedFull.v2
 
-Panel de resultados del testing de **PWA Login Portal** (Azure Static Web Apps), con el *Informe de Testing* embebido. El proyecto se llamaba **PWA_LOGIN** (repositorio `plataforma-testing-pwa_login`) hasta el 27/11/2026; GitHub redirige el nombre antiguo. Es una copia de la plataforma de testing de AleskaDATA adaptada a este proyecto.
+Panel de resultados del testing de **Medfull Profesionales (MedFull.v2)** en QA (`proud-river`, Azure Static Web Apps), con el Informe Final embebido. Esta carpeta es el proyecto completo: al comprimirla se lleva todo lo necesario para abrir el panel, repetir las pruebas o subirla a GitHub.
 
-Se abre con doble clic, sin instalación ni servidor:
-
-- **Panel v3** (recomendado): `plataforma_testing_MedFull.v3/index.html`. Abre en Hallazgos, con las alertas que requieren atención arriba. Ver `plataforma_testing_MedFull.v3/LEEME.md`.
-- **Panel v2** (anterior, se mantiene igual): `plataforma_testing_MedFull.v2/index.html`.
-
-Los dos leen los mismos CSV de `03_TESTING/datos/`.
+**Abrir el panel:** doble clic en `index.html`. No requiere instalación ni servidor. Abre en Hallazgos, con lo que requiere atención arriba.
 
 ## Estado actual
 
 | Indicador | Valor |
 |-----------|-------|
-| Iteraciones | 8 (`IT-01` 18/11, `IT-02` 20/11, `IT-03` y `IT-04` 24/11, `IT-05` a `IT-07` 27/11, `IT-08` 30/11/2026) |
+| Iteraciones | 9 (`IT-01` 18/11, `IT-02` 20/11, `IT-03` y `IT-04` 24/11, `IT-05` a `IT-07` 27/11, `IT-08` e `IT-09` 30/11/2026) |
 | Ambiente | Azure Static Web Apps (QA) · build `index-C8kCgWpM` · backends de `dsaludprod` |
 | Casos de prueba | 50 (CP-001 a CP-050), perfiles Doctor, Facilitador y sin sesión; desde IT-07 también casos con escritura (tipo E) |
 | Hallazgos | 47 registrados: 30 abiertos (sin críticos: HAL-041 bajó a Normal en IT-08 por decisión del responsable del testing, impacto por confirmar), 12 verificados y 5 descartados (HAL-004; HAL-048, mal registrado en IT-07; HAL-010, HAL-012 y HAL-025 aceptados por el equipo sin corregir) |
@@ -24,42 +19,35 @@ Los dos leen los mismos CSV de `03_TESTING/datos/`.
 ## Estructura
 
 ```text
-plataforma_testing_MedFull.v2/
-├── 00_FUENTES/                 Reuniones y documentos recibidos
-├── 01_MANUAL_USUARIO/          Manual de usuario del producto (pendiente)
-├── 02_BITACORA/                Avances por día (entradas/AAAA/MM/AAAA-MM-DD.md)
-├── .githooks/pre-commit        Revisa secretos y datos personales antes de cada commit
-├── docs/                       Guía de seguridad para desarrollo y revisión (base de los controles SEG-*)
-├── SECURITY.md                 Qué se puede y qué no se puede subir al repositorio
-├── 03_TESTING/                 Datos, evidencias e iteraciones de testing
-│   ├── datos/                  CSV de casos, ejecución, hallazgos, iteraciones y controles de seguridad (fuente única)
-│   ├── evidencias/             Capturas PNG, logs de consola, traces HTTP
-│   ├── iteraciones/            IT-01, IT-02… (informes trazables)
-│   ├── pruebas/                Suite automática de Playwright, un archivo por módulo (ver pruebas/LEEME.md)
-│   └── modulos_py_obsoleto/    Scripts antiguos de Python (no abrían el navegador; solo referencia)
-├── plataforma_testing_MedFull.v3/ Panel v3: portada en Hallazgos, alertas y reglas de verificación (mismas carpetas que la v2)
-└── plataforma_testing_MedFull.v2/ Panel v2 (index.html, manual.html, registrador.html, css/, js/, evidencias/, herramientas/)
-    ├── datos/                  CSV fuente única (iteraciones.csv, hallazgos.csv, casos.csv, ejecucion.csv)
-    └── js/datos.js             Datos generados para el panel
-└── README.md
+plataforma_testing_MedFull.v3/
+├── index.html · manual.html · registrador.html   Panel (portada: Hallazgos), manual de uso y registrador de rondas
+├── css/ · js/                                    Estilos y código del panel (js/datos.js se genera)
+├── herramientas/                                 Scripts: actualizar_panel, resumir_pruebas, generar_para_desarrollo, revisar_secretos
+├── 01_MANUAL_USUARIO/                            Manual de usuario del producto (borrador recibido)
+├── 02_BITACORA/                                  Avances por día
+├── 03_TESTING/
+│   ├── datos/          CSV fuente única: casos, ejecución, hallazgos, iteraciones, controles y pruebas
+│   ├── evidencias/     Capturas y registros EV-ITxx-… (el panel los muestra desde aquí)
+│   ├── iteraciones/    Informe de cada iteración (IT-01 … IT-09)
+│   └── pruebas/        Suite de Playwright por módulo (ver pruebas/LEEME.md)
+├── 04_PARA_DESARROLLO/                           Lo que se comparte con el equipo que corrige (ver su LEEME)
+├── PLATAFORMA.md                                 Reglas del panel: columnas, validaciones, cálculos
+├── PRODUCT.md                                    Contexto de producto para Impeccable (diseño del panel)
+├── README.md · SECURITY.md · .gitignore · .githooks/
 ```
 
-## Actualizar
+Lo que ya no se usa (panel v2, informes PDF anteriores, el paquete PWA_LOGIN y los scripts de Python antiguos) quedó fuera, en `PROYECTOS/plataforma_testing_MedFull_archivo`, y en el historial de git.
 
-1. Editar los CSV de `03_TESTING/datos/` (ver `datos/LEEME.md`).
-2. Ejecutar la suite automática (PowerShell, en `03_TESTING\pruebas`):
+## Flujo de cada iteración
 
-```powershell
-npm run instalar        # una vez
-npm run login           # guarda la sesión del médico (24 h); ingresas tú
-npm test                # todas las pruebas
-npx playwright test modulos/login.spec.ts   # un módulo
-$env:ITERACION="IT-06"; npm test           # además guarda evidencias EV-IT06-…
-```
+Todos los comandos en **PowerShell**, en la carpeta raíz del proyecto, salvo que se indique otra.
 
-3. Regenerar los paneles (PowerShell, en la carpeta raíz `plataforma_testing_MedFull.v2`): `python plataforma_testing_MedFull.v3/herramientas/actualizar_panel.py` y, si se sigue usando la v2, `python plataforma_testing_MedFull.v2/herramientas/actualizar_panel.py`. La v3 rechaza hallazgos graves o de seguridad sin verificación, fundamento, quién corrige o evidencia (ver su LEEME).
-4. Antes de subir a GitHub, revisar secretos (misma carpeta): `python plataforma_testing_MedFull.v2/herramientas/revisar_secretos.py`.
-   Para que se revise solo en cada commit, una vez por clon: `git config core.hooksPath .githooks`.
+1. **Correr la suite** (en `03_TESTING\pruebas`): `powershell -ExecutionPolicy Bypass -File .\ejecutar_pruebas.ps1 -Iteracion IT-10`. La primera vez de cada perfil pide ingresar con la cuenta de prueba.
+2. **Registrar** la iteración en `03_TESTING/datos` (a mano o con `registrador.html`) y escribir su informe en `03_TESTING/iteraciones/`.
+3. **Resumir las pruebas** para la ficha de cada hallazgo: `python herramientas/resumir_pruebas.py --iteracion IT-10 03_TESTING/pruebas/resultados/resultados.json`
+4. **Actualizar el panel:** `python herramientas/actualizar_panel.py --revisar` y luego `python herramientas/actualizar_panel.py`. Rechaza hallazgos graves o de seguridad sin verificación, fundamento, quién corrige o evidencia.
+5. **Actualizar lo de desarrollo:** `python herramientas/generar_para_desarrollo.py` (reescribe `04_PARA_DESARROLLO/HALLAZGOS_ABIERTOS.md`).
+6. **Revisar secretos y subir:** `python herramientas/revisar_secretos.py`, luego un commit por iteración (`IT-10: …`) y `git push`. El gancho `.githooks/pre-commit` repite la revisión en cada commit (actívalo una vez por clon: `git config core.hooksPath .githooks`).
 
 ## Iteraciones
 
@@ -73,6 +61,7 @@ $env:ITERACION="IT-06"; npm test           # además guarda evidencias EV-IT06-�
 | IT-06 | 27/11/2026 | Regresión completa con la suite actualizada (51 pruebas), Ficha clínica y perfil Facilitador | `03_TESTING/iteraciones/IT-06_2026-11-27_regresion_completa_y_ficha_clinica.md` |
 | IT-07 | 27/11/2026 | Primera ronda con escritura: Formularios, Recetas, Exámenes, Disponibilidad, Preferencias, API de usuarios y registro de usuario | `03_TESTING/iteraciones/IT-07_2026-11-27_escrituras_con_datos_de_prueba.md` |
 | IT-08 | 30/11/2026 | Revisión de avances sobre el mismo build: suite de 57 pruebas, servidor de identidad, HAL-041 a Normal y HAL-048 descartado | `03_TESTING/iteraciones/IT-08_2026-11-30_revision_de_avances.md` |
+| IT-09 | 30/11/2026 | Reprueba con escritura de HAL-042 a HAL-045 y HAL-049 (los 5 persisten) | `03_TESTING/iteraciones/IT-09_2026-11-30_reprueba_con_escritura.md` |
 
 ## Datos sensibles
 

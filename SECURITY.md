@@ -19,7 +19,7 @@ Este repositorio es **privado** y guarda la evidencia del testing de Medfull Pro
 
 | Control | Dónde |
 |---|---|
-| Revisión de texto (correos, RUT, JWT, tokens de GitHub o Azure, contraseñas escritas, claves privadas) | `plataforma_testing_MedFull.v2/herramientas/revisar_secretos.py` |
+| Revisión de texto (correos, RUT, JWT, tokens de GitHub o Azure, contraseñas escritas, claves privadas) | `herramientas/revisar_secretos.py` |
 | Revisión automática en cada commit | `.githooks/pre-commit` (se activa una vez por clon con `git config core.hooksPath .githooks`) |
 | Pruebas de solo lectura | `03_TESTING/pruebas/fixtures.ts`: una prueba que escriba en Medfull falla |
 | Capturas | Se revisan a mano antes de subirlas: la revisión automática no lee imágenes |

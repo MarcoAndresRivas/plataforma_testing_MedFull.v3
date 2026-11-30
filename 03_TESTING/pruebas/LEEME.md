@@ -10,10 +10,10 @@ Las pruebas de seguridad solo hacen GET y OPTIONS sin token y nunca envían el f
 
 ## Instalación (una vez)
 
-En **PowerShell**, en la carpeta `C:\Users\ALESKADATA\OneDrive\Desktop\PROYECTOS\plataforma_testing_MedFull.v2\03_TESTING\pruebas`:
+En **PowerShell**, en la carpeta `C:\Users\ALESKADATA\OneDrive\Desktop\PROYECTOS\plataforma_testing_MedFull.v3\03_TESTING\pruebas`:
 
 ```powershell
-cd "C:\Users\ALESKADATA\OneDrive\Desktop\PROYECTOS\plataforma_testing_MedFull.v2\03_TESTING\pruebas"
+cd "C:\Users\ALESKADATA\OneDrive\Desktop\PROYECTOS\plataforma_testing_MedFull.v3\03_TESTING\pruebas"
 npm run instalar
 ```
 

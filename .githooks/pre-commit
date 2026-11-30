@@ -10,4 +10,4 @@ if [ -z "$PY" ]; then
   echo "pre-commit: no se encontró Python; no se revisaron secretos." >&2
   exit 0
 fi
-exec "$PY" plataforma_testing_MedFull.v2/herramientas/revisar_secretos.py --staged
+exec "$PY" herramientas/revisar_secretos.py --staged

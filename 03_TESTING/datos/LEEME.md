@@ -48,7 +48,7 @@ Estos archivos son la **única fuente** de los informes y del panel de testing. 
 | `caso` | `CP-001` |
 | `resultado` | `Pasa`, `Pasa con observaciones`, `Parcial`, `Falla`, `Bloqueado`, `No ejecutado` o `Fuera de alcance` |
 | `hallazgos` | Hallazgos que salieron de este caso: `HAL-001, HAL-002` |
-| `evidencias` | Archivos de evidencia, ruta relativa a `datos`: `../../evidencias/EV-IT01-…` |
+| `evidencias` | Archivos de evidencia, ruta relativa a `datos`: `../evidencias/EV-IT01-…` |
 | `nota` | Observación breve |
 
 ## `hallazgos.csv` — registro único de hallazgos (reporte de incidentes)

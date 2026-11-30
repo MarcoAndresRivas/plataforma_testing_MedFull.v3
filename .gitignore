@@ -58,3 +58,6 @@ _to_delete/
 
 # Paquetes de entrega (se generan desde el repositorio)
 03_TESTING/entregables/Entrega_*
+
+# Configuración local de herramientas de IA (rutas del equipo)
+.gemini/
