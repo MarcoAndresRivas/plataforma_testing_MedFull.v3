@@ -2,10 +2,10 @@
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Plataforma de Testing - MedFull.v2 · Panel v3</title><link rel="stylesheet" href="css/panel.css"></head>
 <body>
 <div class="app">
-<nav class="top-bar">
+<header class="top-bar">
 <div class="header-left"><div class="logo-box">MF</div><div class="brand"><h1>Plataforma de Testing - MedFull.v2</h1><p>Panel v3 · Todas las iteraciones (<span data-stat="it.rango"></span>) · ISO/IEC/IEEE 29119-3</p></div></div>
 <div class="header-actions"><button type="button" class="chip" onclick="goto('suites')" title="Ver todos los casos"><span data-stat="casos.total"></span> casos</button><button type="button" class="chip" onclick="goto('categories')" title="Hallazgos abiertos o por confirmar (excluye corregidos y descartados)"><span data-stat="hal.activos"></span> hallazgos activos</button><button type="button" class="chip chip-alerta" id="chip-criticos" onclick="irAAlertas()" title="Ver los hallazgos que requieren atención"><span data-stat="hal.graves.texto"></span></button><a class="chip" href="manual.html" title="Cómo usar la plataforma">Manual</a><a class="chip" href="registrador.html" title="Registrar una ronda de pruebas">Registrador</a></div>
-</nav>
+</header>
 <div class="app-body">
 <aside class="sidebar">
 <nav class="nav" aria-label="Secciones">
@@ -288,7 +288,7 @@ Informe generado por la Plataforma de Testing · Datos desde datos/ · Estándar
 </div>
 </div>
 </div>
-<div class="lightbox" id="lightbox"><button class="lightbox-close" onclick="cerrarLightbox()">&times;</button><button class="lightbox-prev" onclick="lightboxPrev()">&lt;</button><div class="lightbox-content"><img class="lightbox-img" id="lightbox-img" alt=""></div><button class="lightbox-next" onclick="lightboxNext()">&gt;</button><div class="lightbox-caption" id="lightbox-caption"></div></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de evidencias"><button type="button" class="lightbox-close" aria-label="Cerrar visor" onclick="cerrarLightbox()">&times;</button><button type="button" class="lightbox-prev" aria-label="Imagen anterior" onclick="lightboxPrev()">&lt;</button><div class="lightbox-content"><img class="lightbox-img" id="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt=""></div><button type="button" class="lightbox-next" aria-label="Imagen siguiente" onclick="lightboxNext()">&gt;</button><div class="lightbox-caption" id="lightbox-caption" aria-live="polite"></div></div>
 <div class="footer">Plataforma de Testing MedFull.v2 · panel v3 · Datos desde datos/ · Evidencias en carpeta evidencias/ · <span data-texto="normas"></span></div>
 
 <script src="js/datos.js"></script>

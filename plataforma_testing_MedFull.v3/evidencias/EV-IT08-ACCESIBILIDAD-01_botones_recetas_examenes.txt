@@ -1,0 +1,23 @@
+EV-IT08-ACCESIBILIDAD-01 · Nombre accesible de los botones de fila en Recetas y Exámenes predeterminados (HAL-048)
+Iteración: IT-08 (30/11/2026) · build index-C8kCgWpM · prueba [HAL-048] de configuracion.spec.ts (Playwright, ariaSnapshot de la primera fila)
+Lo que anuncia un lector de pantalla en la primera fila de cada lista (el nombre del grupo es un dato de la cuenta de prueba):
+
+/formularios/recetas-predeterminadas
+- row "8":
+  - cell "8"
+  - cell:
+    - button "Asociar medicamentos"
+    - button "Editar nombre"
+    - button "Eliminar"
+
+/formularios/examenes-predeterminados
+- row "2222":
+  - cell "2222"
+  - cell:
+    - button "Asociar exámenes"
+    - button "Editar nombre"
+    - button "Eliminar"
+
+Conclusión: los tres botones de cada fila tienen nombre accesible («Asociar medicamentos» o «Asociar exámenes», «Editar nombre» y «Eliminar»).
+El build es el mismo de IT-07, por lo que el problema no se corrigió: no se reproduce. Lo más probable es que en IT-07 se revisaran los
+atributos aria-label y el texto visible de cada botón y no el nombre accesible que calcula el navegador.

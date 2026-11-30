@@ -257,7 +257,10 @@ function calcularEstadisticas(datos) {
     st['ev.archivos'] = (datos.archivos_evidencia || []).length;
     st['ev.otros'] = st['ev.archivos'] - st['ev.total'];
     var activos = hallazgosActivos(datos), evH = datos.hallazgo_evidencias || {};
-    st['hal.sin_reprueba'] = activos.filter(function(h) { return !ultimaReprueba(h); }).length;
+    // «No probado» no cuenta: el hallazgo sigue sin una reprueba real.
+    st['hal.sin_reprueba'] = activos.filter(function(h) {
+        return !historialReprueba(h).some(function(x) { return resultadoBase(x.resultado) !== 'No probado'; });
+    }).length;
     st['hal.graves'] = activos.filter(function(h) { return SEVERIDADES_GRAVES.indexOf(h.severidad) !== -1; }).length;
     st['hal.graves.texto'] = textoGraves(st['hal.graves']);
     st['hal.por_confirmar'] = activos.filter(function(h) { return h.verificacion === 'Impacto por confirmar'; }).length;
@@ -431,7 +434,10 @@ function subestado(d, h) {
     }
     if (!esHallazgoActivo(h)) return 'Verificado';
     if (h.detectado_en === ultima.id) return 'Nuevo';
-    var reciente = historialReprueba(h).some(function(x) { return x.it === ultima.id || x.it === penultima.id; });
+    // «No probado» no cuenta como reprueba: el hallazgo no se volvió a mirar.
+    var reciente = historialReprueba(h).some(function(x) {
+        return (x.it === ultima.id || x.it === penultima.id) && resultadoBase(x.resultado) !== 'No probado';
+    });
     return reciente ? 'En curso' : 'Sin reprobar';
 }
 // Orden en que se reprueba al empezar una iteración. Cada hallazgo aparece una vez, en el primer grupo que le corresponde.
@@ -441,7 +447,7 @@ function planParaRevisar(d) {
         { grupo: 'regresion', nombre: 'Regresiones', motivo: 'Estaban corregidos y volvieron.', items: [] },
         { grupo: 'seguridad', nombre: 'Seguridad, severidad normal', motivo: 'Riesgo abierto sin demostrar que sea crítico.', items: [] },
         { grupo: 'nuevo', nombre: 'Nuevos de la última iteración', motivo: 'Confirmar que se reproducen.', items: [] },
-        { grupo: 'sinreprobar', nombre: 'Sin reprobar', motivo: 'Nadie los ha vuelto a mirar en las dos últimas iteraciones.', items: [] }
+        { grupo: 'sinreprobar', nombre: 'Sin reprobar', motivo: 'Sin una reprueba real en ' + (iteracionesOrdenadas(d).slice(-2).map(function(i) { return i.id; }).join(' ni ') || 'las últimas iteraciones') + '.', items: [] }
     ];
     var por = {}; grupos.forEach(function(g) { por[g.grupo] = g; });
     d.hallazgos.slice().sort(compararHallazgos).forEach(function(h) {

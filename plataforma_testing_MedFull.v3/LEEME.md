@@ -14,6 +14,7 @@ Versión del panel centrada en los hallazgos. Vive junto a la v2 (`../plataforma
 - **Para revisar en la próxima iteración**: el plan de reprueba en orden (críticos, regresiones, seguridad Normal, nuevos, sin reprobar), cada hallazgo una vez. «Copiar plan como texto» lo deja listo para pegar en la bitácora o en un mensaje.
 - **Vistas compartibles por URL**: los filtros quedan en la dirección (`index.html#hallazgos?corrige=Backend%20(API)`), `#hallazgos/HAL-041` abre una ficha y `#resumen`, `#casos`, `#informe`… abren cada sección. «Copiar enlace de esta vista» copia la dirección.
 - **Prioridad obligatoria** (Alta, Media o Baja) en todo hallazgo activo.
+- **Prueba automática en la ficha** (desde IT-08): qué prueba de Playwright comprueba el hallazgo (archivo y línea), el resultado de la última corrida, lo esperado y lo obtenido, y el comando para repetirla con «Copiar comando». Sale de `03_TESTING/datos/pruebas.csv`, que genera `herramientas/resumir_pruebas.py` desde `resultados.json` y limpia ids, correos, tokens y RUT.
 
 ## Columnas nuevas de `hallazgos.csv`
 
@@ -29,6 +30,17 @@ Versión del panel centrada en los hallazgos. Vive junto a la v2 (`../plataforma
 - Los `Bloqueante` y `Crítica`, y los de `caracteristica_calidad` = `Seguridad` con severidad `Normal` o mayor, tienen `fundamento`, `accion_sugerida`, `corrige_en` y al menos una evidencia.
 - Los `Bloqueante` y `Crítica` tienen además una **evidencia propia**: un archivo cuyo nombre lleva su ID (por ejemplo `EV-IT07-HAL-041_secreto_cliente_identidad.txt`), con lo confirmado, lo que falta confirmar, quién corrige y el criterio de cierre.
 - Ninguna fila tiene más campos que el encabezado.
+
+## Después de correr la suite
+
+PowerShell, en la carpeta `plataforma_testing_MedFull.v3`:
+
+```powershell
+python herramientas/resumir_pruebas.py --iteracion IT-08 ..\03_TESTING\pruebas\resultados\resultados.json
+python herramientas/actualizar_panel.py
+```
+
+Si hubo re-corridas parciales, guarda cada `resultados.json` con otro nombre y pásalos todos en orden: los posteriores reemplazan a los anteriores para la misma prueba.
 
 ## Revisión antes de registrar un hallazgo grave
 

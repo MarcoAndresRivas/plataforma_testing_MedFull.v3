@@ -97,11 +97,14 @@ test.describe('Disponibilidad', () => {
     await expect(dlg).toBeVisible({ timeout: 3000 });
     await dlg.getByRole('button', { name: 'Cancelar' }).click();
   });
+});
 
+// Fuera del describe: necesita escuchar la red desde antes de entrar, sin el beforeEach que ya abre el calendario.
+test.describe('Disponibilidad, primera carga', () => {
   test('[HAL-023] La primera carga pide el rango en hora de Chile, no en UTC', async ({ page }) => {
     const pedidos: string[] = [];
     page.on('request', (q) => { if (/\/Availabilities\?/.test(q.url())) pedidos.push(q.url()); });
-    await entrar(page, '/calendar', 'Disponibilidad');
+    await entrar(page, '/calendar', 'Calendario');
     expect(pedidos.length, 'Peticiones de Availabilities al abrir').toBeGreaterThan(0);
     const inicio = decodeURIComponent(/initDate=([^&]+)/.exec(pedidos[0])?.[1] ?? '');
     // Medianoche en Chile es 03:00 o 04:00 UTC según el horario; T00:00:00.000Z es medianoche en Greenwich (21:00 del día anterior en Chile).

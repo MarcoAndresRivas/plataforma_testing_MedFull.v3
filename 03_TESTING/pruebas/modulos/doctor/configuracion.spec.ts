@@ -11,6 +11,9 @@ const SECCIONES: { caso: string; ruta: string; titulo: string; modulo: string; t
     p.getByRole('main').locator('img'),
     p.getByRole('main').locator('[data-slot="popover-trigger"]'), // fecha de nacimiento
     p.getByRole('main').locator('div').filter({ has: p.getByRole('main').locator('img') }).filter({ hasText: /\S/ }).last(), // nombre y especialidad junto a la foto
+    // IT-08: el localizador anterior dejó visible el nombre; se tapa también el bloque que sigue a la foto.
+    p.getByRole('main').locator('img').first().locator('xpath=following-sibling::*[1]'),
+    p.getByRole('main').locator('img').first().locator('xpath=ancestor::*[1]/following-sibling::*[1]'),
   ] },
   { caso: 'CP-008', ruta: '/perfil/preferencias', titulo: 'Preferencias', modulo: 'preferencias' },
   { caso: 'CP-010', ruta: '/ingresos', titulo: 'Ingresos', modulo: 'ingresos', tapar: (p) => [p.getByRole('main').locator('table')] },
@@ -39,27 +42,29 @@ test.describe('Configuración', () => {
     for (const [ruta, titulo] of [['/consultation-types', 'Tipos de consulta'], ['/consultation-prices', 'Precios consulta']]) {
       await abrir(page, ruta, titulo);
       const pestana = await page.title();
-      if (!pestana.startsWith(titulo)) distintos.push(`${ruta}: pestaña «${pestana}», encabezado «${titulo}»`);
+      // La convención de la app (CP-018) es «<Sección> | Medfull» con el mismo nombre del encabezado.
+      if (pestana !== `${titulo} | Medfull`) distintos.push(`${ruta}: pestaña «${pestana}», encabezado «${titulo}»`);
     }
     expect(distintos).toEqual([]);
   });
 
-  test('[HAL-048] Los botones de ícono de Recetas y Exámenes predeterminados tienen nombre accesible', async ({ page }) => {
+  test('[HAL-048] Los botones de ícono de Recetas y Exámenes predeterminados tienen nombre accesible', async ({ page }, info) => {
     const sinNombre: string[] = [];
-    let botones = 0;
+    let filas = 0;
     for (const [ruta, titulo] of [['/formularios/recetas-predeterminadas', 'Recetas predeterminadas'], ['/formularios/examenes-predeterminados', 'Exámenes predeterminados']]) {
       await abrir(page, ruta, titulo);
-      // Botones sin texto visible dentro del contenido (los de ícono de cada fila).
-      const lista = page.getByRole('main').locator('button').filter({ hasNotText: /\S/ });
-      const n = await lista.count();
-      botones += n;
-      for (let i = 0; i < n; i++) {
-        const b = lista.nth(i);
-        const nombre = ((await b.getAttribute('aria-label')) ?? (await b.getAttribute('title')) ?? '').trim();
-        if (!nombre) sinNombre.push(`${ruta} botón ${i + 1}`);
-      }
+      const fila = page.getByRole('main').locator('tbody tr').first();
+      if (!(await fila.count())) continue;
+      filas++;
+      // El árbol de accesibilidad de la fila: «- button» sin comillas = botón sin nombre (lo que anuncia un lector de pantalla).
+      const arbol = await fila.ariaSnapshot();
+      // Se deja en el reporte lo que ve un lector de pantalla y el HTML de los botones de la fila (sin datos personales: solo el nombre del grupo).
+      const botonesHtml = await fila.locator('button').evaluateAll((bs) => bs.map((b) => b.outerHTML.replace(/<path[^>]*>/g, '').slice(0, 300)));
+      info.annotations.push({ type: 'arbol-accesible', description: `${ruta}\n${arbol}` }, { type: 'botones-html', description: `${ruta}\n${botonesHtml.join('\n')}` });
+      const anonimos = arbol.split('\n').filter((l) => /^\s*- button\s*(\[[^\]]*\])?\s*:?\s*$/.test(l)).length;
+      if (anonimos) sinNombre.push(`${ruta}: ${anonimos} botones sin nombre en la primera fila`);
     }
-    test.skip(botones === 0, 'La cuenta de prueba no tiene grupos en Recetas ni Exámenes: no hay botones de fila que revisar.');
-    expect(sinNombre, 'Botones de ícono sin aria-label ni title').toEqual([]);
+    test.skip(filas === 0, 'La cuenta de prueba no tiene grupos en Recetas ni Exámenes: no hay filas que revisar.');
+    expect(sinNombre, 'Botones de fila sin nombre accesible').toEqual([]);
   });
 });

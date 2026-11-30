@@ -24,13 +24,16 @@ FUENTE = PANEL.parent / "03_TESTING" / "datos"
 DATOS_CSV = FUENTE
 TABLAS = ["casos", "hallazgos", "ejecucion", "iteraciones"]
 # Tablas que pueden faltar: el panel funciona igual sin ellas.
-OPCIONALES = ["controles"]
+OPCIONALES = ["controles", "pruebas"]
 COLUMNAS_CONTROLES = ["id", "seccion", "control", "funcionalidad_recurso", "regla_esperada", "version_entorno",
                       "caso_permitido", "caso_denegado", "evidencia", "codigo", "automatizada", "desplegado", "estado",
                       "accion_criterio_cierre", "requiere", "casos", "hallazgos", "revisado_en"]
 # Estados de la ficha «Control revisado» de la guía y de cada vía de verificación.
 ESTADOS_CONTROL = ["Verificado", "Hallazgo", "Pendiente de verificación", "No aplica"]
 ESTADOS_VIA = ["Verificado", "Hallazgo", "Pendiente", "No aplica"]
+# pruebas.csv (v3): lo genera herramientas/resumir_pruebas.py desde los resultados de Playwright.
+COLUMNAS_PRUEBAS = ["hallazgo", "caso", "prueba", "archivo", "linea", "proyecto", "iteracion", "fecha", "resultado", "detalle", "comando"]
+RESULTADOS_PRUEBA = ["Pasa", "Falla", "Omitida"]
 # Hallazgos (v3): columnas obligatorias y reglas para los hallazgos graves.
 COLUMNAS_HALLAZGOS_V3 = ["verificacion", "fundamento", "corrige_en"]
 VERIFICACIONES = ["Confirmado", "Impacto por confirmar"]
@@ -160,6 +163,24 @@ def validar_hallazgos(tablas: dict) -> list:
     return errores
 
 
+def validar_pruebas(tablas: dict) -> list:
+    """pruebas.csv: columnas, resultados válidos y hallazgos existentes."""
+    if "pruebas" not in tablas:
+        return []
+    with (DATOS_CSV / "pruebas.csv").open(encoding="utf-8-sig", newline="") as fh:
+        columnas = csv.DictReader(fh, delimiter=";").fieldnames
+    if columnas != COLUMNAS_PRUEBAS:
+        return [f"Columnas de pruebas.csv: {columnas} (se esperaban {COLUMNAS_PRUEBAS}). Vuelve a generarlo con resumir_pruebas.py."]
+    hallazgos = {h["id"] for h in tablas["hallazgos"]}
+    errores = []
+    for p in tablas["pruebas"]:
+        if p["hallazgo"] not in hallazgos:
+            errores.append(f"pruebas.csv: {p['hallazgo']} no existe en hallazgos.csv ({p['archivo']}:{p['linea']}).")
+        if p["resultado"] not in RESULTADOS_PRUEBA:
+            errores.append(f"pruebas.csv: resultado «{p['resultado']}» en {p['hallazgo']} (válidos: {', '.join(RESULTADOS_PRUEBA)}).")
+    return errores
+
+
 def rutas(valor: str) -> list:
     return [p.strip() for p in (valor or "").split(",") if p.strip()]
 
@@ -239,7 +260,7 @@ def main() -> int:
     for t in OPCIONALES:
         if (DATOS_CSV / f"{t}.csv").is_file():
             tablas[t] = leer_csv(t)
-    errores = validar_hallazgos(tablas)
+    errores = validar_hallazgos(tablas) + validar_pruebas(tablas)
     if errores:
         print(f"hallazgos.csv tiene {len(errores)} errores; corrígelos antes de actualizar el panel:")
         for e in errores:

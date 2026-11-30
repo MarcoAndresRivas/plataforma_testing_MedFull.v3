@@ -13,10 +13,10 @@ Los dos leen los mismos CSV de `03_TESTING/datos/`.
 
 | Indicador | Valor |
 |-----------|-------|
-| Iteraciones | 7 (`IT-01` 18/11, `IT-02` 20/11, `IT-03` y `IT-04` 24/11, `IT-05` a `IT-07` 27/11/2026) |
+| Iteraciones | 8 (`IT-01` 18/11, `IT-02` 20/11, `IT-03` y `IT-04` 24/11, `IT-05` a `IT-07` 27/11, `IT-08` 30/11/2026) |
 | Ambiente | Azure Static Web Apps (QA) · build `index-C8kCgWpM` · backends de `dsaludprod` |
 | Casos de prueba | 50 (CP-001 a CP-050), perfiles Doctor, Facilitador y sin sesión; desde IT-07 también casos con escritura (tipo E) |
-| Hallazgos | 47 registrados: 31 abiertos (1 crítico activo: HAL-041, impacto por confirmar), 12 verificados y 4 descartados (HAL-004; HAL-010, HAL-012 y HAL-025 aceptados por el equipo sin corregir) |
+| Hallazgos | 47 registrados: 30 abiertos (sin críticos: HAL-041 bajó a Normal en IT-08 por decisión del responsable del testing, impacto por confirmar), 12 verificados y 5 descartados (HAL-004; HAL-048, mal registrado en IT-07; HAL-010, HAL-012 y HAL-025 aceptados por el equipo sin corregir) |
 | Controles de seguridad | 21 de la [Guía de seguridad](docs/GUIA_SEGURIDAD_DESARROLLO.md): 2 verificados, 9 con hallazgo y 10 pendientes de verificación (`03_TESTING/datos/controles.csv`, sección 10 del Informe Final) |
 | Suite automática | 57 pruebas de Playwright (`03_TESTING/pruebas`) |
 | Evidencias | Capturas y registros en `03_TESTING/evidencias/` |
@@ -72,6 +72,7 @@ $env:ITERACION="IT-06"; npm test           # además guarda evidencias EV-IT06-�
 | IT-05 | 27/11/2026 | Controles de la Guía de seguridad (encabezados, CORS, recuperación de contraseña, sesión) | `03_TESTING/iteraciones/IT-05_2026-11-27_controles_seguridad.md` |
 | IT-06 | 27/11/2026 | Regresión completa con la suite actualizada (51 pruebas), Ficha clínica y perfil Facilitador | `03_TESTING/iteraciones/IT-06_2026-11-27_regresion_completa_y_ficha_clinica.md` |
 | IT-07 | 27/11/2026 | Primera ronda con escritura: Formularios, Recetas, Exámenes, Disponibilidad, Preferencias, API de usuarios y registro de usuario | `03_TESTING/iteraciones/IT-07_2026-11-27_escrituras_con_datos_de_prueba.md` |
+| IT-08 | 30/11/2026 | Revisión de avances sobre el mismo build: suite de 57 pruebas, servidor de identidad, HAL-041 a Normal y HAL-048 descartado | `03_TESTING/iteraciones/IT-08_2026-11-30_revision_de_avances.md` |
 
 ## Datos sensibles
 

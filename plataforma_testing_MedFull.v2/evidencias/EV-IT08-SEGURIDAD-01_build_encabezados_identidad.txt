@@ -1,0 +1,35 @@
+EV-IT08-SEGURIDAD-01 · Build publicado, encabezados, CORS y servidor de identidad
+Iteración: IT-08 (30/11/2026) · Solo GET y OPTIONS sin credenciales · Navegador de pruebas (Playwright) del tester
+No se copian valores de secretos, cookies ni tokens: [REDACTADO].
+
+1. Build publicado (https://proud-river-0dbcd9e0f.5.azurestaticapps.net/)
+- index.html: 200 · Last-Modified: Thu, 26 Nov 2026 20:39:24 GMT · un script: /assets/index-C8kCgWpM.js (1.286.757 bytes).
+- Es el mismo build de IT-06 e IT-07: no hubo despliegue del frontend desde el 26/11.
+- index.html sigue con <meta http-equiv="Access-Control-Allow-Origin"> (HAL-037).
+- Sin Content-Security-Policy ni X-Frame-Options en el HTML (HAL-032).
+- El bundle sigue trayendo identityClientSecret con valor (HAL-041). Valor no leído ni copiado.
+- El bundle tiene 7 llamadas console.log (HAL-040).
+
+2. API (https://dsaludprod.azure-api.net/admin/v2/api/Users/me)
+- OPTIONS con Origin ajeno (https://ejemplo-ajeno.test): 200, Access-Control-Allow-Origin: *, Access-Control-Allow-Headers: authorization (HAL-034).
+- GET sin token: 401, Access-Control-Allow-Origin: *, X-Powered-By: ASP.NET, sin X-Content-Type-Options ni Strict-Transport-Security (HAL-035).
+- Por http:// responde 404 en vez de redirigir a https (HAL-035).
+- La cookie ARRAffinity revela el nombre interno del App Service del backend (dominio dsalud-adminapi-prod-eus.azurewebsites.net). Se anota como dato de contexto; no se registra como hallazgo nuevo.
+
+3. Sitio, recurso inexistente (/no-existe-qa-it08.js)
+- 404 sin X-Content-Type-Options ni Strict-Transport-Security (HAL-035).
+
+4. Servidor de identidad (https://dsalud-identity-prod.azurewebsites.net)
+- GET /Account/Register: 200 con el formulario de registro (action="/Account/Register") y jQuery 2.2.0 (HAL-046, HAL-047).
+  No se envió el formulario ni se probó la API de registro.
+- Encabezados: Server: Kestrel, X-Powered-By: ASP.NET, sin Strict-Transport-Security ni Content-Security-Policy (HAL-047).
+- Cambio respecto de IT-07: ahora responde X-Frame-Options: SAMEORIGIN y una cookie antiforgery Secure/HttpOnly/SameSite=Strict;
+  la cookie de TempData llega vaciada (expira en 1970). Es probable que venga del antiforgery de ASP.NET Core al dibujar
+  el formulario; mejora el framing, pero no cambia el resto del hallazgo.
+- /.well-known/openid-configuration: grant_types_supported = authorization_code, client_credentials, refresh_token, implicit, password.
+  Sin cambios: sigue anunciando implicit y password (HAL-047) y client_credentials (relevante para HAL-041).
+
+5. Conclusión de la reprueba
+- HAL-032, HAL-034, HAL-035, HAL-037, HAL-040, HAL-041: Persiste.
+- HAL-046: Persiste (página pública con formulario).
+- HAL-047: Persiste, con X-Frame-Options ahora presente.

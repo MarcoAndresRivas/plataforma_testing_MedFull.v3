@@ -38,11 +38,22 @@ function mostrarLightbox(idx) {
     img.src = lightboxImages[idx].src;
     img.alt = lightboxImages[idx].alt;
     cap.textContent = lightboxImages[idx].alt || '';
-    document.getElementById('lightbox').classList.add('active');
+    var lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('active')) {
+        lightboxOpener = document.activeElement;
+        lb.classList.add('active');
+        lb.querySelector('.lightbox-close').focus();
+    }
 }
 
+var lightboxOpener = null;
+
 function cerrarLightbox() {
-    document.getElementById('lightbox').classList.remove('active');
+    var lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('active')) return;
+    lb.classList.remove('active');
+    if (lightboxOpener && document.contains(lightboxOpener)) lightboxOpener.focus();
+    lightboxOpener = null;
 }
 
 function lightboxPrev() {
@@ -54,7 +65,26 @@ function lightboxNext() {
 }
 
 document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') cerrarLightbox();
+    var lb = document.getElementById('lightbox');
+    if (lb.classList.contains('active')) {
+        if (e.key === 'Escape') { cerrarLightbox(); return; }
+        if (e.key === 'ArrowLeft') { lightboxPrev(); return; }
+        if (e.key === 'ArrowRight') { lightboxNext(); return; }
+        if (e.key === 'Tab') {
+            // El foco se queda dentro del visor mientras está abierto.
+            var btns = lb.querySelectorAll('button');
+            var primero = btns[0], ultimo = btns[btns.length - 1];
+            if (e.shiftKey && document.activeElement === primero) { e.preventDefault(); ultimo.focus(); }
+            else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primero.focus(); }
+        }
+        return;
+    }
+    // Miniaturas y tarjetas de evidencia: Enter o Espacio equivalen al clic.
+    var t = e.target;
+    if ((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('.ev-card, .ev-thumb')) {
+        e.preventDefault();
+        t.click();
+    }
 });
 
 document.getElementById('lightbox').addEventListener('click', function(e) {
@@ -250,3 +280,7 @@ function copiarPlan() {
     copiarTexto(textoPlan(DATOS), 'Plan de reprueba copiado como texto.');
 }
 window.addEventListener('hashchange', restaurarVistaDesdeUrl);
+
+function copiarComando(boton) {
+    copiarTexto(boton.getAttribute('data-comando'), 'Comando copiado. Pégalo en PowerShell, en la carpeta 03_TESTING\\pruebas.');
+}

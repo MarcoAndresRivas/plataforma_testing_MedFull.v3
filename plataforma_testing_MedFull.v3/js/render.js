@@ -42,7 +42,7 @@ function badgeSeveridad(s, texto) {
 function miniaturas(rutas, alt, max) {
     if (!rutas || !rutas.length) return '<span class="ev-none">—</span>';
     return rutas.slice(0, max).map(function(r) {
-        if (esImagen(r)) return '<img src="' + esc(r) + '" onclick="abrirLightbox(this.src, this.alt)" class="ev-thumb" alt="' + esc(alt) + '">';
+        if (esImagen(r)) return '<img src="' + esc(r) + '" onclick="abrirLightbox(this.src, this.alt)" class="ev-thumb" role="button" tabindex="0" loading="lazy" alt="' + esc(alt) + '">';
         var ext = (/\\.([a-z0-9]+)$/i.exec(r) || ['', 'archivo'])[1].toUpperCase();
         return '<a class="ev-file" href="' + esc(r) + '" target="_blank" rel="noopener" title="' + esc(r.replace(/^.*\//, '')) + '">📄 ' + esc(ext) + '</a>';
     }).join('') + (rutas.length > max ? '<span class="ev-more">+' + (rutas.length - max) + '</span>' : '');
@@ -187,7 +187,7 @@ function renderGaleria(d) {
         return '<h3 style="margin-top:24px;">' + esc(g.etiqueta) + ' (' + g.archivos.length + ' imágenes)</h3><div class="evidence-grid">\n' +
             g.archivos.map(function(f) {
                 var r = 'evidencias/' + f;
-                return '<div class="ev-card" onclick="abrirLightbox(\'' + esc(r) + '\', \'' + esc(f) + '\')"><img src="' + esc(r) + '" onclick="abrirLightbox(this.src, this.alt)" alt="' + esc(f) +
+                return '<div class="ev-card" role="button" tabindex="0" aria-label="Agrandar ' + esc(f) + '" onclick="abrirLightbox(\'' + esc(r) + '\', \'' + esc(f) + '\')"><img src="' + esc(r) + '" alt="' + esc(f) +
                     '" loading="lazy"><div class="ev-card-info"><div class="ev-card-name">' + esc(f) + '</div><div class="ev-card-tipo">Clic para agrandar</div></div></div>';
             }).join('\n') + '\n</div>';
     }).join('\n'));
@@ -221,7 +221,7 @@ function renderInformeModulos(d) {
         ? '<div class="alert-rojo-inf" style="margin-top: 20px;"><strong>🔴 Decisión de liberación: NO APROBADO</strong><br>Hay ' + graves.length +
           (graves.length === 1 ? ' defecto crítico activo que impide' : ' defectos críticos activos que impiden') + ' la liberación a producción: ' +
           graves.map(function(h) { return esc(h.id + ' (' + h.titulo.slice(0, 60) + ')'); }).join('; ') + '. Se requiere corrección y re-prueba antes del despliegue.</div>'
-        : '<div class="alert-amarillo-inf" style="margin-top: 20px;"><strong>🟡 Sin defectos críticos activos</strong><br>La decisión de liberación depende de los criterios de salida (sección 11).</div>');
+        : '<div class="alert-amarillo-inf" style="margin-top: 20px;"><strong>🟡 Sin defectos críticos activos</strong><br>La decisión de liberación depende de los criterios de salida (sección 12).</div>');
 }
 function renderFiltros(d) {
     function opciones(id, valores) {
@@ -780,7 +780,7 @@ function renderListaHallazgos(d) {
             return '<li><strong>' + esc(x.it) + '</strong> <span class="det-fecha">' + esc(x.fecha) + '</span>' + (x.resultado ? ' · ' + esc(x.resultado) : '') + '<br>' + esc(x.texto) + '</li>';
         }).join('') + '</ol>' : '<p class="det-texto">Sin reprueba registrada.</p>';
         var miniat = evs.filter(esImagen).slice(0, 4).map(function(r) {
-            return '<img src="' + esc(r) + '" class="ev-thumb ev-thumb-l" alt="' + esc(h.id + ' · ' + nombreEvidencia(r)) + '" onclick="abrirLightbox(this.src, this.alt)">';
+            return '<img src="' + esc(r) + '" class="ev-thumb ev-thumb-l" role="button" tabindex="0" loading="lazy" alt="' + esc(h.id + ' · ' + nombreEvidencia(r)) + '" onclick="abrirLightbox(this.src, this.alt)">';
         }).join('');
         var sinEv = activo && !evs.length && h.tipo === 'Defecto';
         return '<details class="hal-item' + (activo ? '' : ' hal-cerrado') + (esGrave(h) && activo ? ' hal-grave' : '') + '" id="hal-' + esc(h.id) + '"' + attrs + '>' +
@@ -798,7 +798,7 @@ function renderListaHallazgos(d) {
             '<div><dt>Estado</dt><dd>' + esc(h.estado) + '</dd></div><div><dt>Detectado en</dt><dd>' + esc(h.detectado_en || '—') + '</dd></div>' +
             '<div><dt>Característica</dt><dd>' + esc(h.caracteristica_calidad || '—') + '</dd></div><div><dt>Casos</dt><dd>' + esc(h.casos || '—') + '</dd></div>' +
             (h.id_anterior ? '<div><dt>ID anterior</dt><dd>' + esc(h.id_anterior) + '</dd></div>' : '') + '</dl>' +
-            '</div><div class="det-col">' + bloque('Reprueba (más reciente primero)', historial) +
+            '</div><div class="det-col">' + bloque('Prueba automática', bloquePrueba(d, h)) + bloque('Reprueba (más reciente primero)', historial) +
             bloque('Evidencias', (miniat ? '<div class="det-miniaturas">' + miniat + '</div>' : '') + enlacesEvidencia(evs)) +
             '</div></div></details>';
     }).join(''));
@@ -854,3 +854,29 @@ function textoPlan(d) {
 
 // «Frontend y Backend (API)» cuenta para los dos: el filtro Quién corrige muestra cada rol por separado.
 function rolesCorrige(h) { return h.corrige_en ? h.corrige_en.split(/\s+y\s+/).map(function(r) { return r.trim(); }) : ['Sin indicar']; }
+
+// v3: bloque «Prueba automática» de la ficha. Sale de pruebas.csv (resumir_pruebas.py): qué prueba lo comprueba,
+// el resultado de la última corrida y el comando para repetirla después de un arreglo.
+var CLASE_PRUEBA = { 'Pasa': 'badge-verde', 'Falla': 'badge-rojo', 'Omitida': 'badge-gris' };
+var SIGNIFICA_PRUEBA = {
+    'Falla': 'La comprobación sigue detectando el problema.',
+    'Pasa': 'La comprobación ya no detecta el problema; falta registrarlo como verificado en una iteración.',
+    'Omitida': 'No se pudo comprobar en esa corrida.'
+};
+function bloquePrueba(d, h) {
+    var ps = (d.pruebas || []).filter(function(p) { return p.hallazgo === h.id; });
+    if (!ps.length) return '<p class="det-texto det-tenue">Sin prueba automática: se revisa a mano en cada iteración.</p>';
+    return ps.map(function(p) {
+        return '<div class="prueba-auto">' +
+            '<div class="prueba-cab"><span class="badge ' + (CLASE_PRUEBA[p.resultado] || 'badge-gris') + '">' + esc(p.resultado) + '</span>' +
+            '<span class="prueba-cuando">' + esc(p.iteracion) + (p.fecha ? ' · ' + esc(fechaCorta(p.fecha)) : '') + '</span></div>' +
+            '<p class="prueba-nombre">' + esc(p.prueba) + '</p>' +
+            '<p class="prueba-archivo"><code>' + esc(p.archivo) + ':' + esc(p.linea) + '</code> · proyecto ' + esc(p.proyecto) + '</p>' +
+            (p.detalle ? '<p class="prueba-detalle">' + esc(p.detalle) + '</p>' : '') +
+            '<p class="prueba-significa">' + esc(SIGNIFICA_PRUEBA[p.resultado] || '') + '</p>' +
+            '<div class="prueba-comando"><code>' + esc(p.comando) + '</code><button type="button" class="btn-sec btn-mini" data-comando="' + esc(p.comando) + '" onclick="copiarComando(this)">Copiar comando</button></div>' +
+            '<p class="prueba-ayuda">PowerShell, en la carpeta <code>03_TESTING\\pruebas</code>. La primera vez: <code>npm run instalar</code> y <code>npm run login</code>.</p>' +
+            '</div>';
+    }).join('');
+}
+function fechaCorta(f) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(f || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : f; }
