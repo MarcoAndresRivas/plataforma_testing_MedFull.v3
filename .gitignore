@@ -61,3 +61,4 @@ _to_delete/
 
 # Configuración local de herramientas de IA (rutas del equipo)
 .gemini/
+.impeccable/
