@@ -53,12 +53,13 @@ Los resultados quedan en `resultados\resultados.json` y el reporte en `reporte\i
 |---|---|---|
 | publico | `modulos/publico/login.spec.ts` | CP-001, CP-005, HAL-010 |
 | publico | `modulos/publico/seguridad.spec.ts` | CP-033, CP-035, HAL-032, HAL-034 a HAL-037 (guía de seguridad, sin sesión) |
+| publico | `modulos/publico/identidad.spec.ts` | HAL-041 (secreto en el bundle: solo dice si está, nunca el valor), HAL-046, HAL-047 (servidor de identidad, solo GET). Desde IT-08 |
 | doctor | `modulos/doctor/dashboard.spec.ts` | CP-006, HAL-014 |
-| doctor | `modulos/doctor/disponibilidad.spec.ts` | CP-011, CP-019, CP-020, HAL-015, HAL-016 |
+| doctor | `modulos/doctor/disponibilidad.spec.ts` | CP-011, CP-019, CP-020, HAL-015, HAL-016, HAL-023 (desde IT-08) |
 | doctor | `modulos/doctor/agenda.spec.ts` | CP-021, HAL-017 |
 | doctor | `modulos/doctor/chat.spec.ts` | CP-022, HAL-012 |
 | doctor | `modulos/doctor/documentos_alertas.spec.ts` | CP-023, HAL-020 |
-| doctor | `modulos/doctor/configuracion.spec.ts` | CP-007 a CP-010, CP-012 a CP-014, CP-024 a CP-026 |
+| doctor | `modulos/doctor/configuracion.spec.ts` | CP-007 a CP-010, CP-012 a CP-014, CP-024 a CP-026, HAL-031 y HAL-048 (desde IT-08) |
 | doctor | `modulos/doctor/global.spec.ts` | CP-018 (incluye Cuestionarios, Recetas y Exámenes predeterminados), CP-027, CP-042, HAL-011, HAL-021, HAL-024, HAL-025, HAL-040 |
 | doctor | `modulos/doctor/ficha_clinica.spec.ts` | CP-040, HAL-038, HAL-039 (Agenda → «Ver datos del paciente» → «Ver ficha clínica»; la captura tapa toda la ficha) |
 | doctor | `modulos/doctor/sesion.spec.ts` | CP-038, HAL-033 (solo informa nombres de campos, nunca valores) |

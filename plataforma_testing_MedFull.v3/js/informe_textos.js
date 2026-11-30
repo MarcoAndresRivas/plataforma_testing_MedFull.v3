@@ -64,7 +64,7 @@ var INFORME_TEXTOS = {
     herramientas: [
         ['Chromium (Playwright)', 'Navegador de ejecución, sesión aislada'],
         ['Playwright MCP', 'Recorridos exploratorios: navegación, capturas, consola y red de cada pantalla (IT-01 a IT-04)'],
-        ['Playwright Test (03_TESTING/pruebas)', 'Suite automática de regresión: 51 pruebas en los proyectos publico, doctor y facilitador (desde IT-03); desde IT-05 incluye las pruebas de seguridad de encabezados, CORS, recuperación de contraseña y sesión'],
+        ['Playwright Test (03_TESTING/pruebas)', 'Suite automática de regresión: 57 pruebas en los proyectos publico, doctor y facilitador (desde IT-03); desde IT-05 incluye las pruebas de seguridad de encabezados, CORS, recuperación de contraseña y sesión, y desde IT-08 las del servidor de identidad (HAL-041, HAL-046, HAL-047)'],
         ['Playwright APIRequest', 'Encabezados HTTP del sitio y de la API (HSTS, CSP, nosniff, CORS) con GET y OPTIONS sin sesión (IT-05)'],
         ['herramientas/revisar_secretos.py', 'Revisión del repositorio antes de cada commit: correos, RUT, JWT, tokens y contraseñas (gancho .githooks/pre-commit)'],
         ['proud-river-0dbcd9e0f.5.azurestaticapps.net', 'Ambiente probado (QA)'],

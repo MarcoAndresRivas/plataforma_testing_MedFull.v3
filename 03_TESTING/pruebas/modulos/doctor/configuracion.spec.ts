@@ -1,6 +1,7 @@
 /**
  * Módulo: Configuración (menú del engranaje). Casos CP-007 a CP-010, CP-012 a CP-014 y CP-024 a CP-026.
  * Solo comprueba que cada sección abre con su título y sin errores de servidor; no edita nada.
+ * Desde IT-08 también: título de la pestaña (HAL-031) y nombre accesible de los botones de ícono (HAL-048).
  */
 import { test, expect, abrir, evidencia, type Page } from '../../fixtures';
 
@@ -32,4 +33,33 @@ test.describe('Configuración', () => {
       expect(errores, JSON.stringify(errores, null, 2)).toEqual([]);
     });
   }
+
+  test('[HAL-031] El título de la pestaña coincide con el encabezado en Tipos y Precios de consulta', async ({ page }) => {
+    const distintos: string[] = [];
+    for (const [ruta, titulo] of [['/consultation-types', 'Tipos de consulta'], ['/consultation-prices', 'Precios consulta']]) {
+      await abrir(page, ruta, titulo);
+      const pestana = await page.title();
+      if (!pestana.startsWith(titulo)) distintos.push(`${ruta}: pestaña «${pestana}», encabezado «${titulo}»`);
+    }
+    expect(distintos).toEqual([]);
+  });
+
+  test('[HAL-048] Los botones de ícono de Recetas y Exámenes predeterminados tienen nombre accesible', async ({ page }) => {
+    const sinNombre: string[] = [];
+    let botones = 0;
+    for (const [ruta, titulo] of [['/formularios/recetas-predeterminadas', 'Recetas predeterminadas'], ['/formularios/examenes-predeterminados', 'Exámenes predeterminados']]) {
+      await abrir(page, ruta, titulo);
+      // Botones sin texto visible dentro del contenido (los de ícono de cada fila).
+      const lista = page.getByRole('main').locator('button').filter({ hasNotText: /\S/ });
+      const n = await lista.count();
+      botones += n;
+      for (let i = 0; i < n; i++) {
+        const b = lista.nth(i);
+        const nombre = ((await b.getAttribute('aria-label')) ?? (await b.getAttribute('title')) ?? '').trim();
+        if (!nombre) sinNombre.push(`${ruta} botón ${i + 1}`);
+      }
+    }
+    test.skip(botones === 0, 'La cuenta de prueba no tiene grupos en Recetas ni Exámenes: no hay botones de fila que revisar.');
+    expect(sinNombre, 'Botones de ícono sin aria-label ni title').toEqual([]);
+  });
 });

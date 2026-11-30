@@ -18,7 +18,7 @@ Los dos leen los mismos CSV de `03_TESTING/datos/`.
 | Casos de prueba | 50 (CP-001 a CP-050), perfiles Doctor, Facilitador y sin sesión; desde IT-07 también casos con escritura (tipo E) |
 | Hallazgos | 47 registrados: 31 abiertos (1 crítico activo: HAL-041, impacto por confirmar), 12 verificados y 4 descartados (HAL-004; HAL-010, HAL-012 y HAL-025 aceptados por el equipo sin corregir) |
 | Controles de seguridad | 21 de la [Guía de seguridad](docs/GUIA_SEGURIDAD_DESARROLLO.md): 2 verificados, 9 con hallazgo y 10 pendientes de verificación (`03_TESTING/datos/controles.csv`, sección 10 del Informe Final) |
-| Suite automática | 51 pruebas de Playwright (`03_TESTING/pruebas`) |
+| Suite automática | 57 pruebas de Playwright (`03_TESTING/pruebas`) |
 | Evidencias | Capturas y registros en `03_TESTING/evidencias/` |
 
 ## Estructura
