@@ -139,6 +139,9 @@ function aplicarFiltrosHallazgos() {
     if (cuenta) cuenta.textContent = 'Mostrando ' + visibles + ' de ' + total;
     var vacio = document.getElementById('hal-vacio');
     if (vacio) vacio.hidden = visibles > 0;
+    // Los hallazgos cerrados nunca se borran: con el filtro por defecto («Activos») se avisa cómo verlos.
+    var aviso = document.getElementById('hal-aviso-filtro');
+    if (aviso) aviso.hidden = v.estado !== 'Activos';
     if (!restaurandoVista) guardarVistaEnUrl();
 }
 function fijarFiltrosHallazgos(valores) {
@@ -156,6 +159,11 @@ Object.keys(FILTROS_HAL).forEach(function(k) {
 function irALista() {
     var lista = document.getElementById('bloque-lista');
     if (lista) lista.scrollIntoView({ block: 'start' });
+}
+function verHallazgosCerrados() {
+    goto('categories');
+    fijarFiltrosHallazgos({ estado: 'Todos' });
+    irALista();
 }
 function filtrarHallazgosPorSeveridad(severidad) {
     goto('categories');

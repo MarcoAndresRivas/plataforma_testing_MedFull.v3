@@ -385,6 +385,9 @@ button.nav-item { width: calc(100% - 8px); font: inherit; font-size: 13.5px; bac
 .det-fecha { color: var(--text-muted); font-size: 12px; }
 .det-miniaturas { display: flex; gap: var(--s2); flex-wrap: wrap; margin-bottom: var(--s2); }
 .ev-thumb-l { width: 88px; height: 60px; border-radius: 6px; }
+.enlace-texto { font: inherit; color: var(--primary); background: none; border: none; padding: 0; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.enlace-texto:hover { color: var(--primary-light); }
+.hal-aviso-filtro { margin: 0; padding: 8px var(--s4); font-size: 13px; color: var(--text-muted); background: #f8fafc; border: 1px solid var(--border); border-top: none; }
 .hal-vacio { padding: var(--s5); font-size: 14px; color: var(--text-muted); background: #fff; border: 1px solid var(--border); border-top: none; }
 
 @media (max-width: 1100px) {
