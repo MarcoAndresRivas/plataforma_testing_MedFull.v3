@@ -1,6 +1,6 @@
 /**
  * Módulo: Agenda (/agenda). Caso CP-021; hallazgos HAL-017 y HAL-019. Nunca se presiona Reagendar ni Cancelar hora.
- * Desde IT-11: las pruebas que necesitan horas buscan hasta 4 semanas atrás si la semana actual no tiene.
+ * Desde IT-10: las pruebas que necesitan horas buscan hasta 4 semanas atrás si la semana actual no tiene.
  */
 import { test, expect, entrar, esperarEventos, buscarSemanaConHoras, evidencia, datosPersonales } from '../../fixtures';
 
@@ -42,7 +42,7 @@ test.describe('Agenda', () => {
     await panel.getByRole('button', { name: 'Cerrar' }).click();
   });
 
-  // Desde IT-11. En IT-03 las horas de 04:00 y 04:15 del mismo día se dibujaban una sobre otra.
+  // Desde IT-10. En IT-03 las horas de 04:00 y 04:15 del mismo día se dibujaban una sobre otra.
   // Comprueba que ninguna hora agendada tape a otra (cajas que se cruzan más de 2 px).
   test('[HAL-019] Las horas agendadas cercanas no se dibujan una sobre otra', async ({ page }) => {
     test.skip((await buscarSemanaConHoras(page)) < 0, 'No hay horas agendadas en la semana actual ni en las 4 anteriores');

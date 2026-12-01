@@ -1,8 +1,7 @@
 EV-IT10-SUITE-01 · Resultados de la suite automática (Playwright)
-Iteración: IT-10 (01/12/2026) · build index-Cs20SF_c · proyectos publico, doctor y facilitador
-Corrida completa: 57 pruebas · 33 pasan, 16 fallan, 8 omitidas · duración 329 s
+Iteración: IT-10 (01/12/2026) · build index-CWtV5LlP · proyectos publico, doctor y facilitador
+Corrida completa: 57 pruebas · 34 pasan, 15 fallan, 8 omitidas · duración 319 s
 Las pruebas [HAL-xxx] fallan mientras el hallazgo sigue abierto. Los ids de usuario se reemplazan por [ID].
-HAL-036 pasó en la corrida completa porque la prueba solo miraba que el widget apareciera; se ajustó y se volvió a correr: ver al final.
 
 FALLA    [publico] [HAL-041] El bundle publicado no trae el secreto del cliente de identidad
          Error: Scripts que publican identityClientSecret con valor (valor no mostrado)
@@ -22,7 +21,8 @@ FALLA    [publico] [HAL-035] Todas las respuestas traen nosniff, también las de
          Error: Respuestas sin X-Content-Type-Options: nosniff
 FALLA    [publico] [HAL-034] La API no autoriza a un origen ajeno (CORS)
          Error: Access-Control-Allow-Origin ante un origen ajeno
-PASA     [publico] [HAL-036] Recuperar contraseña carga con reCAPTCHA y sin avisos de error (sin enviar)
+FALLA    [publico] [HAL-036] Recuperar contraseña carga con reCAPTCHA y sin avisos de error (sin enviar)
+         Error: Mensaje de error dentro del widget de reCAPTCHA
 FALLA    [publico] [HAL-037] index.html no trae restos de configuración de desarrollo
          Error: expect(received).not.toMatch(expected)
 PASA     [doctor] CP-021 La Agenda muestra solo horas agendadas (sin bloques de disponibilidad)
@@ -56,8 +56,7 @@ PASA     [doctor] CP-019 «Agregar Disponibilidad» se abre en vista Mes con tod
 PASA     [doctor] CP-020 «Editar disponibilidad» en vista Semana queda sobre el encabezado (z-index)
 PASA     [doctor] [HAL-016] El selector Servicio no repite opciones
 PASA     [doctor] [HAL-015] En vista Semana, un clic en un espacio vacío abre «Agregar Disponibilidad»
-FALLA    [doctor] [HAL-023] La primera carga pide el rango en hora de Chile, no en UTC
-         Error: initDate de la primera petición
+PASA     [doctor] [HAL-023] La primera carga pide el rango en hora de Chile, no en UTC
 PASA     [doctor] CP-023 Documentos y Alertas cargan (contenido o estado vacío)
 FALLA    [doctor] [HAL-020] El panel lateral corresponde a la sección activa
          Error: expect(locator).not.toContainText(expected) failed
@@ -75,8 +74,7 @@ OMITIDA  [doctor] [HAL-025] Las rutas antiguas /documentos y /alertas redirigen 
          HAL-025: aceptado por el equipo (25/11/2026); las rutas vigentes son /documents y /alerts.
 FALLA    [doctor] [HAL-024] Equipo médico no se pide con size=99999999
          Error: expect(received).toEqual(expected) // deep equality
-FALLA    [doctor] CP-042 [HAL-040] La consola no muestra datos del usuario ni mensajes de depuración
-         Error: Mensajes de depuración o con datos del usuario en la consola (2)
+PASA     [doctor] CP-042 [HAL-040] La consola no muestra datos del usuario ni mensajes de depuración
 FALLA    [doctor] CP-038 [HAL-033] El almacenamiento del navegador no guarda el refresh token ni datos personales
          Error: Campos legibles por scripts en sessionStorage o localStorage
 PASA     [facilitador] CP-028 El facilitador ingresa y ve el dashboard
@@ -85,8 +83,3 @@ PASA     [facilitador] CP-030 Disponibilidad del médico: «Agregar Disponibilid
 PASA     [facilitador] CP-031 Configuración del facilitador: Información personal, Preferencias y Equipo médico
 FALLA    [facilitador] [HAL-026] El facilitador no puede abrir por URL las secciones exclusivas del médico
          Error: Secciones del médico abiertas por el facilitador
-
-Re-corrida después de ajustar las pruebas (01/12/2026):
-FALLA    [publico] [HAL-036] Recuperar contraseña carga con reCAPTCHA y sin avisos de error (sin enviar)
-         Error: Mensaje de error dentro del widget de reCAPTCHA
-PASA     [doctor] CP-007 Información personal abre sin errores de servidor

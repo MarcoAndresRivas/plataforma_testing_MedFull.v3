@@ -56,14 +56,14 @@ Los resultados quedan en `resultados\resultados.json` y el reporte en `reporte\i
 | publico | `modulos/publico/identidad.spec.ts` | HAL-041 (secreto en el bundle: solo dice si está, nunca el valor), HAL-046, HAL-047 (servidor de identidad, solo GET). Desde IT-08 |
 | doctor | `modulos/doctor/dashboard.spec.ts` | CP-006, HAL-014 |
 | doctor | `modulos/doctor/disponibilidad.spec.ts` | CP-011, CP-019, CP-020, HAL-015, HAL-016, HAL-023 (desde IT-08) |
-| doctor | `modulos/doctor/agenda.spec.ts` | CP-021, HAL-017, HAL-019 (desde IT-11). Si la semana actual no tiene horas, busca hasta 4 semanas atrás |
+| doctor | `modulos/doctor/agenda.spec.ts` | CP-021, HAL-017, HAL-019 (desde IT-10). Si la semana actual no tiene horas, busca hasta 4 semanas atrás |
 | doctor | `modulos/doctor/chat.spec.ts` | CP-022, HAL-012 |
 | doctor | `modulos/doctor/documentos_alertas.spec.ts` | CP-023, HAL-020 |
 | doctor | `modulos/doctor/configuracion.spec.ts` | CP-007 a CP-010, CP-012 a CP-014, CP-024 a CP-026, HAL-031 y HAL-048 (desde IT-08) |
 | doctor | `modulos/doctor/global.spec.ts` | CP-018 (incluye Cuestionarios, Recetas y Exámenes predeterminados), CP-027, CP-042, HAL-011, HAL-021, HAL-024, HAL-025, HAL-040 |
 | doctor | `modulos/doctor/ficha_clinica.spec.ts` | CP-040, HAL-038, HAL-039, HAL-050 (Agenda → «Ver datos del paciente» → «Ver ficha clínica»; busca horas hasta 4 semanas atrás; la captura tapa toda la ficha y los mensajes nunca muestran el título con el nombre del paciente) |
 | doctor | `modulos/doctor/sesion.spec.ts` | CP-038, HAL-033 (solo informa nombres de campos, nunca valores) |
-| facilitador | `modulos/facilitador/facilitador.spec.ts` | CP-028 a CP-031, HAL-026 (incluye Cuestionarios, Recetas y Exámenes predeterminados), HAL-028 (desde IT-11) |
+| facilitador | `modulos/facilitador/facilitador.spec.ts` | CP-028 a CP-031, HAL-026 (incluye Cuestionarios, Recetas y Exámenes predeterminados), HAL-028 (desde IT-10) |
 
 Las pruebas que empiezan con **[HAL-xxx]** comprueban el comportamiento correcto de un hallazgo abierto:
 **fallan mientras el hallazgo siga abierto** y pasan cuando el desarrollador lo corrige. Así sirven de regresión.

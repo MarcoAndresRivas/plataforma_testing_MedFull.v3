@@ -1,5 +1,5 @@
-EV-IT11-FICHA-02 · Título de la pestaña de la Ficha clínica (HAL-050)
-Iteración: IT-11 (01/12/2026, 10:39 a 10:50 hora de Chile) · Build index-CWtV5LlP · Cuenta de prueba del médico. Solo lectura.
+EV-IT10-FICHA-02 · Título de la pestaña de la Ficha clínica (HAL-050)
+Iteración: IT-10 (01/12/2026, 10:39 a 10:50 hora de Chile) · Build index-CWtV5LlP · Cuenta de prueba del médico. Solo lectura.
 No se copia el nombre del paciente: [REDACTADO]. Los ids se omiten ({id}).
 
 Recorrido: Agenda → semana del 23/11 (hora del 26/11, 04:45) → «Ver datos del paciente» → «Ver ficha clínica».

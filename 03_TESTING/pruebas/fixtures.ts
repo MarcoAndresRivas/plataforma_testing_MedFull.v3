@@ -130,7 +130,7 @@ export async function esperarEventos(page: Page, ms = 8000) {
 }
 
 /**
- * Desde IT-11: si la semana actual no tiene horas agendadas, retrocede semana a semana (hasta `semanas`)
+ * Desde IT-10: si la semana actual no tiene horas agendadas, retrocede semana a semana (hasta `semanas`)
  * con «Período anterior» hasta encontrar alguna. Solo navega: no abre ni modifica horas.
  * Devuelve cuántas semanas retrocedió, o -1 si no encontró horas.
  */

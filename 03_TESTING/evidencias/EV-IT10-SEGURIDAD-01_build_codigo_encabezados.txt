@@ -1,10 +1,10 @@
-EV-IT11-SEGURIDAD-01 · Build publicado, revisión del código, encabezados, CORS y servidor de identidad
-Iteración: IT-11 (01/12/2026, 10:11 hora de Chile) · Solo GET y OPTIONS sin credenciales para lo HTTP · Navegador de pruebas (Playwright) del tester
+EV-IT10-SEGURIDAD-01 · Build publicado, revisión del código, encabezados, CORS y servidor de identidad
+Iteración: IT-10 (01/12/2026, 10:11 hora de Chile) · Solo GET y OPTIONS sin credenciales para lo HTTP · Navegador de pruebas (Playwright) del tester
 No se copian valores de secretos, cookies ni tokens: [REDACTADO].
 
 1. Build publicado (https://proud-river-0dbcd9e0f.5.azurestaticapps.net/)
 - index.html: Last-Modified: Tue, 01 Dec 2026 13:09:25 GMT (10:09 hora de Chile) · /assets/index-CWtV5LlP.js (1.288.955 bytes) y /assets/index-CZouw8hl.css.
-- Reemplaza a index-Cs20SF_c (08:51), que se revisó en IT-10. Crece 2.198 bytes. Se revisaron el bundle principal y sus 34 archivos de carga diferida.
+- Reemplaza a index-Cs20SF_c (publicado a las 08:51 del mismo día, cuyo único cambio visible fue la clave de reCAPTCHA; no se registró como iteración). Crece 2.198 bytes. Se revisaron el bundle principal y sus 34 archivos de carga diferida.
 
 2. Lo que cambió en el código (búsqueda de textos y llamadas)
 - HAL-031: los títulos de pestaña ahora son «Tipos de consulta» y «Precios de consulta» (antes «… configurados»). En pantalla: Tipos coincide con su encabezado; Precios dice «Precios de consulta | Medfull» y el encabezado sigue «Precios consulta».
@@ -22,7 +22,7 @@ No se copian valores de secretos, cookies ni tokens: [REDACTADO].
 - API: OPTIONS con origen ajeno → 200 y Access-Control-Allow-Origin: * (HAL-034); GET sin token → 401 sin nosniff, con X-Powered-By (HAL-035).
 - Sitio: 404 sin nosniff (HAL-035).
 - Servidor de identidad: /Account/Register 200 con el formulario (HAL-046); sin HSTS, con X-Powered-By; sigue anunciando implicit, password y client_credentials (HAL-047, HAL-041).
-- Recuperar contraseña: el widget de reCAPTCHA sigue diciendo «ERROR para el propietario del sitio: El dominio no es válido para la clave del sitio» (HAL-036). Captura EV-IT11-RECUPERACION-02_recaptcha.png.
+- Recuperar contraseña: el widget de reCAPTCHA sigue diciendo «ERROR para el propietario del sitio: El dominio no es válido para la clave del sitio» (HAL-036). Captura EV-IT10-RECUPERACION-02_recaptcha.png.
 
 4. Con la sesión del médico (solo lectura)
 - HAL-013: la tarjeta «Disponibilidad» sigue mostrando «6 Total · 0 Nuevos» (horas agendadas de GetAgendaForDisplay).

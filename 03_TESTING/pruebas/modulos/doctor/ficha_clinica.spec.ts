@@ -1,6 +1,6 @@
 /**
  * Módulo: Ficha clínica (/ficha-clinica/:id), desde la Agenda. Caso CP-040; hallazgos HAL-038, HAL-039 y HAL-050.
- * Desde IT-11: si la semana actual no tiene horas, busca hasta 4 semanas atrás (buscarSemanaConHoras).
+ * Desde IT-10: si la semana actual no tiene horas, busca hasta 4 semanas atrás (buscarSemanaConHoras).
  * Se llega como el usuario: Agenda → hora → «Ver datos del paciente» → «Ver ficha clínica».
  * Solo lectura. La ficha tiene datos de salud: la captura tapa todo el contenido principal
  * y las pruebas nunca registran ids ni datos del paciente.
@@ -26,7 +26,7 @@ test.describe('Ficha clínica', () => {
     const ruta = await enlace.getAttribute('href');
     expect(ruta).toMatch(/^\/ficha-clinica\//);
     await page.goto(ruta!); // misma pestaña: conserva la sesión (ver HAL-038)
-    // Desde IT-11 el título trae el nombre del paciente antes de «Ficha clínica» (HAL-050); aquí solo se exige la sección.
+    // Desde IT-10 el título trae el nombre del paciente antes de «Ficha clínica» (HAL-050); aquí solo se exige la sección.
     await expect.poll(async () => (await page.title()).endsWith('Ficha clínica | Medfull'), { message: 'Título de la sección (no se muestra: puede tener el nombre del paciente)' }).toBe(true);
     await expect(page.getByRole('main').getByRole('button', { name: 'Resumen' }).first()).toBeVisible();
     await page.waitForLoadState('networkidle').catch(() => {});
@@ -35,9 +35,9 @@ test.describe('Ficha clínica', () => {
     expect(errores, JSON.stringify(errores, null, 2)).toEqual([]);
   });
 
-  // Hasta IT-10 el enlace usaba target="_blank" rel="noopener": la pestaña nueva no recibe sessionStorage y cae en el login.
+  // Hasta IT-09 el enlace usaba target="_blank" rel="noopener": la pestaña nueva no recibe sessionStorage y cae en el login.
   // (No se prueba abriendo otra pestaña: la suite inyecta la sesión en toda pestaña nueva y la prueba pasaría sin razón.)
-  // Desde IT-11 además se hace clic y se comprueba que la ficha abre en la misma pestaña.
+  // Desde IT-10 además se hace clic y se comprueba que la ficha abre en la misma pestaña.
   test('[HAL-038] «Ver ficha clínica» no abre una pestaña nueva que pierde la sesión', async ({ page }) => {
     const enlace = await enlaceFicha(page);
     expect(await enlace.getAttribute('target'), 'Abre en pestaña nueva, donde la sesión (sessionStorage) no existe').not.toBe('_blank');
@@ -58,7 +58,7 @@ test.describe('Ficha clínica', () => {
     expect(errores, 'Peticiones con error al abrir la ficha').toEqual([]);
   });
 
-  // Desde IT-11: el título de la pestaña lleva el nombre del paciente. No se muestra el título obtenido en el
+  // Desde IT-10: el título de la pestaña lleva el nombre del paciente. No se muestra el título obtenido en el
   // mensaje de error, porque tendría ese nombre y quedaría en el reporte y en pruebas.csv.
   // El nombre solo aparece al entrar con el enlace (la app pasa el paciente en el estado de navegación);
   // abriendo la URL directo el título queda «Ficha clínica | Medfull». Por eso aquí se hace clic, como el médico.
