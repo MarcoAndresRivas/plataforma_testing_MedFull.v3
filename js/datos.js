@@ -3604,7 +3604,7 @@ const DATOS = {
       "caso": "CP-032",
       "resultado": "Falla",
       "hallazgos": "HAL-032",
-      "evidencias": "../evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt",
+      "evidencias": "../evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt",
       "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Sigue sin Content-Security-Policy ni protección contra framing."
     },
     {
@@ -3620,7 +3620,7 @@ const DATOS = {
       "caso": "CP-034",
       "resultado": "Pasa con observaciones",
       "hallazgos": "HAL-035",
-      "evidencias": "../evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt",
+      "evidencias": "../evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt",
       "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). El 404 del sitio y la API siguen sin nosniff."
     },
     {
@@ -3636,7 +3636,7 @@ const DATOS = {
       "caso": "CP-036",
       "resultado": "Pasa con observaciones",
       "hallazgos": "HAL-034",
-      "evidencias": "../evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt",
+      "evidencias": "../evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt",
       "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). La API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno."
     },
     {
@@ -3660,7 +3660,7 @@ const DATOS = {
       "caso": "CP-039",
       "resultado": "Falla",
       "hallazgos": "HAL-010, HAL-037, HAL-041",
-      "evidencias": "../evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt",
+      "evidencias": "../evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt",
       "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). index.html conserva la meta de localhost (HAL-037) y el bundle nuevo sigue publicando identityClientSecret (HAL-041)."
     },
     {
@@ -4842,19 +4842,19 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-08_menu_usuario_popover.png"
     ],
     "CP-032": [
-      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt"
+      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt"
     ],
     "CP-033": [
       "03_TESTING/evidencias/EV-IT11-SUITE-01_resultados.txt"
     ],
     "CP-034": [
-      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt"
+      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt"
     ],
     "CP-035": [
       "03_TESTING/evidencias/EV-IT11-SUITE-01_resultados.txt"
     ],
     "CP-036": [
-      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt"
+      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt"
     ],
     "CP-037": [
       "03_TESTING/evidencias/EV-IT11-RECUPERACION-01_pagina_recuperar_contrasena.png",
@@ -4864,7 +4864,7 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT11-SUITE-01_resultados.txt"
     ],
     "CP-039": [
-      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt"
+      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt"
     ],
     "CP-007": [
       "03_TESTING/evidencias/EV-IT11-PERFIL-01_seccion.png"
