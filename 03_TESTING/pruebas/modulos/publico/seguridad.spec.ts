@@ -69,6 +69,16 @@ test.describe('Seguridad', () => {
     await evidencia(page, info, 'recuperacion', 'pagina_recuperar_contrasena');
     expect(aviso, 'Aviso de error al abrir la página, sin haber enviado nada').toBe(false);
     await expect(page.locator('iframe[src*="recaptcha"]').first(), 'Widget de reCAPTCHA dibujado').toBeVisible();
+    // Desde IT-10: el widget puede dibujarse y aun así quedar inservible si la clave no admite el dominio
+    // («ERROR para el propietario del sitio: El dominio no es válido para la clave del sitio»).
+    const textoWidget = (await page
+      .frameLocator('iframe[title="reCAPTCHA"]')
+      .locator('body')
+      .innerText({ timeout: 10_000 })
+      .catch(() => '')).replace(/\s+/g, ' ');
+    expect(textoWidget, 'Mensaje de error dentro del widget de reCAPTCHA').not.toMatch(
+      /propietario del sitio|site owner|no es v[aá]lido|invalid (domain|site key|key)/i,
+    );
   });
 
   test('[HAL-037] index.html no trae restos de configuración de desarrollo', async ({ request }) => {

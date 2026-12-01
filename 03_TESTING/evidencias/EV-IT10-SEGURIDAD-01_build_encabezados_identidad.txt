@@ -1,0 +1,31 @@
+EV-IT10-SEGURIDAD-01 · Build publicado, encabezados, CORS y servidor de identidad
+Iteración: IT-10 (01/12/2026, 09:12 hora de Chile) · Solo GET y OPTIONS sin credenciales · Navegador de pruebas (Playwright) del tester
+No se copian valores de secretos, cookies ni tokens: [REDACTADO].
+
+1. Build publicado (https://proud-river-0dbcd9e0f.5.azurestaticapps.net/)
+- index.html: 200 · Last-Modified: Tue, 01 Dec 2026 11:51:12 GMT (08:51 hora de Chile) · un script: /assets/index-Cs20SF_c.js (1.286.757 bytes) y /assets/index-CutqsOvQ.css.
+- Build nuevo: reemplaza a index-C8kCgWpM (26/11/2026). El bundle mide exactamente lo mismo que el anterior,
+  así que el cambio del frontend es mínimo (el nombre cambia con el contenido). No se conserva el bundle anterior para compararlo línea a línea.
+- index.html sigue con <meta http-equiv="Access-Control-Allow-Origin"> (HAL-037).
+- Sin Content-Security-Policy ni X-Frame-Options en el HTML ni en los encabezados (HAL-032). Sí trae nosniff y HSTS de 126 días (max-age=10886400).
+- El bundle sigue trayendo identityClientSecret con valor (HAL-041). Valor no leído ni copiado.
+- El bundle tiene 7 llamadas console.log (HAL-040), igual que antes.
+- APIs que usa el bundle: dsaludprod.azure-api.net/{identity, file/v2, admin/v2, medfull/v2, medfull-test-cus/v2} y dsalud-files-prod.azurewebsites.net (HAL-011: sigue mezclando medfull/v2 de producción con medfull-test-cus).
+
+2. API (https://dsaludprod.azure-api.net/admin/v2/api/Users/me)
+- OPTIONS con Origin ajeno (https://ejemplo-ajeno.test): 200, Access-Control-Allow-Origin: *, Access-Control-Allow-Headers: authorization (HAL-034).
+- GET sin token: 401, Access-Control-Allow-Origin: *, X-Powered-By: ASP.NET, sin X-Content-Type-Options ni Strict-Transport-Security (HAL-035).
+- Por http:// responde 404 en vez de redirigir a https (HAL-035).
+
+3. Sitio, recurso inexistente (/no-existe-qa-it10.js)
+- 404 sin X-Content-Type-Options ni Strict-Transport-Security (HAL-035).
+
+4. Servidor de identidad (https://dsalud-identity-prod.azurewebsites.net)
+- GET /Account/Register: 200 con el formulario de registro (action="/Account/Register") y jQuery 2.2.0 (HAL-046, HAL-047).
+  No se envió el formulario ni se probó la API de registro.
+- Encabezados: Server: Kestrel, X-Powered-By: ASP.NET, X-Frame-Options: SAMEORIGIN, sin Strict-Transport-Security ni Content-Security-Policy (HAL-047). Igual que IT-08.
+- /.well-known/openid-configuration: grant_types_supported = authorization_code, client_credentials, refresh_token, implicit, password.
+  Sin cambios: sigue anunciando implicit y password (HAL-047) y client_credentials (relevante para HAL-041).
+
+5. Conclusión de la reprueba
+- HAL-011 (parte del bundle), HAL-032, HAL-034, HAL-035, HAL-037, HAL-040, HAL-041, HAL-046, HAL-047: Persiste, sin cambios respecto de IT-08.

@@ -14,6 +14,10 @@ const SECCIONES: { caso: string; ruta: string; titulo: string; modulo: string; t
     // IT-08: el localizador anterior dejó visible el nombre; se tapa también el bloque que sigue a la foto.
     p.getByRole('main').locator('img').first().locator('xpath=following-sibling::*[1]'),
     p.getByRole('main').locator('img').first().locator('xpath=ancestor::*[1]/following-sibling::*[1]'),
+    // IT-10: tampoco bastó. Estructura real: tarjeta > div.px-6 > [div.relative (foto y botón), div (nombre y especialidad)].
+    // Se tapa el bloque completo de la cabecera (foto + nombre), comprobado en el ambiente el 01/12/2026.
+    p.getByRole('main').locator('img').first().locator('xpath=ancestor::*[2]/following-sibling::*[1]'),
+    p.getByRole('main').locator('img').first().locator('xpath=ancestor::*[3]'),
   ] },
   { caso: 'CP-008', ruta: '/perfil/preferencias', titulo: 'Preferencias', modulo: 'preferencias' },
   { caso: 'CP-010', ruta: '/ingresos', titulo: 'Ingresos', modulo: 'ingresos', tapar: (p) => [p.getByRole('main').locator('table')] },

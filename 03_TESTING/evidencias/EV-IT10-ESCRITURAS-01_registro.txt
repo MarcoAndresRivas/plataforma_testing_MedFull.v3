@@ -1,0 +1,34 @@
+EV-IT10-ESCRITURAS-01 · Registro de las escrituras de IT-10 (reprueba de HAL-042, HAL-043, HAL-044, HAL-045 y HAL-049)
+Iteración: IT-10 (01/12/2026, 09:14 a 09:19 hora de Chile) · Build index-Cs20SF_c · Cuenta de prueba del médico (sesión ingresada por el tester).
+Autorización: el tester aprobó escrituras con cuentas de prueba aunque queden en producción (27/11/2026) y pidió revisar de nuevo con la versión nueva (01/12/2026).
+Salvaguarda activa: el navegador cortaba cualquier escritura a dsaludprod.azure-api.net/medfull/v2 (producción). Bloqueadas: 0.
+Todo lo creado llevó el texto «PRUEBA QA IT-10» (o una fecha de prueba sin pacientes, 09/12/2026) y se borró en la misma prueba. Ids y datos personales omitidos ({id}, [REDACTADO]).
+
+| # | Hallazgo | Prueba | Petición | Estado | Resultado | Limpieza |
+|---|---|---|---|---|---|---|
+| 1 | HAL-043 | Agregar Disponibilidad 09/12 22:00-22:30, Servicio Teleconsulta | (ninguna) | — | Institución queda vacía y deshabilitada; Guardar no envía nada, sin aviso; el diálogo queda abierto | No aplica |
+| 2 | HAL-044 | Mismo bloque, Consulta Presencial en Clínica Biobío - Concepción (precio 0) | POST /admin/v2/api/Availabilities | 400 | Backend: «Function charge values must be configured before creating availability.»; la interfaz solo dice «No se pudo crear Disponibilidad. Intenta nuevamente.» | No se creó |
+| 3 | HAL-044 | Reintento con Guardar (para la captura) | POST /admin/v2/api/Availabilities | 400 | Mismo mensaje: reintentar no sirve | No se creó |
+| 4 | — | Mismo bloque en Clínica Universitaria Concepción - Hualpen | POST /admin/v2/api/Availabilities | 200 | «Disponibilidad se creó correctamente.»; bloque 22:00 - 22:30 el 09/12 | Fila 6 |
+| 5 | HAL-045 | Editar el bloque con término 21:00 (inicio 22:00). El selector de término ofrece las 48 horas desde 00:00, sin filtrar | PATCH /admin/v2/api/Availabilities/{id} (EndDate anterior a InitDate) | 204 | La interfaz dice «Disponibilidad se actualizó correctamente.»; al recargar el bloque sigue 22:00 - 22:30 | Fila 6 |
+| 6 | — | Eliminar el bloque (diálogo propio «Eliminar Disponibilidad») | DELETE /admin/v2/api/Availabilities/{id}?offset=-3 | 200 | «Disponibilidad se eliminó correctamente.»; el 09/12 quedó sin bloques | — |
+| 7 | HAL-042 | Petición directa con la sesión del médico: [replace /IsNotificationSoundActive (mismo valor), replace /CreatedAt 2000-01-01] | PATCH /admin/v2/api/Users/{id} | 200 | CreatedAt cambió de 2020-04-21 a 1999-12-31: el backend sigue aceptando el campo de auditoría. La respuesta devuelve el perfil completo ([REDACTADO]) | Fila 8 |
+| 8 | — | Restaurar CreatedAt | PATCH /admin/v2/api/Users/{id} [replace /CreatedAt valor original] | 200 | Valor original restaurado y verificado; preferencia de sonido sin cambios | — |
+| 9 | HAL-049 | Grupo de Exámenes con nombre vacío | (ninguna) | — | Solo la burbuja del navegador «Completa este campo»; sin mensaje de la aplicación | No aplica |
+| 10 | HAL-049 | Grupo de Exámenes «PRUEBA QA IT-10 Examenes» | POST /medfull-test-cus/v2/api/ExamGroups | 200 | Creado, sin aviso de éxito | Fila 11 |
+| 11 | HAL-049 | Eliminar el grupo | DELETE /medfull-test-cus/v2/api/ExamGroups/{id} | 200 | Confirmación nativa del navegador (confirm «Eliminar "PRUEBA QA IT-10 Examenes"?»), sin aviso al terminar | — |
+| 12 | HAL-049 | Formulario «PRUEBA QA IT-10 Formulario» | POST /medfull-test-cus/v2/api/Forms/AddFormUser | 200 | Aviso «formulario se creó correctamente.» (minúscula, sin artículo) | Fila 13 |
+| 13 | HAL-049 | Eliminar el formulario (diálogo propio «Eliminar formulario») | DELETE /medfull-test-cus/v2/api/Forms/{id} | 200 | Aviso «formulario se eliminó correctamente.» | — |
+
+11 peticiones de escritura (filas 2, 3, 4, 5, 6, 7, 8, 10, 11, 12 y 13). Ninguna a producción (medfull/v2): 0 intentos bloqueados.
+Estado final verificado: sin bloques el 09/12, sin formularios ni grupos «PRUEBA QA IT-10», CreatedAt y preferencia de sonido con sus valores originales.
+
+Otras revisiones con la misma sesión (solo lectura)
+- HAL-013: la tarjeta «Disponibilidad» del dashboard muestra «6 Total · 0 Nuevos», que es TotalCount de GET /medfull/v2/api/MedicalCares/GetAgendaForDisplay (producción); la semana tiene 4 bloques de disponibilidad. Persiste.
+- HAL-011: el dashboard sigue pidiendo GetAgendaForDisplay a /medfull/v2 (producción).
+- HAL-020: Agenda → /documents (por URL): el panel lateral sigue mostrando «Agenda · Pacientes hoy»; lo mismo en /alerts. Entrando por el menú del Dashboard el panel es el correcto. Persiste.
+- HAL-016 (verificado): Servicio sigue ofreciendo Consulta Presencial y Teleconsulta una sola vez.
+- Agenda: sin horas agendadas en la semana del 30/11 al 06/12, así que HAL-019, HAL-038 y HAL-039 no se pudieron probar.
+
+Conclusión de la reprueba
+- HAL-042, HAL-043, HAL-044, HAL-045, HAL-049: Persisten, igual que en IT-09.
