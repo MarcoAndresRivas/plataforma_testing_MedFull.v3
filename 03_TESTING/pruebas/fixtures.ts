@@ -129,6 +129,22 @@ export async function esperarEventos(page: Page, ms = 8000) {
   await page.locator('.sx__event').first().waitFor({ state: 'visible', timeout: ms }).catch(() => {});
 }
 
+/**
+ * Desde IT-11: si la semana actual no tiene horas agendadas, retrocede semana a semana (hasta `semanas`)
+ * con «Período anterior» hasta encontrar alguna. Solo navega: no abre ni modifica horas.
+ * Devuelve cuántas semanas retrocedió, o -1 si no encontró horas.
+ */
+export async function buscarSemanaConHoras(page: Page, semanas = 4): Promise<number> {
+  await esperarEventos(page);
+  for (let s = 0; s <= semanas; s++) {
+    if ((await page.locator('.sx__event').count()) > 0) return s;
+    if (s === semanas) break;
+    await page.getByRole('main').getByRole('button', { name: 'Período anterior' }).click();
+    await esperarEventos(page, 5000);
+  }
+  return -1;
+}
+
 const contadores = new Map<string, number>();
 
 /** Captura de evidencia. `tapar` recibe localizadores con datos personales (nombres, RUT, correos). */

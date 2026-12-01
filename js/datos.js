@@ -963,8 +963,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-08 (30/11/2026): No probado: no hay horas agendadas cercanas en la semana actual. IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual. IT-11 (01/12/2026, build index-CWtV5LlP): No probado: no hay horas agendadas en la semana actual.",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-08 (30/11/2026): No probado: no hay horas agendadas cercanas en la semana actual. IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual. IT-11 (01/12/2026, build index-CWtV5LlP): Corregido: en la semana del 23/11 las horas de 04:00 y 04:15 del mismo día quedan una debajo de la otra, sin taparse (prueba nueva [HAL-019]). El texto de bloques de 15 minutos se corta con puntos suspensivos, que es lo esperable por su alto.",
       "sistema": "PWA Login Portal",
       "modulo": "Agenda",
       "seccion_manual": "6.1",
@@ -972,7 +972,7 @@ const DATOS = {
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-03",
       "casos": "CP-021",
-      "evidencias": "../evidencias/EV-IT03-AGENDA-01_horas_agendadas.png",
+      "evidencias": "../evidencias/EV-IT03-AGENDA-01_horas_agendadas.png, ../evidencias/EV-IT11-AGENDA-03_semana_anterior_horas.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1162,7 +1162,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: Disponibilidad del facilitador sigue diciendo «Selecciona un médico para ver sus pacientes». IT-08 (30/11/2026): No probado: el frontend no cambió (mismo build); la evidencia del facilitador ya tiene un médico elegido. IT-10 (01/12/2026): No probado: la evidencia del facilitador ya tiene un médico elegido. IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: el código publicado (calendar-CFc6AAtH.js) sigue mostrando al facilitador «Selecciona un médico para ver sus pacientes.» en Disponibilidad mientras no elige médico. El desarrollador lo informó como corregido; no se ve el cambio en el build.",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: Disponibilidad del facilitador sigue diciendo «Selecciona un médico para ver sus pacientes». IT-08 (30/11/2026): No probado: el frontend no cambió (mismo build); la evidencia del facilitador ya tiene un médico elegido. IT-10 (01/12/2026): No probado: la evidencia del facilitador ya tiene un médico elegido. IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: con el facilitador, antes de elegir médico, Disponibilidad (Calendario) sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba nueva [HAL-028]). El desarrollador lo informó como corregido; el cambio no está en el build.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "3.3",
@@ -1170,7 +1170,7 @@ const DATOS = {
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-04",
       "casos": "CP-030",
-      "evidencias": "../evidencias/EV-IT04-FACILITADOR-05_configuracion.png, ../evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-05_configuracion.png, ../evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt, ../evidencias/EV-IT11-FACILITADOR-05_disponibilidad_sin_medico.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1381,8 +1381,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Normal",
       "prioridad": "Alta",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-06 (27/11/2026). IT-08 (30/11/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Cambio en el código, sin comprobar en pantalla: «Ver ficha clínica» ahora es un enlace interno (misma pestaña, RouterLink a clinical-record) y ya no lleva target=\"_blank\". No hay horas agendadas en la semana actual para abrir la ficha y confirmarlo.",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-06 (27/11/2026). IT-08 (30/11/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Corregido: con una hora de la semana anterior (26/11), «Ver ficha clínica» abre en la misma pestaña, no abre otra y la ficha carga con la sesión (revisión manual y prueba [HAL-038], que ahora hace clic).",
       "sistema": "PWA Login Portal",
       "modulo": "Ficha clínica",
       "seccion_manual": "",
@@ -1390,7 +1390,7 @@ const DATOS = {
       "caracteristica_calidad": "Adecuación funcional",
       "detectado_en": "IT-06",
       "casos": "CP-040",
-      "evidencias": "../evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt, ../evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt",
+      "evidencias": "../evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt, ../evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt, ../evidencias/EV-IT11-FICHA-01_misma_pestana.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1404,7 +1404,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-06 (27/11/2026). IT-08 (30/11/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-11 (01/12/2026, build index-CWtV5LlP): No probado: no hay horas agendadas en la semana actual. En el código, el error de Forms/Type/5/User/{id}/Default ahora muestra un aviso, pero se vuelve a lanzar; falta ver si la consola sigue mostrando el AxiosError.",
+      "nota_estado": "Detectado en IT-06 (27/11/2026). IT-08 (30/11/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: con una hora de la semana anterior, al abrir la ficha GET Forms/Type/5/User/{id}/Default responde 404 y la consola muestra «AxiosError: Request failed with status code 404»; no aparece ningún aviso en pantalla (revisión manual y prueba [HAL-039]).",
       "sistema": "PWA Login Portal",
       "modulo": "Ficha clínica",
       "seccion_manual": "",
@@ -1412,7 +1412,7 @@ const DATOS = {
       "caracteristica_calidad": "Fiabilidad",
       "detectado_en": "IT-06",
       "casos": "CP-040",
-      "evidencias": "../evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt",
+      "evidencias": "../evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt, ../evidencias/EV-IT11-FICHA_CLINICA-01_ficha.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1636,6 +1636,28 @@ const DATOS = {
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
+      "corrige_en": "Frontend"
+    },
+    {
+      "id": "HAL-050",
+      "titulo": "El título de la pestaña de la Ficha clínica muestra el nombre del paciente",
+      "descripcion": "Al entrar a la ficha desde la Agenda («Ver datos del paciente» → «Ver ficha clínica»), el título de la pestaña pasa a ser «<nombre completo del paciente> - Ficha clínica | Medfull». Abriendo la dirección directamente queda «Ficha clínica | Medfull». Apareció con el build index-CWtV5LlP (01/12/2026); en IT-06 el título era solo «Ficha clínica | Medfull».",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "Media",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-11 (01/12/2026, build index-CWtV5LlP), al comprobar la corrección de HAL-038. Prueba [HAL-050] falla (el título obtenido no se registra para no guardar el nombre).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Ficha clínica",
+      "seccion_manual": "",
+      "accion_sugerida": "Dejar el título como «Ficha clínica | Medfull» (igual que el resto de las secciones) y mostrar el nombre del paciente solo dentro de la página.",
+      "caracteristica_calidad": "Seguridad",
+      "detectado_en": "IT-11",
+      "casos": "CP-040",
+      "evidencias": "../evidencias/EV-IT11-FICHA-02_titulo_con_paciente.txt",
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "El título de la pestaña queda en el historial del navegador, en la lista de pestañas y en lo que se comparte al presentar pantalla: el nombre del paciente sale de la ficha y queda asociado a «Ficha clínica». Además rompe el formato «<Sección> | Medfull» del resto de la app.",
       "corrige_en": "Frontend"
     }
   ],
@@ -3516,8 +3538,8 @@ const DATOS = {
       "caso": "CP-021",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT11-AGENDA-01_horas_agendadas.png",
-      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). La Agenda muestra solo horas agendadas. No hay horas en la semana actual: el detalle de una hora y HAL-017 no se pudieron revisar."
+      "evidencias": "../evidencias/EV-IT11-AGENDA-02_detalle_hora.png, ../evidencias/EV-IT11-AGENDA-03_semana_anterior_horas.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). La semana actual no tiene horas; las pruebas buscaron en la semana del 23/11. El detalle muestra médico, bloque, paciente y acciones; el panel se titula «Detalle de la hora» (HAL-017 sigue corregido) y las horas de 04:00 y 04:15 ya no se tapan (HAL-019 corregido)."
     },
     {
       "iteracion": "IT-11",
@@ -3586,10 +3608,10 @@ const DATOS = {
     {
       "iteracion": "IT-11",
       "caso": "CP-030",
-      "resultado": "Pasa",
-      "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT11-FACILITADOR-03_disponibilidad_medico.png",
-      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Disponibilidad del médico y «Agregar» se abre y se cancela. HAL-028 no se revisó."
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-028",
+      "evidencias": "../evidencias/EV-IT11-FACILITADOR-03_disponibilidad_medico.png, ../evidencias/EV-IT11-FACILITADOR-05_disponibilidad_sin_medico.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Disponibilidad del médico y «Agregar» se abre y se cancela. Antes de elegir médico sigue el texto «Selecciona un médico para ver sus pacientes.» (HAL-028)."
     },
     {
       "iteracion": "IT-11",
@@ -3666,10 +3688,10 @@ const DATOS = {
     {
       "iteracion": "IT-11",
       "caso": "CP-040",
-      "resultado": "No ejecutado",
-      "hallazgos": "HAL-038, HAL-039",
-      "evidencias": "",
-      "nota": "No hay horas agendadas en la semana actual: la suite no pudo abrir una ficha clínica desde la Agenda. En el código, «Ver ficha clínica» ya abre en la misma pestaña (HAL-038)."
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-039, HAL-050",
+      "evidencias": "../evidencias/EV-IT11-FICHA-01_misma_pestana.png, ../evidencias/EV-IT11-FICHA_CLINICA-01_ficha.png, ../evidencias/EV-IT11-FICHA-02_titulo_con_paciente.txt",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Con una hora del 26/11: «Ver ficha clínica» abre en la misma pestaña y la ficha carga (HAL-038 corregido). Sigue el 404 de Forms/Type/5 sin manejar (HAL-039) y el título de la pestaña ahora trae el nombre del paciente (HAL-050, nuevo)."
     },
     {
       "iteracion": "IT-11",
@@ -3851,7 +3873,7 @@ const DATOS = {
       "alcance": "Revisión de las correcciones informadas por el desarrollador (HAL-028, 031, 036, 038, 039, 040, 043, 044, 045 y 048) sobre el build de las 10:09: suite automática completa, revisión del código publicado, escrituras de prueba en Disponibilidad, Usuarios, Exámenes y Formularios, y revisión HTTP.",
       "modo": "Lectura y escritura",
       "informe_original": "03_TESTING/iteraciones/IT-11_2026-12-01_revision_correcciones_desarrollador.md",
-      "resumen": "Build index-CWtV5LlP (01/12, 10:09). Corregidos y verificados: HAL-023, HAL-040, HAL-043 y HAL-044. Cambio parcial: HAL-031 (falta Precios) y HAL-045 (validado al agregar, no al editar). HAL-038 corregido en el código, sin comprobar en pantalla por falta de horas agendadas. HAL-028 y HAL-036 siguen, aunque se informaron como corregidos; HAL-048 ya estaba descartado. Suite: 34 pasan, 15 fallan y 8 se omiten. 12 peticiones de escritura «PRUEBA QA IT-11», todas borradas o restauradas; ninguna a producción. Quedan 26 hallazgos activos, ninguno crítico; los de seguridad no cambian."
+      "resumen": "Build index-CWtV5LlP (01/12, 10:09). Corregidos y verificados: HAL-019, HAL-023, HAL-038, HAL-040, HAL-043 y HAL-044 (HAL-019, 038 y 039 se probaron con horas de la semana del 23/11). Cambio parcial: HAL-031 (falta Precios) y HAL-045 (validado al agregar, no al editar). HAL-028, HAL-036 y HAL-039 siguen, aunque se informaron como corregidos; HAL-048 ya estaba descartado. Nuevo: HAL-050, el título de la ficha trae el nombre del paciente. Suite: 34 pasan, 15 fallan y 8 se omiten; re-corrida de Agenda, Ficha y Facilitador con 3 pruebas nuevas. 12 peticiones de escritura «PRUEBA QA IT-11», todas borradas o restauradas; ninguna a producción. Quedan 25 hallazgos activos, ninguno crítico; los de seguridad del servidor no cambian."
     }
   ],
   "controles": [
@@ -4360,13 +4382,26 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-017] El panel de una hora existente no se titula «Agendar»",
       "archivo": "modulos/doctor/agenda.spec.ts",
-      "linea": "33",
+      "linea": "36",
       "proyecto": "doctor",
       "iteracion": "IT-11",
       "fecha": "2026-12-01",
-      "resultado": "Omitida",
-      "detalle": "No hay horas agendadas en la semana actual",
+      "resultado": "Pasa",
+      "detalle": "",
       "comando": "npx playwright test -g \"HAL-017\""
+    },
+    {
+      "hallazgo": "HAL-019",
+      "caso": "",
+      "prueba": "[HAL-019] Las horas agendadas cercanas no se dibujan una sobre otra",
+      "archivo": "modulos/doctor/agenda.spec.ts",
+      "linea": "47",
+      "proyecto": "doctor",
+      "iteracion": "IT-11",
+      "fecha": "2026-12-01",
+      "resultado": "Pasa",
+      "detalle": "",
+      "comando": "npx playwright test -g \"HAL-019\""
     },
     {
       "hallazgo": "HAL-020",
@@ -4445,6 +4480,19 @@ const DATOS = {
       "resultado": "Falla",
       "detalle": "Secciones del médico abiertas por el facilitador — Obtenido: /ingresos · /consultation-types · /consultation-prices · /formularios/atencion",
       "comando": "npx playwright test -g \"HAL-026\""
+    },
+    {
+      "hallazgo": "HAL-028",
+      "caso": "",
+      "prueba": "[HAL-028] Disponibilidad no habla de «pacientes» antes de elegir médico",
+      "archivo": "modulos/facilitador/facilitador.spec.ts",
+      "linea": "106",
+      "proyecto": "facilitador",
+      "iteracion": "IT-11",
+      "fecha": "2026-12-01",
+      "resultado": "Falla",
+      "detalle": "Texto de Disponibilidad antes de elegir médico — Aparece lo que no debería: /ver sus pacientes/i",
+      "comando": "npx playwright test -g \"HAL-028\""
     },
     {
       "hallazgo": "HAL-031",
@@ -4542,12 +4590,12 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-038] «Ver ficha clínica» no abre una pestaña nueva que pierde la sesión",
       "archivo": "modulos/doctor/ficha_clinica.spec.ts",
-      "linea": "38",
+      "linea": "41",
       "proyecto": "doctor",
       "iteracion": "IT-11",
       "fecha": "2026-12-01",
-      "resultado": "Omitida",
-      "detalle": "No hay horas agendadas en la semana actual",
+      "resultado": "Pasa",
+      "detalle": "",
       "comando": "npx playwright test -g \"HAL-038\""
     },
     {
@@ -4555,12 +4603,12 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-039] La Ficha clínica no deja errores 4xx sin manejar",
       "archivo": "modulos/doctor/ficha_clinica.spec.ts",
-      "linea": "43",
+      "linea": "50",
       "proyecto": "doctor",
       "iteracion": "IT-11",
       "fecha": "2026-12-01",
-      "resultado": "Omitida",
-      "detalle": "No hay horas agendadas en la semana actual",
+      "resultado": "Falla",
+      "detalle": "Peticiones con error al abrir la ficha — Obtenido: 404 https://dsaludprod.azure-api.net/medfull-test-cus/v2/api/Forms/Type/5/User/{id}/Default",
       "comando": "npx playwright test -g \"HAL-039\""
     },
     {
@@ -4627,6 +4675,19 @@ const DATOS = {
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-048\""
+    },
+    {
+      "hallazgo": "HAL-050",
+      "caso": "",
+      "prueba": "[HAL-050] El título de la pestaña de la Ficha clínica no muestra datos del paciente",
+      "archivo": "modulos/doctor/ficha_clinica.spec.ts",
+      "linea": "65",
+      "proyecto": "doctor",
+      "iteracion": "IT-11",
+      "fecha": "2026-12-01",
+      "resultado": "Falla",
+      "detalle": "El título trae algo antes de «Ficha clínica | Medfull» (no se muestra: puede ser el nombre del paciente) — Esperado: true — Obtenido: false",
+      "comando": "npx playwright test -g \"HAL-050\""
     }
   ],
   "it_stats": {
@@ -4732,17 +4793,17 @@ const DATOS = {
     },
     "IT-11": {
       "total": 40,
-      "pasa": 21,
-      "obs": 11,
+      "pasa": 20,
+      "obs": 13,
       "parcial": 0,
       "falla": 7,
-      "no_ejecutado": 1,
+      "no_ejecutado": 0,
       "fuera_alcance": 0,
       "bloqueado": 0
     }
   },
   "sev_count": {
-    "Menor": 18,
+    "Menor": 19,
     "": 3,
     "Normal": 14,
     "Alta": 4,
@@ -4763,7 +4824,7 @@ const DATOS = {
     "Documentos": 2,
     "Configuración": 4,
     "Seguridad": 10,
-    "Ficha clínica": 2
+    "Ficha clínica": 3
   },
   "mod_c_count": {
     "Login": 5,
@@ -4814,7 +4875,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-04_editar_semana.png"
     ],
     "CP-021": [
-      "03_TESTING/evidencias/EV-IT11-AGENDA-01_horas_agendadas.png"
+      "03_TESTING/evidencias/EV-IT11-AGENDA-02_detalle_hora.png",
+      "03_TESTING/evidencias/EV-IT11-AGENDA-03_semana_anterior_horas.png"
     ],
     "CP-022": [
       "03_TESTING/evidencias/EV-IT11-CHAT-01_chat.png"
@@ -4833,7 +4895,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT11-FACILITADOR-02_agenda_medico.png"
     ],
     "CP-030": [
-      "03_TESTING/evidencias/EV-IT11-FACILITADOR-03_disponibilidad_medico.png"
+      "03_TESTING/evidencias/EV-IT11-FACILITADOR-03_disponibilidad_medico.png",
+      "03_TESTING/evidencias/EV-IT11-FACILITADOR-05_disponibilidad_sin_medico.png"
     ],
     "CP-031": [
       "03_TESTING/evidencias/EV-IT11-FACILITADOR-04_configuracion.png"
@@ -4897,8 +4960,9 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT11-EXAMENES-01_seccion.png"
     ],
     "CP-040": [
-      "03_TESTING/evidencias/EV-IT06-FICHA_CLINICA-01_ficha.png",
-      "03_TESTING/evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt"
+      "03_TESTING/evidencias/EV-IT11-FICHA-01_misma_pestana.png",
+      "03_TESTING/evidencias/EV-IT11-FICHA_CLINICA-01_ficha.png",
+      "03_TESTING/evidencias/EV-IT11-FICHA-02_titulo_con_paciente.txt"
     ],
     "CP-042": [
       "03_TESTING/evidencias/EV-IT11-SUITE-01_resultados.txt"
@@ -4982,7 +5046,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT03-DISPONIBILIDAD-02_vista_semana.png"
     ],
     "HAL-019": [
-      "03_TESTING/evidencias/EV-IT03-AGENDA-01_horas_agendadas.png"
+      "03_TESTING/evidencias/EV-IT03-AGENDA-01_horas_agendadas.png",
+      "03_TESTING/evidencias/EV-IT11-AGENDA-03_semana_anterior_horas.png"
     ],
     "HAL-020": [
       "03_TESTING/evidencias/EV-IT03-DOCUMENTOS-01_panel_lateral.png",
@@ -5011,7 +5076,8 @@ const DATOS = {
     ],
     "HAL-028": [
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-05_configuracion.png",
-      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt"
+      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt",
+      "03_TESTING/evidencias/EV-IT11-FACILITADOR-05_disponibilidad_sin_medico.png"
     ],
     "HAL-029": [
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png"
@@ -5045,10 +5111,12 @@ const DATOS = {
     ],
     "HAL-038": [
       "03_TESTING/evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt",
-      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt"
+      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt",
+      "03_TESTING/evidencias/EV-IT11-FICHA-01_misma_pestana.png"
     ],
     "HAL-039": [
-      "03_TESTING/evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt"
+      "03_TESTING/evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt",
+      "03_TESTING/evidencias/EV-IT11-FICHA_CLINICA-01_ficha.png"
     ],
     "HAL-040": [
       "03_TESTING/evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt",
@@ -5102,14 +5170,17 @@ const DATOS = {
     "HAL-049": [
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
       "03_TESTING/evidencias/EV-IT09-EXAMENES-01_grupo_creado.png"
+    ],
+    "HAL-050": [
+      "03_TESTING/evidencias/EV-IT11-FICHA-02_titulo_con_paciente.txt"
     ]
   },
   "totales": {
     "casos": 50,
-    "hallazgos": 47,
+    "hallazgos": 48,
     "ejecuciones": 249,
     "iteraciones": 11,
-    "evidencias": 179
+    "evidencias": 184
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -5279,6 +5350,8 @@ const DATOS = {
     "EV-IT10-SUITE-01_resultados.txt",
     "EV-IT10-TIPOS_CONSULTA-01_seccion.png",
     "EV-IT11-AGENDA-01_horas_agendadas.png",
+    "EV-IT11-AGENDA-02_detalle_hora.png",
+    "EV-IT11-AGENDA-03_semana_anterior_horas.png",
     "EV-IT11-ALERTAS-01_alertas.png",
     "EV-IT11-CHAT-01_chat.png",
     "EV-IT11-CUESTIONARIO-01_seccion.png",
@@ -5299,6 +5372,10 @@ const DATOS = {
     "EV-IT11-FACILITADOR-02_agenda_medico.png",
     "EV-IT11-FACILITADOR-03_disponibilidad_medico.png",
     "EV-IT11-FACILITADOR-04_configuracion.png",
+    "EV-IT11-FACILITADOR-05_disponibilidad_sin_medico.png",
+    "EV-IT11-FICHA-01_misma_pestana.png",
+    "EV-IT11-FICHA-02_titulo_con_paciente.txt",
+    "EV-IT11-FICHA_CLINICA-01_ficha.png",
     "EV-IT11-FORMULARIOS-01_seccion.png",
     "EV-IT11-INGRESOS-01_seccion.png",
     "EV-IT11-LOGIN-01_pagina_login.png",

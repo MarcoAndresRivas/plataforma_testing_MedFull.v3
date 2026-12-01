@@ -1,6 +1,6 @@
 # Hallazgos abiertos para corregir
 
-Generado el 01/12/2026 desde `03_TESTING/datos` · última iteración **IT-11** (2026-12-01) sobre build index-CWtV5LlP · 26 hallazgos activos.
+Generado el 01/12/2026 desde `03_TESTING/datos` · última iteración **IT-11** (2026-12-01) sobre build index-CWtV5LlP · 25 hallazgos activos.
 
 Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están en `03_TESTING/evidencias/`; el detalle completo y el historial, en el panel (`index.html`, sección Hallazgos).
 
@@ -9,7 +9,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 | Servidor de identidad | 3 | HAL-041, HAL-046, HAL-047 |
 | Backend (API) | 5 | HAL-026, HAL-033, HAL-036, HAL-042, HAL-045 |
 | Infraestructura (Azure) | 3 | HAL-032, HAL-034, HAL-035 |
-| Frontend | 20 | HAL-011, HAL-026, HAL-033, HAL-036, HAL-038, HAL-041, HAL-013, HAL-019, HAL-039, HAL-045, HAL-014, HAL-020, HAL-024, HAL-018, HAL-022, HAL-028, HAL-031, HAL-037, HAL-049, HAL-029 |
+| Frontend | 19 | HAL-011, HAL-026, HAL-033, HAL-036, HAL-041, HAL-013, HAL-039, HAL-045, HAL-050, HAL-014, HAL-020, HAL-024, HAL-018, HAL-022, HAL-028, HAL-031, HAL-037, HAL-049, HAL-029 |
 
 ## Servidor de identidad
 
@@ -182,16 +182,6 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Evidencias:** `EV-IT05-RECUPERACION-01_error_al_cargar_sin_recaptcha.png`, `EV-IT05-RECUPERACION-02_recaptcha_sin_clave.txt`, `EV-IT10-RECUPERACION-02_recaptcha_visible.png`, `EV-IT11-RECUPERACION-02_recaptcha.png`
 - **Prueba automática:** `modulos/publico/seguridad.spec.ts:61` — Falla en IT-11. Para repetirla: `npx playwright test -g "HAL-036"` (PowerShell, en `03_TESTING\pruebas`)
 
-### HAL-038 · «Ver ficha clínica» abre una pestaña nueva que cae en el login
-
-**Normal** · prioridad Alta · Confirmado · módulo Ficha clínica · detectado en IT-06
-
-- **Qué se observó:** En Agenda → hora → «Ver datos del paciente», el enlace «Ver ficha clínica» tiene target="_blank" y rel="noopener noreferrer". La pestaña nueva no recibe la sesión (vive en sessionStorage, que es por pestaña) y llega a /auth/login. El médico no puede abrir la ficha desde la Agenda; abierta en la misma pestaña sí carga.
-- **Qué hacer:** Abrir la ficha en la misma pestaña (navegación del router) o, si se mantiene la pestaña nueva, resolver la sesión en un mecanismo compartido entre pestañas sin exponer tokens a scripts (ver HAL-033).
-- **Última reprueba:** IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Cambio en el código, sin comprobar en pantalla: «Ver ficha clínica» ahora es un enlace interno (misma pestaña, RouterLink a clinical-record) y ya no lleva target="_blank". No hay horas agendadas en la semana actual para abrir la ficha y confirmarlo.
-- **Evidencias:** `EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt`, `EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt`
-- **Prueba automática:** `modulos/doctor/ficha_clinica.spec.ts:38` — Omitida en IT-11. Para repetirla: `npx playwright test -g "HAL-038"` (PowerShell, en `03_TESTING\pruebas`)
-
 ### HAL-041 · El código público del frontend trae el identityClientSecret
 
 **Normal** · prioridad Alta · Impacto por confirmar · módulo Seguridad · detectado en IT-07 · corrigen: Servidor de identidad y Frontend
@@ -212,24 +202,15 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Última reprueba:** IT-10 (01/12/2026): Persiste: la tarjeta «Disponibilidad» muestra «6 Total · 0 Nuevos», que es TotalCount de GetAgendaForDisplay (horas agendadas, en producción); la semana tiene 4 bloques de disponibilidad (revisión manual). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: la tarjeta «Disponibilidad» sigue mostrando «6 Total · 0 Nuevos» (horas agendadas) (revisión manual).
 - **Evidencias:** `EV-IT03-DASHBOARD-01_tarjetas.png`, `EV-IT03-RED-01_backends_y_credenciales.txt`, `EV-IT10-ESCRITURAS-01_registro.txt`
 
-### HAL-019 · Horas agendadas cercanas se superponen y el texto queda cortado
-
-**Menor** · prioridad Media · Confirmado · módulo Agenda · detectado en IT-03
-
-- **Qué se observó:** En la Agenda semanal, las horas de 04:00 y 04:15 del mismo día se dibujan una sobre otra y su texto queda cortado.
-- **Qué hacer:** Altura mínima para los eventos o mostrarlos lado a lado.
-- **Última reprueba:** IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual. IT-11 (01/12/2026, build index-CWtV5LlP): No probado: no hay horas agendadas en la semana actual.
-- **Evidencias:** `EV-IT03-AGENDA-01_horas_agendadas.png`
-
 ### HAL-039 · La Ficha clínica deja un 404 sin manejar
 
 **Menor** · prioridad Media · Confirmado · módulo Ficha clínica · detectado en IT-06
 
 - **Qué se observó:** Al abrir la ficha, GET Forms/Type/5/User/{id}/Default responde 404 y la consola muestra «AxiosError: Request failed with status code 404» sin capturar. El resto de la ficha carga.
 - **Qué hacer:** Tratar la ausencia de formulario predeterminado como un caso normal (respuesta vacía o 204, o capturar el 404 en el frontend).
-- **Última reprueba:** IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-11 (01/12/2026, build index-CWtV5LlP): No probado: no hay horas agendadas en la semana actual. En el código, el error de Forms/Type/5/User/{id}/Default ahora muestra un aviso, pero se vuelve a lanzar; falta ver si la consola sigue mostrando el AxiosError.
-- **Evidencias:** `EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt`
-- **Prueba automática:** `modulos/doctor/ficha_clinica.spec.ts:43` — Omitida en IT-11. Para repetirla: `npx playwright test -g "HAL-039"` (PowerShell, en `03_TESTING\pruebas`)
+- **Última reprueba:** IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: con una hora de la semana anterior, al abrir la ficha GET Forms/Type/5/User/{id}/Default responde 404 y la consola muestra «AxiosError: Request failed with status code 404»; no aparece ningún aviso en pantalla (revisión manual y prueba [HAL-039]).
+- **Evidencias:** `EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt`, `EV-IT11-FICHA_CLINICA-01_ficha.png`
+- **Prueba automática:** `modulos/doctor/ficha_clinica.spec.ts:50` — Falla en IT-11. Para repetirla: `npx playwright test -g "HAL-039"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-045 · Editar disponibilidad con término anterior al inicio informa éxito sin guardar
 
@@ -239,6 +220,16 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** Filtrar las horas de término posteriores al inicio y tratar el 204 sin cambios como error con su mensaje.
 - **Última reprueba:** IT-10 (01/12/2026): Persiste: término 21:00 con inicio 22:00 da PATCH 204, la interfaz informa éxito y el bloque no cambia; el selector de término sigue sin filtrar horas. IT-11 (01/12/2026, build index-CWtV5LlP): Cambio parcial: al AGREGAR, un término anterior al inicio ya muestra «La hora de término debe ser posterior a la hora de inicio.» y no envía nada. Al EDITAR sigue igual: PATCH 204, aviso de éxito y el bloque no cambia. El selector de término sigue sin filtrar (ahora cada 15 minutos).
 - **Evidencias:** `EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png`, `EV-IT07-ESCRITURAS-01_registro.txt`, `EV-IT09-DISPONIBILIDAD-04_termino_antes_de_inicio.png`, `EV-IT10-DISPONIBILIDAD-03_termino_antes_de_inicio.png`, `EV-IT11-DISPONIBILIDAD-03_termino_antes_de_inicio.png`, `EV-IT11-DISPONIBILIDAD-04_agregar_termino_antes_de_inicio.png`
+
+### HAL-050 · El título de la pestaña de la Ficha clínica muestra el nombre del paciente
+
+**Menor** · prioridad Media · Confirmado · módulo Ficha clínica · detectado en IT-11
+
+- **Qué se observó:** Al entrar a la ficha desde la Agenda («Ver datos del paciente» → «Ver ficha clínica»), el título de la pestaña pasa a ser «<nombre completo del paciente> - Ficha clínica | Medfull». Abriendo la dirección directamente queda «Ficha clínica | Medfull». Apareció con el build index-CWtV5LlP (01/12/2026); en IT-06 el título era solo «Ficha clínica | Medfull».
+- **Por qué importa:** El título de la pestaña queda en el historial del navegador, en la lista de pestañas y en lo que se comparte al presentar pantalla: el nombre del paciente sale de la ficha y queda asociado a «Ficha clínica». Además rompe el formato «<Sección> | Medfull» del resto de la app.
+- **Qué hacer:** Dejar el título como «Ficha clínica | Medfull» (igual que el resto de las secciones) y mostrar el nombre del paciente solo dentro de la página.
+- **Evidencias:** `EV-IT11-FICHA-02_titulo_con_paciente.txt`
+- **Prueba automática:** `modulos/doctor/ficha_clinica.spec.ts:65` — Falla en IT-11. Para repetirla: `npx playwright test -g "HAL-050"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-014 · «Últimas Agendadas» muestra horas futuras y la imagen tapa el texto
 
@@ -294,8 +285,9 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 - **Qué se observó:** Antes de elegir un médico, Calendario (Disponibilidad) muestra «Selecciona un médico para ver sus pacientes», el mismo texto de la Agenda, aunque esa vista muestra disponibilidad y no pacientes.
 - **Qué hacer:** Usar «Selecciona un médico para ver su disponibilidad».
-- **Última reprueba:** IT-10 (01/12/2026): No probado: la evidencia del facilitador ya tiene un médico elegido. IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: el código publicado (calendar-CFc6AAtH.js) sigue mostrando al facilitador «Selecciona un médico para ver sus pacientes.» en Disponibilidad mientras no elige médico. El desarrollador lo informó como corregido; no se ve el cambio en el build.
-- **Evidencias:** `EV-IT04-FACILITADOR-05_configuracion.png`, `EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt`
+- **Última reprueba:** IT-10 (01/12/2026): No probado: la evidencia del facilitador ya tiene un médico elegido. IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: con el facilitador, antes de elegir médico, Disponibilidad (Calendario) sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba nueva [HAL-028]). El desarrollador lo informó como corregido; el cambio no está en el build.
+- **Evidencias:** `EV-IT04-FACILITADOR-05_configuracion.png`, `EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt`, `EV-IT11-FACILITADOR-05_disponibilidad_sin_medico.png`
+- **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:106` — Falla en IT-11. Para repetirla: `npx playwright test -g "HAL-028"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-031 · El título de la pestaña de Precios consulta no coincide con su encabezado
 

@@ -1,0 +1,15 @@
+EV-IT11-FICHA-02 · Título de la pestaña de la Ficha clínica (HAL-050)
+Iteración: IT-11 (01/12/2026, 10:39 a 10:50 hora de Chile) · Build index-CWtV5LlP · Cuenta de prueba del médico. Solo lectura.
+No se copia el nombre del paciente: [REDACTADO]. Los ids se omiten ({id}).
+
+Recorrido: Agenda → semana del 23/11 (hora del 26/11, 04:45) → «Ver datos del paciente» → «Ver ficha clínica».
+
+| Cómo se llega a /ficha-clinica/{id} | Título de la pestaña |
+|---|---|
+| Clic en «Ver ficha clínica» (como el médico) | «[REDACTADO: nombre y dos apellidos del paciente] - Ficha clínica \| Medfull» |
+| Recargando esa misma pestaña | Igual: con el nombre del paciente (8 lecturas en 6 s) |
+| Abriendo la dirección directamente (otra navegación) | «Ficha clínica \| Medfull» (10 lecturas en 8 s) |
+
+En IT-06 (27/11/2026, build index-C8kCgWpM) la prueba CP-040 exigía y obtenía «Ficha clínica | Medfull».
+La prueba [HAL-050] (ficha_clinica.spec.ts) hace clic en el enlace y falla; su mensaje no incluye el título obtenido.
+La captura no muestra el título: Playwright captura solo el contenido de la página, no la pestaña del navegador.

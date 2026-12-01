@@ -2,7 +2,7 @@
 
 | Campo | Valor |
 |---|---|
-| Fecha | 2026-12-01, 10:11 a 10:30 (hora de Chile) |
+| Fecha | 2026-12-01, 10:11 a 10:50 (hora de Chile) |
 | Aplicación | https://proud-river-0dbcd9e0f.5.azurestaticapps.net (Azure Static Web Apps, QA) |
 | Versión | build `index-CWtV5LlP`, publicado el 01/12/2026 a las 10:09 (hora de Chile). Reemplaza a `index-Cs20SF_c` (08:51, revisado en IT-10) |
 | Perfiles | Doctor y Facilitador (cuentas de prueba). Los inicios de sesión los hizo el tester |
@@ -22,25 +22,32 @@ A las 10:04 el desarrollador informó como corregidos HAL-028, 031, 036, 038, 03
 | HAL-040 | Corregido | **Corregido** | Prueba CP-042 pasa; queda 1 `console.log` en el código (antes 7) |
 | HAL-045 | Corregido | Cambio parcial | Al **agregar** ya rechaza el término anterior al inicio. Al **editar** sigue el PATCH 204 con aviso de éxito y sin cambios |
 | HAL-031 | Corregido | Cambio parcial | Tipos de consulta ya coincide. Precios: pestaña «Precios de consulta» y encabezado «Precios consulta» |
-| HAL-038 | Corregido | Corregido en el código, sin comprobar | «Ver ficha clínica» ya no abre una pestaña nueva. No hay horas agendadas para probarlo en pantalla |
-| HAL-039 | Corregido | No probado | Sin horas agendadas. En el código el error ahora muestra un aviso, pero se vuelve a lanzar |
+| HAL-038 | Corregido | **Corregido** | Con una hora de la semana anterior (26/11): «Ver ficha clínica» abre en la misma pestaña y la ficha carga |
+| HAL-039 | Corregido | Persiste | Al abrir la ficha, `Forms/Type/5/User/{id}/Default` sigue respondiendo 404 y la consola muestra el `AxiosError`; no hay aviso en pantalla |
 | HAL-036 | Corregido | Persiste | El reCAPTCHA sigue diciendo que el dominio no es válido para la clave (igual que IT-10) |
-| HAL-028 | Corregido | Persiste | El código de Disponibilidad sigue mostrando al facilitador «Selecciona un médico para ver sus pacientes.» |
+| HAL-028 | Corregido | Persiste | Con el facilitador, antes de elegir médico, Disponibilidad sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba nueva `[HAL-028]`) |
 | HAL-048 | Corregido | — | Ya estaba Descartado desde IT-08 (se registró mal en IT-07) |
 
-Además se corrigió **HAL-023**, que no estaba en la lista: la primera carga de Disponibilidad pide el rango desde la medianoche de Chile (`2026-11-30T03:00:00.000Z`) y ahora aparece el bloque del lunes de madrugada que antes quedaba fuera.
+Además se corrigieron dos que no estaban en la lista:
+
+- **HAL-023:** la primera carga de Disponibilidad pide el rango desde la medianoche de Chile (`2026-11-30T03:00:00.000Z`) y ahora aparece el bloque del lunes de madrugada que antes quedaba fuera.
+- **HAL-019:** en la semana del 23/11 las horas de 04:00 y 04:15 del mismo día ya no se tapan (prueba nueva `[HAL-019]`).
+
+Y apareció uno nuevo al comprobar HAL-038:
+
+- **HAL-050 (Menor):** entrando a la ficha con el enlace de la Agenda, el título de la pestaña pasa a ser «<nombre completo del paciente> - Ficha clínica | Medfull». Queda en el historial y se ve al compartir pantalla. En IT-06 el título era solo «Ficha clínica | Medfull». Detalle sin el nombre en `EV-IT11-FICHA-02_titulo_con_paciente.txt`.
 
 ## 3. Resumen
 
 | Resultado | Cantidad | Hallazgos |
 |---|---|---|
-| Corregido (pasa a Verificado) | 4 | HAL-023, HAL-040, HAL-043 y HAL-044 |
+| Corregido (pasa a Verificado) | 6 | HAL-019, HAL-023, HAL-038, HAL-040, HAL-043 y HAL-044 |
 | Cambio parcial | 2 | HAL-031 y HAL-045 |
-| Corregido en el código, sin comprobar en pantalla | 1 | HAL-038 |
-| Persiste | 20 | HAL-011, 013, 014, 018, 020, 022, 024, 026, 028, 032, 033, 034, 035, 036, 037, 041, 042, 046, 047 y 049 |
-| No probado | 3 | HAL-019, 029 y 039 |
+| Persiste | 21 | HAL-011, 013, 014, 018, 020, 022, 024, 026, 028, 032, 033, 034, 035, 036, 037, 039, 041, 042, 046, 047 y 049 |
+| No probado | 1 | HAL-029 |
+| Nuevo | 1 | HAL-050 |
 
-Quedan **26 hallazgos activos** (antes 30). Ninguno es Bloqueante ni Crítico. **Seguridad: ninguno cambió.** Siguen abiertos HAL-032, 033, 034, 035, 036, 037, 041, 042, 046 y 047; el servidor de identidad, la API y los encabezados del sitio responden igual que en IT-10.
+Quedan **25 hallazgos activos** (antes 30). Ninguno es Bloqueante ni Crítico. **Seguridad: ninguno cambió.** Siguen abiertos HAL-032, 033, 034, 035, 036, 037, 041, 042, 046 y 047; el servidor de identidad, la API y los encabezados del sitio responden igual que en IT-10.
 
 ## 4. Pruebas con escritura
 
@@ -54,17 +61,31 @@ Observaciones nuevas (no se registran como hallazgos): los selectores de hora ah
 
 La suite no cubre las escrituras (es de solo lectura): HAL-043, HAL-044 y HAL-045 se comprobaron a mano (sección 4).
 
-## 6. No probado y por qué
+**Re-corrida de Agenda, Ficha clínica y Facilitador (10:43).** Con las pruebas ajustadas: 11 pasan y 3 fallan (HAL-026, HAL-028 y HAL-039). Pasan CP-021 detalle, HAL-017, HAL-019, CP-040 y HAL-038. La prueba `[HAL-050]` pasó en esa corrida sin razón (abría la dirección directo y el nombre solo aparece entrando con el enlace); se corrigió para hacer clic y en la corrida de las 10:49 falla.
+
+## 6. Scripts actualizados
+
+| Cambio | Archivo | Motivo |
+|---|---|---|
+| `buscarSemanaConHoras`: si la semana actual no tiene horas, retrocede hasta 4 semanas | `fixtures.ts` | Las pruebas de detalle de hora y ficha clínica se omitían cada vez que la semana estaba vacía |
+| Las pruebas de Agenda y Ficha clínica usan esa búsqueda; `[HAL-038]` además hace clic y comprueba que no se abre otra pestaña | `modulos/doctor/agenda.spec.ts`, `modulos/doctor/ficha_clinica.spec.ts` | Probar HAL-017, HAL-038 y HAL-039 sin depender de la semana |
+| Nueva `[HAL-019]`: ninguna hora agendada tapa a otra | `modulos/doctor/agenda.spec.ts` | Hallazgo de IT-03 sin prueba |
+| Nueva `[HAL-028]`: Disponibilidad del facilitador antes de elegir médico | `modulos/facilitador/facilitador.spec.ts` | Hallazgo de IT-04 sin prueba; las capturas siempre tenían un médico elegido |
+| Nueva `[HAL-050]` y CP-040 acepta el título con prefijo | `modulos/doctor/ficha_clinica.spec.ts` | Hallazgo nuevo. El mensaje de error nunca muestra el título, para no guardar el nombre del paciente |
+
+## 7. No probado y por qué
 
 | Hallazgos | Motivo |
 |---|---|
-| HAL-019, HAL-039 (y HAL-038 en pantalla) | No hay horas agendadas en la semana actual |
 | HAL-029 | La lista de médicos del facilitador queda tapada en la evidencia |
 
-## 7. Para el desarrollador
+La semana actual no tiene horas agendadas. HAL-019, HAL-038 y HAL-039 se probaron con horas de la semana del 23/11, sin crear horas nuevas.
+
+## 8. Para el desarrollador
 
 1. **HAL-045:** aplicar en «Editar disponibilidad» la misma validación que ya tiene «Agregar» (y que el backend no responda 204 sin cambios).
 2. **HAL-031:** dejar igual la pestaña y el encabezado de Precios («Precios de consulta» en ambos, o «Precios consulta» en ambos).
 3. **HAL-028:** el cambio no está en el build publicado; en Disponibilidad el facilitador sigue viendo el texto de pacientes.
 4. **HAL-036:** falta autorizar `proud-river-0dbcd9e0f.5.azurestaticapps.net` en la clave de reCAPTCHA.
-5. **HAL-038 y HAL-039:** se confirmarán cuando haya una hora agendada en la semana.
+5. **HAL-039:** manejar el 404 de `Forms/Type/5/User/{id}/Default` (el paciente no tiene cuestionario predeterminado) sin dejar el error en la consola.
+6. **HAL-050 (nuevo):** dejar el título de la ficha como «Ficha clínica | Medfull».

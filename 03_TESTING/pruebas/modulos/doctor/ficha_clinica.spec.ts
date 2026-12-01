@@ -1,17 +1,18 @@
 /**
- * Módulo: Ficha clínica (/ficha-clinica/:id), desde la Agenda. Caso CP-040; hallazgos HAL-038 y HAL-039.
+ * Módulo: Ficha clínica (/ficha-clinica/:id), desde la Agenda. Caso CP-040; hallazgos HAL-038, HAL-039 y HAL-050.
+ * Desde IT-11: si la semana actual no tiene horas, busca hasta 4 semanas atrás (buscarSemanaConHoras).
  * Se llega como el usuario: Agenda → hora → «Ver datos del paciente» → «Ver ficha clínica».
  * Solo lectura. La ficha tiene datos de salud: la captura tapa todo el contenido principal
  * y las pruebas nunca registran ids ni datos del paciente.
  */
-import { test, expect, entrar, esperarEventos, evidencia, datosPersonales, type Page } from '../../fixtures';
+import { test, expect, entrar, buscarSemanaConHoras, evidencia, datosPersonales, type Page } from '../../fixtures';
 
 /** Abre el panel «Ver datos del paciente» de la primera hora agendada y devuelve el enlace a la ficha. */
 async function enlaceFicha(page: Page) {
   await entrar(page, '/agenda', 'Agenda');
-  await esperarEventos(page);
+  const semanas = await buscarSemanaConHoras(page);
+  test.skip(semanas < 0, 'No hay horas agendadas en la semana actual ni en las 4 anteriores');
   const hora = page.locator('.sx__event').first();
-  test.skip((await hora.count()) === 0, 'No hay horas agendadas en la semana actual');
   await hora.click();
   await page.getByRole('dialog').first().getByRole('button', { name: 'Ver datos del paciente' }).click();
   const enlace = page.getByRole('link', { name: /ver ficha cl[ií]nica/i }).first();
@@ -25,7 +26,8 @@ test.describe('Ficha clínica', () => {
     const ruta = await enlace.getAttribute('href');
     expect(ruta).toMatch(/^\/ficha-clinica\//);
     await page.goto(ruta!); // misma pestaña: conserva la sesión (ver HAL-038)
-    await expect(page).toHaveTitle('Ficha clínica | Medfull');
+    // Desde IT-11 el título trae el nombre del paciente antes de «Ficha clínica» (HAL-050); aquí solo se exige la sección.
+    await expect.poll(async () => (await page.title()).endsWith('Ficha clínica | Medfull'), { message: 'Título de la sección (no se muestra: puede tener el nombre del paciente)' }).toBe(true);
     await expect(page.getByRole('main').getByRole('button', { name: 'Resumen' }).first()).toBeVisible();
     await page.waitForLoadState('networkidle').catch(() => {});
     await evidencia(page, info, 'ficha_clinica', 'ficha', [page.getByRole('main'), ...datosPersonales(page)]);
@@ -33,21 +35,41 @@ test.describe('Ficha clínica', () => {
     expect(errores, JSON.stringify(errores, null, 2)).toEqual([]);
   });
 
-  // El enlace usa target="_blank" rel="noopener": la pestaña nueva no recibe sessionStorage y cae en el login.
-  // (No se prueba abriendo la pestaña: la suite inyecta la sesión en toda pestaña nueva y la prueba pasaría sin razón.)
+  // Hasta IT-10 el enlace usaba target="_blank" rel="noopener": la pestaña nueva no recibe sessionStorage y cae en el login.
+  // (No se prueba abriendo otra pestaña: la suite inyecta la sesión en toda pestaña nueva y la prueba pasaría sin razón.)
+  // Desde IT-11 además se hace clic y se comprueba que la ficha abre en la misma pestaña.
   test('[HAL-038] «Ver ficha clínica» no abre una pestaña nueva que pierde la sesión', async ({ page }) => {
     const enlace = await enlaceFicha(page);
     expect(await enlace.getAttribute('target'), 'Abre en pestaña nueva, donde la sesión (sessionStorage) no existe').not.toBe('_blank');
+    const pestanas = page.context().pages().length;
+    await enlace.click();
+    await expect(page).toHaveURL(/\/ficha-clinica\//);
+    expect(page.context().pages().length, 'Pestañas abiertas después del clic').toBe(pestanas);
   });
 
   test('[HAL-039] La Ficha clínica no deja errores 4xx sin manejar', async ({ page, red }) => {
     const enlace = await enlaceFicha(page);
     await page.goto((await enlace.getAttribute('href'))!);
-    await expect(page).toHaveTitle('Ficha clínica | Medfull');
+    await expect.poll(async () => (await page.title()).endsWith('Ficha clínica | Medfull'), { message: 'Título de la sección (no se muestra: puede tener el nombre del paciente)' }).toBe(true);
     await page.waitForLoadState('networkidle').catch(() => {});
     const errores = red.peticiones
       .filter((p) => typeof p.estado === 'number' && p.estado >= 400 && /azure-api\.net/.test(p.url))
       .map((p) => `${p.estado} ${p.url.replace(/[0-9a-f-]{36}/g, '{id}').replace(/\?.*/, '')}`);
     expect(errores, 'Peticiones con error al abrir la ficha').toEqual([]);
+  });
+
+  // Desde IT-11: el título de la pestaña lleva el nombre del paciente. No se muestra el título obtenido en el
+  // mensaje de error, porque tendría ese nombre y quedaría en el reporte y en pruebas.csv.
+  // El nombre solo aparece al entrar con el enlace (la app pasa el paciente en el estado de navegación);
+  // abriendo la URL directo el título queda «Ficha clínica | Medfull». Por eso aquí se hace clic, como el médico.
+  test('[HAL-050] El título de la pestaña de la Ficha clínica no muestra datos del paciente', async ({ page }) => {
+    const enlace = await enlaceFicha(page);
+    await enlace.click();
+    await expect(page).toHaveURL(/\/ficha-clinica\//);
+    await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(1500);
+    await expect.poll(async () => (await page.title()).endsWith('Ficha clínica | Medfull'), { message: 'Título de la sección (no se muestra: puede tener el nombre del paciente)' }).toBe(true);
+    const titulo = await page.title();
+    expect(titulo === 'Ficha clínica | Medfull', 'El título trae algo antes de «Ficha clínica | Medfull» (no se muestra: puede ser el nombre del paciente)').toBe(true);
   });
 });

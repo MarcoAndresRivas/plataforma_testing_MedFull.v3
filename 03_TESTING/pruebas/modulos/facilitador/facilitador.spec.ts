@@ -1,5 +1,5 @@
 /**
- * Perfil Facilitador. Casos CP-028 a CP-031 y HAL-026.
+ * Perfil Facilitador. Casos CP-028 a CP-031, HAL-026 y HAL-028 (desde IT-11).
  * El facilitador elige un médico en el panel lateral y ve su Agenda y su Disponibilidad.
  * Solo lectura: «Agregar Disponibilidad» se abre y se cancela.
  * MEDICO (variable de entorno, opcional): parte del nombre del médico a elegir; por defecto, el primero de la lista.
@@ -99,5 +99,17 @@ test.describe('Facilitador', () => {
       if (await page.getByRole('main').getByRole('heading', { name: titulo }).first().isVisible()) abiertas.push(ruta);
     }
     expect(abiertas, 'Secciones del médico abiertas por el facilitador').toEqual([]);
+  });
+
+  // Desde IT-11. Antes de elegir médico, Disponibilidad decía «Selecciona un médico para ver sus pacientes»,
+  // el mismo texto de la Agenda, aunque la vista muestra disponibilidad y no pacientes.
+  test('[HAL-028] Disponibilidad no habla de «pacientes» antes de elegir médico', async ({ page }, info) => {
+    await abrir(page, '/dashboard', '¡Bienvenido a Medfull!');
+    await irPorBarra(page, 'Disponibilidad');
+    await expect(page).toHaveURL(/\/calendar$/);
+    await page.waitForTimeout(1500);
+    const texto = (await page.getByRole('main').innerText()).replace(/\s+/g, ' ');
+    await evidencia(page, info, 'facilitador', 'disponibilidad_sin_medico', tapar(page));
+    expect(texto, 'Texto de Disponibilidad antes de elegir médico').not.toMatch(/ver sus pacientes/i);
   });
 });
