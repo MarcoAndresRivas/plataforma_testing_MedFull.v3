@@ -306,7 +306,29 @@ def main() -> int:
     bloque = json.dumps(datos, ensure_ascii=False, indent=2).replace("\n", nl)
     DATOS_JS.write_bytes((texto[:inicio] + bloque + texto[inicio + largo:]).encode("utf-8"))
     print("Panel actualizado: js/datos.js")
+    marcar_version_datos()
     return 0
+
+
+def marcar_version_datos() -> None:
+    """Agrega ?v=<fecha y hora> a js/datos.js en las páginas del panel.
+
+    El navegador guarda en caché los .js abiertos desde la carpeta: sin esto, una pestaña ya abierta (o recargada
+    sin Ctrl+F5) puede seguir mostrando los datos de la iteración anterior. Agregado el 01/12/2026 (IT-10).
+    """
+    import re
+    from datetime import datetime
+
+    version = datetime.now().strftime("%Y%m%d%H%M%S")
+    for pagina in ("index.html", "registrador.html"):
+        ruta = PANEL / pagina
+        if not ruta.is_file():
+            continue
+        html = ruta.read_bytes().decode("utf-8")
+        nuevo = re.sub(r'src="js/datos\.js(\?v=\d+)?"', f'src="js/datos.js?v={version}"', html)
+        if nuevo != html:
+            ruta.write_bytes(nuevo.encode("utf-8"))
+            print(f"{pagina}: js/datos.js?v={version}")
 
 
 if __name__ == "__main__":
