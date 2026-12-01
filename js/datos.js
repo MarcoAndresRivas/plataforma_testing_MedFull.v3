@@ -788,7 +788,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: la Agenda pide MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) y AttendToday al de prueba; la prueba CP-027 ahora falla ante cualquier petición a producción. IT-08 (30/11/2026): Persiste: la Agenda sigue pidiendo MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) (suite). IT-10 (01/12/2026): Persiste: el dashboard y la Agenda siguen pidiendo MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2); el build nuevo sigue apuntando a medfull/v2 y medfull-test-cus (suite y revisión manual).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: la Agenda pide MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) y AttendToday al de prueba; la prueba CP-027 ahora falla ante cualquier petición a producción. IT-08 (30/11/2026): Persiste: la Agenda sigue pidiendo MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) (suite). IT-10 (01/12/2026): Persiste: el dashboard y la Agenda siguen pidiendo MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2); el build nuevo sigue apuntando a medfull/v2 y medfull-test-cus (suite y revisión manual). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: el dashboard y la Agenda siguen pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Global",
       "seccion_manual": "",
@@ -832,7 +832,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-08 (30/11/2026): No probado: el frontend no cambió (mismo build) y no se revisó de dónde salen los totales de la tarjeta. IT-10 (01/12/2026): Persiste: la tarjeta «Disponibilidad» muestra «6 Total · 0 Nuevos», que es TotalCount de GetAgendaForDisplay (horas agendadas, en producción); la semana tiene 4 bloques de disponibilidad (revisión manual).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-08 (30/11/2026): No probado: el frontend no cambió (mismo build) y no se revisó de dónde salen los totales de la tarjeta. IT-10 (01/12/2026): Persiste: la tarjeta «Disponibilidad» muestra «6 Total · 0 Nuevos», que es TotalCount de GetAgendaForDisplay (horas agendadas, en producción); la semana tiene 4 bloques de disponibilidad (revisión manual). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: la tarjeta «Disponibilidad» sigue mostrando «6 Total · 0 Nuevos» (horas agendadas) (revisión manual).",
       "sistema": "PWA Login Portal",
       "modulo": "Dashboard",
       "seccion_manual": "2",
@@ -854,7 +854,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: «Últimas Agendadas» sigue mostrando horas futuras. IT-08 (30/11/2026): Persiste: el dashboard sigue titulando «Últimas Agendadas» (suite). IT-10 (01/12/2026): Persiste: el dashboard sigue titulando «Últimas Agendadas» (suite).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: «Últimas Agendadas» sigue mostrando horas futuras. IT-08 (30/11/2026): Persiste: el dashboard sigue titulando «Últimas Agendadas» (suite). IT-10 (01/12/2026): Persiste: el dashboard sigue titulando «Últimas Agendadas» (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: el dashboard sigue titulando «Últimas Agendadas» (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Dashboard",
       "seccion_manual": "2",
@@ -942,7 +942,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Parcial: las etiquetas ya tienen formato H:MM, pero la escala sigue partiendo en 1:00 sin la hora 0. IT-08 (30/11/2026): Persiste: la escala de la vista Semana sigue partiendo en 1:00, sin la hora 0. IT-10 (01/12/2026): Persiste: la escala de la vista Semana sigue partiendo en 1:00, sin la hora 0 (evidencia de la suite).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Parcial: las etiquetas ya tienen formato H:MM, pero la escala sigue partiendo en 1:00 sin la hora 0. IT-08 (30/11/2026): Persiste: la escala de la vista Semana sigue partiendo en 1:00, sin la hora 0. IT-10 (01/12/2026): Persiste: la escala de la vista Semana sigue partiendo en 1:00, sin la hora 0 (evidencia de la suite). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: la escala de la vista Semana sigue partiendo en 1:00, sin la hora 0 (evidencia de la suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "3.3",
@@ -964,7 +964,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-08 (30/11/2026): No probado: no hay horas agendadas cercanas en la semana actual. IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual.",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-08 (30/11/2026): No probado: no hay horas agendadas cercanas en la semana actual. IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual. IT-11 (01/12/2026, build index-CWtV5LlP): No probado: no hay horas agendadas en la semana actual.",
       "sistema": "PWA Login Portal",
       "modulo": "Agenda",
       "seccion_manual": "6.1",
@@ -986,7 +986,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: el panel lateral de Documentos sigue mostrando «Pacientes hoy» de la Agenda. Visto también en IT-07 en el editor de formularios (no fue una ronda de regresión). IT-08 (30/11/2026): Persiste: al abrir Documentos por URL, el panel lateral sigue mostrando el de la Agenda (suite). IT-10 (01/12/2026): Persiste: después de la Agenda, /documents y /alerts siguen mostrando el panel «Agenda · Pacientes hoy». Entrando por el menú del Dashboard el panel es el correcto (suite y revisión manual).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: el panel lateral de Documentos sigue mostrando «Pacientes hoy» de la Agenda. Visto también en IT-07 en el editor de formularios (no fue una ronda de regresión). IT-08 (30/11/2026): Persiste: al abrir Documentos por URL, el panel lateral sigue mostrando el de la Agenda (suite). IT-10 (01/12/2026): Persiste: después de la Agenda, /documents y /alerts siguen mostrando el panel «Agenda · Pacientes hoy». Entrando por el menú del Dashboard el panel es el correcto (suite y revisión manual). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: después de la Agenda, /documents y /alerts (y también /calendar) siguen mostrando el panel «Agenda · Pacientes hoy» (suite y revisión manual).",
       "sistema": "PWA Login Portal",
       "modulo": "Documentos",
       "seccion_manual": "2",
@@ -1030,7 +1030,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: el panel derecho del login sigue vacío. IT-08 (30/11/2026): Persiste: el panel derecho del login sigue vacío. IT-10 (01/12/2026): Persiste: el panel derecho del login sigue siendo un bloque azul vacío (evidencia de la suite).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: el panel derecho del login sigue vacío. IT-08 (30/11/2026): Persiste: el panel derecho del login sigue vacío. IT-10 (01/12/2026): Persiste: el panel derecho del login sigue siendo un bloque azul vacío (evidencia de la suite). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: el panel derecho del login sigue vacío (evidencia de la suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -1051,8 +1051,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-08 (30/11/2026): Persiste: la primera carga de Disponibilidad pide initDate=…T00:00:00.000Z, medianoche UTC (suite). IT-10 (01/12/2026): Persiste: la primera petición de Disponibilidad sigue pidiendo initDate en UTC (suite).",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-08 (30/11/2026): Persiste: la primera carga de Disponibilidad pide initDate=…T00:00:00.000Z, medianoche UTC (suite). IT-10 (01/12/2026): Persiste: la primera petición de Disponibilidad sigue pidiendo initDate en UTC (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Corregido: la primera petición de Disponibilidad pide initDate=2026-11-30T03:00:00.000Z, la medianoche de Chile (antes T00:00:00Z). La prueba [HAL-023] pasa y ahora aparece el bloque del lunes 30/11 de madrugada que antes quedaba fuera del rango.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "3.3",
@@ -1060,7 +1060,7 @@ const DATOS = {
       "caracteristica_calidad": "Fiabilidad",
       "detectado_en": "IT-03",
       "casos": "CP-011",
-      "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt, ../evidencias/EV-IT11-DISPONIBILIDAD-02_vista_semana.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1074,7 +1074,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: Staffs se sigue pidiendo con size=99999999 y repetido. IT-08 (30/11/2026): Persiste: Staffs se sigue pidiendo con size=99999999 (suite). IT-10 (01/12/2026): Persiste: Equipo médico se sigue pidiendo con size=99999999 (suite).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: Staffs se sigue pidiendo con size=99999999 y repetido. IT-08 (30/11/2026): Persiste: Staffs se sigue pidiendo con size=99999999 (suite). IT-10 (01/12/2026): Persiste: Equipo médico se sigue pidiendo con size=99999999 (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: Equipo médico se sigue pidiendo con size=99999999 (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "",
@@ -1118,7 +1118,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: por URL el facilitador abre las 4 secciones anteriores y además Cuestionarios, Recetas y Exámenes predeterminados (7 en total). IT-08 (30/11/2026): Persiste: el facilitador sigue abriendo por URL las 7 secciones exclusivas del médico (suite). IT-10 (01/12/2026): Persiste: el facilitador sigue abriendo por URL las 7 secciones exclusivas del médico (suite).",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: por URL el facilitador abre las 4 secciones anteriores y además Cuestionarios, Recetas y Exámenes predeterminados (7 en total). IT-08 (30/11/2026): Persiste: el facilitador sigue abriendo por URL las 7 secciones exclusivas del médico (suite). IT-10 (01/12/2026): Persiste: el facilitador sigue abriendo por URL las 7 secciones exclusivas del médico (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: el facilitador sigue abriendo por URL las 7 secciones exclusivas del médico (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Configuración",
       "seccion_manual": "3",
@@ -1162,7 +1162,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: Disponibilidad del facilitador sigue diciendo «Selecciona un médico para ver sus pacientes». IT-08 (30/11/2026): No probado: el frontend no cambió (mismo build); la evidencia del facilitador ya tiene un médico elegido. IT-10 (01/12/2026): No probado: la evidencia del facilitador ya tiene un médico elegido.",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: Disponibilidad del facilitador sigue diciendo «Selecciona un médico para ver sus pacientes». IT-08 (30/11/2026): No probado: el frontend no cambió (mismo build); la evidencia del facilitador ya tiene un médico elegido. IT-10 (01/12/2026): No probado: la evidencia del facilitador ya tiene un médico elegido. IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: el código publicado (calendar-CFc6AAtH.js) sigue mostrando al facilitador «Selecciona un médico para ver sus pacientes.» en Disponibilidad mientras no elige médico. El desarrollador lo informó como corregido; no se ve el cambio en el build.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "3.3",
@@ -1170,7 +1170,7 @@ const DATOS = {
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-04",
       "casos": "CP-030",
-      "evidencias": "../evidencias/EV-IT04-FACILITADOR-05_configuracion.png",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-05_configuracion.png, ../evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1184,7 +1184,7 @@ const DATOS = {
       "severidad": "",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad). IT-08 (30/11/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia; el frontend no cambió. IT-10 (01/12/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia.",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad). IT-08 (30/11/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia; el frontend no cambió. IT-10 (01/12/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia. IT-11 (01/12/2026, build index-CWtV5LlP): No probado: la lista de médicos del facilitador queda tapada en la evidencia.",
       "sistema": "PWA Login Portal",
       "modulo": "Agenda",
       "seccion_manual": "6.1",
@@ -1222,13 +1222,13 @@ const DATOS = {
     },
     {
       "id": "HAL-031",
-      "titulo": "El título de Tipos y Precios de consulta no coincide con su encabezado",
-      "descripcion": "Las pestañas dicen «Tipos de consulta configurados | Medfull» y «Precios de consulta configurados | Medfull», mientras el menú y el encabezado dicen «Tipos de consulta» y «Precios consulta».",
+      "titulo": "El título de la pestaña de Precios consulta no coincide con su encabezado",
+      "descripcion": "Desde IT-11 solo queda Precios: la pestaña dice «Precios de consulta | Medfull» y el encabezado «Precios consulta». (Antes también Tipos: «Tipos de consulta configurados | Medfull» frente a «Tipos de consulta»; corregido en IT-11.)",
       "tipo": "Defecto",
       "severidad": "Trivial",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: las pestañas siguen diciendo «Tipos de consulta configurados» y «Precios de consulta configurados». IT-08 (30/11/2026): Persiste: las pestañas siguen diciendo «Tipos de consulta configurados | Medfull» y «Precios de consulta configurados | Medfull» (suite). IT-10 (01/12/2026): Persiste: las pestañas de Tipos y Precios de consulta siguen sin coincidir con su encabezado (suite).",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: las pestañas siguen diciendo «Tipos de consulta configurados» y «Precios de consulta configurados». IT-08 (30/11/2026): Persiste: las pestañas siguen diciendo «Tipos de consulta configurados | Medfull» y «Precios de consulta configurados | Medfull» (suite). IT-10 (01/12/2026): Persiste: las pestañas de Tipos y Precios de consulta siguen sin coincidir con su encabezado (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Cambio parcial: Tipos de consulta ya coincide («Tipos de consulta | Medfull» y encabezado «Tipos de consulta»). En Precios la pestaña dice «Precios de consulta | Medfull» y el encabezado sigue «Precios consulta» (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Configuración",
       "seccion_manual": "3",
@@ -1236,7 +1236,7 @@ const DATOS = {
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-04",
       "casos": "CP-018",
-      "evidencias": "",
+      "evidencias": "../evidencias/EV-IT11-PRECIOS_CONSULTA-01_seccion.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1250,7 +1250,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: sin Content-Security-Policy (suite). IT-08 (30/11/2026): Persiste: el HTML sigue sin Content-Security-Policy ni X-Frame-Options (suite). IT-10 (01/12/2026): Persiste: sin Content-Security-Policy ni X-Frame-Options (suite y revisión HTTP).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: sin Content-Security-Policy (suite). IT-08 (30/11/2026): Persiste: el HTML sigue sin Content-Security-Policy ni X-Frame-Options (suite). IT-10 (01/12/2026): Persiste: sin Content-Security-Policy ni X-Frame-Options (suite y revisión HTTP). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: sin Content-Security-Policy ni X-Frame-Options (suite y revisión HTTP).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1272,7 +1272,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-08 (30/11/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-10 (01/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-08 (30/11/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-10 (01/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1294,7 +1294,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: CORS * en la API (suite). IT-08 (30/11/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (suite). IT-10 (01/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (suite y revisión HTTP).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: CORS * en la API (suite). IT-08 (30/11/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (suite). IT-10 (01/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (suite y revisión HTTP). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (suite y revisión HTTP).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1316,7 +1316,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff (suite). IT-08 (30/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff; la API sigue con X-Powered-By (suite). IT-10 (01/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff; http:// de la API responde 404 (suite y revisión HTTP).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff (suite). IT-08 (30/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff; la API sigue con X-Powered-By (suite). IT-10 (01/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff; http:// de la API responde 404 (suite y revisión HTTP). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (suite y revisión HTTP).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1338,7 +1338,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: aviso de error al abrir Recuperar contraseña y sin reCAPTCHA (suite). IT-08 (30/11/2026): Persiste: Recuperar contraseña sigue mostrando el aviso de error al abrirse (suite). IT-10 (01/12/2026): Cambio parcial: el build nuevo ya trae la clave de sitio y la página no muestra el aviso de error al abrirse, pero el widget dice «ERROR para el propietario del sitio: El dominio no es válido para la clave del sitio»: la clave no autoriza el dominio proud-river y el CAPTCHA no se puede resolver. La prueba automática pasaba porque solo miraba que el widget apareciera; se ajustó para detectar ese error. No se envió ninguna solicitud.",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: aviso de error al abrir Recuperar contraseña y sin reCAPTCHA (suite). IT-08 (30/11/2026): Persiste: Recuperar contraseña sigue mostrando el aviso de error al abrirse (suite). IT-10 (01/12/2026): Cambio parcial: el build nuevo ya trae la clave de sitio y la página no muestra el aviso de error al abrirse, pero el widget dice «ERROR para el propietario del sitio: El dominio no es válido para la clave del sitio»: la clave no autoriza el dominio proud-river y el CAPTCHA no se puede resolver. La prueba automática pasaba porque solo miraba que el widget apareciera; se ajustó para detectar ese error. No se envió ninguna solicitud. IT-11 (01/12/2026, build index-CWtV5LlP): Persiste igual que en IT-10: el widget de reCAPTCHA sigue diciendo «ERROR para el propietario del sitio: El dominio no es válido para la clave del sitio» (suite). Falta autorizar el dominio de QA en la clave.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1346,7 +1346,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-05",
       "casos": "CP-037",
-      "evidencias": "../evidencias/EV-IT05-RECUPERACION-01_error_al_cargar_sin_recaptcha.png, ../evidencias/EV-IT05-RECUPERACION-02_recaptcha_sin_clave.txt, ../evidencias/EV-IT10-RECUPERACION-02_recaptcha_visible.png",
+      "evidencias": "../evidencias/EV-IT05-RECUPERACION-01_error_al_cargar_sin_recaptcha.png, ../evidencias/EV-IT05-RECUPERACION-02_recaptcha_sin_clave.txt, ../evidencias/EV-IT10-RECUPERACION-02_recaptcha_visible.png, ../evidencias/EV-IT11-RECUPERACION-02_recaptcha.png",
       "id_anterior": "",
       "verificacion": "Impacto por confirmar",
       "fundamento": "Con el CAPTCHA inservible, el usuario de QA no puede completar la recuperación de contraseña. Si además el backend no valida el CAPTCHA, cualquiera podría pedir códigos de recuperación en masa; eso no se comprobó porque no se envió ninguna solicitud.",
@@ -1360,7 +1360,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: index.html conserva la meta de localhost (suite). IT-08 (30/11/2026): Persiste: index.html conserva la meta Access-Control-Allow-Origin de localhost (suite). IT-10 (01/12/2026): Persiste: index.html conserva la meta Access-Control-Allow-Origin de localhost (suite).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: index.html conserva la meta de localhost (suite). IT-08 (30/11/2026): Persiste: index.html conserva la meta Access-Control-Allow-Origin de localhost (suite). IT-10 (01/12/2026): Persiste: index.html conserva la meta Access-Control-Allow-Origin de localhost (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: index.html conserva la meta Access-Control-Allow-Origin de localhost (suite).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1382,7 +1382,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-06 (27/11/2026). IT-08 (30/11/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite).",
+      "nota_estado": "Detectado en IT-06 (27/11/2026). IT-08 (30/11/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Cambio en el código, sin comprobar en pantalla: «Ver ficha clínica» ahora es un enlace interno (misma pestaña, RouterLink a clinical-record) y ya no lleva target=\"_blank\". No hay horas agendadas en la semana actual para abrir la ficha y confirmarlo.",
       "sistema": "PWA Login Portal",
       "modulo": "Ficha clínica",
       "seccion_manual": "",
@@ -1390,7 +1390,7 @@ const DATOS = {
       "caracteristica_calidad": "Adecuación funcional",
       "detectado_en": "IT-06",
       "casos": "CP-040",
-      "evidencias": "../evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt",
+      "evidencias": "../evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt, ../evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1404,7 +1404,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-06 (27/11/2026). IT-08 (30/11/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite).",
+      "nota_estado": "Detectado en IT-06 (27/11/2026). IT-08 (30/11/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-10 (01/12/2026): No probado: no hay horas agendadas en la semana actual para abrir la ficha (suite). IT-11 (01/12/2026, build index-CWtV5LlP): No probado: no hay horas agendadas en la semana actual. En el código, el error de Forms/Type/5/User/{id}/Default ahora muestra un aviso, pero se vuelve a lanzar; falta ver si la consola sigue mostrando el AxiosError.",
       "sistema": "PWA Login Portal",
       "modulo": "Ficha clínica",
       "seccion_manual": "",
@@ -1425,8 +1425,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-06 (27/11/2026). IT-08 (30/11/2026): Persiste: la consola sigue mostrando 2 mensajes de depuración con datos del usuario (suite). IT-10 (01/12/2026): Persiste: la consola sigue mostrando 2 mensajes de depuración con datos del usuario; el bundle tiene 7 console.log (suite).",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-06 (27/11/2026). IT-08 (30/11/2026): Persiste: la consola sigue mostrando 2 mensajes de depuración con datos del usuario (suite). IT-10 (01/12/2026): Persiste: la consola sigue mostrando 2 mensajes de depuración con datos del usuario; el bundle tiene 7 console.log (suite). IT-11 (01/12/2026, build index-CWtV5LlP): Corregido: la prueba CP-042 pasa (sin mensajes de depuración ni datos del usuario en la consola) y en el código queda un solo console.log (en el diálogo de agregar), antes 7 en el bundle principal.",
       "sistema": "PWA Login Portal",
       "modulo": "Global",
       "seccion_manual": "",
@@ -1434,7 +1434,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-06",
       "casos": "CP-042",
-      "evidencias": "../evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt",
+      "evidencias": "../evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt, ../evidencias/EV-IT11-SUITE-01_resultados.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1448,7 +1448,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): Persiste: el bundle index-C8kCgWpM sigue publicando identityClientSecret (suite; valor no leído). Severidad bajada de Crítica a Normal por decisión del responsable del testing, para priorizar las revisiones funcionales en QA. El impacto sigue por confirmar: vuelve a Crítica si se confirma que WebMedicClient admite client_credentials. IT-10 (01/12/2026): Persiste: el build nuevo sigue publicando identityClientSecret con valor (suite; valor no leído). Sigue en Normal con impacto por confirmar.",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): Persiste: el bundle index-C8kCgWpM sigue publicando identityClientSecret (suite; valor no leído). Severidad bajada de Crítica a Normal por decisión del responsable del testing, para priorizar las revisiones funcionales en QA. El impacto sigue por confirmar: vuelve a Crítica si se confirma que WebMedicClient admite client_credentials. IT-10 (01/12/2026): Persiste: el build nuevo sigue publicando identityClientSecret con valor (suite; valor no leído). Sigue en Normal con impacto por confirmar. IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: el build nuevo sigue publicando identityClientSecret con valor (suite; valor no leído). Sigue en Normal con impacto por confirmar.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1470,7 +1470,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). IT-10 (01/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original).",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). IT-10 (01/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1478,7 +1478,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-07",
       "casos": "CP-049",
-      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT10-ESCRITURAS-01_registro.txt",
+      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT10-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT11-ESCRITURAS-01_registro.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "El backend aplica cualquier cambio que el usuario envíe sobre su propio registro, incluso en campos que solo el sistema debería tocar. Si lo mismo vale para roles o membresías, un usuario podría darse permisos; eso no se probó.",
@@ -1491,8 +1491,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Normal",
       "prioridad": "Alta",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: con Teleconsulta la institución queda vacía y deshabilitada; Guardar no envía nada ni avisa. IT-10 (01/12/2026): Persiste: con Teleconsulta la institución queda vacía y deshabilitada; Guardar no envía nada ni avisa.",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: con Teleconsulta la institución queda vacía y deshabilitada; Guardar no envía nada ni avisa. IT-10 (01/12/2026): Persiste: con Teleconsulta la institución queda vacía y deshabilitada; Guardar no envía nada ni avisa. IT-11 (01/12/2026, build index-CWtV5LlP): Corregido: con Teleconsulta la institución queda deshabilitada (no aplica) y Guardar crea el bloque: POST Availabilities 200 y aviso «Disponibilidad se creó correctamente.». Bloque de prueba borrado.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "",
@@ -1500,7 +1500,7 @@ const DATOS = {
       "caracteristica_calidad": "Adecuación funcional",
       "detectado_en": "IT-07",
       "casos": "CP-046",
-      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-DISPONIBILIDAD-01_teleconsulta_guardar.png, ../evidencias/EV-IT10-DISPONIBILIDAD-01_teleconsulta_sin_institucion.png",
+      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-DISPONIBILIDAD-01_teleconsulta_guardar.png, ../evidencias/EV-IT10-DISPONIBILIDAD-01_teleconsulta_sin_institucion.png, ../evidencias/EV-IT11-DISPONIBILIDAD-01_teleconsulta_guardar.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1513,8 +1513,8 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: el backend responde 400 «Function charge values must be configured…» y la interfaz solo dice «No se pudo crear Disponibilidad. Intenta nuevamente.». IT-10 (01/12/2026): Persiste: en Clínica Biobío el backend responde 400 «Function charge values must be configured…» y la interfaz solo dice «No se pudo crear Disponibilidad. Intenta nuevamente.».",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: el backend responde 400 «Function charge values must be configured…» y la interfaz solo dice «No se pudo crear Disponibilidad. Intenta nuevamente.». IT-10 (01/12/2026): Persiste: en Clínica Biobío el backend responde 400 «Function charge values must be configured…» y la interfaz solo dice «No se pudo crear Disponibilidad. Intenta nuevamente.». IT-11 (01/12/2026, build index-CWtV5LlP): Corregido: en Clínica Biobío el backend sigue respondiendo 400 por precios sin configurar y la interfaz ahora dice «Configura los precios de consulta antes de agregar disponibilidad.».",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "",
@@ -1522,7 +1522,7 @@ const DATOS = {
       "caracteristica_calidad": "Capacidad de interacción",
       "detectado_en": "IT-07",
       "casos": "CP-046",
-      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-04_presencial_sin_precio_error_400.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-DISPONIBILIDAD-02_presencial_sin_precio.png, ../evidencias/EV-IT10-DISPONIBILIDAD-02_presencial_sin_precio.png",
+      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-04_presencial_sin_precio_error_400.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-DISPONIBILIDAD-02_presencial_sin_precio.png, ../evidencias/EV-IT10-DISPONIBILIDAD-02_presencial_sin_precio.png, ../evidencias/EV-IT11-DISPONIBILIDAD-02_presencial_sin_precio.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1531,12 +1531,12 @@ const DATOS = {
     {
       "id": "HAL-045",
       "titulo": "Editar disponibilidad con término anterior al inicio informa éxito sin guardar",
-      "descripcion": "El selector Hora término ofrece todas las horas. Con término 21:00 e inicio 22:00 se envía el PATCH, el backend responde 204 sin cambiar el bloque y la interfaz dice «Disponibilidad se actualizó correctamente.».",
+      "descripcion": "El selector Hora término ofrece todas las horas. Con término 21:00 e inicio 22:00 se envía el PATCH, el backend responde 204 sin cambiar el bloque y la interfaz dice «Disponibilidad se actualizó correctamente.». Desde IT-11 la validación existe al agregar, pero no al editar.",
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: el término 21:00 con inicio 22:00 se envía, el backend responde 204 sin cambiar el bloque y la interfaz informa éxito; el selector no filtra las horas. IT-10 (01/12/2026): Persiste: término 21:00 con inicio 22:00 da PATCH 204, la interfaz informa éxito y el bloque no cambia; el selector de término sigue sin filtrar horas.",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: el término 21:00 con inicio 22:00 se envía, el backend responde 204 sin cambiar el bloque y la interfaz informa éxito; el selector no filtra las horas. IT-10 (01/12/2026): Persiste: término 21:00 con inicio 22:00 da PATCH 204, la interfaz informa éxito y el bloque no cambia; el selector de término sigue sin filtrar horas. IT-11 (01/12/2026, build index-CWtV5LlP): Cambio parcial: al AGREGAR, un término anterior al inicio ya muestra «La hora de término debe ser posterior a la hora de inicio.» y no envía nada. Al EDITAR sigue igual: PATCH 204, aviso de éxito y el bloque no cambia. El selector de término sigue sin filtrar (ahora cada 15 minutos).",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "",
@@ -1544,7 +1544,7 @@ const DATOS = {
       "caracteristica_calidad": "Adecuación funcional",
       "detectado_en": "IT-07",
       "casos": "CP-047",
-      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-DISPONIBILIDAD-04_termino_antes_de_inicio.png, ../evidencias/EV-IT10-DISPONIBILIDAD-03_termino_antes_de_inicio.png",
+      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-DISPONIBILIDAD-04_termino_antes_de_inicio.png, ../evidencias/EV-IT10-DISPONIBILIDAD-03_termino_antes_de_inicio.png, ../evidencias/EV-IT11-DISPONIBILIDAD-03_termino_antes_de_inicio.png, ../evidencias/EV-IT11-DISPONIBILIDAD-04_agregar_termino_antes_de_inicio.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1558,7 +1558,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): Persiste: /Account/Register sigue público con su formulario (suite). IT-10 (01/12/2026): Persiste: /Account/Register sigue público con el formulario de registro (suite y revisión HTTP).",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): Persiste: /Account/Register sigue público con su formulario (suite). IT-10 (01/12/2026): Persiste: /Account/Register sigue público con el formulario de registro (suite y revisión HTTP). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: /Account/Register sigue público con el formulario de registro (suite y revisión HTTP).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1580,7 +1580,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): Persiste: sigue sin HSTS ni CSP, con X-Powered-By y los flujos implicit y password; ahora responde X-Frame-Options: SAMEORIGIN (suite). IT-10 (01/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By y anunciando implicit y password (suite y revisión HTTP).",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): Persiste: sigue sin HSTS ni CSP, con X-Powered-By y los flujos implicit y password; ahora responde X-Frame-Options: SAMEORIGIN (suite). IT-10 (01/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By y anunciando implicit y password (suite y revisión HTTP). IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By y anunciando implicit y password (suite y revisión HTTP).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1624,7 +1624,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: avisos en minúscula y sin artículo, sin aviso al crear un grupo de Exámenes, solo la burbuja del navegador con nombre vacío y confirm() nativo para eliminar en Exámenes (Formularios y Disponibilidad usan diálogo propio). IT-10 (01/12/2026): Persiste: avisos en minúscula, sin aviso al crear un grupo de Exámenes, burbuja del navegador con nombre vacío y confirm() nativo en Exámenes frente a diálogos propios en Formularios y Disponibilidad.",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: avisos en minúscula y sin artículo, sin aviso al crear un grupo de Exámenes, solo la burbuja del navegador con nombre vacío y confirm() nativo para eliminar en Exámenes (Formularios y Disponibilidad usan diálogo propio). IT-10 (01/12/2026): Persiste: avisos en minúscula, sin aviso al crear un grupo de Exámenes, burbuja del navegador con nombre vacío y confirm() nativo en Exámenes frente a diálogos propios en Formularios y Disponibilidad. IT-11 (01/12/2026, build index-CWtV5LlP): Persiste: avisos en minúscula, sin aviso al crear un grupo de Exámenes, burbuja del navegador con nombre vacío y confirm() nativo en Exámenes frente a diálogos propios en Formularios y Disponibilidad.",
       "sistema": "PWA Login Portal",
       "modulo": "Configuración",
       "seccion_manual": "",
@@ -3398,6 +3398,326 @@ const DATOS = {
       "hallazgos": "HAL-042",
       "evidencias": "../evidencias/EV-IT10-ESCRITURAS-01_registro.txt",
       "nota": "Prueba con escritura (01/12/2026), todo «PRUEBA QA IT-10» y borrado en la misma prueba. La API de usuarios sigue aceptando cambiar CreatedAt; se restauró y verificó el valor original (HAL-042)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-001",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-010, HAL-022",
+      "evidencias": "../evidencias/EV-IT11-LOGIN-01_pagina_login.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Login con textos traducidos. Sigue el panel derecho vacío (HAL-022); HAL-010 aceptado."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-005",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-SUITE-01_resultados.txt",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). El enlace de soporte abre un correo."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-006",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-013, HAL-014",
+      "evidencias": "../evidencias/EV-IT11-DASHBOARD-01_tarjetas.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Tarjetas Disponibilidad y Agenda con sus enlaces. Sigue el título «Últimas Agendadas» (HAL-014) y la tarjeta Disponibilidad cuenta horas agendadas (HAL-013, revisión manual)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-007",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-PERFIL-01_seccion.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Información personal abre sin errores de servidor; la cabecera con foto y nombre queda tapada."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-008",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-PREFERENCIAS-01_seccion.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Preferencias abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-009",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-EQUIPO_MEDICO-01_seccion.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Equipo médico abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-010",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-INGRESOS-01_seccion.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Ingresos abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-011",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-018, HAL-024",
+      "evidencias": "../evidencias/EV-IT11-DISPONIBILIDAD-01_vista_mes.png, ../evidencias/EV-IT11-DISPONIBILIDAD-02_vista_semana.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Calendario carga y cambia de vista. La primera carga ya pide el rango en hora de Chile (HAL-023 corregido). Siguen la escala de la vista Semana desde 1:00 (HAL-018) y Staffs con size=99999999 (HAL-024)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-012",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-TIPOS_CONSULTA-01_seccion.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Abre sin errores de servidor. La pestaña «Tipos de consulta | Medfull» ya coincide con el encabezado (HAL-031, parte corregida)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-013",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-031",
+      "evidencias": "../evidencias/EV-IT11-PRECIOS_CONSULTA-01_seccion.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Abre sin errores de servidor. La pestaña dice «Precios de consulta | Medfull» y el encabezado «Precios consulta» (HAL-031)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-014",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-FORMULARIOS-01_seccion.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Formularios de atención abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-018",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-SUITE-01_resultados.txt",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Cada ruta tiene su título «<Sección> | Medfull»."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-019",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-DISPONIBILIDAD-03_agregar.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). «Agregar Disponibilidad» abre con todos sus campos y se cancela; el selector Servicio no repite opciones."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-020",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-DISPONIBILIDAD-04_editar_semana.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). «Editar disponibilidad» queda sobre el encabezado; un clic en un espacio vacío de la vista Semana abre «Agregar Disponibilidad»."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-021",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-AGENDA-01_horas_agendadas.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). La Agenda muestra solo horas agendadas. No hay horas en la semana actual: el detalle de una hora y HAL-017 no se pudieron revisar."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-022",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-012",
+      "evidencias": "../evidencias/EV-IT11-CHAT-01_chat.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Pestañas Chat y Grupos. El servicio de chat sigue sin responder en QA (HAL-012, aceptado)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-023",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-020",
+      "evidencias": "../evidencias/EV-IT11-DOCUMENTOS-01_documentos.png, ../evidencias/EV-IT11-ALERTAS-01_alertas.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Documentos y Alertas cargan. Abiertos por URL después de la Agenda, el panel lateral sigue siendo el de la Agenda (HAL-020)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-024",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-CUESTIONARIO-01_seccion.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Cuestionario de atención abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-025",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-RECETAS-01_seccion.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Recetas predeterminadas abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-026",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-EXAMENES-01_seccion.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Exámenes predeterminados abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-027",
+      "resultado": "Falla",
+      "hallazgos": "HAL-011",
+      "evidencias": "../evidencias/EV-IT11-SUITE-01_resultados.txt",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Sigue pidiendo MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-028",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-FACILITADOR-01_dashboard.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). El facilitador ingresa y ve su dashboard."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-029",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-FACILITADOR-02_agenda_medico.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Pide elegir un médico y luego muestra sus horas. La lista de médicos queda tapada en la evidencia: HAL-029 no se revisó."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-030",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-FACILITADOR-03_disponibilidad_medico.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Disponibilidad del médico y «Agregar» se abre y se cancela. HAL-028 no se revisó."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-031",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-026",
+      "evidencias": "../evidencias/EV-IT11-FACILITADOR-04_configuracion.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Menú con Información personal, Preferencias y Equipo médico, pero el facilitador abre por URL las 7 secciones del médico (HAL-026)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-032",
+      "resultado": "Falla",
+      "hallazgos": "HAL-032",
+      "evidencias": "../evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Sigue sin Content-Security-Policy ni protección contra framing."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-033",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-SUITE-01_resultados.txt",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). http:// redirige a https:// y HSTS se mantiene (126 días)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-034",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-035",
+      "evidencias": "../evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). El 404 del sitio y la API siguen sin nosniff."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-035",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-SUITE-01_resultados.txt",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). La API responde 401 sin token."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-036",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-034",
+      "evidencias": "../evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). La API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-037",
+      "resultado": "Falla",
+      "hallazgos": "HAL-036",
+      "evidencias": "../evidencias/EV-IT11-RECUPERACION-01_pagina_recuperar_contrasena.png, ../evidencias/EV-IT11-RECUPERACION-02_recaptcha.png",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). Sin aviso de error al abrir, pero el widget de reCAPTCHA sigue diciendo que el dominio no es válido para la clave (HAL-036, igual que IT-10)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-038",
+      "resultado": "Falla",
+      "hallazgos": "HAL-033",
+      "evidencias": "../evidencias/EV-IT11-SUITE-01_resultados.txt",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). sessionStorage sigue guardando refreshToken y datos personales."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-039",
+      "resultado": "Falla",
+      "hallazgos": "HAL-010, HAL-037, HAL-041",
+      "evidencias": "../evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). index.html conserva la meta de localhost (HAL-037) y el bundle nuevo sigue publicando identityClientSecret (HAL-041)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-040",
+      "resultado": "No ejecutado",
+      "hallazgos": "HAL-038, HAL-039",
+      "evidencias": "",
+      "nota": "No hay horas agendadas en la semana actual: la suite no pudo abrir una ficha clínica desde la Agenda. En el código, «Ver ficha clínica» ya abre en la misma pestaña (HAL-038)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-042",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-SUITE-01_resultados.txt",
+      "nota": "Suite automática (01/12/2026, build index-CWtV5LlP). La consola ya no muestra mensajes de depuración ni datos del usuario (HAL-040 corregido)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-043",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-049",
+      "evidencias": "../evidencias/EV-IT11-ESCRITURAS-01_registro.txt",
+      "nota": "Prueba con escritura (01/12/2026), todo «PRUEBA QA IT-11» y borrado en la misma prueba. Formulario creado y eliminado con el diálogo propio «Eliminar formulario»; los avisos siguen en minúscula (HAL-049)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-045",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-049",
+      "evidencias": "../evidencias/EV-IT11-ESCRITURAS-01_registro.txt",
+      "nota": "Prueba con escritura (01/12/2026), todo «PRUEBA QA IT-11» y borrado en la misma prueba. Grupo de Exámenes creado sin aviso de éxito y eliminado con un confirm() nativo; con nombre vacío solo aparece la burbuja del navegador (HAL-049)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-046",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT11-DISPONIBILIDAD-01_teleconsulta_guardar.png, ../evidencias/EV-IT11-DISPONIBILIDAD-02_presencial_sin_precio.png",
+      "nota": "Prueba con escritura (01/12/2026), todo «PRUEBA QA IT-11» y borrado en la misma prueba. Teleconsulta se guarda sin institución (HAL-043 corregido) y en Clínica Biobío el aviso explica que faltan los precios de consulta (HAL-044 corregido). Sin fecha, ahora avisa qué falta completar."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-047",
+      "resultado": "Falla",
+      "hallazgos": "HAL-045",
+      "evidencias": "../evidencias/EV-IT11-DISPONIBILIDAD-04_agregar_termino_antes_de_inicio.png, ../evidencias/EV-IT11-DISPONIBILIDAD-03_termino_antes_de_inicio.png",
+      "nota": "Prueba con escritura (01/12/2026), todo «PRUEBA QA IT-11» y borrado en la misma prueba. Al agregar, el término anterior al inicio ya se rechaza con aviso. Al editar sigue: PATCH 204, la interfaz informa éxito y el bloque no cambia (HAL-045)."
+    },
+    {
+      "iteracion": "IT-11",
+      "caso": "CP-049",
+      "resultado": "Falla",
+      "hallazgos": "HAL-042",
+      "evidencias": "../evidencias/EV-IT11-ESCRITURAS-01_registro.txt",
+      "nota": "Prueba con escritura (01/12/2026), todo «PRUEBA QA IT-11» y borrado en la misma prueba. La API de usuarios sigue aceptando cambiar CreatedAt; se restauró y verificó el valor original (HAL-042)."
     }
   ],
   "iteraciones": [
@@ -3520,6 +3840,18 @@ const DATOS = {
       "modo": "Lectura y escritura",
       "informe_original": "03_TESTING/iteraciones/IT-10_2026-12-01_revision_version_nueva.md",
       "resumen": "Build nuevo index-Cs20SF_c (01/12, 08:51). Único cambio visible: Recuperar contraseña ya trae la clave de reCAPTCHA y no muestra el aviso de error, pero el widget dice que el dominio no es válido para la clave (HAL-036, cambio parcial; la prueba automática daba un falso «pasa» y se ajustó). Suite: 33 pasan, 16 fallan y 8 se omiten. 24 hallazgos persisten, 1 con cambio parcial y 5 sin probar (sin horas agendadas o evidencia del facilitador tapada). 11 peticiones de escritura «PRUEBA QA IT-10», todas borradas o restauradas; ninguna a producción. 30 hallazgos activos, ninguno crítico."
+    },
+    {
+      "id": "IT-11",
+      "fecha": "2026-12-01",
+      "sistema": "PWA Login Portal",
+      "version": "build index-CWtV5LlP",
+      "ambiente": "Azure Static Web Apps (QA) con backends de dsaludprod",
+      "cuenta": "Cuenta de prueba (perfiles Doctor y Facilitador; sesiones ingresadas por el tester)",
+      "alcance": "Revisión de las correcciones informadas por el desarrollador (HAL-028, 031, 036, 038, 039, 040, 043, 044, 045 y 048) sobre el build de las 10:09: suite automática completa, revisión del código publicado, escrituras de prueba en Disponibilidad, Usuarios, Exámenes y Formularios, y revisión HTTP.",
+      "modo": "Lectura y escritura",
+      "informe_original": "03_TESTING/iteraciones/IT-11_2026-12-01_revision_correcciones_desarrollador.md",
+      "resumen": "Build index-CWtV5LlP (01/12, 10:09). Corregidos y verificados: HAL-023, HAL-040, HAL-043 y HAL-044. Cambio parcial: HAL-031 (falta Precios) y HAL-045 (validado al agregar, no al editar). HAL-038 corregido en el código, sin comprobar en pantalla por falta de horas agendadas. HAL-028 y HAL-036 siguen, aunque se informaron como corregidos; HAL-048 ya estaba descartado. Suite: 34 pasan, 15 fallan y 8 se omiten. 12 peticiones de escritura «PRUEBA QA IT-11», todas borradas o restauradas; ninguna a producción. Quedan 26 hallazgos activos, ninguno crítico; los de seguridad no cambian."
     }
   ],
   "controles": [
@@ -3952,7 +4284,7 @@ const DATOS = {
       "archivo": "modulos/publico/login.spec.ts",
       "linea": "26",
       "proyecto": "publico",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Omitida",
       "detalle": "HAL-010: riesgo aceptado por el equipo en QA (25/11/2026). Reactivar antes de producción.",
@@ -3965,7 +4297,7 @@ const DATOS = {
       "archivo": "modulos/doctor/global.spec.ts",
       "linea": "22",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
       "detalle": "Peticiones al backend de producción (backends usados: medfull, medfull-test-cus) — Obtenido: https://dsaludprod.azure-api.net/medfull/v2/api/MedicalCares/GetAgendaForDisplay",
@@ -3978,7 +4310,7 @@ const DATOS = {
       "archivo": "modulos/doctor/chat.spec.ts",
       "linea": "13",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Omitida",
       "detalle": "HAL-012: el equipo acepta que el Chat no está disponible en QA (25/11/2026). Reactivar en un ambiente con servicio de chat.",
@@ -3991,7 +4323,7 @@ const DATOS = {
       "archivo": "modulos/doctor/dashboard.spec.ts",
       "linea": "24",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
       "detalle": "Esperado: 0 — Obtenido: 1",
@@ -4004,7 +4336,7 @@ const DATOS = {
       "archivo": "modulos/doctor/disponibilidad.spec.ts",
       "linea": "88",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Pasa",
       "detalle": "",
@@ -4017,7 +4349,7 @@ const DATOS = {
       "archivo": "modulos/doctor/disponibilidad.spec.ts",
       "linea": "77",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Pasa",
       "detalle": "",
@@ -4030,7 +4362,7 @@ const DATOS = {
       "archivo": "modulos/doctor/agenda.spec.ts",
       "linea": "33",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Omitida",
       "detalle": "No hay horas agendadas en la semana actual",
@@ -4043,7 +4375,7 @@ const DATOS = {
       "archivo": "modulos/doctor/documentos_alertas.spec.ts",
       "linea": "12",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
       "detalle": "Esperado: distinto de \"Pacientes hoy\" — Obtenido: \"AgendaPacientes hoyNo hay pacientes para mostrar.Buscar\"",
@@ -4056,7 +4388,7 @@ const DATOS = {
       "archivo": "modulos/doctor/global.spec.ts",
       "linea": "33",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Pasa",
       "detalle": "",
@@ -4069,10 +4401,10 @@ const DATOS = {
       "archivo": "modulos/doctor/disponibilidad.spec.ts",
       "linea": "104",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
-      "resultado": "Falla",
-      "detalle": "initDate de la primera petición — Aparece lo que no debería: /T00:00:00(\\.000)?Z$/",
+      "resultado": "Pasa",
+      "detalle": "",
       "comando": "npx playwright test -g \"HAL-023\""
     },
     {
@@ -4082,10 +4414,10 @@ const DATOS = {
       "archivo": "modulos/doctor/global.spec.ts",
       "linea": "66",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
-      "detalle": "Obtenido: https://dsaludprod.azure-api.net/admin/v2/api/Staffs/User/[ID]?page=1&size=99999999 · https://dsaludprod.azure-api.net/admin/v2/api/Staffs/User/[ID]?page=1&size=99999999",
+      "detalle": "Obtenido: https://dsaludprod.azure-api.net/admin/v2/api/Staffs/User/[ID]?page=1&size=99999999",
       "comando": "npx playwright test -g \"HAL-024\""
     },
     {
@@ -4095,7 +4427,7 @@ const DATOS = {
       "archivo": "modulos/doctor/global.spec.ts",
       "linea": "56",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Omitida",
       "detalle": "HAL-025: aceptado por el equipo (25/11/2026); las rutas vigentes son /documents y /alerts.",
@@ -4108,7 +4440,7 @@ const DATOS = {
       "archivo": "modulos/facilitador/facilitador.spec.ts",
       "linea": "86",
       "proyecto": "facilitador",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
       "detalle": "Secciones del médico abiertas por el facilitador — Obtenido: /ingresos · /consultation-types · /consultation-prices · /formularios/atencion",
@@ -4121,10 +4453,10 @@ const DATOS = {
       "archivo": "modulos/doctor/configuracion.spec.ts",
       "linea": "44",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
-      "detalle": "Obtenido: /consultation-types: pestaña «Tipos de consulta configurados | Medfull», encabezado «Tipos de consulta» · /consultation-prices: pestaña «Precios de consulta configurados | Medfull», encabezado «Precios consulta»",
+      "detalle": "Obtenido: /consultation-prices: pestaña «Precios de consulta | Medfull», encabezado «Precios consulta»",
       "comando": "npx playwright test -g \"HAL-031\""
     },
     {
@@ -4134,7 +4466,7 @@ const DATOS = {
       "archivo": "modulos/publico/seguridad.spec.ts",
       "linea": "31",
       "proyecto": "publico",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
       "detalle": "Content-Security-Policy efectiva (una política solo Report-Only no cuenta) — Esperado: distinto de \"\"",
@@ -4147,7 +4479,7 @@ const DATOS = {
       "archivo": "modulos/doctor/sesion.spec.ts",
       "linea": "14",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
       "detalle": "Campos legibles por scripts en sessionStorage o localStorage — Obtenido: refreshToken · IC · BirthDate",
@@ -4160,7 +4492,7 @@ const DATOS = {
       "archivo": "modulos/publico/seguridad.spec.ts",
       "linea": "51",
       "proyecto": "publico",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
       "detalle": "Access-Control-Allow-Origin ante un origen ajeno — Esperado: distinto de \"*\"",
@@ -4173,7 +4505,7 @@ const DATOS = {
       "archivo": "modulos/publico/seguridad.spec.ts",
       "linea": "40",
       "proyecto": "publico",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
       "detalle": "Respuestas sin X-Content-Type-Options: nosniff — Obtenido: /assets/no-existe.js (404) · https://dsaludprod.azure-api.net/admin/v2/api/Services?types=1 (401)",
@@ -4186,7 +4518,7 @@ const DATOS = {
       "archivo": "modulos/publico/seguridad.spec.ts",
       "linea": "61",
       "proyecto": "publico",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
       "detalle": "Mensaje de error dentro del widget de reCAPTCHA — Aparece lo que no debería: /propietario del sitio|site owner|no es v[aá]lido|invalid (domain|site key|key)/i",
@@ -4199,7 +4531,7 @@ const DATOS = {
       "archivo": "modulos/publico/seguridad.spec.ts",
       "linea": "84",
       "proyecto": "publico",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
       "detalle": "Aparece lo que no debería: /http-equiv=[\"']Access-Control-Allow-Origin/i",
@@ -4212,7 +4544,7 @@ const DATOS = {
       "archivo": "modulos/doctor/ficha_clinica.spec.ts",
       "linea": "38",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Omitida",
       "detalle": "No hay horas agendadas en la semana actual",
@@ -4225,7 +4557,7 @@ const DATOS = {
       "archivo": "modulos/doctor/ficha_clinica.spec.ts",
       "linea": "43",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Omitida",
       "detalle": "No hay horas agendadas en la semana actual",
@@ -4238,10 +4570,10 @@ const DATOS = {
       "archivo": "modulos/doctor/global.spec.ts",
       "linea": "72",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
-      "resultado": "Falla",
-      "detalle": "Mensajes de depuración o con datos del usuario en la consola (2) — Esperado: 0 — Obtenido: 2",
+      "resultado": "Pasa",
+      "detalle": "",
       "comando": "npx playwright test -g \"HAL-040\""
     },
     {
@@ -4251,10 +4583,10 @@ const DATOS = {
       "archivo": "modulos/publico/identidad.spec.ts",
       "linea": "14",
       "proyecto": "publico",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
-      "detalle": "Scripts que publican identityClientSecret con valor (valor no mostrado) — Obtenido: /assets/index-Cs20SF_c.js",
+      "detalle": "Scripts que publican identityClientSecret con valor (valor no mostrado) — Obtenido: /assets/index-CWtV5LlP.js",
       "comando": "npx playwright test -g \"HAL-041\""
     },
     {
@@ -4264,7 +4596,7 @@ const DATOS = {
       "archivo": "modulos/publico/identidad.spec.ts",
       "linea": "27",
       "proyecto": "publico",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
       "detalle": "GET /Account/Register respondió 200 con el formulario de registro — Esperado: false — Obtenido: true",
@@ -4277,7 +4609,7 @@ const DATOS = {
       "archivo": "modulos/publico/identidad.spec.ts",
       "linea": "34",
       "proyecto": "publico",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Falla",
       "detalle": "Encabezados que faltan o sobran y flujos desaconsejados — Obtenido: Strict-Transport-Security · Content-Security-Policy · X-Powered-By presente (ASP.NET) · grant_types_supported anuncia implicit y password",
@@ -4290,7 +4622,7 @@ const DATOS = {
       "archivo": "modulos/doctor/configuracion.spec.ts",
       "linea": "55",
       "proyecto": "doctor",
-      "iteracion": "IT-10",
+      "iteracion": "IT-11",
       "fecha": "2026-12-01",
       "resultado": "Pasa",
       "detalle": "",
@@ -4397,6 +4729,16 @@ const DATOS = {
       "no_ejecutado": 1,
       "fuera_alcance": 0,
       "bloqueado": 0
+    },
+    "IT-11": {
+      "total": 40,
+      "pasa": 21,
+      "obs": 11,
+      "parcial": 0,
+      "falla": 7,
+      "no_ejecutado": 1,
+      "fuera_alcance": 0,
+      "bloqueado": 0
     }
   },
   "sev_count": {
@@ -4450,122 +4792,122 @@ const DATOS = {
   },
   "caso_evidencias": {
     "CP-001": [
-      "03_TESTING/evidencias/EV-IT10-LOGIN-01_pagina_login.png"
+      "03_TESTING/evidencias/EV-IT11-LOGIN-01_pagina_login.png"
     ],
     "CP-018": [
-      "03_TESTING/evidencias/EV-IT10-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT11-SUITE-01_resultados.txt"
     ],
     "CP-005": [
-      "03_TESTING/evidencias/EV-IT10-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT11-SUITE-01_resultados.txt"
     ],
     "CP-006": [
-      "03_TESTING/evidencias/EV-IT10-DASHBOARD-01_tarjetas.png"
+      "03_TESTING/evidencias/EV-IT11-DASHBOARD-01_tarjetas.png"
     ],
     "CP-011": [
-      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-01_vista_mes.png",
-      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-02_vista_semana.png"
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-01_vista_mes.png",
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-02_vista_semana.png"
     ],
     "CP-019": [
-      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-03_agregar.png"
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-03_agregar.png"
     ],
     "CP-020": [
-      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-04_editar_semana.png"
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-04_editar_semana.png"
     ],
     "CP-021": [
-      "03_TESTING/evidencias/EV-IT10-AGENDA-01_horas_agendadas.png"
+      "03_TESTING/evidencias/EV-IT11-AGENDA-01_horas_agendadas.png"
     ],
     "CP-022": [
-      "03_TESTING/evidencias/EV-IT10-CHAT-01_chat.png"
+      "03_TESTING/evidencias/EV-IT11-CHAT-01_chat.png"
     ],
     "CP-023": [
-      "03_TESTING/evidencias/EV-IT10-DOCUMENTOS-01_documentos.png",
-      "03_TESTING/evidencias/EV-IT10-ALERTAS-01_alertas.png"
+      "03_TESTING/evidencias/EV-IT11-DOCUMENTOS-01_documentos.png",
+      "03_TESTING/evidencias/EV-IT11-ALERTAS-01_alertas.png"
     ],
     "CP-027": [
-      "03_TESTING/evidencias/EV-IT10-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT11-SUITE-01_resultados.txt"
     ],
     "CP-028": [
-      "03_TESTING/evidencias/EV-IT10-FACILITADOR-01_dashboard.png"
+      "03_TESTING/evidencias/EV-IT11-FACILITADOR-01_dashboard.png"
     ],
     "CP-029": [
-      "03_TESTING/evidencias/EV-IT10-FACILITADOR-02_agenda_medico.png"
+      "03_TESTING/evidencias/EV-IT11-FACILITADOR-02_agenda_medico.png"
     ],
     "CP-030": [
-      "03_TESTING/evidencias/EV-IT10-FACILITADOR-03_disponibilidad_medico.png"
+      "03_TESTING/evidencias/EV-IT11-FACILITADOR-03_disponibilidad_medico.png"
     ],
     "CP-031": [
-      "03_TESTING/evidencias/EV-IT10-FACILITADOR-04_configuracion.png"
+      "03_TESTING/evidencias/EV-IT11-FACILITADOR-04_configuracion.png"
     ],
     "CP-015": [
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-08_menu_usuario_popover.png"
     ],
     "CP-032": [
-      "03_TESTING/evidencias/EV-IT10-SEGURIDAD-01_build_encabezados_identidad.txt"
+      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt"
     ],
     "CP-033": [
-      "03_TESTING/evidencias/EV-IT10-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT11-SUITE-01_resultados.txt"
     ],
     "CP-034": [
-      "03_TESTING/evidencias/EV-IT10-SEGURIDAD-01_build_encabezados_identidad.txt"
+      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt"
     ],
     "CP-035": [
-      "03_TESTING/evidencias/EV-IT10-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT11-SUITE-01_resultados.txt"
     ],
     "CP-036": [
-      "03_TESTING/evidencias/EV-IT10-SEGURIDAD-01_build_encabezados_identidad.txt"
+      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt"
     ],
     "CP-037": [
-      "03_TESTING/evidencias/EV-IT10-RECUPERACION-01_pagina_recuperar_contrasena.png",
-      "03_TESTING/evidencias/EV-IT10-RECUPERACION-02_recaptcha_visible.png"
+      "03_TESTING/evidencias/EV-IT11-RECUPERACION-01_pagina_recuperar_contrasena.png",
+      "03_TESTING/evidencias/EV-IT11-RECUPERACION-02_recaptcha.png"
     ],
     "CP-038": [
-      "03_TESTING/evidencias/EV-IT10-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT11-SUITE-01_resultados.txt"
     ],
     "CP-039": [
-      "03_TESTING/evidencias/EV-IT10-SEGURIDAD-01_build_encabezados_identidad.txt"
+      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_encabezados_identidad.txt"
     ],
     "CP-007": [
-      "03_TESTING/evidencias/EV-IT10-PERFIL-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT11-PERFIL-01_seccion.png"
     ],
     "CP-008": [
-      "03_TESTING/evidencias/EV-IT10-PREFERENCIAS-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT11-PREFERENCIAS-01_seccion.png"
     ],
     "CP-009": [
-      "03_TESTING/evidencias/EV-IT10-EQUIPO_MEDICO-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT11-EQUIPO_MEDICO-01_seccion.png"
     ],
     "CP-010": [
-      "03_TESTING/evidencias/EV-IT10-INGRESOS-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT11-INGRESOS-01_seccion.png"
     ],
     "CP-012": [
-      "03_TESTING/evidencias/EV-IT10-TIPOS_CONSULTA-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT11-TIPOS_CONSULTA-01_seccion.png"
     ],
     "CP-013": [
-      "03_TESTING/evidencias/EV-IT10-PRECIOS_CONSULTA-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT11-PRECIOS_CONSULTA-01_seccion.png"
     ],
     "CP-014": [
-      "03_TESTING/evidencias/EV-IT10-FORMULARIOS-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT11-FORMULARIOS-01_seccion.png"
     ],
     "CP-024": [
-      "03_TESTING/evidencias/EV-IT10-CUESTIONARIO-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT11-CUESTIONARIO-01_seccion.png"
     ],
     "CP-025": [
-      "03_TESTING/evidencias/EV-IT10-RECETAS-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT11-RECETAS-01_seccion.png"
     ],
     "CP-026": [
-      "03_TESTING/evidencias/EV-IT10-EXAMENES-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT11-EXAMENES-01_seccion.png"
     ],
     "CP-040": [
       "03_TESTING/evidencias/EV-IT06-FICHA_CLINICA-01_ficha.png",
       "03_TESTING/evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt"
     ],
     "CP-042": [
-      "03_TESTING/evidencias/EV-IT10-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT11-SUITE-01_resultados.txt"
     ],
     "CP-041": [
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
     ],
     "CP-043": [
-      "03_TESTING/evidencias/EV-IT10-ESCRITURAS-01_registro.txt"
+      "03_TESTING/evidencias/EV-IT11-ESCRITURAS-01_registro.txt"
     ],
     "CP-044": [
       "03_TESTING/evidencias/EV-IT07-RECETAS-01_grupo_creado.png",
@@ -4573,21 +4915,22 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
     ],
     "CP-045": [
-      "03_TESTING/evidencias/EV-IT10-ESCRITURAS-01_registro.txt"
+      "03_TESTING/evidencias/EV-IT11-ESCRITURAS-01_registro.txt"
     ],
     "CP-046": [
-      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-01_teleconsulta_sin_institucion.png",
-      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-02_presencial_sin_precio.png"
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-01_teleconsulta_guardar.png",
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-02_presencial_sin_precio.png"
     ],
     "CP-047": [
-      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-03_termino_antes_de_inicio.png"
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-04_agregar_termino_antes_de_inicio.png",
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-03_termino_antes_de_inicio.png"
     ],
     "CP-048": [
       "03_TESTING/evidencias/EV-IT07-PREFERENCIAS-01_cambiada.png",
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
     ],
     "CP-049": [
-      "03_TESTING/evidencias/EV-IT10-ESCRITURAS-01_registro.txt"
+      "03_TESTING/evidencias/EV-IT11-ESCRITURAS-01_registro.txt"
     ],
     "CP-050": [
       "03_TESTING/evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png",
@@ -4653,7 +4996,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png"
     ],
     "HAL-023": [
-      "03_TESTING/evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+      "03_TESTING/evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-02_vista_semana.png"
     ],
     "HAL-024": [
       "03_TESTING/evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
@@ -4666,13 +5010,17 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png"
     ],
     "HAL-028": [
-      "03_TESTING/evidencias/EV-IT04-FACILITADOR-05_configuracion.png"
+      "03_TESTING/evidencias/EV-IT04-FACILITADOR-05_configuracion.png",
+      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt"
     ],
     "HAL-029": [
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png"
     ],
     "HAL-030": [
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-01_dashboard.png"
+    ],
+    "HAL-031": [
+      "03_TESTING/evidencias/EV-IT11-PRECIOS_CONSULTA-01_seccion.png"
     ],
     "HAL-032": [
       "03_TESTING/evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt"
@@ -4689,19 +5037,22 @@ const DATOS = {
     "HAL-036": [
       "03_TESTING/evidencias/EV-IT05-RECUPERACION-01_error_al_cargar_sin_recaptcha.png",
       "03_TESTING/evidencias/EV-IT05-RECUPERACION-02_recaptcha_sin_clave.txt",
-      "03_TESTING/evidencias/EV-IT10-RECUPERACION-02_recaptcha_visible.png"
+      "03_TESTING/evidencias/EV-IT10-RECUPERACION-02_recaptcha_visible.png",
+      "03_TESTING/evidencias/EV-IT11-RECUPERACION-02_recaptcha.png"
     ],
     "HAL-037": [
       "03_TESTING/evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt"
     ],
     "HAL-038": [
-      "03_TESTING/evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt"
+      "03_TESTING/evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt",
+      "03_TESTING/evidencias/EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt"
     ],
     "HAL-039": [
       "03_TESTING/evidencias/EV-IT06-FICHA-02_enlace_nueva_pestana_y_404.txt"
     ],
     "HAL-040": [
-      "03_TESTING/evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt"
+      "03_TESTING/evidencias/EV-IT06-CONSOLA-01_depuracion_y_datos_personales.txt",
+      "03_TESTING/evidencias/EV-IT11-SUITE-01_resultados.txt"
     ],
     "HAL-041": [
       "03_TESTING/evidencias/EV-IT07-HAL-041_secreto_cliente_identidad.txt",
@@ -4711,25 +5062,30 @@ const DATOS = {
     "HAL-042": [
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
       "03_TESTING/evidencias/EV-IT09-ESCRITURAS-01_registro.txt",
-      "03_TESTING/evidencias/EV-IT10-ESCRITURAS-01_registro.txt"
+      "03_TESTING/evidencias/EV-IT10-ESCRITURAS-01_registro.txt",
+      "03_TESTING/evidencias/EV-IT11-ESCRITURAS-01_registro.txt"
     ],
     "HAL-043": [
       "03_TESTING/evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png",
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
       "03_TESTING/evidencias/EV-IT09-DISPONIBILIDAD-01_teleconsulta_guardar.png",
-      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-01_teleconsulta_sin_institucion.png"
+      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-01_teleconsulta_sin_institucion.png",
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-01_teleconsulta_guardar.png"
     ],
     "HAL-044": [
       "03_TESTING/evidencias/EV-IT07-DISPONIBILIDAD-04_presencial_sin_precio_error_400.png",
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
       "03_TESTING/evidencias/EV-IT09-DISPONIBILIDAD-02_presencial_sin_precio.png",
-      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-02_presencial_sin_precio.png"
+      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-02_presencial_sin_precio.png",
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-02_presencial_sin_precio.png"
     ],
     "HAL-045": [
       "03_TESTING/evidencias/EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png",
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
       "03_TESTING/evidencias/EV-IT09-DISPONIBILIDAD-04_termino_antes_de_inicio.png",
-      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-03_termino_antes_de_inicio.png"
+      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-03_termino_antes_de_inicio.png",
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-03_termino_antes_de_inicio.png",
+      "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-04_agregar_termino_antes_de_inicio.png"
     ],
     "HAL-046": [
       "03_TESTING/evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png",
@@ -4751,9 +5107,9 @@ const DATOS = {
   "totales": {
     "casos": 50,
     "hallazgos": 47,
-    "ejecuciones": 209,
-    "iteraciones": 10,
-    "evidencias": 149
+    "ejecuciones": 249,
+    "iteraciones": 11,
+    "evidencias": 179
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -4921,6 +5277,39 @@ const DATOS = {
     "EV-IT10-RECUPERACION-02_recaptcha_visible.png",
     "EV-IT10-SEGURIDAD-01_build_encabezados_identidad.txt",
     "EV-IT10-SUITE-01_resultados.txt",
-    "EV-IT10-TIPOS_CONSULTA-01_seccion.png"
+    "EV-IT10-TIPOS_CONSULTA-01_seccion.png",
+    "EV-IT11-AGENDA-01_horas_agendadas.png",
+    "EV-IT11-ALERTAS-01_alertas.png",
+    "EV-IT11-CHAT-01_chat.png",
+    "EV-IT11-CUESTIONARIO-01_seccion.png",
+    "EV-IT11-DASHBOARD-01_tarjetas.png",
+    "EV-IT11-DISPONIBILIDAD-01_teleconsulta_guardar.png",
+    "EV-IT11-DISPONIBILIDAD-01_vista_mes.png",
+    "EV-IT11-DISPONIBILIDAD-02_presencial_sin_precio.png",
+    "EV-IT11-DISPONIBILIDAD-02_vista_semana.png",
+    "EV-IT11-DISPONIBILIDAD-03_agregar.png",
+    "EV-IT11-DISPONIBILIDAD-03_termino_antes_de_inicio.png",
+    "EV-IT11-DISPONIBILIDAD-04_agregar_termino_antes_de_inicio.png",
+    "EV-IT11-DISPONIBILIDAD-04_editar_semana.png",
+    "EV-IT11-DOCUMENTOS-01_documentos.png",
+    "EV-IT11-EQUIPO_MEDICO-01_seccion.png",
+    "EV-IT11-ESCRITURAS-01_registro.txt",
+    "EV-IT11-EXAMENES-01_seccion.png",
+    "EV-IT11-FACILITADOR-01_dashboard.png",
+    "EV-IT11-FACILITADOR-02_agenda_medico.png",
+    "EV-IT11-FACILITADOR-03_disponibilidad_medico.png",
+    "EV-IT11-FACILITADOR-04_configuracion.png",
+    "EV-IT11-FORMULARIOS-01_seccion.png",
+    "EV-IT11-INGRESOS-01_seccion.png",
+    "EV-IT11-LOGIN-01_pagina_login.png",
+    "EV-IT11-PERFIL-01_seccion.png",
+    "EV-IT11-PRECIOS_CONSULTA-01_seccion.png",
+    "EV-IT11-PREFERENCIAS-01_seccion.png",
+    "EV-IT11-RECETAS-01_seccion.png",
+    "EV-IT11-RECUPERACION-01_pagina_recuperar_contrasena.png",
+    "EV-IT11-RECUPERACION-02_recaptcha.png",
+    "EV-IT11-SEGURIDAD-01_build_codigo_encabezados.txt",
+    "EV-IT11-SUITE-01_resultados.txt",
+    "EV-IT11-TIPOS_CONSULTA-01_seccion.png"
   ]
 };

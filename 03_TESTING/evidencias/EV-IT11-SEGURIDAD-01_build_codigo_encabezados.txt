@@ -1,0 +1,32 @@
+EV-IT11-SEGURIDAD-01 · Build publicado, revisión del código, encabezados, CORS y servidor de identidad
+Iteración: IT-11 (01/12/2026, 10:11 hora de Chile) · Solo GET y OPTIONS sin credenciales para lo HTTP · Navegador de pruebas (Playwright) del tester
+No se copian valores de secretos, cookies ni tokens: [REDACTADO].
+
+1. Build publicado (https://proud-river-0dbcd9e0f.5.azurestaticapps.net/)
+- index.html: Last-Modified: Tue, 01 Dec 2026 13:09:25 GMT (10:09 hora de Chile) · /assets/index-CWtV5LlP.js (1.288.955 bytes) y /assets/index-CZouw8hl.css.
+- Reemplaza a index-Cs20SF_c (08:51), que se revisó en IT-10. Crece 2.198 bytes. Se revisaron el bundle principal y sus 34 archivos de carga diferida.
+
+2. Lo que cambió en el código (búsqueda de textos y llamadas)
+- HAL-031: los títulos de pestaña ahora son «Tipos de consulta» y «Precios de consulta» (antes «… configurados»). En pantalla: Tipos coincide con su encabezado; Precios dice «Precios de consulta | Medfull» y el encabezado sigue «Precios consulta».
+- HAL-040: queda 1 console.log (en add-dialog-DYSAOE_W.js); antes había 7 en el bundle principal y otros en archivos diferidos.
+- HAL-044: texto nuevo «Configura los precios de consulta antes de agregar disponibilidad.» (availability_without_prices).
+- HAL-045: texto nuevo «La hora de término debe ser posterior a la hora de inicio.» (invalid_time_range) y «Completa servicio, institución, fecha y horas para guardar la disponibilidad.».
+- HAL-038: «Ver ficha clínica» (appointments-DGS8DHUm.js) ahora es un enlace interno (RouterLink a la ruta clinical-record, misma pestaña, con los datos del paciente en el estado de navegación). Ya no hay target="_blank" en ese enlace. Sin horas agendadas no se pudo comprobar en pantalla.
+- HAL-039: GET Forms/Type/5/User/{id}/Default sigue en getMedicalQuestionnaire; el error se muestra con un aviso y se vuelve a lanzar. Sin horas agendadas no se pudo comprobar si la consola sigue mostrando el AxiosError.
+- HAL-028: el texto «Selecciona un médico para ver sus pacientes.» sigue en el código (select_doctor). Falta verlo en la Disponibilidad del facilitador (suite).
+
+3. Lo que sigue igual
+- index.html con <meta http-equiv="Access-Control-Allow-Origin"> (HAL-037); sin Content-Security-Policy ni X-Frame-Options (HAL-032); HSTS de 126 días.
+- identityClientSecret con valor en el bundle (HAL-041). Valor no leído ni copiado.
+- APIs: dsaludprod.azure-api.net/{identity, file/v2, admin/v2, medfull/v2, medfull-test-cus/v2} y dsalud-files-prod (HAL-011).
+- API: OPTIONS con origen ajeno → 200 y Access-Control-Allow-Origin: * (HAL-034); GET sin token → 401 sin nosniff, con X-Powered-By (HAL-035).
+- Sitio: 404 sin nosniff (HAL-035).
+- Servidor de identidad: /Account/Register 200 con el formulario (HAL-046); sin HSTS, con X-Powered-By; sigue anunciando implicit, password y client_credentials (HAL-047, HAL-041).
+- Recuperar contraseña: el widget de reCAPTCHA sigue diciendo «ERROR para el propietario del sitio: El dominio no es válido para la clave del sitio» (HAL-036). Captura EV-IT11-RECUPERACION-02_recaptcha.png.
+
+4. Con la sesión del médico (solo lectura)
+- HAL-013: la tarjeta «Disponibilidad» sigue mostrando «6 Total · 0 Nuevos» (horas agendadas de GetAgendaForDisplay).
+- HAL-014: el dashboard sigue titulando «Últimas Agendadas».
+- HAL-020: después de la Agenda, /documents y /alerts siguen mostrando el panel «Agenda · Pacientes hoy».
+- HAL-031: ver punto 2.
+- HAL-040: dashboard, Agenda, Documentos y Alertas sin mensajes console.log ni debug en la consola.

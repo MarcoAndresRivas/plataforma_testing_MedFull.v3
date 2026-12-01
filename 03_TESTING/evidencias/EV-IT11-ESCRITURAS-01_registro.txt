@@ -1,0 +1,35 @@
+EV-IT11-ESCRITURAS-01 · Registro de las escrituras de IT-11 (reprueba de HAL-042, HAL-043, HAL-044, HAL-045 y HAL-049)
+Iteración: IT-11 (01/12/2026, 10:12 a 10:17 hora de Chile) · Build index-CWtV5LlP · Cuenta de prueba del médico (sesión ingresada por el tester).
+Autorización: el tester aprobó escrituras con cuentas de prueba aunque queden en producción (27/11/2026) y pidió revisar todo con la versión nueva (01/12/2026).
+Salvaguarda activa: el navegador cortaba cualquier escritura a dsaludprod.azure-api.net/medfull/v2 (producción). Bloqueadas: 0.
+Todo lo creado llevó el texto «PRUEBA QA IT-11» (o una fecha de prueba sin pacientes, 09/12 y 10/12/2026) y se borró en la misma prueba. Ids y datos personales omitidos ({id}, [REDACTADO]).
+
+| # | Hallazgo | Prueba | Petición | Estado | Resultado | Limpieza |
+|---|---|---|---|---|---|---|
+| 1 | HAL-043 | Agregar Disponibilidad 09/12 22:00-22:30, Servicio Teleconsulta (la institución queda deshabilitada, como corresponde) | POST /admin/v2/api/Availabilities | 200 | «Disponibilidad se creó correctamente.»; bloque de Teleconsulta 22:00 - 22:30 el 09/12. CORREGIDO | Fila 4 |
+| — | (nuevo) | Agregar sin fecha: el clic cayó fuera del día y el diálogo abrió con «Selecciona una fecha» | (ninguna) | — | Aviso «Completa servicio, institución, fecha y horas para guardar la disponibilidad.» (antes no había aviso) | No aplica |
+| 2 | HAL-044 | Agregar 10/12 22:00-22:30, Consulta Presencial en Clínica Biobío - Concepción (precio 0) | POST /admin/v2/api/Availabilities | 400 | Backend: «Function charge values must be configured before creating availability.»; la interfaz ahora dice «Configura los precios de consulta antes de agregar disponibilidad.». CORREGIDO | No se creó |
+| — | HAL-045 | Agregar 10/12 Teleconsulta con inicio 22:00 y término 21:00 | (ninguna) | — | Aviso «La hora de término debe ser posterior a la hora de inicio.»; no se envía nada. Corregido al AGREGAR | No aplica |
+| 3 | HAL-045 | Editar el bloque del 09/12 con término 21:00 (inicio 22:00) | PATCH /admin/v2/api/Availabilities/{id} (EndDate anterior a InitDate) | 204 | La interfaz sigue diciendo «Disponibilidad se actualizó correctamente.»; al recargar el bloque sigue 22:00 - 22:30. SIGUE al EDITAR | Fila 4 |
+| 4 | — | Eliminar el bloque (diálogo propio «Eliminar Disponibilidad») | DELETE /admin/v2/api/Availabilities/{id}?offset=-3 | 200 | «Disponibilidad se eliminó correctamente.»; 09/12 y 10/12 sin bloques | — |
+| 5 | HAL-042 | Petición directa con la sesión del médico: [replace /IsNotificationSoundActive (mismo valor), replace /CreatedAt 2000-01-01] | PATCH /admin/v2/api/Users/{id} | 200 | CreatedAt cambió de 2020-04-21 a 1999-12-31: el backend sigue aceptando el campo de auditoría | Fila 6 |
+| 6 | — | Restaurar CreatedAt | PATCH /admin/v2/api/Users/{id} [replace /CreatedAt valor original] | 200 | Valor original restaurado y verificado; preferencia de sonido sin cambios | — |
+| 7 | HAL-049 | Grupo de Exámenes con nombre vacío y luego «PRUEBA QA IT-11 Examenes» | POST /medfull-test-cus/v2/api/ExamGroups | 200 | Vacío: solo la burbuja del navegador «Completa este campo». Creado: sin aviso de éxito | Fila 8 |
+| 8 | HAL-049 | Eliminar el grupo | DELETE /medfull-test-cus/v2/api/ExamGroups/{id} | 200 | Confirmación nativa del navegador (confirm «Eliminar "PRUEBA QA IT-11 Examenes"?»), sin aviso | — |
+| 9 | HAL-049 | Repetición para leer los avisos: grupo «PRUEBA QA IT-11 Examenes 2» | POST /medfull-test-cus/v2/api/ExamGroups | 200 | Otra vez sin aviso de éxito; con nombre vacío solo la burbuja del navegador | Fila 10 |
+| 10 | HAL-049 | Eliminar el grupo | DELETE /medfull-test-cus/v2/api/ExamGroups/{id} | 200 | confirm() nativo, sin aviso | — |
+| 11 | HAL-049 | Formulario «PRUEBA QA IT-11 Formulario» | POST /medfull-test-cus/v2/api/Forms/AddFormUser | 200 | Aviso «formulario se creó correctamente.» (minúscula, sin artículo) | Fila 12 |
+| 12 | HAL-049 | Eliminar el formulario (diálogo propio «Eliminar formulario») | DELETE /medfull-test-cus/v2/api/Forms/{id} | 200 | Aviso «formulario se eliminó correctamente.» | — |
+
+12 peticiones de escritura. Ninguna a producción (medfull/v2): 0 intentos bloqueados.
+Estado final verificado: sin bloques el 09/12 ni el 10/12, sin formularios ni grupos «PRUEBA QA», CreatedAt y preferencia de sonido con sus valores originales.
+
+Otras observaciones
+- Los selectores de hora ahora van cada 15 minutos (96 opciones; antes 48, cada 30). El de término sigue empezando en 00:00 sin filtrar según el inicio.
+- Al reabrir «Agregar Disponibilidad» quedan precargadas las horas de la vez anterior (23:00 y 23:30), aunque se haya cancelado. Se anota como observación; no se registra como hallazgo.
+
+Conclusión de la reprueba
+- HAL-043: Corregido (Teleconsulta se guarda sin institución).
+- HAL-044: Corregido (el aviso explica que faltan los precios).
+- HAL-045: Cambio parcial (validado al agregar; al editar sigue el 204 con aviso de éxito y sin cambios).
+- HAL-042 y HAL-049: Persisten.
