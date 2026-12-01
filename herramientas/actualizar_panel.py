@@ -10,6 +10,7 @@ Uso (desde la carpeta de la plataforma):
     python herramientas/actualizar_panel.py --revisar  # valida y muestra qué cambiaría, sin escribir
 """
 import csv
+import re
 import json
 import shutil
 import sys
@@ -139,6 +140,11 @@ def validar_hallazgos(tablas: dict) -> list:
     for h in tablas["hallazgos"]:
         if None in h:
             errores.append(f"{h['id']}: la fila tiene más campos que el encabezado (revisa los «;» del texto).")
+        # Desde IT-10: la reprueba se reconoce por «IT-xx (dd/mm/aaaa): Resultado: …». Si entre la fecha y el «)»
+        # va otro texto (p. ej. «, build …»), el panel y HALLAZGOS_ABIERTOS.md no deben perder la reprueba.
+        for m in re.finditer(r"IT-\d{2} \((\d{2}/\d{2}/\d{4}|\d{2}/\d{2}(?!/\d))([^)]*)\)", h["nota_estado"]):
+            if m.group(2):
+                errores.append(f"{h['id']}: «{m.group(0)}» en nota_estado; usa «IT-xx (dd/mm/aaaa): …» y deja el build en iteraciones.csv.")
         if h["estado"] not in ESTADOS_ACTIVOS:
             continue
         hid = h["id"]

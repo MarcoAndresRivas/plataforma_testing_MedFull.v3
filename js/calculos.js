@@ -25,7 +25,8 @@ function ultimosResultados(d) {
 function hallazgosActivos(d) { return d.hallazgos.filter(esHallazgoActivo); }
 var EXTENSIONES_IMAGEN = /\.(png|jpe?g|gif|webp)$/i;
 
-var PATRON_NOTA_IT = /(IT-\d{2}) \((\d{2}\/\d{2}(?:\/\d{4})?)\):\s*/g;
+// Acepta también «IT-10 (01/12/2026, build …):» (texto extra tras una coma), para no perder la reprueba.
+var PATRON_NOTA_IT = /(IT-\d{2}) \((\d{2}\/\d{2}(?:\/\d{4})?)(?:,[^)]*)?\):\s*/g;
 function historialReprueba(h) {
     var nota = String(h.nota_estado || ''), marcas = [], m;
     PATRON_NOTA_IT.lastIndex = 0;

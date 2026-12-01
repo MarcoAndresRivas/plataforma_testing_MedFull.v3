@@ -20,7 +20,7 @@ ACTIVOS = ("Abierto", "Por confirmar")
 ORDEN_SEV = ["Bloqueante", "Crítica", "Alta", "Normal", "Menor", "Trivial", ""]
 ORDEN_PRI = ["Alta", "Media", "Baja", ""]
 ORDEN_ROL = ["Servidor de identidad", "Backend (API)", "Infraestructura (Azure)", "Frontend", "Sin indicar"]
-TRAMO = re.compile(r"(IT-\d{2}) \((\d{2}/\d{2}(?:/\d{4})?)\):\s*")
+TRAMO = re.compile(r"(IT-\d{2}) \((\d{2}/\d{2}(?:/\d{4})?)(?:,[^)]*)?\):\s*")  # acepta «IT-10 (01/12/2026, build …):»
 
 
 def leer(nombre):

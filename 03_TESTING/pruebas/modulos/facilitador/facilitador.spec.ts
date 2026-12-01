@@ -1,5 +1,5 @@
 /**
- * Perfil Facilitador. Casos CP-028 a CP-031, HAL-026 y HAL-028 (desde IT-10).
+ * Perfil Facilitador. Casos CP-028 a CP-031, HAL-026, HAL-028 y HAL-029 (desde IT-10).
  * El facilitador elige un médico en el panel lateral y ve su Agenda y su Disponibilidad.
  * Solo lectura: «Agregar Disponibilidad» se abre y se cancela.
  * MEDICO (variable de entorno, opcional): parte del nombre del médico a elegir; por defecto, el primero de la lista.
@@ -111,5 +111,29 @@ test.describe('Facilitador', () => {
     const texto = (await page.getByRole('main').innerText()).replace(/\s+/g, ' ');
     await evidencia(page, info, 'facilitador', 'disponibilidad_sin_medico', tapar(page));
     expect(texto, 'Texto de Disponibilidad antes de elegir médico').not.toMatch(/ver sus pacientes/i);
+  });
+
+  // Desde IT-10. HAL-029 tiene dos partes: (1) la propia cuenta del facilitador aparece en su lista de médicos y
+  // (2) el botón del médico elegido no lo anuncia a un lector de pantalla. Solo se cuentan botones y atributos;
+  // nunca se registran nombres.
+  test('[HAL-029] La lista de médicos no incluye al facilitador e indica cuál está elegido', async ({ page }) => {
+    await abrir(page, '/dashboard', '¡Bienvenido a Medfull!');
+    await irPorBarra(page, 'Agenda');
+    await expect(panel(page).getByPlaceholder('Buscar médico')).toBeVisible();
+    const botones = panel(page).getByRole('button').filter({ hasText: /\S/ }).filter({ hasNotText: /^\s*Buscar\s*$/ });
+    await expect(botones.first()).toBeVisible();
+    const propios = await botones.filter({ hasText: 'Facilitador' }).count();
+    await elegirMedico(page);
+    await page.waitForTimeout(800);
+    const marcados = await botones.evaluateAll((bs) =>
+      bs.filter((b) => ['aria-pressed', 'aria-current', 'aria-selected', 'aria-checked'].some((a) => {
+        const v = b.getAttribute(a) ?? b.closest('[role="option"],[role="tab"],li')?.getAttribute(a);
+        return v && v !== 'false';
+      })).length,
+    );
+    const problemas: string[] = [];
+    if (propios > 0) problemas.push(`la cuenta del facilitador aparece en la lista (${propios} botón)`);
+    if (marcados !== 1) problemas.push(`botones marcados como elegidos para un lector de pantalla: ${marcados} (se espera 1)`);
+    expect(problemas, 'Lista de médicos del facilitador').toEqual([]);
   });
 });

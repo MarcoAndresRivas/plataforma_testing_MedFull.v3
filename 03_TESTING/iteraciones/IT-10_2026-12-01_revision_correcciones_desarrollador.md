@@ -45,9 +45,18 @@ Y apareció uno nuevo al comprobar HAL-038:
 |---|---|---|
 | Corregido (pasa a Verificado) | 6 | HAL-019, HAL-023, HAL-038, HAL-040, HAL-043 y HAL-044 |
 | Cambio parcial | 3 | HAL-031, HAL-036 y HAL-045 |
-| Persiste | 20 | HAL-011, 013, 014, 018, 020, 022, 024, 026, 028, 032, 033, 034, 035, 037, 039, 041, 042, 046, 047 y 049 |
-| No probado | 1 | HAL-029 |
+| Persiste | 21 | HAL-011, 013, 014, 018, 020, 022, 024, 026, 028, 029, 032, 033, 034, 035, 037, 039, 041, 042, 046, 047 y 049 |
 | Nuevo | 1 | HAL-050 |
+
+Todos los activos se reprobaron en esta iteración; ninguno quedó sin probar.
+
+**Verificados, descartados y aceptados (regresión).** También se repasaron los que ya no están activos:
+
+| Hallazgos | Resultado |
+|---|---|
+| HAL-001, 005, 006, 007, 008, 009, 015, 016, 017, 021, 027 y 030 | Siguen corregidos (suite y revisión manual) |
+| HAL-048 | Sigue sin reproducirse (prueba `[HAL-048]` pasa) |
+| HAL-004, 010, 012 y 025 | Siguen igual que cuando el equipo los aceptó: inicial «F» del facilitador, credenciales precargadas en el login (valores no copiados), Chat sin servicio y rutas antiguas en blanco |
 
 Quedan **25 hallazgos activos** (antes 30). Ninguno es Bloqueante ni Crítico. **Seguridad: solo cambió HAL-036, a medias.** Siguen abiertos HAL-032, 033, 034, 035, 036, 037, 041, 042, 046 y 047; el servidor de identidad, la API y los encabezados del sitio responden igual que en IT-08.
 
@@ -75,13 +84,14 @@ La suite no cubre las escrituras (es de solo lectura): HAL-043, HAL-044 y HAL-04
 | Las pruebas de Agenda y Ficha clínica usan esa búsqueda; `[HAL-038]` además hace clic y comprueba que no se abre otra pestaña | `modulos/doctor/agenda.spec.ts`, `modulos/doctor/ficha_clinica.spec.ts` | Probar HAL-017, HAL-038 y HAL-039 sin depender de la semana |
 | Nueva `[HAL-019]`: ninguna hora agendada tapa a otra | `modulos/doctor/agenda.spec.ts` | Hallazgo de IT-03 sin prueba |
 | Nueva `[HAL-028]`: Disponibilidad del facilitador antes de elegir médico | `modulos/facilitador/facilitador.spec.ts` | Hallazgo de IT-04 sin prueba; las capturas siempre tenían un médico elegido |
+| Nueva `[HAL-029]`: la lista de médicos no incluye al facilitador y marca al elegido para un lector de pantalla | `modulos/facilitador/facilitador.spec.ts` | Hallazgo de IT-04 sin prueba; solo cuenta botones y atributos, nunca nombres |
 | Nueva `[HAL-050]` y CP-040 acepta el título con prefijo | `modulos/doctor/ficha_clinica.spec.ts` | Hallazgo nuevo. El mensaje de error nunca muestra el título, para no guardar el nombre del paciente |
 
 ## 7. No probado y por qué
 
 | Hallazgos | Motivo |
 |---|---|
-| HAL-029 | La lista de médicos del facilitador queda tapada en la evidencia |
+| — | Ninguno. HAL-029, que en IT-08 quedó sin probar porque la lista de médicos sale tapada en las capturas, se probó con una prueba que solo cuenta botones |
 
 La semana actual no tiene horas agendadas. HAL-019, HAL-038 y HAL-039 se probaron con horas de la semana del 23/11, sin crear horas nuevas.
 
@@ -93,3 +103,7 @@ La semana actual no tiene horas agendadas. HAL-019, HAL-038 y HAL-039 se probaro
 4. **HAL-036:** falta autorizar `proud-river-0dbcd9e0f.5.azurestaticapps.net` en la clave de reCAPTCHA.
 5. **HAL-039:** manejar el 404 de `Forms/Type/5/User/{id}/Default` (el paciente no tiene cuestionario predeterminado) sin dejar el error en la consola.
 6. **HAL-050 (nuevo):** dejar el título de la ficha como «Ficha clínica | Medfull».
+
+## 9. Corrección del registro
+
+Las notas de esta iteración se escribieron al principio como «IT-10 (01/12/2026, build index-CWtV5LlP): …». El panel y `HALLAZGOS_ABIERTOS.md` solo reconocían «IT-10 (01/12/2026): …», así que mostraban la IT-08 como «última reprueba» aunque los hallazgos sí se habían reprobado. Se corrigieron las 31 notas, el panel y la lista para el desarrollador ahora aceptan ambos formatos, y `actualizar_panel.py` rechaza una nota con texto extra en la fecha para que no vuelva a pasar sin aviso.
