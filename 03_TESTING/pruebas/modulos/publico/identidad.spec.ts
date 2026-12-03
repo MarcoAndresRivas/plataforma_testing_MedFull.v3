@@ -1,6 +1,7 @@
 /**
  * Módulo: Servidor de identidad y configuración publicada (sin sesión). Agregado en IT-08.
  * Hallazgos HAL-041, HAL-046 y HAL-047 (controles SEG-1.x de identidad y SEG-4.x de encabezados).
+ * Desde IT-12 también HAL-051: configuración de Sentry en el bundle (solo se lee el código público; nunca se envía nada a Sentry).
  *
  * Solo GET sin credenciales: descarga el bundle público, la página de registro y los metadatos OpenID.
  * Nunca imprime ni guarda el valor de un secreto: las pruebas solo informan si está presente.
@@ -41,5 +42,24 @@ test.describe('Identidad', () => {
     const desaconsejados = (meta.grant_types_supported ?? []).filter((g: string) => g === 'implicit' || g === 'password');
     if (desaconsejados.length) faltan.push(`grant_types_supported anuncia ${desaconsejados.join(' y ')}`);
     expect(faltan, 'Encabezados que faltan o sobran y flujos desaconsejados').toEqual([]);
+  });
+
+  // Desde IT-12 (build index-nzmrJDJm): el frontend de QA inicializa Sentry con environment "production",
+  // envía métricas fijas de ejemplo en cada carga y graba una parte de las sesiones (Replay).
+  test('[HAL-051] Sentry del frontend de QA no se identifica como producción ni envía métricas de ejemplo', async ({ request }) => {
+    const html = await (await request.get('/')).text();
+    const scripts = [...html.matchAll(/src="(\/assets\/[^"]+\.js)"/g)].map((m) => m[1]);
+    const problemas: string[] = [];
+    for (const s of scripts) {
+      const js = await (await request.get(s)).text();
+      const init = js.match(/dsn:"https:\/\/[^"]*sentry\.io\/\d+"[\s\S]{0,700}/);
+      if (!init) continue;
+      if (/environment:"production"/.test(init[0])) problemas.push(`${s}: Sentry.init con environment "production"`);
+      const sesion = init[0].match(/replaysSessionSampleRate:([\d.]+)/);
+      if (sesion && Number(sesion[1]) > 0) problemas.push(`${s}: Replay graba ${Number(sesion[1]) * 100} % de las sesiones`);
+      for (const m of ['"button_click",1', '"page_load_time",150', '"response_time",200'])
+        if (js.includes(m)) problemas.push(`${s}: métrica fija de ejemplo ${m}`);
+    }
+    expect(problemas, 'Configuración de Sentry en el bundle publicado').toEqual([]);
   });
 });

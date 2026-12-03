@@ -47,15 +47,27 @@ test.describe('Ficha clínica', () => {
     expect(page.context().pages().length, 'Pestañas abiertas después del clic').toBe(pestanas);
   });
 
+  // Desde IT-12: el build index-nzmrJDJm captura en el frontend el 404 de Forms/Type/{tipo}/User/{id}/Default
+  // (no hay formulario predeterminado) y devuelve vacío: ya no aparece «AxiosError» en la consola. La acción sugerida
+  // del hallazgo aceptaba esa salida, así que ese 404 se tolera si no queda un error sin capturar.
+  // Cualquier otro 4xx, o un AxiosError / «Uncaught» en la consola, hace fallar la prueba.
   test('[HAL-039] La Ficha clínica no deja errores 4xx sin manejar', async ({ page, red }) => {
+    const consola: string[] = [];
+    page.on('console', (m) => { if (m.type() === 'error') consola.push(m.text()); });
+    page.on('pageerror', (e) => consola.push(`Uncaught ${e.message}`));
     const enlace = await enlaceFicha(page);
     await page.goto((await enlace.getAttribute('href'))!);
     await expect.poll(async () => (await page.title()).endsWith('Ficha clínica | Medfull'), { message: 'Título de la sección (no se muestra: puede tener el nombre del paciente)' }).toBe(true);
     await page.waitForLoadState('networkidle').catch(() => {});
+    await page.waitForTimeout(1000);
+    const TOLERADO = /\/Forms\/Type\/\d+\/User\/\{id\}\/Default$/;
     const errores = red.peticiones
       .filter((p) => typeof p.estado === 'number' && p.estado >= 400 && /azure-api\.net/.test(p.url))
-      .map((p) => `${p.estado} ${p.url.replace(/[0-9a-f-]{36}/g, '{id}').replace(/\?.*/, '')}`);
-    expect(errores, 'Peticiones con error al abrir la ficha').toEqual([]);
+      .map((p) => `${p.estado} ${p.url.replace(/[0-9a-f-]{36}/g, '{id}').replace(/\?.*/, '')}`)
+      .filter((e) => !(e.startsWith('404 ') && TOLERADO.test(e)));
+    const sinCapturar = consola.filter((t) => /AxiosError|Uncaught/i.test(t)).map((t) => t.replace(/[0-9a-f-]{36}/g, '{id}').slice(0, 160));
+    expect(errores, 'Peticiones con error al abrir la ficha (sin contar el 404 ya capturado de Forms/Type/.../Default)').toEqual([]);
+    expect(sinCapturar, 'Errores sin capturar en la consola').toEqual([]);
   });
 
   // Desde IT-10: el título de la pestaña lleva el nombre del paciente. No se muestra el título obtenido en el

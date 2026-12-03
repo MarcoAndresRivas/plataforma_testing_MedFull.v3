@@ -1,0 +1,28 @@
+EV-IT12-ESCRITURAS-01 · Registro de las escrituras de IT-12 (reprueba de HAL-042, HAL-043, HAL-044, HAL-045 y HAL-049)
+Iteración: IT-12 (03/12/2026, 12:35 a 12:45 hora de Chile) · Build index-nzmrJDJm · Cuenta de prueba del médico (sesión ingresada por el tester).
+Autorización: el tester aprobó escrituras con cuentas de prueba aunque queden en producción (27/11/2026) y pidió una nueva iteración (03/12/2026).
+Salvaguarda activa: el navegador cortaba cualquier escritura a dsaludprod.azure-api.net/medfull/v2 (producción). Bloqueadas: 0.
+Todo lo creado llevó el texto «PRUEBA QA IT-12» (o una fecha sin pacientes, 09/12 y 10/12/2026) y se borró en la misma prueba. Ids y datos personales omitidos ({id}, [REDACTADO]).
+
+| # | Hallazgo | Prueba | Petición | Estado | Resultado |
+|---|---|---|---|---|---|
+| 1 | HAL-043 | Agregar 09/12 22:00-22:30, Teleconsulta | POST /admin/v2/api/Availabilities | 200 | «Disponibilidad se creó correctamente.» Sigue corregido |
+| 2 | HAL-045 | Editar el bloque del 09/12 con término 21:00 (inicio 22:00) | PATCH /admin/v2/api/Availabilities/{id} | 204 | «Disponibilidad se actualizó correctamente.»; al recargar sigue 22:00 - 22:30. Persiste al editar |
+| 3 | — | Eliminar el bloque (diálogo propio «Eliminar Disponibilidad») | DELETE /admin/v2/api/Availabilities/{id}?offset=-3 | 200 | «Disponibilidad se eliminó correctamente.» 09/12 sin bloques |
+| 4 | HAL-044 | Agregar 10/12 22:00-22:30, Consulta Presencial en Clínica Biobío (precio 0) | POST /admin/v2/api/Availabilities | 400 | «Configura los precios de consulta antes de agregar disponibilidad.» Sigue corregido; no se creó |
+| 5-6 | HAL-042 | Primer intento con un id equivocado (el del servidor de identidad, no el de usuario) | PATCH /admin/v2/api/Users/{id} | 400 y 400 | Rechazados; nada cambió (se comprobó después que CreatedAt tenía su valor original) |
+| 7 | HAL-042 | PATCH directo [replace /IsNotificationSoundActive (mismo valor), replace /CreatedAt 2000-01-01] | PATCH /admin/v2/api/Users/{id} | 200 | CreatedAt cambió a 1999-12-31. Persiste |
+| 8 | — | Restaurar CreatedAt | PATCH /admin/v2/api/Users/{id} | 200 | Valor original restaurado y verificado; preferencia de sonido sin cambios |
+| 9-10 | HAL-049 | Grupo de Exámenes «PRUEBA QA IT-12 Examenes» y eliminarlo | POST y DELETE /medfull-test-cus/v2/api/ExamGroups | 200 y 200 | Vacío: burbuja «Completa este campo» (sin petición). Crear: sin aviso. Eliminar: confirm() nativo «Eliminar "PRUEBA QA IT-12 Examenes"?» y sin aviso. Persiste |
+| 11-12 | HAL-049 | Formulario «PRUEBA QA IT-12 Formulario» y eliminarlo (diálogo propio «Eliminar formulario») | POST /Forms/AddFormUser y DELETE /Forms/{id} | 200 y 200 | «formulario se creó correctamente.» y «formulario se eliminó correctamente.» (minúscula). Persiste |
+
+12 peticiones de escritura. Ninguna a producción (medfull/v2): 0 intentos bloqueados.
+Estado final verificado: sin bloques el 09/12 ni el 10/12, sin grupos de Exámenes ni formularios «PRUEBA QA», CreatedAt y preferencia de sonido con sus valores originales.
+
+Otras revisiones con la misma sesión (solo lectura)
+- HAL-014: dashboard «Últimas Agendadas: Sin agendas próximas», con el estetoscopio encima del texto (EV-IT12-DASHBOARD-02_ultimas_agendadas.png).
+- HAL-018: vista Semana de Disponibilidad con la escala 0:00, 1:00 … 23:00 (EV-IT12-DISPONIBILIDAD-05_escala_semana.png). Corregido.
+- HAL-039 y HAL-050: ficha abierta desde una hora del 26/11 (semana anterior), en la misma pestaña (HAL-038 sigue bien). GET Forms/Type/5/User/{id}/Default sigue respondiendo 404, pero ya no hay AxiosError en la consola: solo la línea del navegador «Failed to load resource … 404». Sin avisos en pantalla. El título de la pestaña sigue trayendo el nombre del paciente (no copiado) (EV-IT12-FICHA-01_ficha_desde_agenda.png, ficha tapada).
+- HAL-020: al pulsar el ícono Agenda y luego abrir /documents, el panel sigue «Agenda · Pacientes hoy»; abriendo /agenda o /calendar por URL el panel es el de «Dashboard».
+- HAL-031: Tipos «Tipos de consulta | Medfull» = «Tipos de consulta»; Precios «Precios de consulta | Medfull» ≠ «Precios consulta».
+- HAL-013: tarjeta «6 Total · 0 Nuevos». HAL-027: Ingresos 03/11/2026 a 03/12/2026. HAL-025: /documentos y /alertas en blanco («Medfull | Medfull»). HAL-012: «No se pudieron recuperar las conversaciones.».

@@ -1,5 +1,5 @@
 /**
- * Módulo: Disponibilidad (/calendar). Casos CP-011, CP-019 y CP-020.
+ * Módulo: Disponibilidad (/calendar). Casos CP-011, CP-019 y CP-020; hallazgos HAL-015, HAL-016, HAL-018 (desde IT-12) y HAL-023.
  * Solo lectura: los diálogos se abren y se cancelan; nunca se presiona Guardar ni la papelera.
  */
 import { test, expect, entrar, esperarEventos, evidencia, type Page } from '../../fixtures';
@@ -72,6 +72,15 @@ test.describe('Disponibilidad', () => {
     await evidencia(page, info, 'disponibilidad', 'editar_semana');
     await dlg.getByRole('button', { name: 'Cancelar' }).click();
     await expect(dlg).toBeHidden();
+  });
+
+  // Desde IT-12: hasta IT-11 la escala de la vista Semana partía en «1» y sin formato de hora (sin la fila de las 0).
+  test('[HAL-018] La escala de la vista Semana parte en la hora 0 y con formato de hora', async ({ page }) => {
+    await vista(page, 'Semana');
+    const etiquetas = (await page.locator('.sx__week-grid__hour').allTextContents()).map((t) => t.trim()).filter(Boolean);
+    expect(etiquetas.length, 'Etiquetas de la escala horaria').toBeGreaterThan(0);
+    expect(etiquetas[0], `Primeras etiquetas: ${etiquetas.slice(0, 3).join(', ')}`).toMatch(/^0?0:00$/);
+    expect(etiquetas.every((t) => /^\d{1,2}:\d{2}$/.test(t)), `Etiquetas sin formato de hora: ${etiquetas.filter((t) => !/^\d{1,2}:\d{2}$/.test(t)).join(', ')}`).toBe(true);
   });
 
   test('[HAL-016] El selector Servicio no repite opciones', async ({ page }) => {

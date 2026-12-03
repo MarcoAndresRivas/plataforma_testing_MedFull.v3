@@ -1,0 +1,37 @@
+EV-IT12-SEGURIDAD-01 · Build publicado, encabezados, CORS, servidor de identidad y configuración de Sentry
+Iteración: IT-12 (03/12/2026, 12:00 a 12:50 hora de Chile) · Solo GET y OPTIONS sin credenciales, más el tráfico del navegador de pruebas (Playwright) del tester con la sesión del médico
+No se copian valores de secretos, claves, cookies ni tokens: [REDACTADO].
+
+1. Build publicado (https://proud-river-0dbcd9e0f.5.azurestaticapps.net/)
+- Build nuevo: index-nzmrJDJm (1.616.554 bytes), Last-Modified: Thu, 03 Dec 2026 14:59:59 GMT (11:59 del 03/12, hora de Chile). Antes: index-CWtV5LlP del 01/12 (1.288.955 bytes).
+- El desarrollador informó como corregidos HAL-014, HAL-018, HAL-032 y HAL-039. En el código nuevo:
+  - HAL-039: la petición del formulario predeterminado ahora devuelve vacío cuando la API responde 404 (`if (…response?.status===404) return null`).
+  - HAL-014: sigue el texto «Últimas Agendadas».
+  - HAL-050: el título de la ficha se sigue armando con el nombre del paciente (`document.title = …patientName`).
+  - HAL-024: sigue size=99999999 (2 apariciones). HAL-011: medfullUrl sigue apuntando a /medfull/v2 (producción).
+  - HAL-041: sigue identityClientSecret con valor (valor no leído).
+  - HAL-040: sin console.log en el bundle principal (sigue corregido).
+
+2. Sitio
+- GET /: 200, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=10886400 (126 días); includeSubDomains; preload.
+- Nuevo: Referrer-Policy: same-origin.
+- Sigue sin Content-Security-Policy (ni Report-Only ni <meta> en el HTML) y sin X-Frame-Options (HAL-032).
+- index.html ya no trae <meta http-equiv="Access-Control-Allow-Origin"> (HAL-037 corregido).
+- 404 de un recurso inexistente (/assets/no-existe.js) sin nosniff (HAL-035).
+
+3. API (https://dsaludprod.azure-api.net/admin/v2/api/Users/me)
+- OPTIONS con Origin ajeno: 200, Access-Control-Allow-Origin: * (HAL-034).
+- Sin token y respuestas de error sin nosniff (HAL-035; prueba de la suite).
+
+4. Servidor de identidad (https://dsalud-identity-prod.azurewebsites.net)
+- Sin cambios: /Account/Register público con el formulario (HAL-046); sin HSTS ni CSP, con X-Powered-By, y grant_types_supported con implicit y password (HAL-047). Pruebas de la suite.
+
+5. Sentry (nuevo en este build, HAL-051)
+- Sentry.init en el código público: dsn de sentry.io, proyecto 1390103 (clave pública no copiada: [REDACTADO]); environment: "production"; integraciones de router (tracing), Replay y captura de consola con niveles log, warn y error; tracesSampleRate 0.1, profileSessionSampleRate 0.1, replaysSessionSampleRate 0.1.
+- Opciones de datos: dataCollection con userInfo, cookies, httpHeaders y urlQueryParams en false. Replay con las opciones por defecto: maskAllText, maskAllInputs y blockAllMedia en true.
+- Justo después de Sentry.init se envían tres métricas fijas de ejemplo: count("button_click", 1), gauge("page_load_time", 150) y distribution("response_time", 200).
+- Tráfico observado: POST https://sentry.io/api/1390103/envelope/ (sentry.javascript.vue 11.23.0) al abrir el dashboard y la Agenda; el contenido visto fue de tipo trace_metric. En sessionStorage aparece sentryReplaySession (en esta sesión con sampled: false, es decir, no se grabó).
+- No se envió nada a Sentry a propósito ni se leyó el contenido de los envíos más allá de su tipo.
+
+6. Login (HAL-010, riesgo aceptado)
+- Sigue abriendo con correo y contraseña llenos (valores no copiados; la captura de la suite los tapa).
