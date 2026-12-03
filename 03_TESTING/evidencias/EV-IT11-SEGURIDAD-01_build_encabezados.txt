@@ -1,0 +1,29 @@
+EV-IT11-SEGURIDAD-01 · Build publicado, encabezados, CORS, servidor de identidad y reCAPTCHA
+Iteración: IT-11 (03/12/2026, 08:55 a 09:00 hora de Chile) · Solo GET y OPTIONS sin credenciales · Navegador de pruebas (Playwright) del tester
+No se copian valores de secretos, cookies ni tokens: [REDACTADO].
+
+1. Build publicado (https://proud-river-0dbcd9e0f.5.azurestaticapps.net/)
+- Sigue publicado index-CWtV5LlP (1.288.955 bytes), Last-Modified: Tue, 01 Dec 2026 13:09:25 GMT (10:09 del 01/12, hora de Chile). No hay build nuevo desde la IT-10.
+- El desarrollador informó como corregidos HAL-014, HAL-018, HAL-032 y HAL-039. Sin build nuevo, los cambios de frontend no pueden estar publicados.
+- El código sigue con el texto «Últimas Agendadas» (HAL-014), 1 console.log (HAL-040 sigue corregido) e identityClientSecret con valor (HAL-041; valor no leído).
+
+2. Sitio
+- GET /: 200, X-Content-Type-Options: nosniff, HSTS de 126 días. Sin Content-Security-Policy (ni Report-Only) y sin X-Frame-Options. El HTML no trae <meta> de CSP (HAL-032).
+- index.html sigue con <meta http-equiv="Access-Control-Allow-Origin"> (HAL-037).
+- 404 de un recurso inexistente sin nosniff (HAL-035). http:// redirige con 301 a https:// (CP-033 bien).
+
+3. API (https://dsaludprod.azure-api.net/admin/v2/api/Users/me)
+- OPTIONS con Origin ajeno: 200, Access-Control-Allow-Origin: *, Access-Control-Allow-Headers: authorization (HAL-034).
+- GET sin token: 401, X-Powered-By: ASP.NET, sin nosniff ni HSTS (HAL-035). http:// responde 404 sin redirigir (HAL-035).
+
+4. Servidor de identidad (https://dsalud-identity-prod.azurewebsites.net)
+- /Account/Register: 200 con el formulario de registro y jQuery 2.2.0 (HAL-046).
+- Server: Kestrel, X-Powered-By: ASP.NET, X-Frame-Options: SAMEORIGIN, sin HSTS ni CSP; grant_types_supported sigue con implicit, password y client_credentials (HAL-047, HAL-041).
+
+5. Recuperar contraseña (HAL-036)
+- El widget de reCAPTCHA se muestra listo («No soy un robot»), ya sin «ERROR para el propietario del sitio».
+- Con el envío al backend cortado en el navegador: correo qa-noexiste@example.com y «Enviar código» sin resolver el CAPTCHA → aviso «Por favor, verifica que no eres un robot.» y ninguna solicitud. No se comprobó la validación del backend.
+- Captura: EV-IT11-RECUPERACION-02_recaptcha_funciona.png
+
+6. Login (HAL-010, riesgo aceptado)
+- Sigue abriendo con correo y contraseña llenos (valores no copiados).
