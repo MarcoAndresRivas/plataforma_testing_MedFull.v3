@@ -63,9 +63,15 @@ test.describe('Global', () => {
     }
   });
 
-  test('[HAL-024] Equipo médico no se pide con size=99999999', async ({ page, red }) => {
+  // Ajustada en IT-13: la versión anterior miraba las respuestas ya registradas al terminar `entrar` y, como la
+  // petición de Staffs sale poco después de que el Dashboard queda quieto, a veces aún no estaba (pasó en falso en el
+  // cierre de IT-13). Ahora escucha las peticiones desde el inicio y espera la de Staffs hasta 15 s.
+  test('[HAL-024] Equipo médico no se pide con size=99999999', async ({ page }) => {
+    const staffs: string[] = [];
+    page.on('request', (q) => { if (/\/Staffs\/User\//.test(q.url())) staffs.push(q.url().replace(/[0-9a-f-]{36}/g, '{id}')); });
     await entrar(page, '/calendar', 'Calendario');
-    expect(red.peticiones.filter((p) => p.url.includes('size=99999999')).map((p) => p.url)).toEqual([]);
+    await expect.poll(() => staffs.length, { message: 'Petición de Equipo médico (Staffs/User)', timeout: 15_000 }).toBeGreaterThan(0);
+    expect(staffs.filter((u) => u.includes('size=99999999'))).toEqual([]);
   });
 
   // Solo informa cuántos mensajes hay y de qué tipo: nunca imprime su contenido (puede traer datos personales).

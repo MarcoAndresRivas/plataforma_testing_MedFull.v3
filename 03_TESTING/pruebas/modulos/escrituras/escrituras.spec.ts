@@ -20,7 +20,8 @@ import {
   type Page, type Locator, type Escritura,
 } from '../../fixtures';
 
-test.describe.configure({ mode: 'serial' });
+// Modo normal (no serial): cada prueba es independiente y limpia lo suyo. En modo serial, un hallazgo abierto
+// (p. ej. HAL-042) hacía saltar las pruebas siguientes; pasó en el cierre de IT-13 con HAL-049 y el estado limpio.
 
 const ok = (e?: Escritura) => typeof e?.estado === 'number' && e.estado < 300;
 const nuevas = (todas: Escritura[], desde: number, metodo: string, url: RegExp) =>

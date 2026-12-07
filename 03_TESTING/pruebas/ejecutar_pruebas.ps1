@@ -35,7 +35,8 @@ foreach ($perfil in @("doctor", "facilitador")) {
 if ($Iteracion) { $env:ITERACION = $Iteracion } else { Remove-Item Env:ITERACION -ErrorAction SilentlyContinue }
 if ($Escrituras) {
     $env:QA_ESCRITURAS = "1"
-    Remove-Item "resultados\escrituras.jsonl" -ErrorAction SilentlyContinue
+    # En una corrida corta (-Solo) se agrega al registro de escrituras; en una completa se empieza de cero.
+    if (-not $Solo) { Remove-Item "resultados\escrituras.jsonl" -ErrorAction SilentlyContinue }
     Write-Host "== Con escrituras de prueba (PRUEBA QA $Iteracion), borradas al terminar; producción bloqueada ==" -ForegroundColor Yellow
 } else { Remove-Item Env:QA_ESCRITURAS -ErrorAction SilentlyContinue }
 Write-Host "== Ejecutando las pruebas ==" -ForegroundColor Cyan
