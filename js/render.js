@@ -863,6 +863,16 @@ var SIGNIFICA_PRUEBA = {
     'Pasa': 'La comprobación ya no detecta el problema; falta registrarlo como verificado en una iteración.',
     'Omitida': 'No se pudo comprobar en esa corrida.'
 };
+// El significado depende del estado del hallazgo: una prueba que pasa en un hallazgo ya verificado confirma que sigue
+// corregido; una que falla en un verificado es una posible regresión.
+function significaPrueba(resultado, h) {
+    var activo = ['Abierto', 'En progreso', 'Reabierto'].indexOf(h.estado) >= 0;
+    if (resultado === 'Pasa' && h.estado === 'Verificado') return 'La comprobación confirma que sigue corregido.';
+    if (resultado === 'Pasa' && !activo) return 'La comprobación no detecta el problema.';
+    if (resultado === 'Falla' && h.estado === 'Verificado') return 'Atención: la comprobación vuelve a detectar el problema en un hallazgo verificado (posible regresión).';
+    if (resultado === 'Falla' && !activo) return 'La comprobación detecta el problema (hallazgo descartado o aceptado).';
+    return SIGNIFICA_PRUEBA[resultado] || '';
+}
 function bloquePrueba(d, h) {
     var ps = (d.pruebas || []).filter(function(p) { return p.hallazgo === h.id; });
     if (!ps.length) return '<p class="det-texto det-tenue">Sin prueba automática: se revisa a mano en cada iteración.</p>';
@@ -873,7 +883,7 @@ function bloquePrueba(d, h) {
             '<p class="prueba-nombre">' + esc(p.prueba) + '</p>' +
             '<p class="prueba-archivo"><code>' + esc(p.archivo) + ':' + esc(p.linea) + '</code> · proyecto ' + esc(p.proyecto) + '</p>' +
             (p.detalle ? '<p class="prueba-detalle">' + esc(p.detalle) + '</p>' : '') +
-            '<p class="prueba-significa">' + esc(SIGNIFICA_PRUEBA[p.resultado] || '') + '</p>' +
+            '<p class="prueba-significa">' + esc(significaPrueba(p.resultado, h)) + '</p>' +
             '<div class="prueba-comando"><code>' + esc(p.comando) + '</code><button type="button" class="btn-sec btn-mini" data-comando="' + esc(p.comando) + '" onclick="copiarComando(this)">Copiar comando</button></div>' +
             '<p class="prueba-ayuda">PowerShell, en la carpeta <code>03_TESTING\\pruebas</code>. La primera vez: <code>npm run instalar</code> y <code>npm run login</code>.</p>' +
             '</div>';

@@ -112,7 +112,9 @@ def main() -> int:
                     "proyecto": t.get("projectName", ""), "iteracion": a.iteracion, "fecha": inicio,
                     "resultado": RESULTADOS.get(r.get("status"), r.get("status", "")),
                     "detalle": detalle(r) if r.get("status") != "skipped" else limpiar(" ".join(x.get("description", "") for x in t.get("annotations", [])))[:300],
-                    "comando": f'npx playwright test -g "{h}"',
+                    # Las pruebas con escritura solo existen con QA_ESCRITURAS=1: se repiten con el script y -Escrituras.
+                    "comando": (f'powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo "{h}"'
+                                if t.get("projectName") == "escrituras" else f'npx playwright test -g "{h}"'),
                 }
     with SALIDA.open("w", encoding="utf-8-sig", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=COLUMNAS, delimiter=";", lineterminator="\r\n")

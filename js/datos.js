@@ -5379,7 +5379,7 @@ const DATOS = {
       "fecha": "2026-12-07",
       "resultado": "Falla",
       "detalle": "HAL-042: el PATCH (estado 200) cambió CreatedAt (se restauró) — Esperado: false — Obtenido: true",
-      "comando": "npx playwright test -g \"HAL-042\""
+      "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-042\""
     },
     {
       "hallazgo": "HAL-043",
@@ -5392,7 +5392,7 @@ const DATOS = {
       "fecha": "2026-12-07",
       "resultado": "Pasa",
       "detalle": "",
-      "comando": "npx playwright test -g \"HAL-043\""
+      "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-043\""
     },
     {
       "hallazgo": "HAL-044",
@@ -5405,7 +5405,7 @@ const DATOS = {
       "fecha": "2026-12-07",
       "resultado": "Pasa",
       "detalle": "",
-      "comando": "npx playwright test -g \"HAL-044\""
+      "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-044\""
     },
     {
       "hallazgo": "HAL-045",
@@ -5418,7 +5418,7 @@ const DATOS = {
       "fecha": "2026-12-07",
       "resultado": "Pasa",
       "detalle": "",
-      "comando": "npx playwright test -g \"HAL-045\""
+      "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-045\""
     },
     {
       "hallazgo": "HAL-046",
@@ -5470,7 +5470,7 @@ const DATOS = {
       "fecha": "2026-12-07",
       "resultado": "Pasa",
       "detalle": "",
-      "comando": "npx playwright test -g \"HAL-049\""
+      "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-049\""
     },
     {
       "hallazgo": "HAL-050",
