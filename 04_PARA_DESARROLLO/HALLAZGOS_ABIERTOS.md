@@ -78,8 +78,9 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué se observó:** PATCH /admin/v2/api/Users/{id} acepta JSON Patch sobre cualquier ruta: un cambio que mezcla un campo permitido (IsNotificationSoundActive) y uno de auditoría (CreatedAt) respondió 200 y CreatedAt quedó en 1999-12-31. Se restauró. No se probaron roles, identificadores ni membresías, que podrían estar igual de expuestos.
 - **Por qué importa:** El backend aplica cualquier cambio que el usuario envíe sobre su propio registro, incluso en campos que solo el sistema debería tocar. Si lo mismo vale para roles o membresías, un usuario podría darse permisos; eso no se probó.
 - **Qué hacer:** Aplicar en el backend una lista blanca de rutas editables por el titular; rechazar completo un patch con rutas prohibidas (auditoría, identidad, roles, membresías) y probarlo con una prueba automática del equipo.
-- **Última reprueba:** IT-13 (07/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró).
-- **Evidencias:** `EV-IT07-ESCRITURAS-01_registro.txt`, `EV-IT09-ESCRITURAS-01_registro.txt`, `EV-IT10-ESCRITURAS-01_registro.txt`, `EV-IT11-ESCRITURAS-01_registro.txt`, `EV-IT12-ESCRITURAS-01_registro.txt`, `EV-IT13-ESCRITURAS-01_registro.txt`
+- **Última reprueba:** IT-13 (07/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). Cierre con la suite: la prueba automática nueva (proyecto escrituras) lo confirma y restaura CreatedAt.
+- **Evidencias:** `EV-IT07-ESCRITURAS-01_registro.txt`, `EV-IT09-ESCRITURAS-01_registro.txt`, `EV-IT10-ESCRITURAS-01_registro.txt`, `EV-IT11-ESCRITURAS-01_registro.txt`, `EV-IT12-ESCRITURAS-01_registro.txt`, `EV-IT13-ESCRITURAS-01_registro.txt`, `EV-IT13-ESCRITURAS-02_suite.txt`
+- **Prueba automática:** `modulos/escrituras/escrituras.spec.ts:172` — Falla en IT-13. Para repetirla: `npx playwright test -g "HAL-042"` (PowerShell, en `03_TESTING\pruebas`)
 
 
 ## Infraestructura (Azure)
@@ -91,7 +92,8 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué se observó:** El build index-BzsN5qPE (04/12/2026) agrega una Content-Security-Policy cuyo connect-src no incluye dos servicios que la app usa. (1) https://dsalud-comm-prod.azurewebsites.net (communicationUrl, servicio del Chat): el navegador bloquea GET /Chat/User/{id}/Windows y el Chat muestra «No se pudieron recuperar las conversaciones.»; al recorrer 16 secciones hubo 68 bloqueos porque el panel reintenta. (2) sentry.io: la CSP permite https://*.sentry.io, que no cubre el dominio sin subdominio al que apunta el dsn (https://sentry.io/api/1390103/envelope/), así que los envíos de Sentry se bloquean. Cada bloqueo deja un error en la consola en todas las pantallas.
 - **Por qué importa:** Hoy el Chat ya no tenía servicio en QA (HAL-012, aceptado), pero con esta CSP el Chat no funcionará aunque el servicio exista, también en producción si se publica la misma configuración. Sentry queda sin datos y la consola se llena de errores de bloqueo, lo que tapa errores reales al depurar.
 - **Qué hacer:** Agregar https://dsalud-comm-prod.azurewebsites.net (y wss:// si el Chat usa WebSocket) a connect-src, o el host de comunicaciones que corresponda a cada ambiente. Para Sentry, agregar https://sentry.io (o usar el host de ingesta o un tunnel). Revisar con la consola abierta todas las funciones, incluida la teleconsulta, antes de publicar cambios de CSP; se puede probar primero con Content-Security-Policy-Report-Only.
-- **Evidencias:** `EV-IT13-SEGURIDAD-01_build_encabezados.txt`, `EV-IT13-CHAT-01_chat.png`
+- **Evidencias:** `EV-IT13-SEGURIDAD-01_build_encabezados.txt`, `EV-IT13-CHAT-01_chat.png`, `EV-IT13-SUITE-02_cierre.txt`
+- **Prueba automática:** `modulos/doctor/global.spec.ts:90` — Falla en IT-13. Para repetirla: `npx playwright test -g "HAL-052"` (PowerShell, en `03_TESTING\pruebas`)
 - **Prueba automática:** `modulos/publico/seguridad.spec.ts:93` — Falla en IT-13. Para repetirla: `npx playwright test -g "HAL-052"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-034 · La API acepta peticiones de cualquier origen (CORS *)
@@ -197,9 +199,9 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 - **Qué se observó:** Cada cambio de vista vuelve a pedir Services?types=1, Users/{id}/GetServices y Staffs/User/{id}?size=99999999 (Staffs, 4 veces en la sesión).
 - **Qué hacer:** Guardar en caché los catálogos durante la sesión y paginar Staffs.
-- **Última reprueba:** IT-13 (07/12/2026): Persiste: Equipo médico se sigue pidiendo con size=99999999 (prueba [HAL-024] falla).
-- **Evidencias:** `EV-IT03-RED-01_backends_y_credenciales.txt`
-- **Prueba automática:** `modulos/doctor/global.spec.ts:66` — Falla en IT-13. Para repetirla: `npx playwright test -g "HAL-024"` (PowerShell, en `03_TESTING\pruebas`)
+- **Última reprueba:** IT-13 (07/12/2026): Persiste: Equipo médico se sigue pidiendo con size=99999999 (prueba [HAL-024] falla). Cierre con la suite: la prueba [HAL-024] había pasado en falso por tiempo; ajustada, confirma que Staffs se sigue pidiendo con size=99999999.
+- **Evidencias:** `EV-IT03-RED-01_backends_y_credenciales.txt`, `EV-IT13-SUITE-02_cierre.txt`
+- **Prueba automática:** `modulos/doctor/global.spec.ts:69` — Falla en IT-13. Para repetirla: `npx playwright test -g "HAL-024"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-022 · El panel derecho del login es un bloque azul vacío
 

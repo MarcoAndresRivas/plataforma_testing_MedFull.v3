@@ -26,3 +26,9 @@ Otras revisiones con la misma sesión (solo lectura)
 - HAL-018: vista Semana con 24 etiquetas, de 0:00 a 23:00 (EV-IT13-DISPONIBILIDAD-05_escala_semana.png).
 - HAL-014: el dashboard sigue con «Últimas Agendadas: Sin agendas próximas» y el estetoscopio encima del texto (EV-IT13-DASHBOARD-02_ultimas_agendadas.png). HAL-013: «6 Total · 0 Nuevos».
 - HAL-012 y HAL-052: el Chat muestra «No se pudieron recuperar las conversaciones.»; ahora la petición la bloquea la CSP antes de salir del navegador.
+
+Verificación adicional después del cierre (07/12/2026, 10:15)
+- La evidencia de CP-020 de la suite (EV-IT13-ESCRITURA_DISP-01) mostraba «Editar disponibilidad» vacío desde la vista Semana; también se ve así en las evidencias de IT-06 a IT-12.
+- Para descartar un defecto se creó un bloque Teleconsulta el 09/12 a las 22:00-22:30 (POST /admin/v2/api/Availabilities 200) y se abrió desde la vista Semana. El formulario aparece vacío un instante y a los pocos segundos muestra Teleconsulta, 09/12/2026, 22:00 y 22:30, igual que desde la vista Mes. No hubo peticiones a la API al abrirlo (EV-IT13-DISPONIBILIDAD-08_editar_semana_carga_datos.png).
+- Conclusión: no es un hallazgo. La captura se tomaba antes de que el formulario cargara. La prueba ahora espera los datos antes de la captura.
+- El bloque se borró (DELETE /admin/v2/api/Availabilities/{id}?offset=-3 200); el 09/12 quedó sin bloques. 2 escrituras más, ninguna a producción.

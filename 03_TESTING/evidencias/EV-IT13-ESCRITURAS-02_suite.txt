@@ -1,0 +1,23 @@
+EV-IT13-ESCRITURAS-02 · Escrituras de la corrida de cierre (proyecto «escrituras» de la suite)
+Iteración: IT-13 · 10 peticiones de escritura · 0 cortadas hacia producción (/medfull/v2)
+Datos «PRUEBA QA IT-13», borrados o restaurados por la misma prueba. Ids reemplazados por {id}.
+
+| # | Prueba | Método | URL | Estado |
+|---|---|---|---|---|
+| 1 | [HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar  | POST | /admin/v2/api/Availabilities | 200 |
+| 2 | [HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar  | PATCH | /admin/v2/api/Availabilities/{id} | 200 |
+| 3 | [HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar  | DELETE | /admin/v2/api/Availabilities/{id}?offset=-3 | 200 |
+| 4 | [HAL-044] Consulta Presencial sin precio configurado avisa y no crea e | POST | /admin/v2/api/Availabilities | 400 |
+| 5 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id} | 200 |
+| 6 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id} | 200 |
+| 7 | [HAL-049] Exámenes y Formularios avisan y confirman como el resto de l | POST | /medfull-test-cus/v2/api/ExamGroups | 200 |
+| 8 | [HAL-049] Exámenes y Formularios avisan y confirman como el resto de l | DELETE | /medfull-test-cus/v2/api/ExamGroups/{id} | 200 |
+| 9 | [HAL-049] Exámenes y Formularios avisan y confirman como el resto de l | POST | /medfull-test-cus/v2/api/Forms/AddFormUser | 200 |
+| 10 | [HAL-049] Exámenes y Formularios avisan y confirman como el resto de l | DELETE | /medfull-test-cus/v2/api/Forms/{id} | 200 |
+
+Por método: POST 4, PATCH 3, DELETE 3
+
+Notas del cierre de IT-13 (07/12/2026):
+- Las filas 1 a 6 son de la corrida de cierre completa (09:50 a 10:00). Las filas 7 a 10 son de la corrida corta de las 10:08 (-Solo "HAL-024|HAL-049|Estado limpio"). En la corrida completa, HAL-049 y «Estado limpio» se habían saltado porque el modo serial las salta después de una falla (HAL-042).
+- En la corrida corta, el archivo escrituras.jsonl dejó las 4 escrituras de HAL-049 repetidas, pero el adjunto de la prueba en el reporte tiene 4. Aquí se cuentan 4. Desde ahora cada línea lleva id de prueba, número de orden y hora, y registro_escrituras.py descarta las repetidas.
+- La prueba «Estado limpio» pasó: no quedaron grupos de Exámenes ni formularios «PRUEBA QA». HAL-042: el CreatedAt se restauró en la misma prueba.

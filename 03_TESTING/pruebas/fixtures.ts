@@ -129,8 +129,11 @@ export const testEscritura = base.extend<FixturesEscritura & Opciones & { dialog
     await testInfo.attach('escrituras.json', { body: JSON.stringify(escrituras, null, 2), contentType: 'application/json' });
     const dir = path.join(__dirname, 'resultados');
     mkdirSync(dir, { recursive: true });
-    for (const e of escrituras)
-      appendFileSync(path.join(dir, 'escrituras.jsonl'), JSON.stringify({ iteracion: process.env.ITERACION ?? '', prueba: testInfo.title, ...e }) + '\n');
+    // Una sola escritura al archivo por prueba, con id de la prueba, número de orden y hora: registro_escrituras.py
+    // descarta líneas repetidas (en el cierre de IT-13 el registro de HAL-049 quedó duplicado).
+    const hora = new Date().toISOString();
+    const lineas = escrituras.map((e, n) => JSON.stringify({ iteracion: process.env.ITERACION ?? '', prueba: testInfo.title, id: testInfo.testId, n, hora, ...e }));
+    if (lineas.length) appendFileSync(path.join(dir, 'escrituras.jsonl'), lineas.join('\n') + '\n');
     const aProduccion = escrituras.filter((e) => e.estado === 'CORTADA');
     expect(aProduccion, 'Intentos de escritura a producción (/medfull/v2), cortados por la salvaguarda').toEqual([]);
   },

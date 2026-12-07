@@ -1,0 +1,108 @@
+EV-IT13-SUITE-02 · Corrida de cierre de la suite automática (Playwright), con escrituras
+Iteración: IT-13 (07/12/2026) · build index-BzsN5qPE (publicado el 04/12 a las 15:24) · proyectos publico, doctor y facilitador
+Corrida completa: 70 pruebas · 48 pasan, 16 fallan, 6 omitidas · duración 575 s
+Las pruebas [HAL-xxx] fallan mientras el hallazgo sigue abierto. Los ids de usuario se reemplazan por [ID].
+
+FALLA    [publico] [HAL-041] El bundle publicado no trae el secreto del cliente de identidad
+         Error: Scripts que publican identityClientSecret con valor (valor no mostrado)
+FALLA    [publico] [HAL-046] El registro público del servidor de identidad no está expuesto
+         Error: GET /Account/Register respondió 200 con el formulario de registro
+FALLA    [publico] [HAL-047] El servidor de identidad entrega encabezados de seguridad y no anuncia flujos desaconsejados
+         Error: Encabezados que faltan o sobran y flujos desaconsejados
+FALLA    [publico] [HAL-051] Sentry del frontend de QA no se identifica como producción ni envía métricas de ejemplo
+         Error: Configuración de Sentry en el bundle publicado
+PASA     [publico] CP-001 La página de login carga con sus textos traducidos
+PASA     [publico] CP-005 El enlace de soporte abre un correo a soporte
+OMITIDA  [publico] [HAL-010] El formulario no viene relleno con credenciales
+         HAL-010: riesgo aceptado por el equipo en QA (25/11/2026). Reactivar antes de producción.
+PASA     [publico] CP-033 HTTP redirige a HTTPS y el sitio entrega HSTS
+PASA     [publico] CP-035 La API rechaza peticiones sin sesión
+PASA     [publico] [HAL-032] El HTML entrega Content-Security-Policy y prohíbe incrustar la app
+FALLA    [publico] [HAL-035] Todas las respuestas traen nosniff, también las de error y la API
+         Error: Respuestas sin X-Content-Type-Options: nosniff
+FALLA    [publico] [HAL-034] La API no autoriza a un origen ajeno (CORS)
+         Error: Access-Control-Allow-Origin ante un origen ajeno
+PASA     [publico] [HAL-036] Recuperar contraseña carga con reCAPTCHA y sin avisos de error (sin enviar)
+PASA     [publico] [HAL-037] index.html no trae restos de configuración de desarrollo
+FALLA    [publico] [HAL-052] La CSP permite conectarse a todos los servicios que usa la app
+         Error: Servicios de la app que connect-src bloquea
+PASA     [doctor] CP-021 La Agenda muestra solo horas agendadas (sin bloques de disponibilidad)
+PASA     [doctor] CP-021 El detalle de una hora muestra médico, bloque, paciente y acciones
+PASA     [doctor] [HAL-017] El panel de una hora existente no se titula «Agendar»
+PASA     [doctor] [HAL-019] Las horas agendadas cercanas no se dibujan una sobre otra
+PASA     [doctor] CP-022 El Chat muestra las pestañas Chat y Grupos
+OMITIDA  [doctor] [HAL-012] Las conversaciones cargan y el servicio de chat responde
+         HAL-012: el equipo acepta que el Chat no está disponible en QA (25/11/2026). Reactivar en un ambiente con servicio de chat.
+PASA     [doctor] CP-007 Información personal abre sin errores de servidor
+PASA     [doctor] CP-008 Preferencias abre sin errores de servidor
+PASA     [doctor] CP-010 Ingresos abre sin errores de servidor
+PASA     [doctor] CP-012 Tipos de consulta abre sin errores de servidor
+PASA     [doctor] CP-013 Precios consulta abre sin errores de servidor
+PASA     [doctor] CP-009 Equipo médico abre sin errores de servidor
+PASA     [doctor] CP-014 Formularios de atención abre sin errores de servidor
+PASA     [doctor] CP-024 Cuestionario de atención abre sin errores de servidor
+PASA     [doctor] CP-025 Recetas predeterminadas abre sin errores de servidor
+PASA     [doctor] CP-026 Exámenes predeterminados abre sin errores de servidor
+FALLA    [doctor] [HAL-031] El título de la pestaña coincide con el encabezado en Tipos y Precios de consulta
+         Error: expect(received).toEqual(expected) // deep equality
+PASA     [doctor] [HAL-048] Los botones de ícono de Recetas y Exámenes predeterminados tienen nombre accesible
+PASA     [doctor] CP-006 El dashboard muestra las tarjetas Disponibilidad y Agenda
+PASA     [doctor] CP-006 «Ver Disponibilidad» lleva a /calendar y «Ver Agenda» a /agenda
+FALLA    [doctor] [HAL-014] La lista de horas no dice «Últimas» si muestra horas futuras
+         Error: expect(locator).toHaveCount(expected) failed
+PASA     [doctor] CP-011 El calendario de disponibilidad carga y cambia de vista
+PASA     [doctor] CP-011 Disponibilidad no muestra horas agendadas (solo bloques con rango horario)
+PASA     [doctor] CP-019 «Agregar Disponibilidad» se abre en vista Mes con todos sus campos y se cancela
+OMITIDA  [doctor] CP-020 «Editar disponibilidad» en vista Semana queda sobre el encabezado (z-index)
+         No hay bloques futuros esta semana para abrir «Editar»
+PASA     [doctor] [HAL-018] La escala de la vista Semana parte en la hora 0 y con formato de hora
+PASA     [doctor] [HAL-016] El selector Servicio no repite opciones
+PASA     [doctor] [HAL-015] En vista Semana, un clic en un espacio vacío abre «Agregar Disponibilidad»
+PASA     [doctor] [HAL-023] La primera carga pide el rango en hora de Chile, no en UTC
+PASA     [doctor] CP-023 Documentos y Alertas cargan (contenido o estado vacío)
+PASA     [doctor] [HAL-020] El panel lateral corresponde a la sección activa
+PASA     [doctor] CP-040 La Ficha clínica de un paciente de la Agenda abre con su título y sin errores de servidor
+PASA     [doctor] [HAL-038] «Ver ficha clínica» no abre una pestaña nueva que pierde la sesión
+PASA     [doctor] [HAL-039] La Ficha clínica no deja errores 4xx sin manejar
+PASA     [doctor] [HAL-050] El título de la pestaña de la Ficha clínica no muestra datos del paciente
+PASA     [doctor] CP-018 Cada ruta muestra el título «<Sección> | Medfull»
+FALLA    [doctor] CP-027 [HAL-011] El frontend de QA usa solo el backend de prueba de Medfull
+         Error: Peticiones al backend de producción (backends usados: medfull, medfull-test-cus)
+PASA     [doctor] [HAL-021] Los botones de ícono tienen nombre accesible y no están anidados
+OMITIDA  [doctor] [HAL-025] Las rutas antiguas /documentos y /alertas redirigen o informan
+         HAL-025: aceptado por el equipo (25/11/2026); las rutas vigentes son /documents y /alerts.
+PASA     [doctor] [HAL-024] Equipo médico no se pide con size=99999999
+PASA     [doctor] CP-042 [HAL-040] La consola no muestra datos del usuario ni mensajes de depuración
+FALLA    [doctor] [HAL-052] La consola no muestra bloqueos de la CSP al recorrer la app
+         Error: Recursos que la CSP bloqueó
+FALLA    [doctor] CP-038 [HAL-033] El almacenamiento del navegador no guarda el refresh token ni datos personales
+         Error: Campos legibles por scripts en sessionStorage o localStorage
+PASA     [facilitador] CP-028 El facilitador ingresa y ve el dashboard
+PASA     [facilitador] CP-029 Agenda: pide elegir un médico y luego muestra sus horas agendadas
+PASA     [facilitador] CP-030 Disponibilidad del médico: «Agregar Disponibilidad» se abre y se cancela
+PASA     [facilitador] CP-031 Configuración del facilitador: Información personal, Preferencias y Equipo médico
+FALLA    [facilitador] [HAL-026] El facilitador no puede abrir por URL las secciones exclusivas del médico
+         Error: Secciones del médico abiertas por el facilitador
+FALLA    [facilitador] [HAL-028] Disponibilidad no habla de «pacientes» antes de elegir médico
+         Error: Texto de Disponibilidad antes de elegir médico
+FALLA    [facilitador] [HAL-029] La lista de médicos no incluye al facilitador e indica cuál está elegido
+         Error: Lista de médicos del facilitador
+PASA     [escrituras] [HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar y eliminar
+PASA     [escrituras] [HAL-044] Consulta Presencial sin precio configurado avisa y no crea el bloque
+FALLA    [escrituras] [HAL-042] La API de usuarios no acepta cambios en CreatedAt
+         Error: HAL-042: el PATCH (estado 200) cambió CreatedAt (se restauró)
+OMITIDA  [escrituras] [HAL-049] Exámenes y Formularios avisan y confirman como el resto de la app
+OMITIDA  [escrituras] Estado limpio: no quedan datos «PRUEBA QA» de esta corrida
+
+Contraste con la apertura (EV-IT13-SUITE-01, 08:45) y ajustes:
+- Sin cambios de build entre la apertura y el cierre (index-BzsN5qPE). Las mismas 14 fallas de hallazgos abiertos, más las 2 pruebas nuevas de HAL-052 y HAL-042 (escrituras), que fallan como se esperaba.
+- [HAL-024] pasó en el cierre y falló en la apertura sin cambio de build: inestable. La petición de Staffs sigue con size=99999999 (comprobado en el sitio); la prueba miraba las respuestas antes de que llegara. Se ajustó para esperar la petición.
+- [HAL-049] y «Estado limpio» se omitieron porque el proyecto escrituras estaba en modo serial y HAL-042 falló antes. Se cambió a modo normal.
+- CP-020 (solo lectura) se omitió por falta de bloques futuros. Su versión con datos propios, dentro de [HAL-043] [HAL-045] CP-020, pasó.
+
+Corrida corta de cierre (10:08, -Escrituras -Solo "HAL-024|HAL-049|Estado limpio"): 2 pasan y 1 falla.
+PASA     [escrituras] [HAL-049] Exámenes y Formularios avisan y confirman como el resto de la app
+PASA     [escrituras] Estado limpio: no quedan datos «PRUEBA QA» de esta corrida
+FALLA    [doctor] [HAL-024] Equipo médico no se pide con size=99999999 (ajustada: ahora detecta la petición; el hallazgo sigue abierto)
+
+Resultado final del cierre de IT-13 (corrida completa + corta): 49 pasan, 17 fallan (todas por hallazgos abiertos, incluidas las 2 de HAL-052 y la de HAL-042) y 4 se omiten (HAL-010, HAL-012 y HAL-025 aceptados, y CP-020 de solo lectura por falta de bloques futuros; su versión con escrituras pasó).

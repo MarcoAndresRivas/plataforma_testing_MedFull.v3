@@ -1074,7 +1074,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: Staffs se sigue pidiendo con size=99999999 y repetido. IT-08 (30/11/2026): Persiste: Staffs se sigue pidiendo con size=99999999 (suite). IT-10 (01/12/2026): Persiste: Equipo médico se sigue pidiendo con size=99999999 (suite). IT-11 (03/12/2026): Persiste: Equipo médico se sigue pidiendo con size=99999999 (suite). IT-12 (03/12/2026): Persiste: el código nuevo sigue pidiendo Equipo médico con size=99999999 (prueba [HAL-024] falla). IT-13 (07/12/2026): Persiste: Equipo médico se sigue pidiendo con size=99999999 (prueba [HAL-024] falla).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: Staffs se sigue pidiendo con size=99999999 y repetido. IT-08 (30/11/2026): Persiste: Staffs se sigue pidiendo con size=99999999 (suite). IT-10 (01/12/2026): Persiste: Equipo médico se sigue pidiendo con size=99999999 (suite). IT-11 (03/12/2026): Persiste: Equipo médico se sigue pidiendo con size=99999999 (suite). IT-12 (03/12/2026): Persiste: el código nuevo sigue pidiendo Equipo médico con size=99999999 (prueba [HAL-024] falla). IT-13 (07/12/2026): Persiste: Equipo médico se sigue pidiendo con size=99999999 (prueba [HAL-024] falla). Cierre con la suite: la prueba [HAL-024] había pasado en falso por tiempo; ajustada, confirma que Staffs se sigue pidiendo con size=99999999.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "",
@@ -1082,7 +1082,7 @@ const DATOS = {
       "caracteristica_calidad": "Eficiencia de desempeño",
       "detectado_en": "IT-03",
       "casos": "CP-011",
-      "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt, ../evidencias/EV-IT13-SUITE-02_cierre.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1470,7 +1470,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). IT-10 (01/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-11 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-12 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-13 (07/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró).",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). IT-10 (01/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-11 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-12 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-13 (07/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). Cierre con la suite: la prueba automática nueva (proyecto escrituras) lo confirma y restaura CreatedAt.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1478,7 +1478,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-07",
       "casos": "CP-049",
-      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT10-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT11-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT12-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-01_registro.txt",
+      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT10-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT11-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT12-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-02_suite.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "El backend aplica cualquier cambio que el usuario envíe sobre su propio registro, incluso en campos que solo el sistema debería tocar. Si lo mismo vale para roles o membresías, un usuario podría darse permisos; eso no se probó.",
@@ -1492,7 +1492,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Verificado",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: con Teleconsulta la institución queda vacía y deshabilitada; Guardar no envía nada ni avisa. IT-10 (01/12/2026): Corregido: con Teleconsulta la institución queda deshabilitada (no aplica) y Guardar crea el bloque: POST Availabilities 200 y aviso «Disponibilidad se creó correctamente.». Bloque de prueba borrado. IT-11 (03/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y el bloque de prueba se borró. IT-12 (03/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y el bloque de prueba se borró. IT-13 (07/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y se borró.",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: con Teleconsulta la institución queda vacía y deshabilitada; Guardar no envía nada ni avisa. IT-10 (01/12/2026): Corregido: con Teleconsulta la institución queda deshabilitada (no aplica) y Guardar crea el bloque: POST Availabilities 200 y aviso «Disponibilidad se creó correctamente.». Bloque de prueba borrado. IT-11 (03/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y el bloque de prueba se borró. IT-12 (03/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y el bloque de prueba se borró. IT-13 (07/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y se borró. Cierre con la suite: la prueba automática nueva (proyecto escrituras) crea, edita y borra el bloque Teleconsulta y pasa.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "",
@@ -1500,7 +1500,7 @@ const DATOS = {
       "caracteristica_calidad": "Adecuación funcional",
       "detectado_en": "IT-07",
       "casos": "CP-046",
-      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-DISPONIBILIDAD-01_teleconsulta_guardar.png, ../evidencias/EV-IT10-DISPONIBILIDAD-01_teleconsulta_guardar.png",
+      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-DISPONIBILIDAD-01_teleconsulta_guardar.png, ../evidencias/EV-IT10-DISPONIBILIDAD-01_teleconsulta_guardar.png, ../evidencias/EV-IT13-ESCRITURA_DISP-01_editar_semana.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1514,7 +1514,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Verificado",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: el backend responde 400 «Function charge values must be configured…» y la interfaz solo dice «No se pudo crear Disponibilidad. Intenta nuevamente.». IT-10 (01/12/2026): Corregido: en Clínica Biobío el backend sigue respondiendo 400 por precios sin configurar y la interfaz ahora dice «Configura los precios de consulta antes de agregar disponibilidad.». IT-11 (03/12/2026): Corregido: sigue corregido; en Clínica Biobío el aviso dice «Configura los precios de consulta antes de agregar disponibilidad.». IT-12 (03/12/2026): Corregido: sigue corregido; en Clínica Biobío el aviso dice «Configura los precios de consulta antes de agregar disponibilidad.». IT-13 (07/12/2026): Corregido: sigue corregido; en Clínica Biobío avisa «Configura los precios de consulta antes de agregar disponibilidad.».",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: el backend responde 400 «Function charge values must be configured…» y la interfaz solo dice «No se pudo crear Disponibilidad. Intenta nuevamente.». IT-10 (01/12/2026): Corregido: en Clínica Biobío el backend sigue respondiendo 400 por precios sin configurar y la interfaz ahora dice «Configura los precios de consulta antes de agregar disponibilidad.». IT-11 (03/12/2026): Corregido: sigue corregido; en Clínica Biobío el aviso dice «Configura los precios de consulta antes de agregar disponibilidad.». IT-12 (03/12/2026): Corregido: sigue corregido; en Clínica Biobío el aviso dice «Configura los precios de consulta antes de agregar disponibilidad.». IT-13 (07/12/2026): Corregido: sigue corregido; en Clínica Biobío avisa «Configura los precios de consulta antes de agregar disponibilidad.». Cierre con la suite: la prueba automática nueva (proyecto escrituras) pasa.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "",
@@ -1522,7 +1522,7 @@ const DATOS = {
       "caracteristica_calidad": "Capacidad de interacción",
       "detectado_en": "IT-07",
       "casos": "CP-046",
-      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-04_presencial_sin_precio_error_400.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-DISPONIBILIDAD-02_presencial_sin_precio.png, ../evidencias/EV-IT10-DISPONIBILIDAD-02_presencial_sin_precio.png",
+      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-04_presencial_sin_precio_error_400.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-DISPONIBILIDAD-02_presencial_sin_precio.png, ../evidencias/EV-IT10-DISPONIBILIDAD-02_presencial_sin_precio.png, ../evidencias/EV-IT13-ESCRITURA_DISP-03_presencial_sin_precio.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1536,7 +1536,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Verificado",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: el término 21:00 con inicio 22:00 se envía, el backend responde 204 sin cambiar el bloque y la interfaz informa éxito; el selector no filtra las horas. IT-10 (01/12/2026): Cambio parcial: al AGREGAR, un término anterior al inicio ya muestra «La hora de término debe ser posterior a la hora de inicio.» y no envía nada. Al EDITAR sigue igual: PATCH 204, aviso de éxito y el bloque no cambia. El selector de término sigue sin filtrar (ahora cada 15 minutos). IT-11 (03/12/2026): Persiste: al editar, término 21:00 con inicio 22:00 da PATCH 204, aviso de éxito y el bloque no cambia. Al agregar sigue validado. IT-12 (03/12/2026): Persiste: al editar, término 21:00 con inicio 22:00 da PATCH 204 y «Disponibilidad se actualizó correctamente.»; al recargar el bloque sigue 22:00 - 22:30. IT-13 (07/12/2026): Corregido: al editar con término 21:00 e inicio 22:00 aparece «La hora de término debe ser posterior a la hora de inicio.» y no se envía nada; con un término válido (22:45) se guarda y queda al recargar.",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: el término 21:00 con inicio 22:00 se envía, el backend responde 204 sin cambiar el bloque y la interfaz informa éxito; el selector no filtra las horas. IT-10 (01/12/2026): Cambio parcial: al AGREGAR, un término anterior al inicio ya muestra «La hora de término debe ser posterior a la hora de inicio.» y no envía nada. Al EDITAR sigue igual: PATCH 204, aviso de éxito y el bloque no cambia. El selector de término sigue sin filtrar (ahora cada 15 minutos). IT-11 (03/12/2026): Persiste: al editar, término 21:00 con inicio 22:00 da PATCH 204, aviso de éxito y el bloque no cambia. Al agregar sigue validado. IT-12 (03/12/2026): Persiste: al editar, término 21:00 con inicio 22:00 da PATCH 204 y «Disponibilidad se actualizó correctamente.»; al recargar el bloque sigue 22:00 - 22:30. IT-13 (07/12/2026): Corregido: al editar con término 21:00 e inicio 22:00 aparece «La hora de término debe ser posterior a la hora de inicio.» y no se envía nada; con un término válido (22:45) se guarda y queda al recargar. Cierre con la suite: la prueba automática nueva (proyecto escrituras) pasa: aviso y ningún PATCH con término inválido; con término válido se guarda.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "",
@@ -1544,7 +1544,7 @@ const DATOS = {
       "caracteristica_calidad": "Adecuación funcional",
       "detectado_en": "IT-07",
       "casos": "CP-047",
-      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-DISPONIBILIDAD-04_termino_antes_de_inicio.png, ../evidencias/EV-IT10-DISPONIBILIDAD-03_termino_antes_de_inicio.png, ../evidencias/EV-IT10-DISPONIBILIDAD-04_agregar_termino_antes_de_inicio.png, ../evidencias/EV-IT11-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png, ../evidencias/EV-IT12-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png, ../evidencias/EV-IT13-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png",
+      "evidencias": "../evidencias/EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png, ../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-DISPONIBILIDAD-04_termino_antes_de_inicio.png, ../evidencias/EV-IT10-DISPONIBILIDAD-03_termino_antes_de_inicio.png, ../evidencias/EV-IT10-DISPONIBILIDAD-04_agregar_termino_antes_de_inicio.png, ../evidencias/EV-IT11-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png, ../evidencias/EV-IT12-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png, ../evidencias/EV-IT13-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png, ../evidencias/EV-IT13-ESCRITURA_DISP-02_termino_antes_de_inicio.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1624,7 +1624,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "Baja",
       "estado": "Verificado",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: avisos en minúscula y sin artículo, sin aviso al crear un grupo de Exámenes, solo la burbuja del navegador con nombre vacío y confirm() nativo para eliminar en Exámenes (Formularios y Disponibilidad usan diálogo propio). IT-10 (01/12/2026): Persiste: avisos en minúscula, sin aviso al crear un grupo de Exámenes, burbuja del navegador con nombre vacío y confirm() nativo en Exámenes frente a diálogos propios en Formularios y Disponibilidad. IT-11 (03/12/2026): Persiste: Exámenes sigue sin aviso al crear (3 grupos de prueba), con la burbuja del navegador si el nombre está vacío y confirm() nativo al eliminar; Formularios sigue con avisos en minúscula («formulario se creó correctamente.»). IT-12 (03/12/2026): Persiste: Exámenes sigue sin aviso al crear, con la burbuja del navegador si el nombre está vacío y confirm() nativo al eliminar; Formularios sigue con avisos en minúscula («formulario se creó correctamente.»). IT-13 (07/12/2026): Corregido: Exámenes avisa al crear y al eliminar, usa el diálogo propio de la app y con nombre vacío muestra «El campo es obligatorio»; Formularios dice «El formulario se creó correctamente.». No quedan confirm() nativos ni avisos en minúscula en el código. No estaba en la lista del desarrollador.",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: avisos en minúscula y sin artículo, sin aviso al crear un grupo de Exámenes, solo la burbuja del navegador con nombre vacío y confirm() nativo para eliminar en Exámenes (Formularios y Disponibilidad usan diálogo propio). IT-10 (01/12/2026): Persiste: avisos en minúscula, sin aviso al crear un grupo de Exámenes, burbuja del navegador con nombre vacío y confirm() nativo en Exámenes frente a diálogos propios en Formularios y Disponibilidad. IT-11 (03/12/2026): Persiste: Exámenes sigue sin aviso al crear (3 grupos de prueba), con la burbuja del navegador si el nombre está vacío y confirm() nativo al eliminar; Formularios sigue con avisos en minúscula («formulario se creó correctamente.»). IT-12 (03/12/2026): Persiste: Exámenes sigue sin aviso al crear, con la burbuja del navegador si el nombre está vacío y confirm() nativo al eliminar; Formularios sigue con avisos en minúscula («formulario se creó correctamente.»). IT-13 (07/12/2026): Corregido: Exámenes avisa al crear y al eliminar, usa el diálogo propio de la app y con nombre vacío muestra «El campo es obligatorio»; Formularios dice «El formulario se creó correctamente.». No quedan confirm() nativos ni avisos en minúscula en el código. No estaba en la lista del desarrollador. Cierre con la suite: la prueba automática nueva (proyecto escrituras) pasa (avisos, diálogo propio, nombre vacío) y no quedan datos «PRUEBA QA».",
       "sistema": "PWA Login Portal",
       "modulo": "Configuración",
       "seccion_manual": "",
@@ -1632,7 +1632,7 @@ const DATOS = {
       "caracteristica_calidad": "Capacidad de interacción",
       "detectado_en": "IT-07",
       "casos": "CP-043, CP-044, CP-045, CP-048",
-      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-EXAMENES-01_grupo_creado.png, ../evidencias/EV-IT11-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT12-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-01_registro.txt",
+      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-EXAMENES-01_grupo_creado.png, ../evidencias/EV-IT11-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT12-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-02_suite.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1690,7 +1690,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-13 (07/12/2026), build index-BzsN5qPE, revisando la CSP, la consola y el tráfico con la sesión del médico. Prueba [HAL-052] (nueva) compara connect-src con los servicios configurados en el bundle.",
+      "nota_estado": "Detectado en IT-13 (07/12/2026), build index-BzsN5qPE, revisando la CSP, la consola y el tráfico con la sesión del médico. Prueba [HAL-052] (nueva) compara connect-src con los servicios configurados en el bundle. Cierre con la suite: fallan las dos pruebas nuevas, la pública (connect-src sin dsalud-comm-prod ni sentry.io) y la de la consola con sesión (28 bloqueos del Chat).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1698,7 +1698,7 @@ const DATOS = {
       "caracteristica_calidad": "Adecuación funcional",
       "detectado_en": "IT-13",
       "casos": "CP-022, CP-039",
-      "evidencias": "../evidencias/EV-IT13-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT13-CHAT-01_chat.png",
+      "evidencias": "../evidencias/EV-IT13-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT13-CHAT-01_chat.png, ../evidencias/EV-IT13-SUITE-02_cierre.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "Hoy el Chat ya no tenía servicio en QA (HAL-012, aceptado), pero con esta CSP el Chat no funcionará aunque el servicio exista, también en producción si se publica la misma configuración. Sentry queda sin datos y la consola se llena de errores de bloqueo, lo que tapa errores reales al depurar.",
@@ -4209,10 +4209,10 @@ const DATOS = {
     {
       "iteracion": "IT-13",
       "caso": "CP-020",
-      "resultado": "No ejecutado",
+      "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT13-ESCRITURAS-01_registro.txt",
-      "nota": "Suite automática (07/12/2026, build index-BzsN5qPE). Omitida por datos: esta semana no había bloques futuros para abrir «Editar». La edición se probó a mano (EV-IT13-ESCRITURAS-01)."
+      "evidencias": "../evidencias/EV-IT13-ESCRITURA_DISP-01_editar_semana.png, ../evidencias/EV-IT13-DISPONIBILIDAD-08_editar_semana_carga_datos.png",
+      "nota": "Cierre con la suite (07/12/2026, build index-BzsN5qPE, proyecto escrituras): con un bloque Teleconsulta propio, «Editar disponibilidad» en vista Semana queda sobre el encabezado. Desde esa vista el formulario se llena un instante después de abrirse (comprobado a mano): no es un defecto. La versión de solo lectura se omitió por falta de bloques futuros."
     },
     {
       "iteracion": "IT-13",
@@ -4387,16 +4387,16 @@ const DATOS = {
       "caso": "CP-043",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT13-ESCRITURAS-01_registro.txt",
-      "nota": "Prueba con escritura (07/12/2026), todo «PRUEBA QA IT-13» y borrado en la misma prueba. Formulario creado y eliminado con el diálogo propio; avisos «El formulario se creó correctamente.» y «El formulario se eliminó correctamente.» (HAL-049 corregido)."
+      "evidencias": "../evidencias/EV-IT13-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-02_suite.txt",
+      "nota": "Prueba con escritura (07/12/2026), todo «PRUEBA QA IT-13» y borrado en la misma prueba. Formulario creado y eliminado con el diálogo propio; avisos «El formulario se creó correctamente.» y «El formulario se eliminó correctamente.» (HAL-049 corregido). Confirmado en el cierre con la suite (proyecto escrituras)."
     },
     {
       "iteracion": "IT-13",
       "caso": "CP-045",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT13-ESCRITURAS-01_registro.txt",
-      "nota": "Prueba con escritura (07/12/2026), todo «PRUEBA QA IT-13» y borrado en la misma prueba. Grupo de Exámenes con aviso al crear y al eliminar, diálogo propio y «El campo es obligatorio» con nombre vacío (HAL-049 corregido)."
+      "evidencias": "../evidencias/EV-IT13-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-02_suite.txt",
+      "nota": "Prueba con escritura (07/12/2026), todo «PRUEBA QA IT-13» y borrado en la misma prueba. Grupo de Exámenes con aviso al crear y al eliminar, diálogo propio y «El campo es obligatorio» con nombre vacío (HAL-049 corregido). Confirmado en el cierre con la suite (proyecto escrituras)."
     },
     {
       "iteracion": "IT-13",
@@ -4411,16 +4411,16 @@ const DATOS = {
       "caso": "CP-047",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT13-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png",
-      "nota": "Prueba con escritura (07/12/2026), todo «PRUEBA QA IT-13» y borrado en la misma prueba. Al editar, término anterior al inicio: aviso «La hora de término debe ser posterior a la hora de inicio.» y no se envía nada; un término válido se guarda (HAL-045 corregido)."
+      "evidencias": "../evidencias/EV-IT13-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png, ../evidencias/EV-IT13-ESCRITURA_DISP-02_termino_antes_de_inicio.png",
+      "nota": "Prueba con escritura (07/12/2026), todo «PRUEBA QA IT-13» y borrado en la misma prueba. Al editar, término anterior al inicio: aviso «La hora de término debe ser posterior a la hora de inicio.» y no se envía nada; un término válido se guarda (HAL-045 corregido). Confirmado en el cierre con la suite (proyecto escrituras)."
     },
     {
       "iteracion": "IT-13",
       "caso": "CP-049",
       "resultado": "Falla",
       "hallazgos": "HAL-042",
-      "evidencias": "../evidencias/EV-IT13-ESCRITURAS-01_registro.txt",
-      "nota": "Prueba con escritura (07/12/2026), todo «PRUEBA QA IT-13» y borrado en la misma prueba. La API de usuarios sigue aceptando cambiar CreatedAt; se restauró el valor original (HAL-042)."
+      "evidencias": "../evidencias/EV-IT13-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-02_suite.txt",
+      "nota": "Prueba con escritura (07/12/2026), todo «PRUEBA QA IT-13» y borrado en la misma prueba. La API de usuarios sigue aceptando cambiar CreatedAt; se restauró el valor original (HAL-042). Confirmado en el cierre con la suite (proyecto escrituras)."
     }
   ],
   "iteraciones": [
@@ -4575,10 +4575,10 @@ const DATOS = {
       "version": "build index-BzsN5qPE",
       "ambiente": "Azure Static Web Apps (QA) con backends de dsaludprod",
       "cuenta": "Cuenta de prueba (perfiles Doctor y Facilitador; sesiones ingresadas por el tester)",
-      "alcance": "Reprueba de los 49 hallazgos sobre el build del 04/12 (15:24), con énfasis en los informados como corregidos por el desarrollador (HAL-020, HAL-032, HAL-045 y HAL-050): suite automática completa (63 pruebas), revisión HTTP, de la CSP y del código publicado, escrituras de prueba en Disponibilidad, Usuarios, Exámenes y Formularios, y ficha clínica con una hora del 26/11.",
+      "alcance": "Reprueba de los 49 hallazgos sobre el build del 04/12 (15:24), con énfasis en los informados como corregidos por el desarrollador (HAL-020, HAL-032, HAL-045 y HAL-050): suite automática de apertura (63 pruebas) y de cierre con escrituras (70 pruebas), revisión HTTP, de la CSP y del código publicado, escrituras de prueba en Disponibilidad, Usuarios, Exámenes y Formularios, y ficha clínica con una hora del 26/11.",
       "modo": "Lectura y escritura",
       "informe_original": "03_TESTING/iteraciones/IT-13_2026-12-07_revision_build_04-12.md",
-      "resumen": "Build nuevo index-BzsN5qPE (04/12, 15:24). Los cuatro informados como corregidos lo están: HAL-020, HAL-032, HAL-045 y HAL-050. También se corrigió HAL-049, que no estaba en la lista. Nuevo: HAL-052, la CSP agregada para HAL-032 bloquea el servicio del Chat y los envíos a Sentry. Suite: 45 pasan, 14 fallan y 4 se omiten (CP-020 por falta de datos); después se agregó [HAL-052]. 10 peticiones de escritura «PRUEBA QA IT-13», todas borradas o restauradas; ninguna a producción. Quedan 18 hallazgos activos, ninguno crítico."
+      "resumen": "Build nuevo index-BzsN5qPE (04/12, 15:24). Los cuatro informados como corregidos lo están: HAL-020, HAL-032, HAL-045 y HAL-050. También se corrigió HAL-049, que no estaba en la lista. Nuevo: HAL-052, la CSP agregada para HAL-032 bloquea el servicio del Chat y los envíos a Sentry. Suite de apertura: 45 pasan, 14 fallan y 4 se omiten. Cierre (suite completa con escrituras automatizadas, más una corrida corta): 49 pasan, 17 fallan (todas por hallazgos abiertos) y 4 se omiten; se corrigieron 2 fallas de la suite (HAL-024 pasaba en falso, escrituras en modo serial). 10 escrituras manuales y 10 de la suite «PRUEBA QA IT-13», todas borradas o restauradas; ninguna a producción. Quedan 18 hallazgos activos, ninguno crítico."
     }
   ],
   "controles": [
@@ -5165,12 +5165,12 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-024] Equipo médico no se pide con size=99999999",
       "archivo": "modulos/doctor/global.spec.ts",
-      "linea": "66",
+      "linea": "69",
       "proyecto": "doctor",
       "iteracion": "IT-13",
       "fecha": "2026-12-07",
       "resultado": "Falla",
-      "detalle": "Obtenido: https://dsaludprod.azure-api.net/admin/v2/api/Staffs/User/[ID]?page=1&size=99999999",
+      "detalle": "Obtenido: https://dsaludprod.azure-api.net/admin/v2/api/Staffs/User/{id}?page=1&size=99999999",
       "comando": "npx playwright test -g \"HAL-024\""
     },
     {
@@ -5347,7 +5347,7 @@ const DATOS = {
       "caso": "CP-042",
       "prueba": "CP-042 [HAL-040] La consola no muestra datos del usuario ni mensajes de depuración",
       "archivo": "modulos/doctor/global.spec.ts",
-      "linea": "72",
+      "linea": "78",
       "proyecto": "doctor",
       "iteracion": "IT-13",
       "fecha": "2026-12-07",
@@ -5367,6 +5367,58 @@ const DATOS = {
       "resultado": "Falla",
       "detalle": "Scripts que publican identityClientSecret con valor (valor no mostrado) — Obtenido: /assets/index-BzsN5qPE.js",
       "comando": "npx playwright test -g \"HAL-041\""
+    },
+    {
+      "hallazgo": "HAL-042",
+      "caso": "",
+      "prueba": "[HAL-042] La API de usuarios no acepta cambios en CreatedAt",
+      "archivo": "modulos/escrituras/escrituras.spec.ts",
+      "linea": "172",
+      "proyecto": "escrituras",
+      "iteracion": "IT-13",
+      "fecha": "2026-12-07",
+      "resultado": "Falla",
+      "detalle": "HAL-042: el PATCH (estado 200) cambió CreatedAt (se restauró) — Esperado: false — Obtenido: true",
+      "comando": "npx playwright test -g \"HAL-042\""
+    },
+    {
+      "hallazgo": "HAL-043",
+      "caso": "CP-020",
+      "prueba": "[HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar y eliminar",
+      "archivo": "modulos/escrituras/escrituras.spec.ts",
+      "linea": "82",
+      "proyecto": "escrituras",
+      "iteracion": "IT-13",
+      "fecha": "2026-12-07",
+      "resultado": "Pasa",
+      "detalle": "",
+      "comando": "npx playwright test -g \"HAL-043\""
+    },
+    {
+      "hallazgo": "HAL-044",
+      "caso": "",
+      "prueba": "[HAL-044] Consulta Presencial sin precio configurado avisa y no crea el bloque",
+      "archivo": "modulos/escrituras/escrituras.spec.ts",
+      "linea": "149",
+      "proyecto": "escrituras",
+      "iteracion": "IT-13",
+      "fecha": "2026-12-07",
+      "resultado": "Pasa",
+      "detalle": "",
+      "comando": "npx playwright test -g \"HAL-044\""
+    },
+    {
+      "hallazgo": "HAL-045",
+      "caso": "CP-020",
+      "prueba": "[HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar y eliminar",
+      "archivo": "modulos/escrituras/escrituras.spec.ts",
+      "linea": "82",
+      "proyecto": "escrituras",
+      "iteracion": "IT-13",
+      "fecha": "2026-12-07",
+      "resultado": "Pasa",
+      "detalle": "",
+      "comando": "npx playwright test -g \"HAL-045\""
     },
     {
       "hallazgo": "HAL-046",
@@ -5408,6 +5460,19 @@ const DATOS = {
       "comando": "npx playwright test -g \"HAL-048\""
     },
     {
+      "hallazgo": "HAL-049",
+      "caso": "",
+      "prueba": "[HAL-049] Exámenes y Formularios avisan y confirman como el resto de la app",
+      "archivo": "modulos/escrituras/escrituras.spec.ts",
+      "linea": "203",
+      "proyecto": "escrituras",
+      "iteracion": "IT-13",
+      "fecha": "2026-12-07",
+      "resultado": "Pasa",
+      "detalle": "",
+      "comando": "npx playwright test -g \"HAL-049\""
+    },
+    {
       "hallazgo": "HAL-050",
       "caso": "",
       "prueba": "[HAL-050] El título de la pestaña de la Ficha clínica no muestra datos del paciente",
@@ -5436,6 +5501,19 @@ const DATOS = {
     {
       "hallazgo": "HAL-052",
       "caso": "",
+      "prueba": "[HAL-052] La consola no muestra bloqueos de la CSP al recorrer la app",
+      "archivo": "modulos/doctor/global.spec.ts",
+      "linea": "90",
+      "proyecto": "doctor",
+      "iteracion": "IT-13",
+      "fecha": "2026-12-07",
+      "resultado": "Falla",
+      "detalle": "Recursos que la CSP bloqueó — Obtenido: https://dsalud-comm-prod.azurewebsites.net/Chat/User/{id}/Windows (×28)",
+      "comando": "npx playwright test -g \"HAL-052\""
+    },
+    {
+      "hallazgo": "HAL-052",
+      "caso": "",
       "prueba": "[HAL-052] La CSP permite conectarse a todos los servicios que usa la app",
       "archivo": "modulos/publico/seguridad.spec.ts",
       "linea": "93",
@@ -5443,7 +5521,7 @@ const DATOS = {
       "iteracion": "IT-13",
       "fecha": "2026-12-07",
       "resultado": "Falla",
-      "detalle": "Prueba nueva en IT-13, comprobada a mano contra el sitio: connect-src bloquea https://dsalud-comm-prod.azurewebsites.net (Chat) y https://sentry.io. Entra en la próxima corrida.",
+      "detalle": "Servicios de la app que connect-src bloquea — Obtenido: https://dsalud-comm-prod.azurewebsites.net · https://sentry.io",
       "comando": "npx playwright test -g \"HAL-052\""
     }
   ],
@@ -5570,11 +5648,11 @@ const DATOS = {
     },
     "IT-13": {
       "total": 40,
-      "pasa": 25,
+      "pasa": 26,
       "obs": 10,
       "parcial": 0,
       "falla": 4,
-      "no_ejecutado": 1,
+      "no_ejecutado": 0,
       "fuera_alcance": 0,
       "bloqueado": 0
     }
@@ -5650,7 +5728,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT13-DISPONIBILIDAD-03_agregar.png"
     ],
     "CP-020": [
-      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-01_registro.txt"
+      "03_TESTING/evidencias/EV-IT13-ESCRITURA_DISP-01_editar_semana.png",
+      "03_TESTING/evidencias/EV-IT13-DISPONIBILIDAD-08_editar_semana_carga_datos.png"
     ],
     "CP-021": [
       "03_TESTING/evidencias/EV-IT13-AGENDA-02_detalle_hora.png"
@@ -5747,7 +5826,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
     ],
     "CP-043": [
-      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-01_registro.txt"
+      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-01_registro.txt",
+      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-02_suite.txt"
     ],
     "CP-044": [
       "03_TESTING/evidencias/EV-IT07-RECETAS-01_grupo_creado.png",
@@ -5755,20 +5835,23 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
     ],
     "CP-045": [
-      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-01_registro.txt"
+      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-01_registro.txt",
+      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-02_suite.txt"
     ],
     "CP-046": [
       "03_TESTING/evidencias/EV-IT13-DISPONIBILIDAD-06_presencial_sin_precio.png"
     ],
     "CP-047": [
-      "03_TESTING/evidencias/EV-IT13-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png"
+      "03_TESTING/evidencias/EV-IT13-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png",
+      "03_TESTING/evidencias/EV-IT13-ESCRITURA_DISP-02_termino_antes_de_inicio.png"
     ],
     "CP-048": [
       "03_TESTING/evidencias/EV-IT07-PREFERENCIAS-01_cambiada.png",
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
     ],
     "CP-049": [
-      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-01_registro.txt"
+      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-01_registro.txt",
+      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-02_suite.txt"
     ],
     "CP-050": [
       "03_TESTING/evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png",
@@ -5844,7 +5927,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-02_vista_semana.png"
     ],
     "HAL-024": [
-      "03_TESTING/evidencias/EV-IT03-RED-01_backends_y_credenciales.txt"
+      "03_TESTING/evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
+      "03_TESTING/evidencias/EV-IT13-SUITE-02_cierre.txt"
     ],
     "HAL-026": [
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-06_ingresos_por_url.png",
@@ -5918,19 +6002,22 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT10-ESCRITURAS-01_registro.txt",
       "03_TESTING/evidencias/EV-IT11-ESCRITURAS-01_registro.txt",
       "03_TESTING/evidencias/EV-IT12-ESCRITURAS-01_registro.txt",
-      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-01_registro.txt"
+      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-01_registro.txt",
+      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-02_suite.txt"
     ],
     "HAL-043": [
       "03_TESTING/evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png",
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
       "03_TESTING/evidencias/EV-IT09-DISPONIBILIDAD-01_teleconsulta_guardar.png",
-      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-01_teleconsulta_guardar.png"
+      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-01_teleconsulta_guardar.png",
+      "03_TESTING/evidencias/EV-IT13-ESCRITURA_DISP-01_editar_semana.png"
     ],
     "HAL-044": [
       "03_TESTING/evidencias/EV-IT07-DISPONIBILIDAD-04_presencial_sin_precio_error_400.png",
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
       "03_TESTING/evidencias/EV-IT09-DISPONIBILIDAD-02_presencial_sin_precio.png",
-      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-02_presencial_sin_precio.png"
+      "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-02_presencial_sin_precio.png",
+      "03_TESTING/evidencias/EV-IT13-ESCRITURA_DISP-03_presencial_sin_precio.png"
     ],
     "HAL-045": [
       "03_TESTING/evidencias/EV-IT07-DISPONIBILIDAD-08_termino_antes_de_inicio.png",
@@ -5940,7 +6027,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT10-DISPONIBILIDAD-04_agregar_termino_antes_de_inicio.png",
       "03_TESTING/evidencias/EV-IT11-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png",
       "03_TESTING/evidencias/EV-IT12-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png",
-      "03_TESTING/evidencias/EV-IT13-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png"
+      "03_TESTING/evidencias/EV-IT13-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png",
+      "03_TESTING/evidencias/EV-IT13-ESCRITURA_DISP-02_termino_antes_de_inicio.png"
     ],
     "HAL-046": [
       "03_TESTING/evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png",
@@ -5959,7 +6047,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT09-EXAMENES-01_grupo_creado.png",
       "03_TESTING/evidencias/EV-IT11-ESCRITURAS-01_registro.txt",
       "03_TESTING/evidencias/EV-IT12-ESCRITURAS-01_registro.txt",
-      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-01_registro.txt"
+      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-01_registro.txt",
+      "03_TESTING/evidencias/EV-IT13-ESCRITURAS-02_suite.txt"
     ],
     "HAL-050": [
       "03_TESTING/evidencias/EV-IT10-FICHA-02_titulo_con_paciente.txt",
@@ -5971,7 +6060,8 @@ const DATOS = {
     ],
     "HAL-052": [
       "03_TESTING/evidencias/EV-IT13-SEGURIDAD-01_build_encabezados.txt",
-      "03_TESTING/evidencias/EV-IT13-CHAT-01_chat.png"
+      "03_TESTING/evidencias/EV-IT13-CHAT-01_chat.png",
+      "03_TESTING/evidencias/EV-IT13-SUITE-02_cierre.txt"
     ]
   },
   "totales": {
@@ -5979,7 +6069,7 @@ const DATOS = {
     "hallazgos": 50,
     "ejecuciones": 329,
     "iteraciones": 13,
-    "evidencias": 255
+    "evidencias": 260
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -6241,10 +6331,16 @@ const DATOS = {
     "EV-IT13-DISPONIBILIDAD-05_escala_semana.png",
     "EV-IT13-DISPONIBILIDAD-06_presencial_sin_precio.png",
     "EV-IT13-DISPONIBILIDAD-07_editar_termino_antes_de_inicio.png",
+    "EV-IT13-DISPONIBILIDAD-08_editar_semana_carga_datos.png",
     "EV-IT13-DOCUMENTOS-01_documentos.png",
     "EV-IT13-DOCUMENTOS-02_panel_lateral.png",
     "EV-IT13-EQUIPO_MEDICO-01_seccion.png",
     "EV-IT13-ESCRITURAS-01_registro.txt",
+    "EV-IT13-ESCRITURAS-02_suite.txt",
+    "EV-IT13-ESCRITURA_DISP-01_editar_semana.png",
+    "EV-IT13-ESCRITURA_DISP-02_termino_antes_de_inicio.png",
+    "EV-IT13-ESCRITURA_DISP-03_presencial_sin_precio.png",
+    "EV-IT13-ESCRITURA_FORM-01_sin_datos_de_prueba.png",
     "EV-IT13-EXAMENES-01_seccion.png",
     "EV-IT13-FACILITADOR-01_dashboard.png",
     "EV-IT13-FACILITADOR-02_agenda_medico.png",
@@ -6263,6 +6359,7 @@ const DATOS = {
     "EV-IT13-RECUPERACION-01_pagina_recuperar_contrasena.png",
     "EV-IT13-SEGURIDAD-01_build_encabezados.txt",
     "EV-IT13-SUITE-01_resultados.txt",
+    "EV-IT13-SUITE-02_cierre.txt",
     "EV-IT13-TIPOS_CONSULTA-01_seccion.png"
   ]
 };

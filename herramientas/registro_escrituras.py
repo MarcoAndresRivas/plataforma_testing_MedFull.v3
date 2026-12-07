@@ -22,7 +22,17 @@ def main():
     ap.add_argument("--entrada", default=str(ENTRADA))
     a = ap.parse_args()
     it = a.iteracion.replace("IT-", "IT")
-    filas = [json.loads(l) for l in Path(a.entrada).read_text(encoding="utf-8").splitlines() if l.strip()]
+    filas, vistas = [], set()
+    for l in Path(a.entrada).read_text(encoding="utf-8").splitlines():
+        if not l.strip():
+            continue
+        f = json.loads(l)
+        clave = (f.get("id"), f.get("n"), f.get("hora")) if "id" in f else None
+        if clave and clave in vistas:
+            continue  # línea repetida (misma prueba, mismo orden, misma hora)
+        if clave:
+            vistas.add(clave)
+        filas.append(f)
     salida = PANEL / "03_TESTING" / "evidencias" / f"EV-{it}-ESCRITURAS-02_suite.txt"
     cortadas = [f for f in filas if f["estado"] == "CORTADA"]
     lineas = [

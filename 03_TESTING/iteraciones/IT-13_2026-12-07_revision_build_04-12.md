@@ -7,7 +7,7 @@
 | Versión | build `index-BzsN5qPE`, publicado el 04/12/2026 a las 15:24 (Last-Modified 18:24:47 GMT). Antes: `index-nzmrJDJm` del 03/12 |
 | Perfiles | Doctor y Facilitador (cuentas de prueba). Los inicios de sesión los hizo el tester |
 | Modo | Lectura y escritura. Escrituras con datos «PRUEBA QA IT-13», borradas o restauradas en la misma prueba. El navegador cortaba cualquier escritura a `dsaludprod.azure-api.net/medfull/v2` (producción): 0 intentos |
-| Herramientas | Suite de Playwright Test (63 pruebas), revisión HTTP, de la CSP y del código publicado, Playwright MCP para escrituras, ficha clínica, consola y tráfico |
+| Herramientas | Suite de Playwright Test: apertura (63 pruebas) y cierre con escrituras automatizadas (70 pruebas). Revisión HTTP, de la CSP y del código publicado. Playwright MCP para escrituras, ficha clínica, consola y tráfico |
 
 ## 1. Resumen
 
@@ -63,13 +63,34 @@ Estado final verificado: sin bloques de prueba, sin grupos ni formularios «PRUE
 - **Sin cambios:** HAL-014 («Últimas Agendadas» con el estetoscopio encima), HAL-013, HAL-031, HAL-024, HAL-011, HAL-022 y los del facilitador (HAL-026, 028 y 029).
 - **Siguen corregidos:** HAL-018, HAL-039, HAL-038, HAL-036 (reCAPTCHA funciona con la CSP nueva) y HAL-040.
 
-## 6. Resultado de la suite
+## 6. Resultado de la suite (apertura)
 
 63 pruebas: **45 pasan, 14 fallan y 4 se omiten**. Las omitidas son los riesgos aceptados HAL-010, HAL-012 y HAL-025, más CP-020, que no tenía bloques futuros para editar (tema de datos). Pasan ahora `[HAL-020]`, `[HAL-032]` y `[HAL-050]`. Las 14 que fallan son hallazgos abiertos. Detalle en `EV-IT13-SUITE-01_resultados.txt`.
 
 Después de la corrida se agregó `[HAL-052]` (publico, `seguridad.spec.ts`). La prueba lee del bundle público los servicios configurados (`communicationUrl`, `notificationUrl`, `signalrUrl` y el dsn de Sentry) y comprueba que `connect-src` los permita. Se comprobó a mano y falla por el Chat y por `sentry.io`.
 
-## 7. Para el desarrollador
+## 7. Corrida de cierre (metodología nueva)
+
+Desde esta iteración, cada iteración termina con una corrida completa de la suite, con las escrituras automatizadas (proyecto `escrituras`). Así el resultado oficial es automático y se puede contrastar con la apertura. Detalle en `EV-IT13-SUITE-02_cierre.txt` y `EV-IT13-ESCRITURAS-02_suite.txt`.
+
+| Corrida | Pruebas | Pasan | Fallan | Omitidas |
+|---|---|---|---|---|
+| Apertura (08:45, solo lectura) | 63 | 45 | 14 | 4 |
+| Cierre (09:50, con escrituras) | 70 | 48 | 16 | 6 |
+| Corrida corta (10:08, 3 pruebas) | 3 | 2 | 1 | 0 |
+| **Resultado final** | 70 | **49** | **17** | **4** |
+
+- **Sin hallazgos nuevos en el cierre.**
+  - Las 17 fallas son hallazgos abiertos, incluidas las dos pruebas nuevas de HAL-052 y la de HAL-042.
+  - Las cuatro omitidas son tres riesgos aceptados (HAL-010, HAL-012 y HAL-025) y CP-020 de solo lectura, sin bloques futuros. Su versión con escrituras pasó.
+- **Las escrituras automatizadas pasan** para HAL-043, HAL-044, HAL-045, HAL-049 y CP-020. HAL-042 sigue abierto (se restauró `CreatedAt`). La suite hizo 10 escrituras, ninguna a producción, y la prueba «Estado limpio» pasó.
+- **El contraste encontró dos fallas de la suite, ya corregidas:**
+  - `[HAL-024]` pasó en falso en el cierre sin cambio de build. La petición sigue con `size=99999999`, pero la prueba miraba antes de que llegara. Ahora la espera.
+  - El proyecto escrituras en modo serial saltó HAL-049 y «Estado limpio» tras la falla de HAL-042. Ahora corre en modo normal; se repitieron en la corrida corta.
+- **La evidencia de CP-020 mostraba «Editar disponibilidad» vacío** desde la vista Semana, igual que en IT-06 a IT-12. Se revisó a mano con un bloque de prueba: el formulario se llena un instante después de abrirse. No es un defecto; la captura se tomaba antes de que cargara. La prueba ahora espera los datos (`EV-IT13-DISPONIBILIDAD-08_editar_semana_carga_datos.png`).
+- **En la corrida corta, el registro de escrituras repitió las 4 de HAL-049.** El adjunto del reporte tiene 4. Ahora cada línea lleva id, orden y hora, y `registro_escrituras.py` descarta repetidas.
+
+## 8. Para el desarrollador
 
 1. **HAL-052 (nuevo, conviene antes de seguir con la CSP):**
    - Agregar `https://dsalud-comm-prod.azurewebsites.net` (y `wss://` si el Chat usa WebSocket) a `connect-src`.

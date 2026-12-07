@@ -109,6 +109,9 @@ test.describe('Escrituras', () => {
       await bloqueSemana.getByText('22:00 - 22:30').first().click();
       const editarSemana = page.getByRole('dialog', { name: 'Editar disponibilidad' });
       await expect(editarSemana).toBeVisible();
+      // Desde la vista Semana el formulario se abre vacío y se llena un instante después: se espera a que cargue
+      // (la evidencia de CP-020 de IT-06 a IT-13 se tomó antes y mostraba el formulario vacío).
+      await expect(editarSemana.getByRole('combobox').first(), 'El formulario de edición carga el servicio del bloque').toHaveText(/Teleconsulta/, { timeout: 10_000 });
       const caja = await page.locator('.sx__week-grid__day-name').first().boundingBox();
       const encimaDelEncabezado = await page.evaluate(
         ([x, y]) => !!document.elementFromPoint(x, y)?.closest('.sx__week-header'),
