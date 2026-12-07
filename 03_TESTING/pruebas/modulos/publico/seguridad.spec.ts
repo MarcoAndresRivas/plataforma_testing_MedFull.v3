@@ -1,6 +1,6 @@
 /**
  * Módulo: Seguridad (Guía de seguridad para desarrollo y revisión, docs/GUIA_SEGURIDAD_DESARROLLO.md) — sin sesión.
- * Casos CP-033 y CP-035; hallazgos HAL-032, HAL-034, HAL-035, HAL-036 y HAL-037 (controles SEG-2.4, SEG-4.1 a SEG-4.3).
+ * Casos CP-033 y CP-035; hallazgos HAL-032, HAL-034, HAL-035, HAL-036, HAL-037 y, desde IT-13, HAL-052 (controles SEG-2.4, SEG-4.1 a SEG-4.3).
  *
  * Solo GET y OPTIONS sin token, y una página abierta sin escribir ni enviar nada.
  * Las pruebas solo leen nombres y valores de encabezados públicos; no registran tokens ni cookies.
@@ -85,5 +85,37 @@ test.describe('Seguridad', () => {
     const html = await (await request.get('/')).text();
     expect(html).not.toMatch(/http-equiv=["']Access-Control-Allow-Origin/i);
     expect(html).not.toMatch(/localhost/i);
+  });
+
+  // Desde IT-13 (build index-BzsN5qPE): la CSP nueva no incluye en connect-src todos los servicios que usa la app.
+  // Lee del bundle público los hosts configurados (communicationUrl, notificationUrl, signalrUrl y el dsn de Sentry)
+  // y comprueba que connect-src los permita. Un comodín «https://*.dominio» no cubre el dominio sin subdominio.
+  test('[HAL-052] La CSP permite conectarse a todos los servicios que usa la app', async ({ request }) => {
+    const respuesta = await request.get('/');
+    const csp = respuesta.headers()['content-security-policy'] ?? '';
+    test.skip(csp === '', 'Sin CSP efectiva: lo cubre [HAL-032]');
+    const directiva = (nombre: string) => csp.split(';').map((d) => d.trim().split(/\s+/)).find((d) => d[0] === nombre)?.slice(1);
+    const fuentes = directiva('connect-src') ?? directiva('default-src') ?? [];
+    const permite = (origen: string) => {
+      const u = new URL(origen);
+      return fuentes.some((f) => {
+        if (f === '*') return true;
+        const m = /^(https?:|wss?:)?\/\/(\*\.)?([^/:]+)/.exec(f);
+        if (!m) return false;
+        if (m[1] && m[1] !== u.protocol) return false;
+        return m[2] ? u.hostname.endsWith('.' + m[3]) : u.hostname === m[3];
+      });
+    };
+    const html = await respuesta.text();
+    const scripts = [...html.matchAll(/src="(\/assets\/[^"]+\.js)"/g)].map((m) => m[1]);
+    const requeridos = new Set<string>();
+    for (const s of scripts) {
+      const js = await (await request.get(s)).text();
+      for (const m of js.matchAll(/(communicationUrl|notificationUrl|signalrUrl):"(?:https?:\/\/)?([^"/]+)/g)) requeridos.add(`https://${m[2]}`);
+      for (const m of js.matchAll(/dsn:"https:\/\/[^@"]+@([^/"]+)\//g)) requeridos.add(`https://${m[1]}`);
+    }
+    expect(requeridos.size, 'Servicios configurados en el bundle').toBeGreaterThan(0);
+    const bloqueados = [...requeridos].filter((o) => !permite(o));
+    expect(bloqueados, 'Servicios de la app que connect-src bloquea').toEqual([]);
   });
 });

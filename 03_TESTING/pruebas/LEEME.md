@@ -52,7 +52,7 @@ Los resultados quedan en `resultados\resultados.json` y el reporte en `reporte\i
 | Proyecto | Archivo | Casos |
 |---|---|---|
 | publico | `modulos/publico/login.spec.ts` | CP-001, CP-005, HAL-010 |
-| publico | `modulos/publico/seguridad.spec.ts` | CP-033, CP-035, HAL-032, HAL-034 a HAL-037 (guía de seguridad, sin sesión) |
+| publico | `modulos/publico/seguridad.spec.ts` | CP-033, CP-035, HAL-032, HAL-034 a HAL-037 (guía de seguridad, sin sesión). HAL-052 (connect-src de la CSP frente a los servicios configurados en el bundle) desde IT-13 |
 | publico | `modulos/publico/identidad.spec.ts` | HAL-041 (secreto en el bundle: solo dice si está, nunca el valor), HAL-046, HAL-047 (servidor de identidad, solo GET). Desde IT-08. HAL-051 (configuración de Sentry en el bundle) desde IT-12 |
 | doctor | `modulos/doctor/dashboard.spec.ts` | CP-006, HAL-014 |
 | doctor | `modulos/doctor/disponibilidad.spec.ts` | CP-011, CP-019, CP-020, HAL-015, HAL-016, HAL-023 (desde IT-08), HAL-018 (escala de la vista Semana, desde IT-12) |

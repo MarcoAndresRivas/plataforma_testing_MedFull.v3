@@ -1,0 +1,28 @@
+EV-IT13-ESCRITURAS-01 · Registro de las escrituras de IT-13 (reprueba de HAL-042, HAL-043, HAL-044, HAL-045 y HAL-049)
+Iteración: IT-13 (07/12/2026, 09:05 a 09:20 hora de Chile) · Build index-BzsN5qPE · Cuenta de prueba del médico (sesión ingresada por el tester).
+Autorización: el tester aprobó escrituras con cuentas de prueba aunque queden en producción (27/11/2026) y pidió una nueva iteración (07/12/2026).
+Salvaguarda activa: el navegador cortaba cualquier escritura a dsaludprod.azure-api.net/medfull/v2 (producción). Bloqueadas: 0.
+Todo lo creado llevó el texto «PRUEBA QA IT-13» (o una fecha sin pacientes, 09/12 y 10/12/2026) y se borró en la misma prueba. Ids y datos personales omitidos ({id}, [REDACTADO]).
+
+| # | Hallazgo | Prueba | Petición | Estado | Resultado |
+|---|---|---|---|---|---|
+| 1 | HAL-043 | Agregar 09/12 22:00-22:30, Teleconsulta | POST /admin/v2/api/Availabilities | 200 | «La disponibilidad se creó correctamente.» Sigue corregido |
+| — | HAL-045 | Editar el bloque con término 21:00 (inicio 22:00) | ninguna | — | Aviso «La hora de término debe ser posterior a la hora de inicio.», el formulario queda abierto y no se envía nada. Corregido |
+| 2 | HAL-045 | Editar el mismo bloque con término válido 22:45 | PATCH /admin/v2/api/Availabilities/{id} | 200 | «La disponibilidad se actualizó correctamente.»; al recargar 22:00 - 22:45. La edición válida sigue funcionando |
+| 3 | — | Eliminar el bloque (diálogo propio «Eliminar Disponibilidad») | DELETE /admin/v2/api/Availabilities/{id}?offset=-3 | 200 | «La disponibilidad se eliminó correctamente.» 09/12 sin bloques |
+| 4 | HAL-044 | Agregar 10/12 22:00-22:30, Consulta Presencial en Clínica Biobío (precio 0) | POST /admin/v2/api/Availabilities | 400 | «Configura los precios de consulta antes de agregar disponibilidad.» Sigue corregido; no se creó |
+| 5 | HAL-042 | PATCH directo [replace /IsNotificationSoundActive (mismo valor), replace /CreatedAt 2000-01-01] | PATCH /admin/v2/api/Users/{id} | 200 | CreatedAt cambió a 1999-12-31. Persiste |
+| 6 | — | Restaurar CreatedAt | PATCH /admin/v2/api/Users/{id} | 200 | Valor original restaurado y verificado; preferencia de sonido sin cambios |
+| — | HAL-049 | Grupo de Exámenes con nombre vacío | ninguna | — | Aviso «El campo es obligatorio» (ya no la burbuja del navegador) |
+| 7-8 | HAL-049 | Grupo de Exámenes «PRUEBA QA IT-13 Examenes» y eliminarlo | POST y DELETE /medfull-test-cus/v2/api/ExamGroups | 200 y 200 | «El grupo de exámenes se creó correctamente.»; eliminar con el diálogo propio «Eliminar grupo de exámenes» y «El grupo de exámenes se eliminó correctamente.». Corregido |
+| 9-10 | HAL-049 | Formulario «PRUEBA QA IT-13 Formulario» y eliminarlo | POST /Forms/AddFormUser y DELETE /Forms/{id} | 200 y 200 | «El formulario se creó correctamente.» y «El formulario se eliminó correctamente.» (con mayúscula y artículo). Corregido |
+
+10 peticiones de escritura. Ninguna a producción (medfull/v2): 0 intentos bloqueados.
+Estado final verificado: sin bloques el 09/12 ni el 10/12, sin grupos de Exámenes ni formularios «PRUEBA QA», CreatedAt y preferencia de sonido con sus valores originales.
+
+Otras revisiones con la misma sesión (solo lectura)
+- HAL-020: tras el ícono Agenda, /documents muestra el panel «Dashboard · Documentos»; /agenda por URL muestra «Agenda · Pacientes hoy»; /ingresos, «Configuración». El panel sigue a la ruta (EV-IT13-DOCUMENTOS-02_panel_lateral.png). Corregido.
+- HAL-050 (y HAL-038, HAL-039): ficha abierta desde una hora del 26/11 con «Ver datos del paciente» → «Ver ficha clínica», en la misma pestaña. El título queda «Ficha clínica | Medfull» al entrar, 6 s después y tras recargar. El 404 de Forms/Type/5/User/{id}/Default sigue capturado, sin AxiosError (EV-IT13-FICHA-01_ficha_desde_agenda.png, ficha tapada). HAL-050 corregido.
+- HAL-018: vista Semana con 24 etiquetas, de 0:00 a 23:00 (EV-IT13-DISPONIBILIDAD-05_escala_semana.png).
+- HAL-014: el dashboard sigue con «Últimas Agendadas: Sin agendas próximas» y el estetoscopio encima del texto (EV-IT13-DASHBOARD-02_ultimas_agendadas.png). HAL-013: «6 Total · 0 Nuevos».
+- HAL-012 y HAL-052: el Chat muestra «No se pudieron recuperar las conversaciones.»; ahora la petición la bloquea la CSP antes de salir del navegador.

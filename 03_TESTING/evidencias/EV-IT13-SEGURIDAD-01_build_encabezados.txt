@@ -1,0 +1,33 @@
+EV-IT13-SEGURIDAD-01 · Build publicado, CSP nueva, encabezados, CORS, servidor de identidad y Sentry
+Iteración: IT-13 (07/12/2026, 08:40 a 09:30 hora de Chile) · Solo GET y OPTIONS sin credenciales, más el tráfico y la consola del navegador de pruebas (Playwright) con la sesión del médico
+No se copian valores de secretos, claves, cookies ni tokens: [REDACTADO].
+
+1. Build publicado (https://proud-river-0dbcd9e0f.5.azurestaticapps.net/)
+- Build nuevo: index-BzsN5qPE (1.619.485 bytes), Last-Modified: Fri, 04 Dec 2026 18:24:47 GMT (15:24 del 04/12, hora de Chile). Antes: index-nzmrJDJm del 03/12.
+- El desarrollador informó como corregidos HAL-020, HAL-032, HAL-045 y HAL-050.
+- El login pasó a /auth/login y Recuperar contraseña a /auth/forgot-password. Los títulos son «Bienvenido | Medfull» y «Recuperar contraseña | Medfull». Las pruebas CP-001 y CP-005 pasan.
+- Login: sigue abriendo con correo y contraseña llenos (HAL-010, riesgo aceptado; valores no leídos).
+- En el código siguen: el texto «Últimas Agendadas» (HAL-014), size=99999999 (HAL-024), medfullUrl a /medfull/v2 (HAL-011), identityClientSecret con valor (HAL-041, valor no copiado) y la configuración de Sentry de HAL-051 sin cambios (environment "production", Replay al 10 %, tres métricas de ejemplo).
+- Ya no hay confirm() nativos ni avisos en minúscula (HAL-049). Edición de disponibilidad: el formulario valida «La hora de término debe ser posterior a la hora de inicio.» (HAL-045).
+- Sin console.log en el bundle principal (HAL-040 sigue corregido).
+
+2. Encabezados del sitio (GET /)
+- Nuevo: Content-Security-Policy efectiva (no Report-Only):
+  default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self';
+  script-src 'self' 'wasm-unsafe-eval' https://www.google.com https://www.gstatic.com;
+  style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com;
+  img-src 'self' data: blob: https:;
+  connect-src 'self' https://dsaludprod.azure-api.net https://dsalud-ntf-prod.azurewebsites.net wss://dsalud-ntf-prod.azurewebsites.net https://dsalud-files-prod.azurewebsites.net https://unpkg.com https://www.google.com https://www.gstatic.com https://*.opentok.com wss://*.opentok.com https://*.tokbox.com wss://*.tokbox.com https://*.vonage.com wss://*.vonage.com https://*.sentry.io;
+  media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self' https://www.google.com https://recaptcha.google.com
+- Nuevo: X-Frame-Options: DENY. Siguen Referrer-Policy: same-origin, nosniff y HSTS de 126 días con includeSubDomains y preload.
+- HAL-032 corregido: hay CSP y no se puede incrustar la app. Sin 'unsafe-inline' ni 'unsafe-eval' en script-src. Observaciones menores, no bloqueantes: style-src con 'unsafe-inline', img-src con cualquier https: y connect-src con https://unpkg.com.
+- 404 de un recurso inexistente (/assets/no-existe.js): sin nosniff, sin CSP y sin X-Frame-Options (HAL-035).
+
+3. Lo que la CSP nueva bloquea (HAL-052, nuevo)
+- connect-src no incluye https://dsalud-comm-prod.azurewebsites.net (communicationUrl, servicio del Chat). El navegador bloquea GET /Chat/User/{id}/Windows?status=1,2,3 con «violates the following Content Security Policy directive: connect-src …». Al recorrer 16 secciones del médico hubo 68 bloqueos (el panel del Chat reintenta). El Chat muestra «No se pudieron recuperar las conversaciones.».
+- connect-src incluye https://*.sentry.io, que no cubre sentry.io sin subdominio. El dsn de Sentry apunta a https://sentry.io/api/1390103/envelope/, así que los envíos se bloquean («Refused to connect»). Se vio en el login, en Recuperar contraseña y en el dashboard.
+- No se vieron otros bloqueos de la CSP en esas 16 secciones, la Ficha clínica ni el login. reCAPTCHA sigue funcionando («No soy un robot»). La teleconsulta (opentok y vonage) no se probó.
+
+4. API y servidor de identidad (sin cambios)
+- OPTIONS con Origin ajeno a /admin/v2/api/Users/me: 200, Access-Control-Allow-Origin: * (HAL-034).
+- https://dsalud-identity-prod.azurewebsites.net/Account/Register: 200 con el formulario de registro (HAL-046). Encabezados y flujos sin cambios (HAL-047). Pruebas de la suite.
