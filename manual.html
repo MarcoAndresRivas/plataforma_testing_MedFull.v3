@@ -144,6 +144,17 @@
         <li><strong>Anota.</strong> Agrega una fila en <code>ejecucion.csv</code>: <code>IT-NN;CP-xxx;resultado;HAL-…;itNN/EV-…;nota</code>.</li>
         <li><strong>Cierra.</strong> Agrega la fila de la iteración en <code>iteraciones.csv</code> con alcance y resumen, y actualiza el panel (sección 8).</li>
     </ol>
+    <h3>Metodología con la suite automática (desde IT-13)</h3>
+    <p>Cada iteración usa dos corridas completas de la suite (<code>03_TESTING\pruebas</code>), que no tienen costo, y entre ellas la revisión manual:</p>
+    <ol class="steps">
+        <li><strong>Apertura.</strong> Suite completa de solo lectura: <code>ejecutar_pruebas.ps1 -Iteracion IT-NN</code>. Mientras corre se revisa el build publicado para saber qué pruebas deberían cambiar.</li>
+        <li><strong>Contraste.</strong> Cada prueba se compara con la iteración anterior. Un cambio de resultado se confirma a mano antes de cerrar o reabrir el hallazgo; una corrección informada que la prueba no ve se revisa a mano; toda prueba omitida lleva su motivo.</li>
+        <li><strong>Reprueba manual</strong> de lo que la suite no cubre, con evidencia.</li>
+        <li><strong>Actualización de la suite.</strong> Prueba nueva para cada hallazgo nuevo comprobable y para cada corregido sin prueba; ajuste cuando la corrección cambia lo esperado o la prueba dio un falso resultado.</li>
+        <li><strong>Corrida corta</strong> de las pruebas nuevas o ajustadas: <code>-Solo "HAL-…"</code>.</li>
+        <li><strong>Cierre.</strong> Suite completa más las escrituras de prueba: <code>-Iteracion IT-NN -Escrituras</code>. Es el resultado oficial de la iteración. Si una prueba cambia respecto de la apertura sin build nuevo, se marca como inestable y se revisa.</li>
+        <li><strong>Registro</strong> (pasos «Anota» y «Cierra»), subida a GitHub, copia en la carpeta del tester y capturas del panel como comprobante.</li>
+    </ol>
     <div class="alert alert-info"><strong>Seguridad en QA:</strong> PWA Login Portal se prueba en ambiente QA; no guardes cambios salvo con datos de prueba acordados con el equipo, y nunca agendes ni pagues sin autorización. Nunca borres un equipo que todavía tiene exámenes: el examen queda sin equipo y deja en blanco la pantalla Ex de todo el proyecto.</div>
 </section>
 

@@ -9,10 +9,16 @@
  *                     ../evidencias/EV-<ITERACION>-<MODULO>-NN_<descripcion>.png, con los datos
  *                     personales tapados (máscara).
  *
- * Regla del proyecto: solo lectura. Ninguna prueba presiona Guardar, Eliminar, Reagendar ni Cancelar hora.
+ * - `testEscritura` → desde IT-13, página con la sesión del médico para el proyecto «escrituras» (solo con
+ *                     QA_ESCRITURAS=1): permite escribir en los backends de prueba, corta toda escritura a
+ *                     producción (/medfull/v2) y registra cada escritura en resultados/escrituras.jsonl.
+ *
+ * Regla del proyecto: los proyectos publico, doctor y facilitador son solo lectura. Ninguna de sus pruebas presiona
+ * Guardar, Eliminar, Reagendar ni Cancelar hora. Las escrituras viven solo en modulos/escrituras, con datos
+ * «PRUEBA QA <ITERACION>» que la misma prueba borra o restaura.
  */
 import { test as base, expect, type Page, type Locator, type TestInfo } from '@playwright/test';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
 export { expect };
@@ -83,6 +89,55 @@ export const test = conRed.extend<Opciones>({
     await use(page);
   },
 });
+
+/** Escrituras a producción: siempre se cortan, en todos los proyectos. */
+const PRODUCCION = /azure-api\.net\/medfull\/v2\//;
+export type Escritura = { metodo: string; url: string; estado: number | 'CORTADA' | 'FALLÓ' };
+type FixturesEscritura = { escrituras: Escritura[] };
+
+/**
+ * Desde IT-13. Página con la sesión del médico que SÍ puede escribir en los backends de prueba.
+ * - Corta (abort) cualquier POST/PUT/PATCH/DELETE a producción (/medfull/v2) y la prueba falla si hubo alguno.
+ * - Registra cada escritura (método, url sin ids, estado) en el reporte y en resultados/escrituras.jsonl,
+ *   que es la base del registro EV-<IT>-ESCRITURAS-01.
+ * - Responde «Cancelar» a cualquier diálogo nativo (confirm/alert) y lo anota: HAL-049 pide que no existan.
+ */
+export const testEscritura = base.extend<FixturesEscritura & Opciones & { dialogosNativos: string[] }>({
+  perfil: ['doctor', { option: true }],
+  dialogosNativos: async ({}, use) => { await use([]); },
+  escrituras: async ({}, use) => { await use([]); },
+  page: async ({ page, perfil, escrituras, dialogosNativos }, use, testInfo) => {
+    testInfo.skip(process.env.QA_ESCRITURAS !== '1', 'Escrituras desactivadas: usa ejecutar_pruebas.ps1 -Escrituras');
+    const authState = leerSesion(perfil);
+    testInfo.skip(!authState, `Falta la sesión: corre "npm run login".`);
+    await page.addInitScript((valor) => {
+      if (!sessionStorage.getItem('authState')) sessionStorage.setItem('authState', valor as string);
+    }, authState);
+    const sinIds = (u: string) => u.replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, '{id}');
+    await page.route(PRODUCCION, (r) => {
+      if (r.request().method() === 'GET') return r.continue();
+      escrituras.push({ metodo: r.request().method(), url: sinIds(r.request().url()), estado: 'CORTADA' });
+      return r.abort();
+    });
+    page.on('response', (r) => {
+      const q = r.request();
+      if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(q.method()) && HOSTS_MEDFULL.test(q.url()) && !q.url().includes('/identity/connect/'))
+        escrituras.push({ metodo: q.method(), url: sinIds(q.url()), estado: r.status() });
+    });
+    page.on('dialog', (d) => { dialogosNativos.push(`${d.type()}: ${d.message().slice(0, 80)}`); d.dismiss().catch(() => {}); });
+    await use(page);
+    await testInfo.attach('escrituras.json', { body: JSON.stringify(escrituras, null, 2), contentType: 'application/json' });
+    const dir = path.join(__dirname, 'resultados');
+    mkdirSync(dir, { recursive: true });
+    for (const e of escrituras)
+      appendFileSync(path.join(dir, 'escrituras.jsonl'), JSON.stringify({ iteracion: process.env.ITERACION ?? '', prueba: testInfo.title, ...e }) + '\n');
+    const aProduccion = escrituras.filter((e) => e.estado === 'CORTADA');
+    expect(aProduccion, 'Intentos de escritura a producción (/medfull/v2), cortados por la salvaguarda').toEqual([]);
+  },
+});
+
+/** Marca de los datos de prueba: «PRUEBA QA IT-13». */
+export const marcaQA = () => `PRUEBA QA ${process.env.ITERACION ?? 'SIN-IT'}`;
 
 /** Abre una ruta por URL y espera el título principal de la sección y el fin de la carga de datos. */
 export async function abrir(page: Page, ruta: string, titulo?: string | RegExp) {

@@ -2,7 +2,11 @@
 # Uso (PowerShell, en esta carpeta):
 #   powershell -ExecutionPolicy Bypass -File .\ejecutar_pruebas.ps1
 # Opcional: -Iteracion IT-05  (guarda las evidencias EV-IT05-… en 03_TESTING\evidencias)
-param([string]$Iteracion = "")
+# Opcional (desde IT-13):
+#   -Escrituras        agrega el proyecto «escrituras»: crea, edita y borra datos «PRUEBA QA IT-xx» en los backends
+#                      de prueba (nunca en producción). Usarlo solo en la corrida de cierre de la iteración.
+#   -Solo "HAL-052|HAL-018"   corre solo las pruebas cuyo título coincide (corrida corta para validar pruebas nuevas).
+param([string]$Iteracion = "", [switch]$Escrituras, [string]$Solo = "")
 
 Set-Location -Path $PSScriptRoot
 $ErrorActionPreference = "Stop"
@@ -29,8 +33,13 @@ foreach ($perfil in @("doctor", "facilitador")) {
 }
 
 if ($Iteracion) { $env:ITERACION = $Iteracion } else { Remove-Item Env:ITERACION -ErrorAction SilentlyContinue }
+if ($Escrituras) {
+    $env:QA_ESCRITURAS = "1"
+    Remove-Item "resultados\escrituras.jsonl" -ErrorAction SilentlyContinue
+    Write-Host "== Con escrituras de prueba (PRUEBA QA $Iteracion), borradas al terminar; producción bloqueada ==" -ForegroundColor Yellow
+} else { Remove-Item Env:QA_ESCRITURAS -ErrorAction SilentlyContinue }
 Write-Host "== Ejecutando las pruebas ==" -ForegroundColor Cyan
 $ErrorActionPreference = "Continue"
-npx playwright test
+if ($Solo) { npx playwright test -g $Solo } else { npx playwright test }
 Write-Host ""
 Write-Host "Resultados: resultados\resultados.json   ·   Reporte: npm run reporte" -ForegroundColor Cyan

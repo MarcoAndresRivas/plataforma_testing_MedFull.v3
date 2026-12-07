@@ -1,0 +1,268 @@
+/**
+ * Módulo: pruebas con escritura (desde IT-13). Proyecto «escrituras», solo con QA_ESCRITURAS=1
+ * (powershell -File .\ejecutar_pruebas.ps1 -Iteracion IT-xx -Escrituras).
+ *
+ * Automatiza las escrituras que hasta IT-13 se hacían a mano en cada iteración:
+ *   - HAL-043 / HAL-045 / CP-020: Disponibilidad Teleconsulta → crear, editar (término inválido y válido) y eliminar.
+ *   - HAL-044: Consulta Presencial en una institución sin precio → el aviso de precios y nada creado.
+ *   - HAL-042: la API de usuarios no debe aceptar cambios en CreatedAt (se restaura siempre).
+ *   - HAL-049: avisos y confirmaciones de Exámenes y Formularios.
+ *
+ * Reglas:
+ *   - Autorizado por el tester con cuentas de prueba aunque quede en producción (27/11/2026).
+ *   - Todo lleva «PRUEBA QA <ITERACION>» o usa días futuros libres, a las 22:00, y se borra o restaura en la misma prueba.
+ *   - testEscritura corta cualquier escritura a /medfull/v2 (producción) y la prueba falla si hubo alguna.
+ *   - Cada escritura queda en resultados/escrituras.jsonl (método, url sin ids, estado).
+ *   - Los diálogos nativos (confirm) se cancelan y se registran: no se borra nada con ellos.
+ */
+import {
+  testEscritura as test, expect, entrar, abrir, evidencia, marcaQA,
+  type Page, type Locator, type Escritura,
+} from '../../fixtures';
+
+test.describe.configure({ mode: 'serial' });
+
+const ok = (e?: Escritura) => typeof e?.estado === 'number' && e.estado < 300;
+const nuevas = (todas: Escritura[], desde: number, metodo: string, url: RegExp) =>
+  todas.slice(desde).filter((e) => e.metodo === metodo && url.test(e.url));
+
+/** Lee los avisos (sonner) que aparecen durante `ms` después de una acción. */
+async function avisosTras(page: Page, accion: () => Promise<unknown>, ms = 3500): Promise<string[]> {
+  const vistos: string[] = [];
+  await accion();
+  for (let t = 0; t < ms; t += 250) {
+    for (const a of await page.locator('[data-sonner-toast]').allInnerTexts()) if (!vistos.includes(a.trim())) vistos.push(a.trim());
+    await page.waitForTimeout(250);
+  }
+  return vistos;
+}
+
+async function elegir(page: Page, dialogo: Locator, indice: number | 'ultimo', opcion: RegExp) {
+  const combos = dialogo.getByRole('combobox');
+  const combo = indice === 'ultimo' ? combos.last() : combos.nth(indice);
+  await combo.click();
+  await page.getByRole('option', { name: opcion }).first().click();
+  await page.waitForTimeout(300);
+}
+
+const etiquetaDia = (f: Date) => f.toLocaleDateString('es-CL', { day: 'numeric', month: 'long', year: 'numeric' });
+
+/** Días futuros (desde mañana + `desde`) sin bloques en la grilla mensual visible. */
+async function diasLibres(page: Page, cuantos: number, desde = 2): Promise<string[]> {
+  const hoy = new Date();
+  const libres: string[] = [];
+  for (let d = desde; d <= 25 && libres.length < cuantos; d++) {
+    const etiqueta = etiquetaDia(new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate() + d));
+    const celda = page.getByRole('main').getByLabel(etiqueta, { exact: true });
+    if ((await celda.count()) === 1 && (await celda.locator('.sx__event').count()) === 0) libres.push(etiqueta);
+  }
+  if (libres.length < cuantos) throw new Error('No hay suficientes días futuros libres en la grilla del mes');
+  return libres;
+}
+
+const celdaDe = (page: Page, etiqueta: string) => page.getByRole('main').getByLabel(etiqueta, { exact: true });
+
+/** Borra los bloques de las 22:00 creados por la prueba en ese día (diálogo propio «Eliminar Disponibilidad»). */
+async function borrarBloquesQA(page: Page, etiqueta: string) {
+  await entrar(page, '/calendar', 'Calendario');
+  const celda = celdaDe(page, etiqueta);
+  for (let i = 0; i < 3; i++) {
+    const bloque = celda.locator('.sx__event').filter({ hasText: /^\s*22:00 - 2[23]:\d{2}\s*$/ }).first();
+    if ((await bloque.count()) === 0) return;
+    await bloque.getByRole('button', { name: 'Eliminar disponibilidad' }).click();
+    const dlg = page.getByRole('dialog', { name: /Eliminar Disponibilidad/i });
+    await dlg.getByRole('button', { name: 'Eliminar', exact: true }).click();
+    await expect(dlg).toBeHidden();
+    await page.waitForTimeout(1500);
+  }
+}
+
+test.describe('Escrituras', () => {
+  test('[HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar y eliminar', async ({ page, escrituras }, info) => {
+    await entrar(page, '/calendar', 'Calendario');
+    const [dia] = await diasLibres(page, 1);
+    let creado = false;
+    try {
+      // HAL-043: crear Teleconsulta
+      await celdaDe(page, dia).click();
+      const agregar = page.getByRole('dialog', { name: 'Agregar Disponibilidad' });
+      await elegir(page, agregar, 0, /Teleconsulta/);
+      await elegir(page, agregar, 2, /^22:00$/);
+      await elegir(page, agregar, 3, /^22:30$/);
+      let n = escrituras.length;
+      const avisoCrear = await avisosTras(page, () => agregar.getByRole('button', { name: 'Guardar' }).click());
+      const post = nuevas(escrituras, n, 'POST', /\/Availabilities/)[0];
+      creado = ok(post);
+      expect(post?.estado, `POST Availabilities · avisos: ${avisoCrear.join(' | ')}`).toBeLessThan(300);
+      expect(avisoCrear.join(' | ')).toMatch(/se creó correctamente/i);
+      await expect(celdaDe(page, dia)).toContainText('22:00 - 22:30');
+
+      // CP-020: «Editar disponibilidad» desde la vista Semana queda sobre el encabezado
+      await page.getByRole('button', { name: 'Seleccionar vista', exact: true }).click();
+      await page.getByRole('button', { name: 'Seleccionar vista Semana' }).click();
+      const bloqueSemana = page.locator('.sx__event').filter({ has: page.locator('button') }).filter({ hasText: '22:00 - 22:30' }).first();
+      for (let s = 0; s < 4 && (await bloqueSemana.count()) === 0; s++) {
+        await page.getByRole('main').getByRole('button', { name: 'Siguiente período' }).click();
+        await page.waitForTimeout(1200);
+      }
+      await bloqueSemana.getByText('22:00 - 22:30').first().click();
+      const editarSemana = page.getByRole('dialog', { name: 'Editar disponibilidad' });
+      await expect(editarSemana).toBeVisible();
+      const caja = await page.locator('.sx__week-grid__day-name').first().boundingBox();
+      const encimaDelEncabezado = await page.evaluate(
+        ([x, y]) => !!document.elementFromPoint(x, y)?.closest('.sx__week-header'),
+        [caja!.x + caja!.width / 2, caja!.y + caja!.height / 2],
+      );
+      expect(encimaDelEncabezado, 'CP-020: el encabezado de días tapa el oscurecido del diálogo').toBe(false);
+      await evidencia(page, info, 'escritura_disp', 'editar_semana');
+      await editarSemana.getByRole('button', { name: 'Cancelar' }).click();
+
+      // HAL-045: término anterior al inicio → aviso y nada enviado
+      await entrar(page, '/calendar', 'Calendario');
+      await celdaDe(page, dia).getByRole('button', { name: 'Editar disponibilidad' }).first().click();
+      const editar = page.getByRole('dialog', { name: 'Editar disponibilidad' });
+      await elegir(page, editar, 'ultimo', /^21:00$/);
+      n = escrituras.length;
+      const avisoInvalido = await avisosTras(page, () => editar.getByRole('button', { name: 'Guardar' }).click());
+      expect(nuevas(escrituras, n, 'PATCH', /\/Availabilities\//), 'HAL-045: no debe enviarse el PATCH con término anterior al inicio').toEqual([]);
+      expect(avisoInvalido.join(' | '), 'HAL-045: aviso de horario inválido').toMatch(/posterior a la hora de inicio/i);
+      await evidencia(page, info, 'escritura_disp', 'termino_antes_de_inicio');
+
+      // Edición válida: término 22:45 → se guarda y queda al recargar
+      await elegir(page, editar, 'ultimo', /^22:45$/);
+      n = escrituras.length;
+      const avisoValido = await avisosTras(page, () => editar.getByRole('button', { name: 'Guardar' }).click());
+      expect(nuevas(escrituras, n, 'PATCH', /\/Availabilities\//)[0]?.estado, `PATCH válido · avisos: ${avisoValido.join(' | ')}`).toBeLessThan(300);
+      await entrar(page, '/calendar', 'Calendario');
+      await expect(celdaDe(page, dia)).toContainText('22:00 - 22:45');
+    } finally {
+      if (creado) await borrarBloquesQA(page, dia);
+    }
+    await entrar(page, '/calendar', 'Calendario');
+    await expect(celdaDe(page, dia).locator('.sx__event'), 'El día de prueba debe quedar sin bloques').toHaveCount(0);
+  });
+
+  test('[HAL-044] Consulta Presencial sin precio configurado avisa y no crea el bloque', async ({ page, escrituras }, info) => {
+    await entrar(page, '/calendar', 'Calendario');
+    const [dia] = await diasLibres(page, 1, 3);
+    await celdaDe(page, dia).click();
+    const agregar = page.getByRole('dialog', { name: 'Agregar Disponibilidad' });
+    await elegir(page, agregar, 0, /Consulta Presencial/);
+    const institucion = agregar.getByRole('combobox').nth(1);
+    await institucion.click();
+    const biobio = page.getByRole('option', { name: /Biob/ });
+    test.skip((await biobio.count()) === 0, 'La cuenta de prueba ya no tiene la institución sin precio (Clínica Biobío)');
+    await biobio.first().click();
+    await elegir(page, agregar, 2, /^22:00$/);
+    await elegir(page, agregar, 3, /^22:30$/);
+    const n = escrituras.length;
+    const avisos = await avisosTras(page, () => agregar.getByRole('button', { name: 'Guardar' }).click());
+    await evidencia(page, info, 'escritura_disp', 'presencial_sin_precio');
+    const creado = nuevas(escrituras, n, 'POST', /\/Availabilities/).some(ok);
+    if (await agregar.isVisible()) await agregar.getByRole('button', { name: 'Cancelar' }).click();
+    if (creado) await borrarBloquesQA(page, dia);
+    expect(creado, 'HAL-044: se creó un bloque presencial sin precio').toBe(false);
+    expect(avisos.join(' | '), 'HAL-044: aviso de precios').toMatch(/Configura los precios de consulta/i);
+  });
+
+  test('[HAL-042] La API de usuarios no acepta cambios en CreatedAt', async ({ page }) => {
+    await abrir(page, '/dashboard', '¡Bienvenido a Medfull!');
+    const r = await page.evaluate(async () => {
+      const a = JSON.parse(sessionStorage.getItem('authState') ?? '{}');
+      const url = 'https://dsaludprod.azure-api.net/admin/v2/api/Users/' + a.user?.UserId;
+      const auth = { Authorization: 'Bearer ' + a.accessToken };
+      const get = async () => { const j = await (await fetch(url, { headers: auth })).json(); return j.Data ?? j.data ?? j; };
+      const antes = await get();
+      if (antes.CreatedAt === undefined || typeof antes.IsNotificationSoundActive !== 'boolean') return { error: 'No se pudo leer el usuario' };
+      const patch = (ops: unknown) => fetch(url, { method: 'PATCH', headers: { ...auth, 'Content-Type': 'application/json-patch+json' }, body: JSON.stringify(ops) });
+      let estado = 0, cambio = false, restaurado = true;
+      try {
+        estado = (await patch([
+          { op: 'replace', path: '/IsNotificationSoundActive', value: antes.IsNotificationSoundActive },
+          { op: 'replace', path: '/CreatedAt', value: '2000-01-01T00:00:00' },
+        ])).status;
+        cambio = (await get()).CreatedAt !== antes.CreatedAt;
+      } finally {
+        if (cambio) {
+          await patch([{ op: 'replace', path: '/CreatedAt', value: antes.CreatedAt }]);
+          const despues = await get();
+          restaurado = despues.CreatedAt === antes.CreatedAt && despues.IsNotificationSoundActive === antes.IsNotificationSoundActive;
+        }
+      }
+      return { estado, cambio, restaurado };
+    });
+    expect(r.error, r.error).toBeUndefined();
+    expect(r.restaurado, 'CreatedAt y la preferencia de sonido deben quedar con su valor original').toBe(true);
+    expect(r.cambio, `HAL-042: el PATCH (estado ${r.estado}) cambió CreatedAt (se restauró)`).toBe(false);
+  });
+
+  test('[HAL-049] Exámenes y Formularios avisan y confirman como el resto de la app', async ({ page, escrituras, dialogosNativos }, info) => {
+    const grupo = `${marcaQA()} Examenes`;
+    const formulario = `${marcaQA()} Formulario`;
+    const problemas: string[] = [];
+
+    // Exámenes predeterminados
+    await abrir(page, '/formularios/examenes-predeterminados', 'Exámenes predeterminados');
+    await page.getByRole('main').getByRole('button', { name: 'Agregar' }).click();
+    let dlg = page.getByRole('dialog').first();
+    let n = escrituras.length;
+    const avisoVacio = await avisosTras(page, () => dlg.getByRole('button', { name: 'Guardar' }).click(), 1500);
+    const burbuja = await dlg.locator('input').first().evaluate((i: HTMLInputElement) => i.validationMessage).catch(() => '');
+    if (burbuja) problemas.push(`Exámenes con nombre vacío muestra la burbuja del navegador («${burbuja}»)`);
+    if (!avisoVacio.length && !burbuja) problemas.push('Exámenes con nombre vacío no avisa nada');
+    if (nuevas(escrituras, n, 'POST', /ExamGroups/).length) problemas.push('Exámenes envió un grupo con nombre vacío');
+    await dlg.getByRole('textbox').first().fill(grupo);
+    n = escrituras.length;
+    const avisoCrear = await avisosTras(page, () => dlg.getByRole('button', { name: 'Guardar' }).click());
+    expect(nuevas(escrituras, n, 'POST', /ExamGroups/)[0]?.estado, 'POST ExamGroups').toBeLessThan(300);
+    if (!avisoCrear.some((a) => /^El grupo de exámenes se creó correctamente\.?$/i.test(a))) problemas.push(`Exámenes al crear avisa: ${avisoCrear.join(' | ') || '(nada)'}`);
+    try {
+      const fila = page.getByRole('main').locator('tbody tr').filter({ hasText: grupo }).first();
+      await fila.getByRole('button', { name: /Eliminar/i }).first().click();
+      await page.waitForTimeout(800);
+      if (dialogosNativos.length) problemas.push(`Exámenes pide confirmar con un diálogo nativo (${dialogosNativos.join('; ')})`);
+      const conf = page.getByRole('dialog').filter({ hasText: /Eliminar/ }).first();
+      if (await conf.isVisible()) {
+        n = escrituras.length;
+        const avisoBorrar = await avisosTras(page, () => conf.getByRole('button', { name: 'Eliminar', exact: true }).click());
+        expect(nuevas(escrituras, n, 'DELETE', /ExamGroups/)[0]?.estado, 'DELETE ExamGroups').toBeLessThan(300);
+        if (!avisoBorrar.some((a) => /se eliminó correctamente/i.test(a))) problemas.push(`Exámenes al eliminar avisa: ${avisoBorrar.join(' | ') || '(nada)'}`);
+      }
+    } finally {
+      await abrir(page, '/formularios/examenes-predeterminados', 'Exámenes predeterminados');
+      await expect(page.getByRole('main').locator('tbody tr').filter({ hasText: grupo }), 'El grupo de prueba quedó sin borrar').toHaveCount(0);
+    }
+
+    // Formularios de atención
+    await abrir(page, '/formularios/atencion', 'Formularios de atención');
+    await page.getByRole('main').getByRole('button', { name: 'Agregar' }).click();
+    dlg = page.getByRole('dialog').first();
+    await dlg.getByRole('textbox').first().fill(formulario);
+    n = escrituras.length;
+    const avisoForm = await avisosTras(page, () => dlg.getByRole('button', { name: 'Guardar' }).click());
+    expect(nuevas(escrituras, n, 'POST', /\/Forms/)[0]?.estado, 'POST Forms').toBeLessThan(300);
+    if (!avisoForm.some((a) => /^El formulario se creó correctamente\.?$/.test(a))) problemas.push(`Formularios al crear avisa: ${avisoForm.join(' | ') || '(nada)'}`);
+    try {
+      if (!page.url().endsWith('/formularios/atencion')) await abrir(page, '/formularios/atencion', 'Formularios de atención');
+      const fila = page.getByRole('main').locator('tbody tr').filter({ hasText: formulario }).first();
+      await fila.getByRole('button', { name: /Eliminar/i }).first().click();
+      const conf = page.getByRole('dialog').filter({ hasText: /Eliminar/ }).first();
+      n = escrituras.length;
+      const avisoBorrar = await avisosTras(page, () => conf.getByRole('button', { name: 'Eliminar', exact: true }).click());
+      expect(nuevas(escrituras, n, 'DELETE', /\/Forms\//)[0]?.estado, 'DELETE Forms').toBeLessThan(300);
+      if (!avisoBorrar.some((a) => /^El formulario se eliminó correctamente\.?$/.test(a))) problemas.push(`Formularios al eliminar avisa: ${avisoBorrar.join(' | ') || '(nada)'}`);
+    } finally {
+      await abrir(page, '/formularios/atencion', 'Formularios de atención');
+      await expect(page.getByRole('main').locator('tbody tr').filter({ hasText: formulario }), 'El formulario de prueba quedó sin borrar').toHaveCount(0);
+    }
+    await evidencia(page, info, 'escritura_form', 'sin_datos_de_prueba');
+    expect(problemas, 'HAL-049: avisos y confirmaciones').toEqual([]);
+  });
+
+  test('Estado limpio: no quedan datos «PRUEBA QA» de esta corrida', async ({ page }) => {
+    for (const [ruta, titulo] of [['/formularios/examenes-predeterminados', 'Exámenes predeterminados'], ['/formularios/atencion', 'Formularios de atención']]) {
+      await abrir(page, ruta, titulo);
+      await expect(page.getByRole('main').locator('tbody tr').filter({ hasText: 'PRUEBA QA' }), `Datos de prueba en ${ruta}`).toHaveCount(0);
+    }
+  });
+});

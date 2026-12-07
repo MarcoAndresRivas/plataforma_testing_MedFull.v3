@@ -1,4 +1,4 @@
-/** Módulo: consistencia global. Casos CP-018, CP-027 y CP-042. */
+/** Módulo: consistencia global. Casos CP-018, CP-027 y CP-042; desde IT-13, bloqueos de la CSP en la consola (HAL-052). */
 import { test, expect, abrir, entrar } from '../../fixtures';
 
 const RUTAS: [string, string][] = [
@@ -76,5 +76,24 @@ test.describe('Global', () => {
     await entrar(page, '/agenda', 'Agenda');
     const depuracion = mensajes.filter((t) => /getUser response|:>>|UserId|LastName/.test(t));
     expect(depuracion.length, `Mensajes de depuración o con datos del usuario en la consola (${depuracion.length})`).toBe(0);
+  });
+
+  // Desde IT-13: CP-042 solo buscaba datos personales y mensajes de depuración, así que no vio los errores que deja
+  // la CSP nueva (HAL-052). Esta prueba recorre las secciones principales con la sesión del médico y falla si el
+  // navegador bloquea alguna conexión, script, estilo o recurso por la Content-Security-Policy.
+  test('[HAL-052] La consola no muestra bloqueos de la CSP al recorrer la app', async ({ page }) => {
+    const bloqueos = new Map<string, number>();
+    page.on('console', (m) => {
+      const t = m.text();
+      if (!/Content Security Policy/i.test(t)) return;
+      const destino = (/'(https?:\/\/[^'?]+)/.exec(t)?.[1] ?? t.slice(0, 80)).replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, '{id}');
+      bloqueos.set(destino, (bloqueos.get(destino) ?? 0) + 1);
+    });
+    for (const [ruta, titulo] of [['/dashboard', '¡Bienvenido a Medfull!'], ['/chat', 'Chat'], ['/agenda', 'Agenda'], ['/calendar', 'Calendario'], ['/documents', 'Documentos'], ['/ingresos', 'Ingresos']] as const) {
+      await abrir(page, ruta, titulo);
+      await page.waitForTimeout(1500);
+    }
+    const lista = [...bloqueos].map(([u, n]) => `${u} (×${n})`);
+    expect(lista, 'Recursos que la CSP bloqueó').toEqual([]);
   });
 });
