@@ -1,0 +1,29 @@
+EV-IT14-SEGURIDAD-01 · Build publicado, encabezados, CSP, Sentry y revisión de los cambios informados por el desarrollador
+Iteración: IT-14 (10/12/2026, 10:30 a 11:30 hora de Chile) · Solo GET y OPTIONS sin credenciales, más el tráfico y la consola del navegador de pruebas (Playwright) con las sesiones del médico y del facilitador; una escritura de prueba en HAL-042, restaurada
+No se copian valores de secretos, claves, cookies ni tokens: [REDACTADO].
+
+1. Build publicado (https://proud-river-0dbcd9e0f.5.azurestaticapps.net/)
+- Build nuevo: index-DuSB7kMj (1.620.726 bytes), Last-Modified: Thu, 10 Dec 2026 12:18:41 GMT (09:18 del 10/12, hora de Chile). Antes: index-BzsN5qPE del 04/12 (1.619.485 bytes; +1.241 bytes).
+- El desarrollador informó como corregidos HAL-020, HAL-024, HAL-028, HAL-031 y HAL-042. En el código nuevo y en el navegador:
+  - HAL-031: corregido. La pestaña de Precios queda «Precios consulta | Medfull» y coincide con el encabezado y el menú (texto «Precios consulta» en el código).
+  - HAL-020: sigue corregido (ya lo estaba desde IT-13). Tras el ícono Agenda, /documents muestra «Dashboard · Documentos»; /agenda por URL muestra «Agenda · Pacientes hoy» y /ingresos «Configuración».
+  - HAL-024: cambio parcial. Servicios (Services?types=1), GetServices y Equipo médico (Staffs/User) se piden una sola vez por sesión: tras 5 cambios entre Dashboard, Disponibilidad y Agenda, y 3 cambios de vista del calendario, cada uno quedó en 1 petición (solo se repite Availabilities, que depende del rango). Pero Equipo médico sigue sin paginar: /Staffs/User/{id}?page=1&size=99999999 (también PrescriptionGroups con size 99999999 en el código principal, y 2 apariciones más en el módulo organization, sin revisar).
+  - HAL-028: sigue igual. El código tiene un solo texto para «sin médico elegido» (sidebar.select_doctor = «Selecciona un médico para ver sus pacientes.») y Disponibilidad del facilitador lo muestra.
+  - HAL-042: sigue igual. PATCH /admin/v2/api/Users/{id} con un cambio permitido (IsNotificationSoundActive) y /CreatedAt respondió 200 y CreatedAt quedó en 1999-12-31 (hora de Chile). Se restauró al valor original (2020-04-21) y se verificó. Observación: en el código nuevo, la lista de rutas que la app envía al actualizar el perfil (updateProfile, filtra con un Set) incluye /CreatedAt, /UpdatedAt y /DeletedAt junto con los campos editables. Ese filtro solo limita lo que envía la app; la protección debe estar en la API.
+- No estaba en la lista: HAL-026 quedó corregido. El facilitador, al abrir por URL las 7 secciones exclusivas del médico (/ingresos, /consultation-types, /consultation-prices y las 4 de /formularios), vuelve a /dashboard. Sus secciones propias (Información personal, Preferencias y Equipo médico) siguen abriendo, y el médico sigue abriendo las 7.
+- Siguen igual en el código: el texto «Últimas Agendadas:» (HAL-014), identityClientSecret con valor (HAL-041, valor no copiado), medfullUrl a /medfull/v2 (HAL-011) y «6 Total · 0 Nuevos» en la tarjeta Disponibilidad (HAL-013).
+- Sentry (HAL-051): sin cambios. Sentry.init con environment "production", Replay con replaysSessionSampleRate 0.1, captura de consola con niveles log, warn y error, y justo después tres métricas fijas de ejemplo: count("button_click", 1), gauge("page_load_time", 150) y distribution("response_time", 200). Clave pública del dsn no copiada: [REDACTADO].
+- Sin console.log en el bundle principal (HAL-040 sigue corregido); quedan 1 en el diálogo de agregar y 98 dentro de la librería de videollamada (opentok), que no son del código del equipo.
+
+2. Encabezados del sitio (GET /)
+- Sin cambios respecto de IT-13: Content-Security-Policy efectiva con frame-ancestors 'none', X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Strict-Transport-Security: max-age=10886400; includeSubDomains; preload y Referrer-Policy: same-origin. Sin <meta http-equiv> en el HTML (HAL-037 corregido).
+- connect-src igual que en IT-13 (self, dsaludprod.azure-api.net, dsalud-ntf-prod https y wss, dsalud-files-prod, unpkg.com, google.com, gstatic.com, *.opentok.com, *.tokbox.com, *.vonage.com y https://*.sentry.io). Sigue sin incluir https://dsalud-comm-prod.azurewebsites.net (communicationUrl del Chat) y https://*.sentry.io sigue sin cubrir sentry.io sin subdominio (HAL-052).
+- La consola del navegador lo confirma en el login y en el dashboard: «Connecting to 'https://sentry.io/api/…/envelope/…' violates the following Content Security Policy directive: connect-src …» y «Refused to connect because it violates the document's Content Security Policy». El Chat muestra «No se pudieron recuperar las conversaciones.».
+- 404 de un recurso inexistente (/assets/no-existe.js): sin nosniff, sin CSP y sin X-Frame-Options (HAL-035). También hay un 404 de /favicon.ico en cada carga (no hay <link rel="icon"> en el HTML).
+
+3. API y servidor de identidad (sin cambios)
+- GET /admin/v2/api/Users/me sin token: 401, sin nosniff (HAL-035). Prueba de la suite para CORS con origen ajeno: Access-Control-Allow-Origin: * (HAL-034).
+- Servidor de identidad: /Account/Register público con el formulario (HAL-046); sin HSTS ni CSP, con X-Powered-By, y flujos implicit y password anunciados (HAL-047). Pruebas de la suite.
+
+4. Login (HAL-010, riesgo aceptado)
+- /auth/login sigue abriendo con correo y contraseña llenos (valores no copiados). Al guardar la sesión del médico con «npm run login» se guardó la cuenta del facilitador porque el formulario viene relleno con esa cuenta; hubo que repetir el login borrando lo relleno.

@@ -74,6 +74,29 @@ test.describe('Global', () => {
     expect(staffs.filter((u) => u.includes('size=99999999'))).toEqual([]);
   });
 
+  // Desde IT-14: el build del 10/12 guarda los catálogos durante la sesión (HAL-024, parte «peticiones repetidas»).
+  // Pasa si Servicios, GetServices y Equipo médico se piden una sola vez aunque se cambie varias veces entre
+  // Disponibilidad y Agenda. Si vuelve a repetirlas, falla. La parte «sin paginar» (size=99999999) sigue en la prueba anterior.
+  test('[HAL-024] Los catálogos de Disponibilidad y Agenda se piden una sola vez por sesión', async ({ page }) => {
+    const pedidas: string[] = [];
+    page.on('request', (q) => {
+      if (q.method() !== 'GET') return;
+      const u = q.url().replace(/[0-9a-f]{8}-[0-9a-f-]{27}/gi, '{id}').replace(/^.*\/api/, '').replace(/\?.*$/, '');
+      if (/^\/(Services|Users\/\{id\}\/GetServices|Staffs\/User\/\{id\})$/.test(u)) pedidas.push(u);
+    });
+    await entrar(page, '/calendar', 'Calendario');
+    for (const icono of ['Agenda', 'Disponibilidad', 'Agenda', 'Disponibilidad']) {
+      await page.getByRole('button', { name: icono, exact: true }).first().click();
+      await page.waitForTimeout(1500);
+      await page.waitForLoadState('networkidle').catch(() => {});
+    }
+    expect(pedidas.length, 'Se pidió al menos un catálogo (si no, la prueba no mide nada)').toBeGreaterThan(0);
+    const repetidas = ['/Services', '/Users/{id}/GetServices', '/Staffs/User/{id}']
+      .map((r) => `${r} ×${pedidas.filter((x) => x === r).length}`)
+      .filter((t) => !t.endsWith('×0') && !t.endsWith('×1'));
+    expect(repetidas, 'Catálogos pedidos más de una vez en la sesión').toEqual([]);
+  });
+
   // Solo informa cuántos mensajes hay y de qué tipo: nunca imprime su contenido (puede traer datos personales).
   test('CP-042 [HAL-040] La consola no muestra datos del usuario ni mensajes de depuración', async ({ page }) => {
     const mensajes: string[] = [];

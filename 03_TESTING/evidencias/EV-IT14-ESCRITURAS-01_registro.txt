@@ -1,0 +1,26 @@
+EV-IT14-ESCRITURAS-01 · Registro de las escrituras manuales de IT-14 (reprueba de HAL-042)
+Iteración: IT-14 (10/12/2026, 10:30 a 11:30 hora de Chile) · Build index-DuSB7kMj · Cuenta de prueba del médico (sesión ingresada por el tester).
+Autorización: el tester aprobó escrituras con cuentas de prueba aunque queden en producción (27/11/2026) y pidió una nueva iteración (10/12/2026).
+Salvaguarda activa: el navegador de pruebas cortaba cualquier escritura a dsaludprod.azure-api.net/medfull/v2 (producción). Ninguna escritura salió a esa ruta.
+Ids y datos personales omitidos ({id}, [REDACTADO]).
+
+| # | Hallazgo | Prueba | Petición | Estado | Resultado |
+|---|---|---|---|---|---|
+| 1 | HAL-042 | PATCH directo [replace /IsNotificationSoundActive (mismo valor), replace /CreatedAt 2000-01-01] | PATCH /admin/v2/api/Users/{id} | 200 | CreatedAt cambió a 1999-12-31 (hora de Chile). El desarrollador informó el hallazgo como corregido; Persiste |
+| 2 | — | Restaurar CreatedAt al valor original (2020-04-21) | PATCH /admin/v2/api/Users/{id} | 200 | Valor original restaurado y verificado; preferencia de sonido sin cambios |
+
+2 peticiones de escritura manuales. Ninguna a producción (medfull/v2).
+Estado final verificado: CreatedAt y preferencia de sonido con sus valores originales.
+
+Las escrituras automatizadas de la suite (proyecto escrituras: HAL-043, HAL-044, HAL-045, HAL-049, CP-020 y HAL-042) quedan en EV-IT14-ESCRITURAS-02_suite.txt.
+
+Observación del código publicado (HAL-042)
+- El build nuevo tiene en el cliente una lista de rutas permitidas al actualizar el perfil (updateProfile, un Set) que incluye /CreatedAt, /UpdatedAt y /DeletedAt junto con los campos editables. Ese filtro solo limita lo que envía la app: la API debe rechazar por sí misma cualquier patch con rutas de auditoría, identidad, roles o membresías.
+
+Otras revisiones con la misma sesión (solo lectura)
+- HAL-020: tras el ícono Agenda, /documents y /alerts muestran el panel «Dashboard · Documentos» y «Dashboard · Alertas»; /agenda por URL muestra «Agenda · Pacientes hoy». Sigue corregido (EV-IT14-REVISION_HAL020-02_agenda_a_documentos.png, EV-IT14-REVISION_HAL020-03_documentos_a_alertas.png).
+- HAL-024: Services, GetServices y Staffs/User se piden una sola vez por sesión; Staffs sigue con size=99999999 (EV-IT14-REVISION_HAL024-01_disponibilidad_carga.png).
+- HAL-026: el facilitador que abre por URL las 7 secciones exclusivas del médico vuelve a /dashboard (EV-IT14-REVISION_HAL026-01_facilitador_abre_ingresos.png, EV-IT14-REVISION_HAL026-02_facilitador_abre_consultation-prices.png).
+- HAL-028: Disponibilidad del facilitador, antes de elegir médico, sigue con «Selecciona un médico para ver sus pacientes.» (EV-IT14-REVISION_HAL028-01_facilitador_disponibilidad_sin_medico.png).
+- HAL-031: la pestaña de Precios dice «Precios consulta | Medfull» y coincide con el encabezado (EV-IT14-REVISION_HAL031-01_precios_consulta.png).
+- HAL-013: «6 Total · 0 Nuevos» (EV-IT14-REVISION_HAL013-01_dashboard_tarjetas.png). HAL-027: Ingresos abre con el período 10/11/2026 a 10/12/2026 (EV-IT14-REVISION_HAL027-01_ingresos_periodo.png).

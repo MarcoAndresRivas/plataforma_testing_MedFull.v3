@@ -86,7 +86,7 @@ Los resultados quedan en `resultados\resultados.json` y el reporte en `reporte\i
 | doctor | `modulos/doctor/chat.spec.ts` | CP-022, HAL-012 |
 | doctor | `modulos/doctor/documentos_alertas.spec.ts` | CP-023, HAL-020 |
 | doctor | `modulos/doctor/configuracion.spec.ts` | CP-007 a CP-010, CP-012 a CP-014, CP-024 a CP-026, HAL-031 y HAL-048 (desde IT-08) |
-| doctor | `modulos/doctor/global.spec.ts` | CP-018 (incluye Cuestionarios, Recetas y Exámenes predeterminados), CP-027, CP-042, HAL-011, HAL-021, HAL-024, HAL-025, HAL-040; HAL-052 (bloqueos de la CSP en la consola, desde IT-13) |
+| doctor | `modulos/doctor/global.spec.ts` | CP-018 (incluye Cuestionarios, Recetas y Exámenes predeterminados), CP-027, CP-042, HAL-011, HAL-021, HAL-024, HAL-025, HAL-040; HAL-052 (bloqueos de la CSP en la consola, desde IT-13); HAL-024 en dos pruebas desde IT-14 (catálogos una sola vez por sesión: pasa; Equipo médico sin `size=99999999`: falla) |
 | doctor | `modulos/doctor/ficha_clinica.spec.ts` | CP-040, HAL-038, HAL-039, HAL-050 (Agenda → «Ver datos del paciente» → «Ver ficha clínica»; busca horas hasta 4 semanas atrás; la captura tapa toda la ficha y los mensajes nunca muestran el título con el nombre del paciente). Desde IT-12, HAL-039 tolera el 404 ya capturado de Forms/Type/.../Default y falla si queda un AxiosError sin capturar |
 | doctor | `modulos/doctor/sesion.spec.ts` | CP-038, HAL-033 (solo informa nombres de campos, nunca valores) |
 | escrituras | `modulos/escrituras/escrituras.spec.ts` | Solo con `-Escrituras` (desde IT-13): HAL-043, HAL-045 y CP-020 (crear, editar y borrar un bloque Teleconsulta), HAL-044, HAL-042 (restaura CreatedAt) y HAL-049, más una prueba de estado limpio |
