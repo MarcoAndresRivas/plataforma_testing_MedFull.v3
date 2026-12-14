@@ -1,15 +1,15 @@
 # Hallazgos abiertos para corregir
 
-Generado el 10/12/2026 desde `03_TESTING/datos` · última iteración **IT-14** (2026-12-10) sobre build index-DuSB7kMj · 16 hallazgos activos.
+Generado el 14/12/2026 desde `03_TESTING/datos` · última iteración **IT-15** (2026-12-14) sobre build index-CXBUKIJD · 17 hallazgos activos.
 
 Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están en `03_TESTING/evidencias/`; el detalle completo y el historial, en el panel (`index.html`, sección Hallazgos).
 
 | Quién corrige | Hallazgos | IDs |
 |---|---|---|
 | Servidor de identidad | 3 | HAL-041, HAL-046, HAL-047 |
-| Backend (API) | 2 | HAL-033, HAL-042 |
+| Backend (API) | 3 | HAL-053, HAL-033, HAL-042 |
 | Infraestructura (Azure) | 3 | HAL-052, HAL-034, HAL-035 |
-| Frontend | 10 | HAL-011, HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-024, HAL-022, HAL-028, HAL-029 |
+| Frontend | 11 | HAL-053, HAL-011, HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-024, HAL-022, HAL-028, HAL-029 |
 
 ## Servidor de identidad
 
@@ -49,6 +49,15 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 ## Backend (API)
 
+### HAL-053 · Preferencias ya no guarda: la app envía el perfil a Users/{id}/Test y la API responde 403
+
+**Alta** · prioridad Alta · Confirmado · módulo Preferencias · detectado en IT-15 · corrigen: Frontend y Backend (API)
+
+- **Qué se observó:** El build index-CXBUKIJD (11/12/2026, 18:21) cambió updateProfile: ahora guarda el perfil con PATCH /admin/v2/api/Users/{id}/Test en vez de PATCH /Users/{id}. Con la cuenta de prueba del médico, ese endpoint responde 403 con cuerpo vacío a cualquier cambio, incluso a uno inofensivo (el mismo valor de IsNotificationSoundActive) y a uno que solo toca /CreatedAt, mientras la misma sesión lee al usuario sin problema (GET 200). En Configuración > Preferencias, al tocar «Sonido en notificaciones» aparece «No se pudo actualizar el perfil. Intenta nuevamente.» y el interruptor queda como estaba: ninguna preferencia se puede guardar. updateProfile es también la función de Información personal (nombre, foto, firma, código de ficha, zona horaria), que no se probó para no escribir datos personales. En IT-07 el mismo cambio respondía 200 con «Perfil se actualizó correctamente.».
+- **Por qué importa:** Es una regresión del build del 11/12: un cambio de endpoint dejó al médico sin poder guardar sus preferencias y, probablemente, su perfil (nombre, foto, firma). Además, el 403 en todo impide comprobar si el endpoint nuevo corrige HAL-042.
+- **Qué hacer:** Volver al endpoint anterior (PATCH /Users/{id}) o habilitar /Users/{id}/Test para el rol del médico, y confirmar si /Test y medfullTestUrl son rutas de pruebas que no deberían estar en el build que apunta a producción. Antes de publicar un cambio de endpoint, probar con la cuenta del médico «cambiar el sonido y revertirlo» (prueba [HAL-053] de la suite). Mantener en la API el rechazo de campos de auditoría (HAL-042) en el endpoint definitivo.
+- **Evidencias:** `EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png`, `EV-IT15-ESCRITURAS-01_registro.txt`, `EV-IT15-SEGURIDAD-01_build_y_endpoint.txt`
+
 ### HAL-033 · La sesión completa (tokens y datos personales) queda en sessionStorage
 
 **Normal** · prioridad Alta · Confirmado · módulo Seguridad · detectado en IT-05 · corrigen: Frontend y Backend (API)
@@ -66,9 +75,9 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 - **Qué se observó:** PATCH /admin/v2/api/Users/{id} acepta JSON Patch sobre cualquier ruta: un cambio que mezcla un campo permitido (IsNotificationSoundActive) y uno de auditoría (CreatedAt) respondió 200 y CreatedAt quedó en 1999-12-31. Se restauró. No se probaron roles, identificadores ni membresías, que podrían estar igual de expuestos.
 - **Por qué importa:** El backend aplica cualquier cambio que el usuario envíe sobre su propio registro, incluso en campos que solo el sistema debería tocar. Si lo mismo vale para roles o membresías, un usuario podría darse permisos; eso no se probó.
-- **Qué hacer:** Aplicar en el backend una lista blanca de rutas editables por el titular; rechazar completo un patch con rutas prohibidas (auditoría, identidad, roles, membresías) y probarlo con una prueba automática del equipo.
-- **Última reprueba:** IT-14 (10/12/2026): Persiste: el desarrollador lo informó como corregido, pero PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró al valor original, verificado). En el código, el filtro updateProfile de la app incluye /CreatedAt, /UpdatedAt y /DeletedAt junto con los campos editables; ese filtro solo limita lo que envía la app, la protección debe estar en la API.
-- **Evidencias:** `EV-IT07-ESCRITURAS-01_registro.txt`, `EV-IT09-ESCRITURAS-01_registro.txt`, `EV-IT10-ESCRITURAS-01_registro.txt`, `EV-IT11-ESCRITURAS-01_registro.txt`, `EV-IT12-ESCRITURAS-01_registro.txt`, `EV-IT13-ESCRITURAS-01_registro.txt`, `EV-IT13-ESCRITURAS-02_suite.txt`, `EV-IT14-ESCRITURAS-01_registro.txt`, `EV-IT14-SEGURIDAD-01_build_encabezados.txt`
+- **Qué hacer:** Aplicar en el backend una lista blanca de rutas editables por el titular; rechazar completo un patch con rutas prohibidas (auditoría, identidad, roles, membresías) y probarlo con una prueba automática del equipo. Aplicarlo en el endpoint que use la app; si /Users/{id}/Test es el definitivo, cerrar también /Users/{id}, que sigue aceptando CreatedAt.
+- **Última reprueba:** IT-15 (14/12/2026): Persiste: el desarrollador lo informó como solucionado, pero con el build del 11/12 PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (200; cambió a 1999-12-31 y se restauró al valor original, verificado). La app ahora guarda el perfil en /Users/{id}/Test, que responde 403 a todo, incluso a un cambio permitido (ver HAL-053): ahí no se puede saber si se rechaza /CreatedAt, y el endpoint anterior sigue abierto. El filtro del cliente (updateProfile) sigue incluyendo /CreatedAt, /UpdatedAt y /DeletedAt.
+- **Evidencias:** `EV-IT07-ESCRITURAS-01_registro.txt`, `EV-IT09-ESCRITURAS-01_registro.txt`, `EV-IT10-ESCRITURAS-01_registro.txt`, `EV-IT11-ESCRITURAS-01_registro.txt`, `EV-IT12-ESCRITURAS-01_registro.txt`, `EV-IT13-ESCRITURAS-01_registro.txt`, `EV-IT13-ESCRITURAS-02_suite.txt`, `EV-IT14-ESCRITURAS-01_registro.txt`, `EV-IT14-SEGURIDAD-01_build_encabezados.txt`, `EV-IT15-ESCRITURAS-01_registro.txt`, `EV-IT15-SEGURIDAD-01_build_y_endpoint.txt`
 - **Prueba automática:** `modulos/escrituras/escrituras.spec.ts:172` — Falla en IT-14. Para repetirla: `powershell -ExecutionPolicy Bypass -File .\ejecutar_pruebas.ps1 -Escrituras -Solo "HAL-042"` (PowerShell, en `03_TESTING\pruebas`)
 
 
@@ -108,6 +117,15 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 
 ## Frontend
+
+### HAL-053 · Preferencias ya no guarda: la app envía el perfil a Users/{id}/Test y la API responde 403
+
+**Alta** · prioridad Alta · Confirmado · módulo Preferencias · detectado en IT-15 · corrigen: Frontend y Backend (API)
+
+- **Qué se observó:** El build index-CXBUKIJD (11/12/2026, 18:21) cambió updateProfile: ahora guarda el perfil con PATCH /admin/v2/api/Users/{id}/Test en vez de PATCH /Users/{id}. Con la cuenta de prueba del médico, ese endpoint responde 403 con cuerpo vacío a cualquier cambio, incluso a uno inofensivo (el mismo valor de IsNotificationSoundActive) y a uno que solo toca /CreatedAt, mientras la misma sesión lee al usuario sin problema (GET 200). En Configuración > Preferencias, al tocar «Sonido en notificaciones» aparece «No se pudo actualizar el perfil. Intenta nuevamente.» y el interruptor queda como estaba: ninguna preferencia se puede guardar. updateProfile es también la función de Información personal (nombre, foto, firma, código de ficha, zona horaria), que no se probó para no escribir datos personales. En IT-07 el mismo cambio respondía 200 con «Perfil se actualizó correctamente.».
+- **Por qué importa:** Es una regresión del build del 11/12: un cambio de endpoint dejó al médico sin poder guardar sus preferencias y, probablemente, su perfil (nombre, foto, firma). Además, el 403 en todo impide comprobar si el endpoint nuevo corrige HAL-042.
+- **Qué hacer:** Volver al endpoint anterior (PATCH /Users/{id}) o habilitar /Users/{id}/Test para el rol del médico, y confirmar si /Test y medfullTestUrl son rutas de pruebas que no deberían estar en el build que apunta a producción. Antes de publicar un cambio de endpoint, probar con la cuenta del médico «cambiar el sonido y revertirlo» (prueba [HAL-053] de la suite). Mantener en la API el rechazo de campos de auditoría (HAL-042) en el endpoint definitivo.
+- **Evidencias:** `EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png`, `EV-IT15-ESCRITURAS-01_registro.txt`, `EV-IT15-SEGURIDAD-01_build_y_endpoint.txt`
 
 ### HAL-011 · El frontend mezcla el backend de producción y el de prueba
 

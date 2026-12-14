@@ -1,0 +1,27 @@
+EV-IT15-ESCRITURAS-01 · Registro de las escrituras de IT-15 (reprueba de HAL-042 y prueba de Preferencias)
+Iteración: IT-15 (14/12/2026, 10:10 a 10:20 hora de Chile) · Build index-CXBUKIJD · Cuenta de prueba del médico (sesión abierta en el navegador de pruebas).
+Autorización: el tester aprobó escrituras con cuentas de prueba aunque queden en producción (27/11/2026) y pidió revisar HAL-042 el 14/12/2026.
+Todas las escrituras fueron a /admin/v2/api/Users. Ninguna salió a dsaludprod.azure-api.net/medfull/v2 (producción).
+Ids, tokens y datos personales omitidos ({id}, [REDACTADO]); no se copian cuerpos de respuesta.
+
+| # | Hallazgo | Prueba | Petición | Estado | Resultado |
+|---|---|---|---|---|---|
+| 1 | HAL-042 | PATCH directo [replace /IsNotificationSoundActive (mismo valor), replace /CreatedAt 2000-01-01], la misma carga de la prueba [HAL-042] de la suite | PATCH /admin/v2/api/Users/{id} | 200 | CreatedAt cambió a 1999-12-31 (hora de Chile). El desarrollador informó el hallazgo como solucionado; Persiste |
+| 2 | — | Restaurar CreatedAt al valor original (2020-04-21) | PATCH /admin/v2/api/Users/{id} | 200 | Valor original restaurado y verificado; preferencia de sonido sin cambios |
+| 3 | HAL-042 | Endpoint nuevo, solo un campo permitido [replace /IsNotificationSoundActive (mismo valor)] | PATCH /admin/v2/api/Users/{id}/Test | 403 | Cuerpo vacío. Sin cambios en el usuario |
+| 4 | HAL-042 | Endpoint nuevo, [campo permitido + replace /CreatedAt 2000-01-01] | PATCH /admin/v2/api/Users/{id}/Test | 403 | Cuerpo vacío. CreatedAt sin cambios |
+| 5 | HAL-042 | Endpoint nuevo, solo [replace /CreatedAt 2000-01-01] | PATCH /admin/v2/api/Users/{id}/Test | 403 | Cuerpo vacío. CreatedAt sin cambios |
+| 6 | HAL-053 | Preferencias: tocar «Sonido en notificaciones» (activado a desactivado) | PATCH /admin/v2/api/Users/{id}/Test [replace /IsNotificationSoundActive false] | 403 | Aviso «No se pudo actualizar el perfil. Intenta nuevamente.»; el interruptor sigue activado y el servidor conserva el valor (EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png) |
+
+6 peticiones de escritura registradas: 2 aceptadas (200) y 4 rechazadas (403). El interruptor de Preferencias se tocó 3 veces con el mismo resultado
+(aviso de error y sin cambio); la petición de la fila 6 se registró en una de ellas.
+
+Estado final verificado (GET /admin/v2/api/Users/{id}: 200): CreatedAt con su valor original (2020-04-21), IsNotificationSoundActive y IsAutomaticOpenChat sin cambios respecto del inicio.
+
+Lectura de los resultados
+- HAL-042: PATCH /Users/{id} sigue aceptando /CreatedAt. En el endpoint nuevo (/Users/{id}/Test) las tres cargas dan 403, también la que solo cambia un campo permitido;
+  por eso ahí no se puede saber si se rechaza /CreatedAt o si el endpoint rechaza todo.
+- HAL-053: con el mismo token, Preferencias ya no puede guardar (en IT-07 el mismo cambio hacía PATCH /Users/{id} → 200 y el aviso «Perfil se actualizó correctamente.»).
+
+Cómo repetirlo con la suite (PowerShell, carpeta 03_TESTING\pruebas, con la sesión del médico guardada con «npm run login»):
+powershell -ExecutionPolicy Bypass -File .\ejecutar_pruebas.ps1 -Iteracion IT-15 -Escrituras -Solo "HAL-042|HAL-053"

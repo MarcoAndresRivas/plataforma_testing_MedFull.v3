@@ -1,0 +1,28 @@
+EV-IT15-SEGURIDAD-01 · Build publicado y cambio del endpoint del perfil (updateProfile)
+Iteración: IT-15 (14/12/2026, 10:10 a 10:20 hora de Chile) · Solo lectura del código publicado (GET del bundle desde el navegador de pruebas con la sesión del médico) y las escrituras de EV-IT15-ESCRITURAS-01_registro.txt.
+No se copian valores de secretos, claves, cookies ni tokens: [REDACTADO].
+
+1. Build publicado (https://proud-river-0dbcd9e0f.5.azurestaticapps.net/)
+- Build nuevo: index-CXBUKIJD (1.661.460 caracteres), Last-Modified: Fri, 11 Dec 2026 21:21:26 GMT (18:21 del 11/12, hora de Chile). CSS: index-D2ctZJYP.
+- Antes: index-DuSB7kMj del 10/12 (1.620.726 bytes, IT-14). Unos 40 KB más de código.
+- El desarrollador informó HAL-042 como solucionado; este es el build más reciente publicado al momento de la prueba (14/12, 10:10).
+
+2. Cambio en updateProfile (guardado del perfil y de Preferencias)
+- Hasta IT-14 la app guardaba el perfil con PATCH {adminUrl}/Users/{id} (así lo hizo Preferencias en IT-07, estado 200).
+- En el build del 11/12, updateProfile(id, operaciones) deja pasar solo las rutas que están en una lista del cliente y, si queda alguna, hace
+  PATCH {adminUrl}/Users/{id}/Test; después vuelve a leer al usuario (getUser: GET {adminUrl}/Users/Token) y guarda el estado de la sesión (persistAuthState).
+  Si ninguna ruta pasa el filtro no envía nada.
+- adminUrl = https://dsaludprod.azure-api.net/admin/v2/api (sin cambios).
+- La lista del cliente sigue incluyendo /CreatedAt, /UpdatedAt y /DeletedAt junto con los campos editables (/Name, /LastName, /SecondLastName, /Gender, /BirthDate,
+  /CountryId, /PhotoId, /SignatureId, /MedicalRecordCode, /LinKedInUrl, /WorldTimeZoneId, /IsAutomaticOpenChat, /IsNotificationSoundActive, /HasEToken, /AutoSaveForm, /SawWelcomeMessage).
+  Ese filtro solo limita lo que envía la app; la protección debe estar en la API.
+
+3. Resultado contra los dos endpoints (detalle en EV-IT15-ESCRITURAS-01_registro.txt)
+- PATCH /Users/{id}: acepta /CreatedAt (200; cambió a 1999-12-31 y se restauró) → HAL-042 persiste.
+- PATCH /Users/{id}/Test: 403 con cuerpo vacío a las tres cargas, incluso a un cambio permitido (mismo valor), con la misma sesión que lee al usuario sin problema (GET 200).
+  En la interfaz, Preferencias muestra «No se pudo actualizar el perfil. Intenta nuevamente.» → HAL-053.
+- Con 403 en todos los casos no se puede saber si /Test valida los campos de auditoría.
+
+4. Sin revisar en esta ronda
+- Encabezados, CSP, Sentry, secretos y los demás hallazgos no se repitieron sobre este build; tampoco la suite (las sesiones guardadas habían vencido).
+- La configuración del bundle incluye además una URL «medfullTestUrl» que no se examinó. Si /Test es un endpoint de pruebas, conviene confirmarlo con el desarrollador.

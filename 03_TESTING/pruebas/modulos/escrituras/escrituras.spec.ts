@@ -5,7 +5,9 @@
  * Automatiza las escrituras que hasta IT-13 se hacían a mano en cada iteración:
  *   - HAL-043 / HAL-045 / CP-020: Disponibilidad Teleconsulta → crear, editar (término inválido y válido) y eliminar.
  *   - HAL-044: Consulta Presencial en una institución sin precio → el aviso de precios y nada creado.
- *   - HAL-042: la API de usuarios no debe aceptar cambios en CreatedAt (se restaura siempre).
+ *   - HAL-042: la API de usuarios no debe aceptar cambios en CreatedAt (se restaura siempre). Desde IT-15 prueba los dos
+ *     endpoints: PATCH Users/{id} y el nuevo Users/{id}/Test que usa la app desde el build del 11/12.
+ *   - HAL-053 (IT-15): Preferencias guarda un cambio (sonido) y lo revierte; falla si el PATCH del perfil no responde 2xx.
  *   - HAL-049: avisos y confirmaciones de Exámenes y Formularios.
  *
  * Reglas:
@@ -178,26 +180,51 @@ test.describe('Escrituras', () => {
       const get = async () => { const j = await (await fetch(url, { headers: auth })).json(); return j.Data ?? j.data ?? j; };
       const antes = await get();
       if (antes.CreatedAt === undefined || typeof antes.IsNotificationSoundActive !== 'boolean') return { error: 'No se pudo leer el usuario' };
-      const patch = (ops: unknown) => fetch(url, { method: 'PATCH', headers: { ...auth, 'Content-Type': 'application/json-patch+json' }, body: JSON.stringify(ops) });
-      let estado = 0, cambio = false, restaurado = true;
+      const patch = (sufijo: string, ops: unknown) => fetch(url + sufijo, { method: 'PATCH', headers: { ...auth, 'Content-Type': 'application/json-patch+json' }, body: JSON.stringify(ops) });
+      // Desde el build del 11/12 la app guarda el perfil en Users/{id}/Test; se prueban los dos endpoints.
+      const estados: string[] = [];
+      const cambiaron: string[] = [];
+      let restaurado = true;
       try {
-        estado = (await patch([
-          { op: 'replace', path: '/IsNotificationSoundActive', value: antes.IsNotificationSoundActive },
-          { op: 'replace', path: '/CreatedAt', value: '2000-01-01T00:00:00' },
-        ])).status;
-        cambio = (await get()).CreatedAt !== antes.CreatedAt;
-      } finally {
-        if (cambio) {
-          await patch([{ op: 'replace', path: '/CreatedAt', value: antes.CreatedAt }]);
-          const despues = await get();
-          restaurado = despues.CreatedAt === antes.CreatedAt && despues.IsNotificationSoundActive === antes.IsNotificationSoundActive;
+        for (const sufijo of ['', '/Test']) {
+          const estado = (await patch(sufijo, [
+            { op: 'replace', path: '/IsNotificationSoundActive', value: antes.IsNotificationSoundActive },
+            { op: 'replace', path: '/CreatedAt', value: '2000-01-01T00:00:00' },
+          ])).status;
+          estados.push(`Users/{id}${sufijo} ${estado}`);
+          if ((await get()).CreatedAt !== antes.CreatedAt) {
+            cambiaron.push(`Users/{id}${sufijo}`);
+            await patch('', [{ op: 'replace', path: '/CreatedAt', value: antes.CreatedAt }]);
+          }
         }
+      } finally {
+        const despues = await get();
+        restaurado = despues.CreatedAt === antes.CreatedAt && despues.IsNotificationSoundActive === antes.IsNotificationSoundActive;
+        if (!restaurado) await patch('', [{ op: 'replace', path: '/CreatedAt', value: antes.CreatedAt }]);
       }
-      return { estado, cambio, restaurado };
+      return { estados: estados.join(', '), cambiaron, restaurado };
     });
     expect(r.error, r.error).toBeUndefined();
     expect(r.restaurado, 'CreatedAt y la preferencia de sonido deben quedar con su valor original').toBe(true);
-    expect(r.cambio, `HAL-042: el PATCH (estado ${r.estado}) cambió CreatedAt (se restauró)`).toBe(false);
+    expect(r.cambiaron, `HAL-042: el PATCH cambió CreatedAt (se restauró). Estados: ${r.estados}`).toEqual([]);
+  });
+
+  test('[HAL-053] Preferencias guarda un cambio y lo revierte', async ({ page, escrituras }, info) => {
+    await abrir(page, '/perfil/preferencias', 'Preferencias');
+    const sonido = page.getByRole('switch', { name: /Sonido en notificaciones/i });
+    await expect(sonido).toBeVisible();
+    const antes = await sonido.getAttribute('aria-checked');
+    const n = escrituras.length;
+    const avisos = await avisosTras(page, () => sonido.click());
+    await evidencia(page, info, 'escritura_pref', 'sonido_cambiado');
+    const envios = nuevas(escrituras, n, 'PATCH', /\/Users\//);
+    // Siempre se vuelve al valor original (si el cambio no se guardó, el interruptor ya está en el original).
+    if ((await sonido.getAttribute('aria-checked')) !== antes) await avisosTras(page, () => sonido.click(), 2500);
+    expect(await sonido.getAttribute('aria-checked'), 'El interruptor de sonido debe quedar como estaba').toBe(antes);
+    const detalle = envios.map((e) => `${e.metodo} ${e.url} ${e.estado}`).join('; ') || 'ninguna petición';
+    expect(envios.length, 'HAL-053: la pantalla no envió el cambio').toBeGreaterThan(0);
+    expect(envios.every(ok), `HAL-053: el cambio de Preferencias no se guardó (${detalle}). Avisos: ${avisos.join(' | ')}`).toBe(true);
+    expect(avisos.join(' | '), 'HAL-053: aviso de error al guardar').not.toMatch(/No se pudo actualizar el perfil/i);
   });
 
   test('[HAL-049] Exámenes y Formularios avisan y confirman como el resto de la app', async ({ page, escrituras, dialogosNativos }, info) => {

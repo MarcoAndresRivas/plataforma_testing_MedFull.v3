@@ -1470,15 +1470,15 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). IT-10 (01/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-11 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-12 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-13 (07/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). Cierre con la suite: la prueba automática nueva (proyecto escrituras) lo confirma y restaura CreatedAt. IT-14 (10/12/2026): Persiste: el desarrollador lo informó como corregido, pero PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró al valor original, verificado). En el código, el filtro updateProfile de la app incluye /CreatedAt, /UpdatedAt y /DeletedAt junto con los campos editables; ese filtro solo limita lo que envía la app, la protección debe estar en la API.",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). IT-10 (01/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-11 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-12 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-13 (07/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). Cierre con la suite: la prueba automática nueva (proyecto escrituras) lo confirma y restaura CreatedAt. IT-14 (10/12/2026): Persiste: el desarrollador lo informó como corregido, pero PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró al valor original, verificado). En el código, el filtro updateProfile de la app incluye /CreatedAt, /UpdatedAt y /DeletedAt junto con los campos editables; ese filtro solo limita lo que envía la app, la protección debe estar en la API. IT-15 (14/12/2026): Persiste: el desarrollador lo informó como solucionado, pero con el build del 11/12 PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (200; cambió a 1999-12-31 y se restauró al valor original, verificado). La app ahora guarda el perfil en /Users/{id}/Test, que responde 403 a todo, incluso a un cambio permitido (ver HAL-053): ahí no se puede saber si se rechaza /CreatedAt, y el endpoint anterior sigue abierto. El filtro del cliente (updateProfile) sigue incluyendo /CreatedAt, /UpdatedAt y /DeletedAt.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
-      "accion_sugerida": "Aplicar en el backend una lista blanca de rutas editables por el titular; rechazar completo un patch con rutas prohibidas (auditoría, identidad, roles, membresías) y probarlo con una prueba automática del equipo.",
+      "accion_sugerida": "Aplicar en el backend una lista blanca de rutas editables por el titular; rechazar completo un patch con rutas prohibidas (auditoría, identidad, roles, membresías) y probarlo con una prueba automática del equipo. Aplicarlo en el endpoint que use la app; si /Users/{id}/Test es el definitivo, cerrar también /Users/{id}, que sigue aceptando CreatedAt.",
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-07",
       "casos": "CP-049",
-      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT10-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT11-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT12-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-02_suite.txt, ../evidencias/EV-IT14-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt",
+      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT10-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT11-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT12-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-02_suite.txt, ../evidencias/EV-IT14-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT15-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT15-SEGURIDAD-01_build_y_endpoint.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "El backend aplica cualquier cambio que el usuario envíe sobre su propio registro, incluso en campos que solo el sistema debería tocar. Si lo mismo vale para roles o membresías, un usuario podría darse permisos; eso no se probó.",
@@ -1703,6 +1703,28 @@ const DATOS = {
       "verificacion": "Confirmado",
       "fundamento": "Hoy el Chat ya no tenía servicio en QA (HAL-012, aceptado), pero con esta CSP el Chat no funcionará aunque el servicio exista, también en producción si se publica la misma configuración. Sentry queda sin datos y la consola se llena de errores de bloqueo, lo que tapa errores reales al depurar.",
       "corrige_en": "Infraestructura (Azure)"
+    },
+    {
+      "id": "HAL-053",
+      "titulo": "Preferencias ya no guarda: la app envía el perfil a Users/{id}/Test y la API responde 403",
+      "descripcion": "El build index-CXBUKIJD (11/12/2026, 18:21) cambió updateProfile: ahora guarda el perfil con PATCH /admin/v2/api/Users/{id}/Test en vez de PATCH /Users/{id}. Con la cuenta de prueba del médico, ese endpoint responde 403 con cuerpo vacío a cualquier cambio, incluso a uno inofensivo (el mismo valor de IsNotificationSoundActive) y a uno que solo toca /CreatedAt, mientras la misma sesión lee al usuario sin problema (GET 200). En Configuración > Preferencias, al tocar «Sonido en notificaciones» aparece «No se pudo actualizar el perfil. Intenta nuevamente.» y el interruptor queda como estaba: ninguna preferencia se puede guardar. updateProfile es también la función de Información personal (nombre, foto, firma, código de ficha, zona horaria), que no se probó para no escribir datos personales. En IT-07 el mismo cambio respondía 200 con «Perfil se actualizó correctamente.».",
+      "tipo": "Defecto",
+      "severidad": "Alta",
+      "prioridad": "Alta",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-15 (14/12/2026), build index-CXBUKIJD, al reprobar HAL-042 con la sesión del médico. El interruptor de Sonido se tocó 3 veces con el mismo resultado; el PATCH registrado fue /Users/{id}/Test [replace /IsNotificationSoundActive false] → 403. El valor del servidor no cambió (verificado). No se probó la cuenta del facilitador ni Información personal. Se agregó la prueba [HAL-053] (proyecto escrituras); aún no se corrió.",
+      "sistema": "PWA Login Portal",
+      "modulo": "Preferencias",
+      "seccion_manual": "",
+      "accion_sugerida": "Volver al endpoint anterior (PATCH /Users/{id}) o habilitar /Users/{id}/Test para el rol del médico, y confirmar si /Test y medfullTestUrl son rutas de pruebas que no deberían estar en el build que apunta a producción. Antes de publicar un cambio de endpoint, probar con la cuenta del médico «cambiar el sonido y revertirlo» (prueba [HAL-053] de la suite). Mantener en la API el rechazo de campos de auditoría (HAL-042) en el endpoint definitivo.",
+      "caracteristica_calidad": "Adecuación funcional",
+      "detectado_en": "IT-15",
+      "casos": "CP-048",
+      "evidencias": "../evidencias/EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png, ../evidencias/EV-IT15-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT15-SEGURIDAD-01_build_y_endpoint.txt",
+      "id_anterior": "",
+      "verificacion": "Confirmado",
+      "fundamento": "Es una regresión del build del 11/12: un cambio de endpoint dejó al médico sin poder guardar sus preferencias y, probablemente, su perfil (nombre, foto, firma). Además, el 403 en todo impide comprobar si el endpoint nuevo corrige HAL-042.",
+      "corrige_en": "Frontend y Backend (API)"
     }
   ],
   "ejecucion": [
@@ -4741,6 +4763,22 @@ const DATOS = {
       "hallazgos": "HAL-042",
       "evidencias": "../evidencias/EV-IT14-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT14-ESCRITURAS-02_suite.txt",
       "nota": "Prueba con escritura (10/12/2026), todo «PRUEBA QA IT-14» y borrado en la misma prueba. La API de usuarios sigue aceptando cambiar CreatedAt (el desarrollador lo informó como corregido); se restauró el valor original y se verificó."
+    },
+    {
+      "iteracion": "IT-15",
+      "caso": "CP-048",
+      "resultado": "Falla",
+      "hallazgos": "HAL-053",
+      "evidencias": "../evidencias/EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png, ../evidencias/EV-IT15-ESCRITURAS-01_registro.txt",
+      "nota": "Prueba con escritura (14/12/2026, build index-CXBUKIJD). Al tocar «Sonido en notificaciones» la app envía PATCH /Users/{id}/Test y recibe 403: aviso «No se pudo actualizar el perfil. Intenta nuevamente.» y el interruptor queda igual. El valor del servidor no cambió, así que no hubo nada que revertir (en IT-07 el cambio se guardaba con 200)."
+    },
+    {
+      "iteracion": "IT-15",
+      "caso": "CP-049",
+      "resultado": "Falla",
+      "hallazgos": "HAL-042",
+      "evidencias": "../evidencias/EV-IT15-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT15-SEGURIDAD-01_build_y_endpoint.txt",
+      "nota": "Prueba con escritura (14/12/2026, build index-CXBUKIJD), restaurada en la misma prueba. El desarrollador lo informó como solucionado, pero PATCH /Users/{id} sigue aceptando /CreatedAt (200; cambió a 1999-12-31 y se restauró, verificado). El endpoint nuevo /Users/{id}/Test responde 403 a todo, así que ahí no se puede concluir (HAL-053)."
     }
   ],
   "iteraciones": [
@@ -4911,6 +4949,18 @@ const DATOS = {
       "modo": "Lectura y escritura",
       "informe_original": "03_TESTING/iteraciones/IT-14_2026-12-10_revision_build_10-12.md",
       "resumen": "Build nuevo index-DuSB7kMj (10/12, 09:18). De los cinco informados como corregidos: HAL-020 (ya lo estaba) y HAL-031 están corregidos; HAL-024 cambió en parte (los catálogos se piden una sola vez, pero Equipo médico sigue con size=99999999); HAL-028 y HAL-042 persisten. También se corrigió HAL-026, que no estaba en la lista. Sin hallazgos nuevos. Suite de apertura: 47 pasan, 14 fallan y 4 se omiten. Cierre (completa, con escrituras automatizadas): 52 pasan, 15 fallan (todas por hallazgos abiertos) y 4 se omiten; sin diferencias con la apertura. 2 escrituras manuales y 10 de la suite «PRUEBA QA IT-14», todas borradas o restauradas; ninguna a producción. Quedan 16 hallazgos activos, ninguno crítico."
+    },
+    {
+      "id": "IT-15",
+      "fecha": "2026-12-14",
+      "sistema": "PWA Login Portal",
+      "version": "build index-CXBUKIJD",
+      "ambiente": "Azure Static Web Apps (QA) con backends de dsaludprod",
+      "cuenta": "Cuenta de prueba (perfil Doctor; sesión abierta por el tester en el navegador de pruebas)",
+      "alcance": "Reprueba puntual de HAL-042 (informado como solucionado por el desarrollador) sobre el build del 11/12 (18:21): PATCH directo a Users/{id} y al endpoint nuevo Users/{id}/Test, revisión del código publicado (updateProfile) y prueba de Preferencias desde la interfaz. No se corrió la suite ni se repitieron los otros 49 hallazgos.",
+      "modo": "Lectura y escritura",
+      "informe_original": "03_TESTING/iteraciones/IT-15_2026-12-14_reprueba_hal042_build_11-12.md",
+      "resumen": "Build nuevo index-CXBUKIJD (11/12, 18:21). HAL-042 persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (200; cambió a 1999-12-31 y se restauró, verificado). La app ahora guarda el perfil en /Users/{id}/Test, que responde 403 a todo: hallazgo nuevo HAL-053 (Preferencias no guarda, regresión). Quedan 17 hallazgos activos, ninguno crítico. Suite sin correr (sesiones vencidas): se ajustó la prueba [HAL-042] a los dos endpoints y se agregó [HAL-053] (cierre de 72 pruebas, aún sin correr). 6 peticiones de escritura (2 aceptadas, 4 rechazadas), ninguna a producción."
     }
   ],
   "controles": [
@@ -6010,20 +6060,30 @@ const DATOS = {
       "no_ejecutado": 0,
       "fuera_alcance": 0,
       "bloqueado": 0
+    },
+    "IT-15": {
+      "total": 2,
+      "pasa": 0,
+      "obs": 0,
+      "parcial": 0,
+      "falla": 2,
+      "no_ejecutado": 0,
+      "fuera_alcance": 0,
+      "bloqueado": 0
     }
   },
   "sev_count": {
     "Menor": 21,
     "": 3,
     "Normal": 14,
-    "Alta": 4,
+    "Alta": 5,
     "Crítica": 1,
     "Trivial": 7
   },
   "mod_h_count": {
     "Login": 4,
     "Perfil": 2,
-    "Preferencias": 1,
+    "Preferencias": 2,
     "Equipo médico": 1,
     "Ingresos": 2,
     "Global": 3,
@@ -6204,12 +6264,12 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT14-ESCRITURAS-02_suite.txt"
     ],
     "CP-048": [
-      "03_TESTING/evidencias/EV-IT07-PREFERENCIAS-01_cambiada.png",
-      "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
+      "03_TESTING/evidencias/EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png",
+      "03_TESTING/evidencias/EV-IT15-ESCRITURAS-01_registro.txt"
     ],
     "CP-049": [
-      "03_TESTING/evidencias/EV-IT14-ESCRITURAS-01_registro.txt",
-      "03_TESTING/evidencias/EV-IT14-ESCRITURAS-02_suite.txt"
+      "03_TESTING/evidencias/EV-IT15-ESCRITURAS-01_registro.txt",
+      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-01_build_y_endpoint.txt"
     ],
     "CP-050": [
       "03_TESTING/evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png",
@@ -6372,7 +6432,9 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT13-ESCRITURAS-01_registro.txt",
       "03_TESTING/evidencias/EV-IT13-ESCRITURAS-02_suite.txt",
       "03_TESTING/evidencias/EV-IT14-ESCRITURAS-01_registro.txt",
-      "03_TESTING/evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt"
+      "03_TESTING/evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt",
+      "03_TESTING/evidencias/EV-IT15-ESCRITURAS-01_registro.txt",
+      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-01_build_y_endpoint.txt"
     ],
     "HAL-043": [
       "03_TESTING/evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png",
@@ -6433,14 +6495,19 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT13-CHAT-01_chat.png",
       "03_TESTING/evidencias/EV-IT13-SUITE-02_cierre.txt",
       "03_TESTING/evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt"
+    ],
+    "HAL-053": [
+      "03_TESTING/evidencias/EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png",
+      "03_TESTING/evidencias/EV-IT15-ESCRITURAS-01_registro.txt",
+      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-01_build_y_endpoint.txt"
     ]
   },
   "totales": {
     "casos": 50,
-    "hallazgos": 50,
-    "ejecuciones": 369,
-    "iteraciones": 14,
-    "evidencias": 303
+    "hallazgos": 51,
+    "ejecuciones": 371,
+    "iteraciones": 15,
+    "evidencias": 304
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -6779,6 +6846,9 @@ const DATOS = {
     "EV-IT14-SEGURIDAD-01_build_encabezados.txt",
     "EV-IT14-SUITE-01_resultados.txt",
     "EV-IT14-SUITE-02_cierre.txt",
-    "EV-IT14-TIPOS_CONSULTA-01_seccion.png"
+    "EV-IT14-TIPOS_CONSULTA-01_seccion.png",
+    "EV-IT15-ESCRITURAS-01_registro.txt",
+    "EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png",
+    "EV-IT15-SEGURIDAD-01_build_y_endpoint.txt"
   ]
 };
