@@ -1,0 +1,26 @@
+EV-IT16-RED-01 · Recorrido de las secciones del médico y carga de catálogos (build index-CXBUKIJD)
+Iteración: IT-16 (14/12/2026, 10:45 a 10:56 hora de Chile) · Solo lectura: navegación (GET) con la sesión del médico de prueba en el navegador de pruebas (Playwright MCP). Ninguna escritura.
+Ids, tokens y datos personales omitidos ({id}, [REDACTADO]); no se copian cuerpos de respuesta.
+
+1. Recorrido de 18 rutas (títulos de pestaña, peticiones fallidas, escrituras, backends)
+Rutas: /dashboard, /chat, /agenda, /calendar, /documents, /alerts, /perfil, /perfil/preferencias, /ingresos, /consultation-types, /consultation-prices,
+/equipo-medico, cuatro rutas /formularios/* (Cuestionarios, Recetas y Exámenes predeterminados, formularios de atención), /documentos y /alertas.
+- Títulos: cada ruta muestra «<Sección> | Medfull» (CP-018; HAL-031 sigue corregido). Excepciones ya aceptadas: /documentos y /alertas → «Medfull | Medfull» (HAL-025).
+- Peticiones con estado 400 o mayor: ninguna en las 18 rutas. Peticiones que no sean GET: ninguna.
+- Backends: el dashboard sigue pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) y las rutas /formularios/* usan /medfull-test-cus/v2 (prueba) → HAL-011 persiste.
+- Chat: en todas las rutas aparece «No se pudieron recuperar las conversaciones» + «Reintentar»; la consola muestra de 4 a 8 bloqueos de la CSP por ruta
+  (dsalud-comm-prod.azurewebsites.net/Chat/User/{id}/Windows) y uno a sentry.io en /agenda → HAL-052 y HAL-012 persisten.
+- Dashboard: tarjeta «Disponibilidad» con «6 Total · 0 Nuevos» (HAL-013 persiste) y «Últimas Agendadas: Sin agendas próximas» con el estetoscopio encima del texto (HAL-014 persiste).
+  Captura: EV-IT16-DASHBOARD-01_tarjetas_chat_sin_servicio.png (sin datos personales). Botones sin nombre accesible en el dashboard: 0.
+
+2. HAL-024 (peticiones repetidas y size=99999999): corregido en este build
+Recorrido: Dashboard → Disponibilidad → Agenda → Disponibilidad → Agenda → Recetas predeterminadas.
+- Services?types=1: 1 vez · Users/{id}/GetServices: 1 vez · Staffs/User/{id}: 1 vez (los catálogos se guardan durante la sesión, como desde IT-14).
+- Equipo médico se pide como Staffs/User/{id}?page=1&size=200 (antes size=99999999).
+- Recetas predeterminadas pide PrescriptionGroups con page=1&size=10&searchText= (antes size=99999999).
+- Ninguna petición del recorrido lleva size=99999999.
+Pendiente: confirmar con la suite (pruebas [HAL-024] «sin size=99999999» y «catálogos una sola vez»), que necesita la sesión del médico guardada con «npm run login».
+
+3. No cubierto en esta ronda
+Cuenta del facilitador (HAL-004, HAL-010, HAL-026 a HAL-030), CORS de la API (HAL-034), servidor de identidad (HAL-046, HAL-047) y las escrituras de Configuración
+(CP-043 a CP-048): requieren la suite o una sesión del facilitador.

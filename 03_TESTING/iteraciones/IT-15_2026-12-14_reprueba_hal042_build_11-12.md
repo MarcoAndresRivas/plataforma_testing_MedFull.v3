@@ -63,7 +63,7 @@ La suite, los encabezados, la CSP, Sentry y los otros 49 hallazgos no se repitie
 
 1. **HAL-053 (urgente, es una regresión):** `PATCH /Users/{id}/Test` responde 403 al médico y Preferencias no guarda. Volver al endpoint anterior o habilitar el nuevo para el rol del médico, y probar «cambiar sonido y revertir» antes de publicar.
 2. **HAL-042 (la corrección debe estar en la API):** `PATCH /Users/{id}` sigue aceptando `/CreatedAt`. Rechazar completo un patch con `/CreatedAt`, `/UpdatedAt`, `/DeletedAt` y cualquier ruta de auditoría, identidad, roles o membresías, en el endpoint que realmente use la app. Si `/Test` es el definitivo, cerrar también el antiguo.
-3. Aclarar qué es `/Users/{id}/Test` y qué es `medfullTestUrl` en la configuración publicada; si son de pruebas, no deberían estar en el build que apunta a producción.
+3. Aclarar qué es `/Users/{id}/Test` y si es el endpoint definitivo del perfil. (Corrección de IT-16: `medfullTestUrl` no es un hallazgo nuevo; es el backend de pruebas `medfull-test-cus` que ya cubre HAL-011, así que no hace falta preguntar por él.)
 
 ## 7. Cómo repetirlo
 

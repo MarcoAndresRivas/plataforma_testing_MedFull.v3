@@ -182,25 +182,39 @@ test.describe('Escrituras', () => {
       if (antes.CreatedAt === undefined || typeof antes.IsNotificationSoundActive !== 'boolean') return { error: 'No se pudo leer el usuario' };
       const patch = (sufijo: string, ops: unknown) => fetch(url + sufijo, { method: 'PATCH', headers: { ...auth, 'Content-Type': 'application/json-patch+json' }, body: JSON.stringify(ops) });
       // Desde el build del 11/12 la app guarda el perfil en Users/{id}/Test; se prueban los dos endpoints.
+      // Desde IT-16 cada endpoint recibe dos cargas: campo permitido + /CreatedAt y /CreatedAt solo (un filtro que exija
+      // «al menos un campo permitido» no debe dejarlo pasar). Si algo cambia, se restaura por cualquiera de los dos endpoints.
       const estados: string[] = [];
       const cambiaron: string[] = [];
       let restaurado = true;
+      const restaurar = async () => {
+        for (const s of ['', '/Test']) {
+          if ((await get()).CreatedAt === antes.CreatedAt) return;
+          await patch(s, [{ op: 'replace', path: '/CreatedAt', value: antes.CreatedAt }]);
+        }
+      };
       try {
         for (const sufijo of ['', '/Test']) {
-          const estado = (await patch(sufijo, [
-            { op: 'replace', path: '/IsNotificationSoundActive', value: antes.IsNotificationSoundActive },
-            { op: 'replace', path: '/CreatedAt', value: '2000-01-01T00:00:00' },
-          ])).status;
-          estados.push(`Users/{id}${sufijo} ${estado}`);
-          if ((await get()).CreatedAt !== antes.CreatedAt) {
-            cambiaron.push(`Users/{id}${sufijo}`);
-            await patch('', [{ op: 'replace', path: '/CreatedAt', value: antes.CreatedAt }]);
+          const cargas: Record<string, unknown[]> = {
+            'permitido+CreatedAt': [
+              { op: 'replace', path: '/IsNotificationSoundActive', value: antes.IsNotificationSoundActive },
+              { op: 'replace', path: '/CreatedAt', value: '2000-01-01T00:00:00' },
+            ],
+            'solo CreatedAt': [{ op: 'replace', path: '/CreatedAt', value: '2000-01-01T00:00:00' }],
+          };
+          for (const [nombre, ops] of Object.entries(cargas)) {
+            const estado = (await patch(sufijo, ops)).status;
+            estados.push(`Users/{id}${sufijo} ${nombre} ${estado}`);
+            if ((await get()).CreatedAt !== antes.CreatedAt) {
+              cambiaron.push(`Users/{id}${sufijo} (${nombre})`);
+              await restaurar();
+            }
           }
         }
       } finally {
+        await restaurar();
         const despues = await get();
         restaurado = despues.CreatedAt === antes.CreatedAt && despues.IsNotificationSoundActive === antes.IsNotificationSoundActive;
-        if (!restaurado) await patch('', [{ op: 'replace', path: '/CreatedAt', value: antes.CreatedAt }]);
       }
       return { estados: estados.join(', '), cambiaron, restaurado };
     });

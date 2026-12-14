@@ -25,4 +25,4 @@ No se copian valores de secretos, claves, cookies ni tokens: [REDACTADO].
 
 4. Sin revisar en esta ronda
 - Encabezados, CSP, Sentry, secretos y los demás hallazgos no se repitieron sobre este build; tampoco la suite (las sesiones guardadas habían vencido).
-- La configuración del bundle incluye además una URL «medfullTestUrl» que no se examinó. Si /Test es un endpoint de pruebas, conviene confirmarlo con el desarrollador.
+- La configuración del bundle incluye además «medfullTestUrl» (el backend de pruebas medfull-test-cus). Corrección de IT-16: no es un hallazgo nuevo, ya lo cubre HAL-011 (el frontend mezcla el backend de producción y el de prueba). Lo que sigue sin explicación es solo la ruta /Users/{id}/Test; conviene confirmar con el desarrollador si es la definitiva.
