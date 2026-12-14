@@ -1,5 +1,5 @@
-EV-IT16-SEGURIDAD-01 · Build publicado, encabezados, código, sesión en el navegador (HAL-054 nuevo) y segunda reprueba de HAL-042
-Iteración: IT-16 (14/12/2026, 10:34 a 10:56 hora de Chile) · Lectura del código publicado y de los encabezados desde el navegador de pruebas (fetch con la sesión del médico) y las escrituras de EV-IT16-ESCRITURAS-01_registro.txt.
+EV-IT15-SEGURIDAD-02 · Build publicado, encabezados, código, sesión en el navegador (HAL-054 nuevo) y segunda reprueba de HAL-042
+Iteración: IT-15 (14/12/2026, 10:34 a 10:56 hora de Chile) · Lectura del código publicado y de los encabezados desde el navegador de pruebas (fetch con la sesión del médico) y las escrituras de EV-IT15-ESCRITURAS-03_registro.txt.
 No se copian valores de secretos, claves, cookies ni tokens: [REDACTADO]. De los almacenes del navegador solo se leen nombres de campos y presencia (sí/no).
 
 1. Build publicado (https://proud-river-0dbcd9e0f.5.azurestaticapps.net/)
@@ -30,6 +30,6 @@ Medición con la sesión del médico de prueba (remember = false):
 - Origen: no se sabe si es anterior a este build; IT-05 solo inspeccionó sessionStorage. No se probó el cierre de sesión (cerraría la sesión de prueba): queda por confirmar que borra también localStorage.
 - Prueba automática nueva: CP-038 [HAL-054] (modulos/doctor/sesion.spec.ts): inyecta la sesión solo en sessionStorage, abre /perfil y exige que localStorage.authState no exista (se omite si la sesión se guardó con «Recordarme»).
 
-5. HAL-042 (segunda reprueba, 10:34, mismo build; detalle en EV-IT16-ESCRITURAS-01_registro.txt)
+5. HAL-042 (segunda reprueba, 10:34, mismo build; detalle en EV-IT15-ESCRITURAS-03_registro.txt)
 - PATCH /Users/{id} sigue aceptando /CreatedAt, también enviado solo (sin campo permitido): 200 y CreatedAt cambió a 1999-12-31. Restaurado y verificado cada vez.
 - PATCH /Users/{id}/Test sigue respondiendo 403 a las tres cargas (permitido, permitido + /CreatedAt y solo /CreatedAt).

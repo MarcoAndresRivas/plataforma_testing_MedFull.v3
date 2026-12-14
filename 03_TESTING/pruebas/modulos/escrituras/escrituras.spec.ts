@@ -82,6 +82,8 @@ async function borrarBloquesQA(page: Page, etiqueta: string) {
 
 test.describe('Escrituras', () => {
   test('[HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar y eliminar', async ({ page, escrituras }, info) => {
+    // Desde IT-15: en la corrida larga (73 pruebas) la prueba llegó a los 45 s antes del guardado válido y dejó el bloque 22:00 - 22:45; el borrado del «finally» también se corta con el tiempo.
+    test.setTimeout(120_000);
     await entrar(page, '/calendar', 'Calendario');
     const [dia] = await diasLibres(page, 1);
     let creado = false;
@@ -309,5 +311,8 @@ test.describe('Escrituras', () => {
       await abrir(page, ruta, titulo);
       await expect(page.getByRole('main').locator('tbody tr').filter({ hasText: 'PRUEBA QA' }), `Datos de prueba en ${ruta}`).toHaveCount(0);
     }
+    // Desde IT-15: los bloques de Disponibilidad de las pruebas usan siempre 22:00; si una corrida se corta, quedan en el calendario.
+    await abrir(page, '/calendar', 'Calendario');
+    await expect(page.getByRole('main').locator('.sx__event').filter({ hasText: /22:00 - 22:\d{2}/ }), 'Bloques de prueba (22:00) en Disponibilidad').toHaveCount(0);
   });
 });

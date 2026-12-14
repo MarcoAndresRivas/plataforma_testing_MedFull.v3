@@ -1,0 +1,21 @@
+EV-IT15-ESCRITURAS-02 · Escrituras de la corrida de cierre (proyecto «escrituras» de la suite)
+Iteración: IT-15 · 13 peticiones de escritura · 0 cortadas hacia producción (/medfull/v2)
+Datos «PRUEBA QA IT-15», borrados o restaurados por la misma prueba. Ids reemplazados por {id}.
+
+| # | Prueba | Método | URL | Estado |
+|---|---|---|---|---|
+| 1 | [HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar  | POST | /admin/v2/api/Availabilities | 200 |
+| 2 | [HAL-044] Consulta Presencial sin precio configurado avisa y no crea e | POST | /admin/v2/api/Availabilities | 400 |
+| 3 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id} | 200 |
+| 4 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id} | 200 |
+| 5 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id} | 200 |
+| 6 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id} | 200 |
+| 7 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id}/Test | 403 |
+| 8 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id}/Test | 403 |
+| 9 | [HAL-053] Preferencias guarda un cambio y lo revierte | PATCH | /admin/v2/api/Users/{id}/Test | 403 |
+| 10 | [HAL-049] Exámenes y Formularios avisan y confirman como el resto de l | POST | /medfull-test-cus/v2/api/ExamGroups | 200 |
+| 11 | [HAL-049] Exámenes y Formularios avisan y confirman como el resto de l | DELETE | /medfull-test-cus/v2/api/ExamGroups/{id} | 200 |
+| 12 | [HAL-049] Exámenes y Formularios avisan y confirman como el resto de l | POST | /medfull-test-cus/v2/api/Forms/AddFormUser | 200 |
+| 13 | [HAL-049] Exámenes y Formularios avisan y confirman como el resto de l | DELETE | /medfull-test-cus/v2/api/Forms/{id} | 200 |
+
+Por método: POST 4, PATCH 7, DELETE 2

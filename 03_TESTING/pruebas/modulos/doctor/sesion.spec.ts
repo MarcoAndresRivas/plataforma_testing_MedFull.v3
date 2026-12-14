@@ -9,6 +9,7 @@
  * Desde IT-16 (HAL-054): con la sesión abierta sin «Recordarme», la app también copia la sesión completa en
  * localStorage (el código escribe localStorage.authState en cada cambio del estado, sin mirar `remember`). La copia
  * aparece al abrir /perfil (la fixture inyecta la sesión solo en sessionStorage, así que la prueba es significativa).
+ * El encabezado de /perfil es «Información personal» (la primera versión esperaba «Perfil» y falló por eso en la corrida de IT-15).
  */
 import { test, expect, abrir } from '../../fixtures';
 
@@ -27,7 +28,7 @@ test.describe('Sesión', () => {
   // Desde IT-16. Medido a mano con el build del 11/12: con remember=false, /perfil deja authState en localStorage
   // (accessToken, refreshToken e IC); /agenda no. Si la sesión de prueba se guardó con «Recordarme», la copia es lo esperado.
   test('CP-038 [HAL-054] Sin «Recordarme», la sesión no se copia a localStorage', async ({ page }) => {
-    await abrir(page, '/perfil', 'Perfil');
+    await abrir(page, '/perfil', 'Información personal');
     await page.waitForTimeout(1500);
     const estado = await page.evaluate(() => {
       let remember: unknown = null;

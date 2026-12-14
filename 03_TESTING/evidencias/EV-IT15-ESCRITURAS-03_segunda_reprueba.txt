@@ -1,5 +1,5 @@
-EV-IT16-ESCRITURAS-01 · Registro de las escrituras de IT-16 (segunda reprueba de HAL-042, 10:34 hora de Chile)
-Iteración: IT-16 (14/12/2026) · Build index-CXBUKIJD · Cuenta de prueba del médico (sesión abierta en el navegador de pruebas).
+EV-IT15-ESCRITURAS-03 · Registro de las escrituras de IT-15 (segunda reprueba de HAL-042, 10:34 hora de Chile)
+Iteración: IT-15 (14/12/2026) · Build index-CXBUKIJD · Cuenta de prueba del médico (sesión abierta en el navegador de pruebas).
 Autorización: el tester aprobó escrituras con cuentas de prueba aunque queden en producción (27/11/2026) y pidió repetir la revisión de HAL-042 el 14/12/2026 (10:33).
 Todas las escrituras fueron a /admin/v2/api/Users. Ninguna salió a dsaludprod.azure-api.net/medfull/v2 (producción).
 Ids, tokens y datos personales omitidos ({id}, [REDACTADO]); no se copian cuerpos de respuesta.
@@ -14,8 +14,8 @@ Ids, tokens y datos personales omitidos ({id}, [REDACTADO]); no se copian cuerpo
 | 6 | HAL-042 | Campo permitido + /CreatedAt | PATCH /admin/v2/api/Users/{id}/Test | 403 | Sin cambios |
 | 7 | HAL-042 | Solo /CreatedAt | PATCH /admin/v2/api/Users/{id}/Test | 403 | Sin cambios |
 
-7 peticiones de escritura: 4 aceptadas (200) y 3 rechazadas (403). Las otras revisiones de IT-16 fueron solo lectura.
+7 peticiones de escritura: 4 aceptadas (200) y 3 rechazadas (403). Las otras revisiones de IT-15 fueron solo lectura.
 Estado final verificado: CreatedAt con su valor original (2020-04-21), IsNotificationSoundActive y IsAutomaticOpenChat sin cambios.
 
 Cómo repetirlo con la suite (PowerShell, carpeta 03_TESTING\pruebas, con la sesión del médico guardada con «npm run login»):
-powershell -ExecutionPolicy Bypass -File .\ejecutar_pruebas.ps1 -Iteracion IT-16 -Escrituras -Solo "HAL-042|HAL-053"
+powershell -ExecutionPolicy Bypass -File .\ejecutar_pruebas.ps1 -Iteracion IT-15 -Escrituras -Solo "HAL-042|HAL-053"

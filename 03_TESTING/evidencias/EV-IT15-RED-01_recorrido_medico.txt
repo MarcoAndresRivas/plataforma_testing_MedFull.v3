@@ -1,5 +1,5 @@
-EV-IT16-RED-01 · Recorrido de las secciones del médico y carga de catálogos (build index-CXBUKIJD)
-Iteración: IT-16 (14/12/2026, 10:45 a 10:56 hora de Chile) · Solo lectura: navegación (GET) con la sesión del médico de prueba en el navegador de pruebas (Playwright MCP). Ninguna escritura.
+EV-IT15-RED-01 · Recorrido de las secciones del médico y carga de catálogos (build index-CXBUKIJD)
+Iteración: IT-15 (14/12/2026, 10:45 a 10:56 hora de Chile) · Solo lectura: navegación (GET) con la sesión del médico de prueba en el navegador de pruebas (Playwright MCP). Ninguna escritura.
 Ids, tokens y datos personales omitidos ({id}, [REDACTADO]); no se copian cuerpos de respuesta.
 
 1. Recorrido de 18 rutas (títulos de pestaña, peticiones fallidas, escrituras, backends)
@@ -11,7 +11,7 @@ Rutas: /dashboard, /chat, /agenda, /calendar, /documents, /alerts, /perfil, /per
 - Chat: en todas las rutas aparece «No se pudieron recuperar las conversaciones» + «Reintentar»; la consola muestra de 4 a 8 bloqueos de la CSP por ruta
   (dsalud-comm-prod.azurewebsites.net/Chat/User/{id}/Windows) y uno a sentry.io en /agenda → HAL-052 y HAL-012 persisten.
 - Dashboard: tarjeta «Disponibilidad» con «6 Total · 0 Nuevos» (HAL-013 persiste) y «Últimas Agendadas: Sin agendas próximas» con el estetoscopio encima del texto (HAL-014 persiste).
-  Captura: EV-IT16-DASHBOARD-01_tarjetas_chat_sin_servicio.png (sin datos personales). Botones sin nombre accesible en el dashboard: 0.
+  Captura: EV-IT15-DASHBOARD-02_tarjetas_chat_sin_servicio.png (sin datos personales). Botones sin nombre accesible en el dashboard: 0.
 
 2. HAL-024 (peticiones repetidas y size=99999999): corregido en este build
 Recorrido: Dashboard → Disponibilidad → Agenda → Disponibilidad → Agenda → Recetas predeterminadas.
