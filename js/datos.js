@@ -1492,7 +1492,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Verificado",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: con Teleconsulta la institución queda vacía y deshabilitada; Guardar no envía nada ni avisa. IT-10 (01/12/2026): Corregido: con Teleconsulta la institución queda deshabilitada (no aplica) y Guardar crea el bloque: POST Availabilities 200 y aviso «Disponibilidad se creó correctamente.». Bloque de prueba borrado. IT-11 (03/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y el bloque de prueba se borró. IT-12 (03/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y el bloque de prueba se borró. IT-13 (07/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y se borró. Cierre con la suite: la prueba automática nueva (proyecto escrituras) crea, edita y borra el bloque Teleconsulta y pasa. IT-14 (10/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y se borró. IT-15 (14/12/2026): Corregido: sin cambios; la prueba [HAL-043] [HAL-045] CP-020 creó la Teleconsulta (POST 200) y la editó en la vista Semana, pero se agotó el tiempo (45 s) antes del guardado válido, así que no es concluyente por completo. La prueba se subió a 120 s y falta repetirla; el bloque que dejó se borró a mano.",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: con Teleconsulta la institución queda vacía y deshabilitada; Guardar no envía nada ni avisa. IT-10 (01/12/2026): Corregido: con Teleconsulta la institución queda deshabilitada (no aplica) y Guardar crea el bloque: POST Availabilities 200 y aviso «Disponibilidad se creó correctamente.». Bloque de prueba borrado. IT-11 (03/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y el bloque de prueba se borró. IT-12 (03/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y el bloque de prueba se borró. IT-13 (07/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y se borró. Cierre con la suite: la prueba automática nueva (proyecto escrituras) crea, edita y borra el bloque Teleconsulta y pasa. IT-14 (10/12/2026): Corregido: sigue corregido; Teleconsulta se guarda (POST 200) y se borró. IT-15 (14/12/2026): Corregido: sin cambios; la prueba [HAL-043] [HAL-045] CP-020 creó la Teleconsulta (POST 200) y la editó en la vista Semana, pero en la corrida larga se agotó el tiempo (45 s) antes del guardado válido,. Con la prueba subida a 120 s (corrida corta del mismo día) pasa completa: crea (POST 200), edita (PATCH 200) y borra (DELETE 200) la Teleconsulta, y el bloque que dejó la corrida larga se borró a mano.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "",
@@ -1536,7 +1536,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Verificado",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: el término 21:00 con inicio 22:00 se envía, el backend responde 204 sin cambiar el bloque y la interfaz informa éxito; el selector no filtra las horas. IT-10 (01/12/2026): Cambio parcial: al AGREGAR, un término anterior al inicio ya muestra «La hora de término debe ser posterior a la hora de inicio.» y no envía nada. Al EDITAR sigue igual: PATCH 204, aviso de éxito y el bloque no cambia. El selector de término sigue sin filtrar (ahora cada 15 minutos). IT-11 (03/12/2026): Persiste: al editar, término 21:00 con inicio 22:00 da PATCH 204, aviso de éxito y el bloque no cambia. Al agregar sigue validado. IT-12 (03/12/2026): Persiste: al editar, término 21:00 con inicio 22:00 da PATCH 204 y «Disponibilidad se actualizó correctamente.»; al recargar el bloque sigue 22:00 - 22:30. IT-13 (07/12/2026): Corregido: al editar con término 21:00 e inicio 22:00 aparece «La hora de término debe ser posterior a la hora de inicio.» y no se envía nada; con un término válido (22:45) se guarda y queda al recargar. Cierre con la suite: la prueba automática nueva (proyecto escrituras) pasa: aviso y ningún PATCH con término inválido; con término válido se guarda. IT-14 (10/12/2026): Corregido: sigue corregido; con término anterior al inicio avisa «La hora de término debe ser posterior a la hora de inicio.» y no envía nada; con término válido se guarda. IT-15 (14/12/2026): Corregido: sin cambios en lo comprobado: con término anterior al inicio avisa y no envía nada; el guardado válido no se alcanzó porque la prueba [HAL-043] [HAL-045] CP-020 agotó el tiempo (45 s). Se subió a 120 s y falta repetirla.",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: el término 21:00 con inicio 22:00 se envía, el backend responde 204 sin cambiar el bloque y la interfaz informa éxito; el selector no filtra las horas. IT-10 (01/12/2026): Cambio parcial: al AGREGAR, un término anterior al inicio ya muestra «La hora de término debe ser posterior a la hora de inicio.» y no envía nada. Al EDITAR sigue igual: PATCH 204, aviso de éxito y el bloque no cambia. El selector de término sigue sin filtrar (ahora cada 15 minutos). IT-11 (03/12/2026): Persiste: al editar, término 21:00 con inicio 22:00 da PATCH 204, aviso de éxito y el bloque no cambia. Al agregar sigue validado. IT-12 (03/12/2026): Persiste: al editar, término 21:00 con inicio 22:00 da PATCH 204 y «Disponibilidad se actualizó correctamente.»; al recargar el bloque sigue 22:00 - 22:30. IT-13 (07/12/2026): Corregido: al editar con término 21:00 e inicio 22:00 aparece «La hora de término debe ser posterior a la hora de inicio.» y no se envía nada; con un término válido (22:45) se guarda y queda al recargar. Cierre con la suite: la prueba automática nueva (proyecto escrituras) pasa: aviso y ningún PATCH con término inválido; con término válido se guarda. IT-14 (10/12/2026): Corregido: sigue corregido; con término anterior al inicio avisa «La hora de término debe ser posterior a la hora de inicio.» y no envía nada; con término válido se guarda. IT-15 (14/12/2026): Corregido: sin cambios en lo comprobado: con término anterior al inicio avisa y no envía nada; el guardado válido no se alcanzó en la corrida larga (la prueba agotó los 45 s), pero con 120 s la corrida corta del mismo día pasa completa: el término válido se guarda (PATCH 200).",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "",
@@ -1734,7 +1734,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-15 (14/12/2026), build index-CXBUKIJD, al revisar el código y el almacenamiento del navegador con la sesión del médico. Reproducido con remember = false: localStorage.authState reaparece en 1,5 s tras abrir /perfil. No se probó si el cierre de sesión lo borra (cerraría la sesión de prueba). La prueba CP-038 [HAL-054] falló en la suite por un error de la prueba (esperaba el encabezado «Perfil» y la página dice «Información personal»); ya se corrigió y falta repetirla.",
+      "nota_estado": "Detectado en IT-15 (14/12/2026), build index-CXBUKIJD, al revisar el código y el almacenamiento del navegador con la sesión del médico. Reproducido con remember = false: localStorage.authState reaparece en 1,5 s tras abrir /perfil. No se probó si el cierre de sesión lo borra (cerraría la sesión de prueba). La prueba CP-038 [HAL-054] falló en la primera corrida por un error de la prueba (esperaba el encabezado «Perfil»); corregida, en la corrida corta falla por el hallazgo: localStorage.authState existe aunque no se marcó «Recordarme».",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -4896,7 +4896,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "../evidencias/EV-IT15-ESCRITURA_DISP-01_editar_semana.png",
-      "nota": "Prueba con escritura (14/12/2026). En la vista Semana el diálogo «Editar disponibilidad» carga el servicio y queda sobre el encabezado. La prueba agotó el tiempo después de esta comprobación (ver CP-046)."
+      "nota": "Prueba con escritura (14/12/2026, corrida corta 11:47). En la vista Semana el diálogo «Editar disponibilidad» carga el servicio y queda sobre el encabezado; la prueba completa crea, edita y borra el bloque Teleconsulta."
     },
     {
       "iteracion": "IT-15",
@@ -5040,7 +5040,7 @@ const DATOS = {
       "resultado": "Falla",
       "hallazgos": "HAL-033, HAL-054",
       "evidencias": "../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
-      "nota": "Suite automática (14/12/2026, build index-CXBUKIJD). sessionStorage sigue guardando refreshToken y datos personales (HAL-033). La prueba nueva de HAL-054 falló por un error de la prueba (encabezado equivocado, ya corregido); con la revisión manual se confirmó que, sin «Recordarme», la app copia la sesión completa a localStorage al abrir /perfil."
+      "nota": "Suite automática (14/12/2026, build index-CXBUKIJD). sessionStorage sigue guardando refreshToken y datos personales (HAL-033). La prueba nueva de HAL-054 falló primero por un error de la prueba (ya corregido) y en la corrida corta falla por el hallazgo: sin «Recordarme», la app copia la sesión completa a localStorage al abrir /perfil."
     },
     {
       "iteracion": "IT-15",
@@ -5085,18 +5085,18 @@ const DATOS = {
     {
       "iteracion": "IT-15",
       "caso": "CP-046",
-      "resultado": "Pasa con observaciones",
+      "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "../evidencias/EV-IT15-ESCRITURA_DISP-01_presencial_sin_precio.png, ../evidencias/EV-IT15-ESCRITURAS-02_suite.txt",
-      "nota": "Prueba con escritura (14/12/2026). Consulta Presencial sin precio avisa y no crea el bloque (400). La Teleconsulta se creó (POST 200) pero la prueba agotó el tiempo (45 s) antes de editar y borrar: el bloque 22:00 - 22:45 del 16/12 quedó y se borró a mano. Prueba corregida (120 s); falta repetirla."
+      "nota": "Prueba con escritura (14/12/2026). Consulta Presencial sin precio avisa y no crea el bloque (400). Teleconsulta: crea (POST 200), edita (PATCH 200) y borra (DELETE 200); en la corrida larga la prueba agotó los 45 s y dejó un bloque (borrado a mano), y con 120 s pasó completa."
     },
     {
       "iteracion": "IT-15",
       "caso": "CP-047",
-      "resultado": "Pasa con observaciones",
+      "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "../evidencias/EV-IT15-ESCRITURA_DISP-02_termino_antes_de_inicio.png, ../evidencias/EV-IT15-ESCRITURAS-02_suite.txt",
-      "nota": "Prueba con escritura (14/12/2026). Con término anterior al inicio avisa «La hora de término debe ser posterior a la hora de inicio.» y no envía nada. El guardado válido no se alcanzó (tiempo agotado); falta repetirlo."
+      "nota": "Prueba con escritura (14/12/2026). Con término anterior al inicio avisa «La hora de término debe ser posterior a la hora de inicio.» y no envía nada; con término válido se guarda (PATCH 200)."
     },
     {
       "iteracion": "IT-15",
@@ -5302,7 +5302,7 @@ const DATOS = {
       "alcance": "Reprueba completa de los hallazgos sobre el build del 11/12 (18:21), a partir de la consulta del tester por HAL-042 (informado como solucionado por el desarrollador): PATCH directo a Users/{id} y a Users/{id}/Test (dos veces), revisión manual del médico (18 rutas, encabezados, código publicado y almacenamiento de la sesión) y suite automática completa con escrituras (73 pruebas).",
       "modo": "Lectura y escritura",
       "informe_original": "03_TESTING/iteraciones/IT-15_2026-12-14_revision_completa_build_11-12.md",
-      "resumen": "Build index-CXBUKIJD (11/12, 18:21). HAL-042 persiste: PATCH /Users/{id} acepta /CreatedAt, también enviado solo; /Users/{id}/Test responde 403 a todo. Hallazgos nuevos: HAL-053 (Preferencias no guarda: regresión de este build) y HAL-054 (sin «Recordarme», la app copia la sesión completa a localStorage). HAL-024 queda corregido (Equipo médico con size=200, PrescriptionGroups con size=10; las dos pruebas pasan). Suite completa: 73 pruebas · 52 pasan, 17 fallan y 4 se omiten; 15 fallas son hallazgos abiertos y 2 son de las pruebas (HAL-054 esperaba un encabezado equivocado; la de Teleconsulta agotó los 45 s y dejó un bloque de prueba, borrado a mano): ambas ya corregidas, falta repetirlas. 26 peticiones de escritura registradas (6 + 7 manuales de HAL-042 y HAL-053, y 13 de la suite), todo restaurado o borrado; ninguna a /medfull/v2. Quedan 17 hallazgos activos, ninguno crítico."
+      "resumen": "Build index-CXBUKIJD (11/12, 18:21). HAL-042 persiste: PATCH /Users/{id} acepta /CreatedAt, también enviado solo; /Users/{id}/Test responde 403 a todo. Hallazgos nuevos: HAL-053 (Preferencias no guarda: regresión de este build) y HAL-054 (sin «Recordarme», la app copia la sesión completa a localStorage). HAL-024 queda corregido (Equipo médico con size=200, PrescriptionGroups con size=10; las dos pruebas pasan). Suite completa: 73 pruebas · 52 pasan, 17 fallan y 4 se omiten; 15 fallas son hallazgos abiertos y 2 fueron errores de las pruebas (HAL-054 esperaba un encabezado equivocado; la de Teleconsulta agotó los 45 s y dejó un bloque de prueba, borrado a mano). Corrida corta de confirmación (11:47): la Teleconsulta pasa completa con 120 s y HAL-054 falla por el hallazgo. 37 peticiones de escritura registradas (6 + 7 manuales de HAL-042 y HAL-053, 13 de la suite larga y 11 de la corta), todo restaurado o borrado; ninguna a /medfull/v2. Quedan 17 hallazgos activos, ninguno crítico."
     }
   ],
   "controles": [
@@ -6127,8 +6127,8 @@ const DATOS = {
       "proyecto": "escrituras",
       "iteracion": "IT-15",
       "fecha": "2026-12-14",
-      "resultado": "Falla",
-      "detalle": "Test timeout of 45000ms exceeded.",
+      "resultado": "Pasa",
+      "detalle": "",
       "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-043\""
     },
     {
@@ -6153,8 +6153,8 @@ const DATOS = {
       "proyecto": "escrituras",
       "iteracion": "IT-15",
       "fecha": "2026-12-14",
-      "resultado": "Falla",
-      "detalle": "Test timeout of 45000ms exceeded.",
+      "resultado": "Pasa",
+      "detalle": "",
       "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-045\""
     },
     {
@@ -6284,7 +6284,7 @@ const DATOS = {
       "iteracion": "IT-15",
       "fecha": "2026-12-14",
       "resultado": "Falla",
-      "detalle": "Esperado: visible",
+      "detalle": "localStorage.authState existe aunque no se marcó «Recordarme» (la sesión sobreviviría al cierre del navegador) — Esperado: false — Obtenido: true",
       "comando": "npx playwright test -g \"HAL-054\""
     }
   ],
@@ -6431,8 +6431,8 @@ const DATOS = {
     },
     "IT-15": {
       "total": 42,
-      "pasa": 27,
-      "obs": 9,
+      "pasa": 29,
+      "obs": 7,
       "parcial": 0,
       "falla": 6,
       "no_ejecutado": 0,

@@ -7,7 +7,7 @@
 | Versión | build `index-CXBUKIJD`, publicado el 11/12/2026 a las 18:21 (Last-Modified 21:21:26 GMT). Antes: `index-DuSB7kMj` del 10/12 (IT-14) |
 | Perfiles | Doctor y Facilitador (cuentas de prueba; sesiones ingresadas por el tester) |
 | Modo | Lectura y escritura. Escrituras solo a `/admin/v2/api/Users`, `/admin/v2/api/Availabilities` y `/medfull-test-cus/v2`, restauradas o borradas. Ninguna salió a `/medfull/v2` (producción) |
-| Alcance | Nació de una consulta puntual por HAL-042 (informado como solucionado) y creció a una reprueba completa: PATCH directo a la API (dos veces), revisión manual del médico (18 rutas, encabezados, código publicado, sesión del navegador) y la suite automática completa con escrituras (73 pruebas) |
+| Alcance | Nació de una consulta puntual por HAL-042 (informado como solucionado) y creció a una reprueba completa: PATCH directo a la API (dos veces), revisión manual del médico (18 rutas, encabezados, código publicado, sesión del navegador) la suite automática completa con escrituras (73 pruebas) y una corrida corta de confirmación (4 pruebas) |
 | Herramientas | Playwright MCP (peticiones con la sesión del médico), lectura del código publicado y suite Playwright Test ejecutada por el tester |
 
 ## 1. Resumen
@@ -63,8 +63,8 @@ Recorrido Dashboard → Disponibilidad → Agenda → Disponibilidad → Agenda 
 
 - **Fallan por hallazgos abiertos (15):** HAL-041, 046, 047, 051, 035, 034 y 052 (×2) en público; HAL-014, CP-027 [HAL-011], CP-038 [HAL-033] en médico; HAL-028 y HAL-029 en facilitador; HAL-042 y HAL-053 en escrituras.
 - **Omitidas por riesgo aceptado (4):** HAL-010, HAL-012, HAL-025 y CP-020 en el proyecto médico (su parte con escrituras corre en otro proyecto).
-- **Error de la prueba nueva `CP-038 [HAL-054]`:** esperaba el encabezado «Perfil» y `/perfil` dice «Información personal». Corregido; falta repetirla. El hallazgo está confirmado con la revisión manual (§4).
-- **La prueba `[HAL-043] [HAL-045] CP-020` agotó los 45 s:** creó la Teleconsulta (POST 200), la editó en la vista Semana y comprobó que un término anterior al inicio avisa, pero se cortó antes del guardado válido y **dejó el bloque 22:00 - 22:45 del 16/12 sin borrar**. Se borró a mano (verificado). Se subió su tiempo a 120 s y «Estado limpio» ahora también busca bloques de las 22:00 en Disponibilidad. Los hallazgos HAL-043 y HAL-045 quedan «Corregido» con la nota de que esa parte no concluyó.
+- **Error de la prueba nueva `CP-038 [HAL-054]`:** esperaba el encabezado «Perfil» y `/perfil` dice «Información personal». Corregido; **en la corrida corta (11:47) ya detecta el hallazgo y falla por lo correcto** (`localStorage.authState` existe sin «Recordarme»).
+- **La prueba `[HAL-043] [HAL-045] CP-020` agotó los 45 s:** creó la Teleconsulta (POST 200), la editó en la vista Semana y comprobó que un término anterior al inicio avisa, pero se cortó antes del guardado válido y **dejó el bloque 22:00 - 22:45 del 16/12 sin borrar**. Se borró a mano (verificado). Con su tiempo subido a 120 s, **la corrida corta pasa completa** (POST, PATCH y DELETE 200), y «Estado limpio» ahora también busca bloques de las 22:00. HAL-043 y HAL-045 siguen corregidos.
 - Detalle: `EV-IT15-SUITE-01_resultados.txt`.
 
 ## 7. Lo que sigue igual
@@ -85,6 +85,6 @@ Recorrido Dashboard → Disponibilidad → Agenda → Disponibilidad → Agenda 
 En **PowerShell**, en la carpeta `C:\Users\ALESKADATA\OneDrive\Desktop\PROYECTOS\plataforma_testing_MedFull.v3\03_TESTING\pruebas`:
 
 ```powershell
-# corrida corta para validar lo ajustado (sesión del médico guardada con npm run login, sin «Recordarme»)
+# repetir la corrida corta de confirmación (sesión del médico guardada con npm run login, sin «Recordarme»)
 powershell -ExecutionPolicy Bypass -File .\ejecutar_pruebas.ps1 -Iteracion IT-15 -Escrituras -Solo "HAL-054|HAL-043|HAL-053|HAL-042"
 ```

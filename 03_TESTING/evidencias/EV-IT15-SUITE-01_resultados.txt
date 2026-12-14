@@ -99,3 +99,13 @@ FALLA    [escrituras] [HAL-053] Preferencias guarda un cambio y lo revierte
          Error: HAL-053: el cambio de Preferencias no se guardó (PATCH https://dsaludprod.azure-api.net/admin/v2/api/Users/{id}/Test 403). Avisos: No se pudo actualizar el perfil. Intenta nuevamente.
 PASA     [escrituras] [HAL-049] Exámenes y Formularios avisan y confirman como el resto de la app
 PASA     [escrituras] Estado limpio: no quedan datos «PRUEBA QA» de esta corrida
+
+Corrida corta de confirmación (11:47 hora de Chile; -Solo "HAL-054|HAL-043|HAL-053|HAL-042" con escrituras): 4 pruebas · 1 pasa, 3 fallan
+PASA     [escrituras] [HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar y eliminar (con 120 s: POST, PATCH y DELETE 200)
+FALLA    [doctor] CP-038 [HAL-054] Sin «Recordarme», la sesión no se copia a localStorage
+         Error: localStorage.authState existe aunque no se marcó «Recordarme» (la sesión sobreviviría al cierre del navegador)
+FALLA    [escrituras] [HAL-042] La API de usuarios no acepta cambios en CreatedAt
+         Error: HAL-042: el PATCH cambió CreatedAt (se restauró). Estados: Users/{id} permitido+CreatedAt 200, Users/{id} solo CreatedAt 200, Users/{id}/Test permitido+CreatedAt 403, Users/{id}/Test solo CreatedAt 403
+FALLA    [escrituras] [HAL-053] Preferencias guarda un cambio y lo revierte
+         Error: HAL-053: el cambio de Preferencias no se guardó (PATCH /Users/{id}/Test 403). Avisos: No se pudo actualizar el perfil. Intenta nuevamente.
+Las dos pruebas ajustadas funcionan: HAL-054 ahora detecta el hallazgo y la de Teleconsulta termina y borra su bloque.

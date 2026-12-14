@@ -1,5 +1,5 @@
 EV-IT15-ESCRITURAS-02 · Escrituras de la corrida de cierre (proyecto «escrituras» de la suite)
-Iteración: IT-15 · 13 peticiones de escritura · 0 cortadas hacia producción (/medfull/v2)
+Iteración: IT-15 · 23 peticiones de escritura · 0 cortadas hacia producción (/medfull/v2)
 Datos «PRUEBA QA IT-15», borrados o restaurados por la misma prueba. Ids reemplazados por {id}.
 
 | # | Prueba | Método | URL | Estado |
@@ -17,5 +17,15 @@ Datos «PRUEBA QA IT-15», borrados o restaurados por la misma prueba. Ids reemp
 | 11 | [HAL-049] Exámenes y Formularios avisan y confirman como el resto de l | DELETE | /medfull-test-cus/v2/api/ExamGroups/{id} | 200 |
 | 12 | [HAL-049] Exámenes y Formularios avisan y confirman como el resto de l | POST | /medfull-test-cus/v2/api/Forms/AddFormUser | 200 |
 | 13 | [HAL-049] Exámenes y Formularios avisan y confirman como el resto de l | DELETE | /medfull-test-cus/v2/api/Forms/{id} | 200 |
+| 14 | [HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar  | POST | /admin/v2/api/Availabilities | 200 |
+| 15 | [HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar  | PATCH | /admin/v2/api/Availabilities/{id} | 200 |
+| 16 | [HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar  | DELETE | /admin/v2/api/Availabilities/{id}?offset=-3 | 200 |
+| 17 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id} | 200 |
+| 18 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id} | 200 |
+| 19 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id} | 200 |
+| 20 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id} | 200 |
+| 21 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id}/Test | 403 |
+| 22 | [HAL-042] La API de usuarios no acepta cambios en CreatedAt | PATCH | /admin/v2/api/Users/{id}/Test | 403 |
+| 23 | [HAL-053] Preferencias guarda un cambio y lo revierte | PATCH | /admin/v2/api/Users/{id}/Test | 403 |
 
-Por método: POST 4, PATCH 7, DELETE 2
+Por método: POST 5, PATCH 15, DELETE 3
