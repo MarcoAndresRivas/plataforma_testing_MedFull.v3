@@ -1,0 +1,22 @@
+EV-IT16-AUDITORIA-01 · Comprobación de que HAL-055 y HAL-053 no son un error del tester (16/12/2026, 09:40 hora de Chile)
+Cuenta: Facilitador de prueba, sesión iniciada por el tester el 16/12. No se imprimió ningún token. Ninguna prueba cambió datos (todos los valores enviados eran iguales a los que ya tenía la cuenta).
+
+1. HAL-055 · el host del Chat no existe
+nslookup dsalud-comm-prod.azurewebsites.net
+- resolver del sistema: NXDOMAIN · 8.8.8.8: NXDOMAIN · 1.1.1.1: NXDOMAIN
+Con los mismos tres resolvers sí resuelven dsalud-identity-prod.azurewebsites.net (40.121.91.199) y dsalud-ntf-prod.azurewebsites.net (40.113.232.243).
+=> No depende de la red ni del DNS del tester: el nombre no existe en Azure.
+
+2. HAL-053 · Users/{id}/Test rechaza cualquier cambio
+Mismo cuerpo, mismo usuario y mismo token; solo cambia la ruta (admin/v2/api):
+| Petición | Resultado |
+|---|---|
+| PATCH /Users/{id}  [{"op":"replace","path":"/IsNotificationSoundActive","value":<el mismo valor>}] | 200 (acepta) |
+| PATCH /Users/{id}/Test  con ese mismo cuerpo | 400, sin mensaje (solo type/title/status/traceId) |
+| PATCH /Users/{id}/Test  con []  | 400 |
+| PATCH /Users/{id}/Test  con otro campo (IsAutomaticOpenChat, mismo valor) | 400 |
+| PATCH /Users/{id}/Test  con Content-Type application/json-patch+json | 400 |
+| PATCH /Users/{id}/Test  con un objeto JSON o sin cuerpo | 400 «The JSON patch document was malformed» (esto sí es un cuerpo inválido) |
+| GET /Users/{id}/Test | 405 (la ruta existe y solo admite PATCH) |
+La app envía exactamente [{"op":"replace","path":"/IsNotificationSoundActive","value":false}] y muestra «No se pudo actualizar el perfil».
+=> El cuerpo y la cuenta están bien (en /Users/{id} el mismo cuerpo da 200). El rechazo es propio de la ruta /Test, que acepta un JSON Patch bien formado pero lo rechaza siempre.

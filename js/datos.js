@@ -1712,7 +1712,7 @@ const DATOS = {
       "severidad": "Alta",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-15 (14/12/2026), build index-CXBUKIJD, al reprobar HAL-042 con la sesión del médico. El interruptor de Sonido se tocó 3 veces con el mismo resultado; el PATCH registrado fue /Users/{id}/Test [replace /IsNotificationSoundActive false] → 403. El valor del servidor no cambió (verificado). No se probó la cuenta del facilitador ni Información personal. Se agregó la prueba [HAL-053] (proyecto escrituras); la suite la corrió y falla. Segunda reprueba y suite: PATCH /Users/{id}/Test sigue respondiendo 403 a las tres cargas y la prueba [HAL-053] falla («No se pudo actualizar el perfil. Intenta nuevamente.»). Aclaración: medfullTestUrl no es una ruta sospechosa, es el backend de prueba de HAL-011; lo que falta explicar es solo /Users/{id}/Test. IT-16 (16/12/2026): Persiste: updateProfile sigue enviando PATCH /Users/{id}/Test. Con el facilitador responde 400 (con el médico, 403 en IT-15) y la app muestra «No se pudo actualizar el perfil. Intenta nuevamente.»; el interruptor no cambia. Suite con escrituras (16/12): la prueba [HAL-053] falla con la sesión del médico: PATCH /Users/{id}/Test responde 400 y el aviso «No se pudo actualizar el perfil».",
+      "nota_estado": "Detectado en IT-15 (14/12/2026), build index-CXBUKIJD, al reprobar HAL-042 con la sesión del médico. El interruptor de Sonido se tocó 3 veces con el mismo resultado; el PATCH registrado fue /Users/{id}/Test [replace /IsNotificationSoundActive false] → 403. El valor del servidor no cambió (verificado). No se probó la cuenta del facilitador ni Información personal. Se agregó la prueba [HAL-053] (proyecto escrituras); la suite la corrió y falla. Segunda reprueba y suite: PATCH /Users/{id}/Test sigue respondiendo 403 a las tres cargas y la prueba [HAL-053] falla («No se pudo actualizar el perfil. Intenta nuevamente.»). Aclaración: medfullTestUrl no es una ruta sospechosa, es el backend de prueba de HAL-011; lo que falta explicar es solo /Users/{id}/Test. IT-16 (16/12/2026): Persiste: updateProfile sigue enviando PATCH /Users/{id}/Test. Con el facilitador responde 400 (con el médico, 403 en IT-15) y la app muestra «No se pudo actualizar el perfil. Intenta nuevamente.»; el interruptor no cambia. Suite con escrituras (16/12): la prueba [HAL-053] falla con la sesión del médico: PATCH /Users/{id}/Test responde 400 y el aviso «No se pudo actualizar el perfil». IT-16 Auditoría (16/12, 09:40): el mismo cuerpo y token en PATCH /Users/{id} responde 200 y en /Users/{id}/Test responde 400 con cualquier cambio válido (también con [] y con otro campo); no es error de la cuenta ni del cuerpo.",
       "sistema": "PWA Login Portal",
       "modulo": "Preferencias",
       "seccion_manual": "",
@@ -1720,7 +1720,7 @@ const DATOS = {
       "caracteristica_calidad": "Adecuación funcional",
       "detectado_en": "IT-15",
       "casos": "CP-048",
-      "evidencias": "../evidencias/EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png, ../evidencias/EV-IT15-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT15-SEGURIDAD-01_build_y_endpoint.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-ESCRITURA_PREF-01_sonido_cambiado.png, ../evidencias/EV-IT15-ESCRITURAS-02_suite.txt, ../evidencias/EV-IT15-ESCRITURAS-03_segunda_reprueba.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-PREFERENCIAS-01_facilitador_guardado.png, ../evidencias/EV-IT16-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png, ../evidencias/EV-IT15-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT15-SEGURIDAD-01_build_y_endpoint.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-ESCRITURA_PREF-01_sonido_cambiado.png, ../evidencias/EV-IT15-ESCRITURAS-02_suite.txt, ../evidencias/EV-IT15-ESCRITURAS-03_segunda_reprueba.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-PREFERENCIAS-01_facilitador_guardado.png, ../evidencias/EV-IT16-SUITE-01_resultados.txt, ../evidencias/EV-IT16-AUDITORIA-01_descartar_error_propio.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "Es una regresión del build del 11/12: un cambio de endpoint dejó al médico sin poder guardar sus preferencias y, probablemente, su perfil (nombre, foto, firma). Además, el 403 en todo impide comprobar si el endpoint nuevo corrige HAL-042.",
@@ -1756,7 +1756,7 @@ const DATOS = {
       "severidad": "Alta",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-16 (16/12/2026), build index-CZWxMnP3, al verificar la CSP de HAL-052: el bloqueo de la CSP desapareció y quedó a la vista que el host no resuelve. Antes (HAL-012) se aceptaba como limitación de QA, pero el equipo indica que solo existe producción.",
+      "nota_estado": "Detectado en IT-16 (16/12/2026), build index-CZWxMnP3, al verificar la CSP de HAL-052: el bloqueo de la CSP desapareció y quedó a la vista que el host no resuelve. Antes (HAL-012) se aceptaba como limitación de QA, pero el equipo indica que solo existe producción. IT-16 Auditoría (16/12, 09:40): NXDOMAIN con el resolver del sistema, 8.8.8.8 y 1.1.1.1, mientras identity y ntf resuelven; no es un problema de red del tester.",
       "sistema": "PWA Login Portal",
       "modulo": "Chat",
       "seccion_manual": "",
@@ -1764,7 +1764,7 @@ const DATOS = {
       "caracteristica_calidad": "Fiabilidad",
       "detectado_en": "IT-16",
       "casos": "CP-022",
-      "evidencias": "../evidencias/EV-IT16-CHAT-01_facilitador_chat.png, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "evidencias": "../evidencias/EV-IT16-CHAT-01_facilitador_chat.png, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-AUDITORIA-01_descartar_error_propio.txt",
       "id_anterior": "HAL-012",
       "verificacion": "Confirmado",
       "fundamento": "En producción el Chat no puede funcionar sin importar la CSP: ninguna conversación se puede abrir, y el panel reintenta pidiendo un host inexistente.",
@@ -7372,7 +7372,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT15-ESCRITURAS-03_segunda_reprueba.txt",
       "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "03_TESTING/evidencias/EV-IT16-PREFERENCIAS-01_facilitador_guardado.png",
-      "03_TESTING/evidencias/EV-IT16-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT16-SUITE-01_resultados.txt",
+      "03_TESTING/evidencias/EV-IT16-AUDITORIA-01_descartar_error_propio.txt"
     ],
     "HAL-054": [
       "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
@@ -7381,7 +7382,8 @@ const DATOS = {
     ],
     "HAL-055": [
       "03_TESTING/evidencias/EV-IT16-CHAT-01_facilitador_chat.png",
-      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "03_TESTING/evidencias/EV-IT16-AUDITORIA-01_descartar_error_propio.txt"
     ]
   },
   "totales": {
@@ -7773,6 +7775,7 @@ const DATOS = {
     "EV-IT16-AGENDA-01_horas_agendadas.png",
     "EV-IT16-AGENDA-02_detalle_hora.png",
     "EV-IT16-ALERTAS-01_alertas.png",
+    "EV-IT16-AUDITORIA-01_descartar_error_propio.txt",
     "EV-IT16-CHAT-01_chat.png",
     "EV-IT16-CHAT-01_facilitador_chat.png",
     "EV-IT16-CUESTIONARIO-01_seccion.png",
