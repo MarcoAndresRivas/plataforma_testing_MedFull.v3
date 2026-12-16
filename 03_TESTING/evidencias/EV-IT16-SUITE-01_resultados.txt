@@ -1,0 +1,21 @@
+EV-IT16-SUITE-01 · Resultados de la suite automática (16/12/2026, build index-CZWxMnP3)
+
+Corrida completa con escrituras (inicio 2026-12-16T12:15:09.110Z UTC, 686 s): 73 pruebas · 57 pasan · 12 fallan · 4 se omiten.
+
+Fallas (todas son hallazgos abiertos; ninguna es un error de la prueba):
+- HAL-011 · CP-027 [HAL-011] El frontend de QA usa solo el backend de prueba de Medfull [doctor]: Peticiones al backend de producción (backends usados: medfull, medfull-test-cus) — Obtenido: https://dsaludprod.azure-api.net/medfull/v2/api/MedicalCares/GetAgendaForDisplay
+- HAL-014 · [HAL-014] La lista de horas no dice «Últimas» si muestra horas futuras [doctor]: Esperado: 0 — Obtenido: 1
+- HAL-029 · [HAL-029] La lista de médicos no incluye al facilitador e indica cuál está elegido [facilitador]: Lista de médicos del facilitador — Obtenido: la cuenta del facilitador aparece en la lista (1 botón) · botones marcados como elegidos para un lector de pantalla: 0 (se espera 1)
+- HAL-033 · CP-038 [HAL-033] El almacenamiento del navegador no guarda el refresh token ni datos personales [doctor]: Campos legibles por scripts en sessionStorage o localStorage — Obtenido: refreshToken · IC · BirthDate
+- HAL-034 · [HAL-034] La API no autoriza a un origen ajeno (CORS) [publico]: Access-Control-Allow-Origin ante un origen ajeno — Esperado: distinto de "*"
+- HAL-035 · [HAL-035] Todas las respuestas traen nosniff, también las de error y la API [publico]: Respuestas sin X-Content-Type-Options: nosniff — Obtenido: /assets/no-existe.js (404) · https://dsaludprod.azure-api.net/admin/v2/api/Services?types=1 (401)
+- HAL-041 · [HAL-041] El bundle publicado no trae el secreto del cliente de identidad [publico]: Scripts que publican identityClientSecret con valor (valor no mostrado) — Obtenido: /assets/index-CZWxMnP3.js
+- HAL-042 · [HAL-042] La API de usuarios no acepta cambios en CreatedAt [escrituras]: HAL-042: el PATCH cambió CreatedAt (se restauró). Estados: Users/{id} permitido+CreatedAt 200, Users/{id} solo CreatedAt 200, Users/{id}/Test permitido+CreatedA — Obtenido: Users/{id} (permitido+CreatedAt) · Users/{id} (solo CreatedAt)
+- HAL-046 · [HAL-046] El registro público del servidor de identidad no está expuesto [publico]: GET /Account/Register respondió 200 con el formulario de registro — Esperado: false — Obtenido: true
+- HAL-047 · [HAL-047] El servidor de identidad entrega encabezados de seguridad y no anuncia flujos desaconsejados [publico]: Encabezados que faltan o sobran y flujos desaconsejados — Obtenido: Strict-Transport-Security · Content-Security-Policy · X-Powered-By presente (ASP.NET) · grant_types_supported anuncia implicit y password
+- HAL-051 · [HAL-051] Sentry del frontend de QA no se identifica como producción ni envía métricas de ejemplo [publico]: Configuración de Sentry en el bundle publicado — Obtenido: /assets/index-CZWxMnP3.js: Sentry.init con environment production · /assets/index-CZWxMnP3.js: Replay graba 10 % de las sesiones · /assets/index-CZWxMnP3.js: métrica fija de ejemplo
+- HAL-053 · [HAL-053] Preferencias guarda un cambio y lo revierte [escrituras]: HAL-053: el cambio de Preferencias no se guardó (PATCH https://dsaludprod.azure-api.net/admin/v2/api/Users/{id}/Test 400). Avisos: No se pudo actualizar el perf — Esperado: true — Obtenido: false
+
+Pasan con este build y confirman correcciones: HAL-054 (sesión sin copia en localStorage, con la sesión del médico), HAL-052 (CSP y consola del médico sin bloqueos), HAL-024, HAL-043, HAL-044, HAL-045, HAL-049.
+Se omiten: HAL-010, HAL-012 (Chat), HAL-025 y CP-020 z-index (condiciones de la prueba).
+Nota: la prueba de HAL-028 pasa porque con el facilitador ya elegido por defecto el texto «pacientes» no aparece; no comprueba que haya ningún médico elegido (a ajustar).

@@ -1,15 +1,17 @@
-# IT-16 — Revisión del build del 15/12 (parcial)
+# IT-16 — Revisión del build del 15/12
 
 | Campo | Valor |
 |---|---|
 | Fecha | 2026-12-16 (hora de Chile) |
 | Aplicación | https://proud-river-0dbcd9e0f.5.azurestaticapps.net |
 | Versión | build `index-CZWxMnP3`. Publicado el 15/12/2026: Last-Modified 15:34:37 GMT (12:34 Chile) en la primera lectura y 16:16:00 GMT (13:16) en otra, con el mismo archivo JS. Antes: `index-CXBUKIJD` (IT-15) |
-| Perfiles | Facilitador (cuenta de prueba, sesión iniciada por el tester el 15/12) y peticiones públicas |
-| Modo | Solo lectura. Dos pruebas de escritura sin cambio de datos (PATCH de `/CreatedAt` con el mismo valor; guardado de Preferencias que la API rechazó) |
-| Alcance | **Parcial.** La sesión del médico venció y no se ejecutó la suite. Se revisó el código publicado, encabezados, CORS, servidor de identidad, login público y la cuenta del facilitador. Los 30 hallazgos verificados y los 5 descartados no se repitieron |
+| Perfiles | Doctor y Facilitador (cuentas de prueba; sesiones renovadas por el tester) y peticiones públicas |
+| Modo | Lectura y escritura. 15 peticiones de escritura de la suite, todas restauradas o borradas; ninguna salió a `/medfull/v2` |
+| Alcance | Revisión manual de la mañana (código, encabezados, CORS, identidad, facilitador) y **suite completa con escrituras** a las 09:15 (12:15 UTC): 73 pruebas |
 
 ## 1. Resumen
+
+**Suite completa (con escrituras): 73 pruebas · 57 pasan, 12 fallan, 4 se omiten** (686 s). Las 12 fallas son hallazgos abiertos; no hubo errores de las pruebas. Las omitidas son HAL-010, HAL-012 (Chat), HAL-025 y CP-020 z-index.
 
 | Hallazgo | Resultado en IT-16 |
 |---|---|
@@ -22,13 +24,13 @@
 | Persisten sin cambios | HAL-022, 029, 033, 034, 035, 041, 042, 046, 047, 051 |
 | Sin probar (falta el médico) | HAL-013 y HAL-014 (visual) |
 
-Quedan **16 hallazgos activos** en el panel de desarrollo (HAL-052 y HAL-054 pasan a Verificado; HAL-055 es nuevo).
+Quedan **16 hallazgos activos** (HAL-052 y HAL-054 pasan a Verificado; HAL-055 es nuevo).
 
 ## 2. HAL-054: corregido
 - Código: `persistAuthState` guarda en `localStorage` solo si `remember` es verdadero; si no, usa `sessionStorage` y borra la copia. El `watchState` anterior ya no escribe `authState`.
 - Prueba manual con el facilitador (`remember = false`): después de abrir `/perfil`, `/agenda` y `/calendar`, `localStorage.authState` no existe.
 - Aclaración sobre la redacción: el login **no tiene** casilla «Recordarme». El hallazgo se refería a la copia en `localStorage` aunque la sesión no se recordara; el título y los textos de la plataforma, la prueba y este informe se corrigieron.
-- Pendiente: repetir CP-038 con la sesión del médico en la suite.
+- Con la sesión del médico, la prueba CP-038 [HAL-054] de la suite también pasa.
 
 ## 3. HAL-052 corregido y HAL-055 (nuevo)
 - La CSP ahora permite `https://dsalud-comm-prod.azurewebsites.net`, `https://sentry.io` y `https://*.sentry.io`. No hay bloqueos de CSP en el Chat.
@@ -52,12 +54,16 @@ Quedan **16 hallazgos activos** en el panel de desarrollo (HAL-052 y HAL-054 pas
 
 ## 7. Observaciones (no son hallazgos todavía)
 - La configuración publicada trae `frontendUrl: "staging.medfull.com"` y Sentry usa `environment: "production"`.
-- La app guarda en `localStorage` los estados completos de `prescriptionState` y `examState` (y `mainState`, `medicalCaresState` con solo el filtro de fecha). Falta ver con la sesión del médico si incluyen datos personales o de salud.
+- La app guarda en `localStorage` los estados completos de `prescriptionState` y `examState` (y `mainState`, `medicalCaresState` con solo el filtro de fecha). Pendiente: revisar con la sesión del médico qué datos incluyen.
 
-## 8. Lo que falta
-1. Renovar las sesiones y correr la suite completa con escrituras (ver §9).
-2. Con el médico: HAL-013, HAL-014 (visual), CP-038 con médico y las escrituras CP-043 a CP-049.
-3. Repetir los 30 hallazgos verificados y los 5 descartados en la corrida completa.
+## 8. Resultado de la suite con el médico
+- **Pasan y confirman correcciones:** HAL-054 (CP-038: sin recordar la sesión no hay `localStorage.authState`), HAL-052 (CSP y consola sin bloqueos), HAL-024, HAL-043/045 (Teleconsulta crea, edita y borra en 120 s), HAL-044, HAL-049.
+- **Fallan (todos ya abiertos):** HAL-011, 014, 029, 033, 034, 035, 041, 042, 046, 047, 051 y 053.
+- **HAL-042 con escrituras:** el PATCH a `Users/{id}` cambió `CreatedAt` (200), también enviado solo, y se restauró; `Users/{id}/Test` responde 400.
+- **HAL-053 con el médico:** `PATCH /Users/{id}/Test` responde 400 (en IT-15 era 403); aviso «No se pudo actualizar el perfil».
+- **HAL-013:** el dashboard sigue mostrando «6 Total» y «0 Nuevos»; sin cambios. **HAL-014:** la tarjeta Agenda sigue diciendo «Últimas Agendadas:» con «Sin agendas próximas».
+- **Ajuste pendiente de la prueba de HAL-028:** hoy pasa porque el texto «pacientes» ya no aparece; hay que agregar la comprobación de que ningún médico quede elegido cuando se decida el comportamiento.
+- Escrituras: `EV-IT16-ESCRITURAS-02_suite.txt` (15 peticiones). Resultados: `EV-IT16-SUITE-01_resultados.txt`.
 
 ## 9. Cómo repetirlo
 PowerShell, carpeta `C:\Users\ALESKADATA\OneDrive\Desktop\PROYECTOS\plataforma_testing_MedFull.v3\03_TESTING\pruebas`:
