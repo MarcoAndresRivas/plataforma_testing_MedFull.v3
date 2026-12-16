@@ -4,6 +4,10 @@ Panel de resultados del testing de **Medfull Profesionales (MedFull.v2)** en QA 
 
 **Abrir el panel:** doble clic en `index.html`. No requiere instalación ni servidor. Abre en Hallazgos, con lo que requiere atención arriba.
 
+## Panel en línea
+
+El panel se publica con GitHub Pages en https://marcoandresrivas.github.io/plataforma_testing_MedFull.v3/ y se actualiza solo cada vez que se sube una iteración nueva a `main`. Los datos son de prueba.
+
 ## Estado actual
 
 | Indicador | Valor |
