@@ -109,9 +109,9 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 **Menor** · prioridad Baja · Confirmado · módulo Seguridad · detectado en IT-05
 
 - **Qué se observó:** index.html, JS y CSS traen X-Content-Type-Options: nosniff y HSTS, pero las respuestas 404 del sitio (recurso inexistente, favicon) y las de la API no los traen. La API además expone X-Powered-By: ASP.NET y por http:// responde 404 en vez de redirigir.
-- **Qué hacer:** Aplicar nosniff (y HSTS) también a las respuestas de error del sitio y en una política global de API Management; quitar X-Powered-By.
+- **Qué hacer:** Frontend (casi listo): agregar los encabezados también a los 404 de archivos inexistentes (por ejemplo, una responseOverrides de 404 en staticwebapp.config.json que sirva una página con los encabezados). Backend (pendiente): política global en API Management con nosniff y HSTS, y quitar X-Powered-By.
 - **Última reprueba:** IT-16 (16/12/2026): Persiste: el 404 del sitio y el de la API siguen sin X-Content-Type-Options ni Strict-Transport-Security; la API sigue enviando X-Powered-By: ASP.NET. Suite (16/12): la prueba [HAL-035] falla (respuestas de error sin nosniff).
-- **Evidencias:** `EV-IT05-SEGURIDAD-01_encabezados_http.txt`, `EV-IT15-SUITE-01_resultados.txt`, `EV-IT15-SEGURIDAD-02_build_y_sesion.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
+- **Evidencias:** `EV-IT05-SEGURIDAD-01_encabezados_http.txt`, `EV-IT15-SUITE-01_resultados.txt`, `EV-IT15-SEGURIDAD-02_build_y_sesion.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`
 - **Prueba automática:** `modulos/publico/seguridad.spec.ts:40` — Falla en IT-16. Para repetirla: `npx playwright test -g "HAL-035"` (PowerShell, en `03_TESTING\pruebas`)
 
 
@@ -136,7 +136,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Por qué importa:** En QA, parte de la app lee y escribe en el backend de producción. Los resultados de las pruebas no muestran un solo ambiente y una acción de prueba puede tocar datos reales.
 - **Qué hacer:** Usar una sola ruta de la API para todas las llamadas del frontend, o renombrar «medfull-test-cus» si es en realidad producción; documentar contra qué datos trabaja cada ambiente.
 - **Última reprueba:** IT-16 (16/12/2026): Persiste: medfullUrl y medfullTestUrl siguen en el código y apuntan al mismo servidor (dsaludprod.azure-api.net); ExamTypes, VideoRoom y updateProfile usan la ruta «medfull-test-cus». El desarrollador aclara que no existe ambiente de desarrollo ni QA, solo producción: el problema pasa a ser que una ruta se llama «test» y funciona como producción (código, build index-CZWxMnP3). Suite con el médico (16/12, 12:15): CP-027 sigue fallando; medfull y medfull-test-cus, ambos en producción.
-- **Evidencias:** `EV-IT03-RED-01_backends_y_credenciales.txt`, `EV-IT15-SUITE-01_resultados.txt`, `EV-IT15-RED-01_recorrido_medico.txt`, `EV-IT15-SEGURIDAD-02_build_y_sesion.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
+- **Evidencias:** `EV-IT03-RED-01_backends_y_credenciales.txt`, `EV-IT15-SUITE-01_resultados.txt`, `EV-IT15-RED-01_recorrido_medico.txt`, `EV-IT15-SEGURIDAD-02_build_y_sesion.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`
 - **Prueba automática:** `modulos/doctor/global.spec.ts:22` — Falla en IT-16. Para repetirla: `npx playwright test -g "HAL-011"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-033 · La sesión completa (tokens y datos personales) queda en sessionStorage

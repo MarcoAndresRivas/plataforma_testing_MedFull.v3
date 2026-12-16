@@ -20,3 +20,17 @@ Mismo cuerpo, mismo usuario y mismo token; solo cambia la ruta (admin/v2/api):
 | GET /Users/{id}/Test | 405 (la ruta existe y solo admite PATCH) |
 La app envía exactamente [{"op":"replace","path":"/IsNotificationSoundActive","value":false}] y muestra «No se pudo actualizar el perfil».
 => El cuerpo y la cuenta están bien (en /Users/{id} el mismo cuerpo da 200). El rechazo es propio de la ruta /Test, que acepta un JSON Patch bien formado pero lo rechaza siempre.
+
+3. HAL-035 y HAL-011 · lo que Jordhan dice haber subido (16/12/2026, 09:55; sitio en index-CZWxMnP3, Last-Modified 15/12 16:16 GMT)
+Encabezados X-Content-Type-Options (nosniff) y Strict-Transport-Security:
+| Respuesta | Estado | nosniff | HSTS |
+|---|---|---|---|
+| Sitio: / (index.html) | 200 | sí | sí |
+| Sitio: JS | 200 | sí | sí |
+| Sitio: /no-existe (ruta de la app, cae en index.html) | 200 | sí | sí |
+| Sitio: /no-existe.png (archivo inexistente) | 404 | no | no |
+| Sitio: /assets/no-existe.js (la prueba [HAL-035]) | 404 | no | no |
+| API medfull/v2: ruta inexistente | 404 | no | no (X-Powered-By: ASP.NET) |
+| API admin/v2: ruta inexistente | 404 | no | no (X-Powered-By: ASP.NET) |
+=> Del lado del frontend las páginas y los archivos que existen ya traen los encabezados; faltan los 404 de archivos inexistentes (los genera Azure Static Web Apps) y todo el backend.
+HAL-011: el JS publicado sigue con medfullUrl (/medfull/v2/api) y medfullTestUrl (/medfull-test-cus/v2/api); medfullTestUrl aparece 5 veces y ExamTypes sigue usándolo. No hay cambio en este build.
