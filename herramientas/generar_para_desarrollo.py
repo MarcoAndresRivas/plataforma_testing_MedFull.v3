@@ -93,7 +93,8 @@ def main():
                 l.append(f"- **Última reprueba:** {rep}")
             evs = [Path(e.strip().replace("\\", "/")).name for e in h["evidencias"].split(",") if e.strip()]
             if evs:
-                l.append("- **Evidencias:** " + ", ".join(f"`{e}`" for e in evs))
+                # Solo las 3 más recientes; el historial completo está en el panel (sección Hallazgos).
+                l.append("- **Evidencias recientes:** " + ", ".join(f"`{e}`" for e in evs[-3:]))
             for p in pruebas.get(h["id"], []):
                 l.append(f"- **Prueba automática:** `{p['archivo']}:{p['linea']}` — {p['resultado']} en {p['iteracion']}. "
                          f"Para repetirla: `{p['comando']}` (PowerShell, en `03_TESTING\\pruebas`)")
