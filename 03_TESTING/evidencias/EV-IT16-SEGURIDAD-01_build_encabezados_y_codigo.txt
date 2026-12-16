@@ -1,0 +1,33 @@
+EV-IT16-SEGURIDAD-01 · Build publicado, encabezados, CORS, servidor de identidad y código (16/12/2026)
+Revisión manual con peticiones directas (Playwright MCP, sin sesión salvo donde se indica). No se copia ningún valor secreto.
+
+1. Build publicado
+- https://proud-river-0dbcd9e0f.5.azurestaticapps.net/ carga assets/index-CZWxMnP3.js (antes: index-CXBUKIJD, IT-15).
+- Last-Modified del sitio: 15/12/2026 15:34:37 GMT (12:34 hora de Chile) en la primera lectura y 16:16:00 GMT (13:16) en una lectura posterior, con el mismo nombre de archivo JS (el contenido del JS no cambió entre las dos).
+- Tamaño del JS: 1.661.694 caracteres.
+
+2. Encabezados del sitio (GET /)
+- Content-Security-Policy: presente; connect-src ahora incluye https://dsalud-comm-prod.azurewebsites.net, https://sentry.io y https://*.sentry.io (HAL-052 corregido).
+- X-Frame-Options: DENY · X-Content-Type-Options: nosniff · Strict-Transport-Security: max-age=31536000; includeSubDomains · Referrer-Policy: same-origin · Permissions-Policy: ausente.
+
+3. HAL-035 (errores sin nosniff ni HSTS) — persiste
+- GET /recurso-que-no-existe.png → 404 sin X-Content-Type-Options ni Strict-Transport-Security.
+- GET dsaludprod.azure-api.net/medfull/v2/api/ruta-que-no-existe → 404 sin X-Content-Type-Options ni Strict-Transport-Security; con X-Powered-By: ASP.NET.
+
+4. HAL-034 (CORS) — persiste
+- OPTIONS dsaludprod.azure-api.net/admin/v2/api/Users con Origin: https://sitio-ajeno.example y Access-Control-Request-Headers: authorization → 200, Access-Control-Allow-Origin: *, Access-Control-Allow-Headers: authorization.
+
+5. HAL-046 y HAL-047 (servidor de identidad) — persisten
+- GET /Account/Register → 200 (página pública). POST con JSON vacío → 500. No se creó ninguna cuenta.
+- /.well-known/openid-configuration → grant_types_supported: authorization_code, client_credentials, refresh_token, implicit, password.
+- Sin Strict-Transport-Security, Content-Security-Policy ni X-Frame-Options; X-Powered-By: ASP.NET; Server: Kestrel.
+
+6. Código publicado (index-CZWxMnP3)
+- HAL-041: identityClientId «WebMedicClient» y identityClientSecret siguen en la configuración (valor [REDACTADO]).
+- HAL-053: updateProfile sigue enviando PATCH ${adminUrl}/Users/{id}/Test con los cambios permitidos.
+- HAL-054: la única escritura de localStorage.authState está dentro de persistAuthState y solo si remember es verdadero; si no, escribe sessionStorage y borra localStorage. El watchState anterior ya no escribe authState.
+- HAL-051: Sentry se inicializa con environment "production", tracesSampleRate 0,1, replaysSessionSampleRate 0,1 y captura de consola (log, warn, error); siguen las tres métricas de ejemplo (button_click = 1, page_load_time = 150, response_time = 200). La configuración publicada trae frontendUrl «staging.medfull.com».
+- HAL-011: medfullUrl = https://dsaludprod.azure-api.net/medfull/v2/api y medfullTestUrl = https://dsaludprod.azure-api.net/medfull-test-cus/v2/api (mismo servidor; ExamTypes, VideoRoom y updateProfile usan la segunda).
+- HAL-014: el texto «Últimas Agendadas:» sigue en el código.
+- HAL-028: nuevo selectDefaultDoctor(): si el usuario es facilitador y no hay médico elegido, elige doctorOptions[0] (la primera fila de la lista).
+- Otras claves de localStorage escritas por la app: mainState, agendaSelectedDoctors, medicalCaresState (solo dateFilter), prescriptionState y examState (el estado completo de esas tiendas). Falta ver qué contienen con la sesión del médico.

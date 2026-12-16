@@ -782,21 +782,21 @@ const DATOS = {
     },
     {
       "id": "HAL-011",
-      "titulo": "El frontend mezcla el backend de producción y el de prueba",
-      "descripcion": "En la misma sesión, el dashboard llama a /medfull/v2/api/MedicalCares/GetAgendaForDisplay y la Agenda a /medfull-test-cus/v2/api/.../AttendToday. El token lo emite dsalud-identity-prod y el chat apunta a dsalud-comm-prod. No queda claro con qué datos trabaja el ambiente.",
+      "titulo": "El frontend usa dos rutas de la API en producción, una llamada «test»",
+      "descripcion": "En la misma sesión, el dashboard llama a /medfull/v2/api/MedicalCares/GetAgendaForDisplay y la Agenda a /medfull-test-cus/v2/api/.../AttendToday. El token lo emite dsalud-identity-prod y el chat apunta a dsalud-comm-prod. No queda claro con qué datos trabaja el ambiente. Aclaración IT-16: ambas rutas (/medfull/v2 y /medfull-test-cus/v2) están en el mismo servidor de producción (dsaludprod.azure-api.net); el equipo indica que no existe ambiente de desarrollo ni QA.",
       "tipo": "Defecto",
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: la Agenda pide MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) y AttendToday al de prueba; la prueba CP-027 ahora falla ante cualquier petición a producción. IT-08 (30/11/2026): Persiste: la Agenda sigue pidiendo MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) (suite). IT-10 (01/12/2026): Persiste: el dashboard y la Agenda siguen pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) (suite). IT-11 (03/12/2026): Persiste: el dashboard y la Agenda siguen pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) (suite). IT-12 (03/12/2026): Persiste: el build nuevo sigue con medfullUrl de producción y el dashboard y la Agenda piden MedicalCares/GetAgendaForDisplay a /medfull/v2 (prueba CP-027 falla). IT-13 (07/12/2026): Persiste: medfullUrl sigue apuntando a producción y el dashboard y la Agenda piden MedicalCares a /medfull/v2 (CP-027 falla). IT-14 (10/12/2026): Persiste: medfullUrl sigue apuntando a producción y el dashboard y la Agenda piden MedicalCares a /medfull/v2 (CP-027 falla). IT-15 (14/12/2026): Persiste: el dashboard sigue pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) y las rutas /formularios/* usan /medfull-test-cus/v2 (CP-027 [HAL-011] falla; recorrido manual del médico). medfullTestUrl, que apareció en la configuración publicada, es el backend de prueba que ya cubre este hallazgo.",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: la Agenda pide MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) y AttendToday al de prueba; la prueba CP-027 ahora falla ante cualquier petición a producción. IT-08 (30/11/2026): Persiste: la Agenda sigue pidiendo MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) (suite). IT-10 (01/12/2026): Persiste: el dashboard y la Agenda siguen pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) (suite). IT-11 (03/12/2026): Persiste: el dashboard y la Agenda siguen pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) (suite). IT-12 (03/12/2026): Persiste: el build nuevo sigue con medfullUrl de producción y el dashboard y la Agenda piden MedicalCares/GetAgendaForDisplay a /medfull/v2 (prueba CP-027 falla). IT-13 (07/12/2026): Persiste: medfullUrl sigue apuntando a producción y el dashboard y la Agenda piden MedicalCares a /medfull/v2 (CP-027 falla). IT-14 (10/12/2026): Persiste: medfullUrl sigue apuntando a producción y el dashboard y la Agenda piden MedicalCares a /medfull/v2 (CP-027 falla). IT-15 (14/12/2026): Persiste: el dashboard sigue pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) y las rutas /formularios/* usan /medfull-test-cus/v2 (CP-027 [HAL-011] falla; recorrido manual del médico). medfullTestUrl, que apareció en la configuración publicada, es el backend de prueba que ya cubre este hallazgo. IT-16 (16/12/2026): Persiste: medfullUrl y medfullTestUrl siguen en el código y apuntan al mismo servidor (dsaludprod.azure-api.net); ExamTypes, VideoRoom y updateProfile usan la ruta «medfull-test-cus». El desarrollador aclara que no existe ambiente de desarrollo ni QA, solo producción: el problema pasa a ser que una ruta se llama «test» y funciona como producción (código, build index-CZWxMnP3).",
       "sistema": "PWA Login Portal",
       "modulo": "Global",
       "seccion_manual": "",
-      "accion_sugerida": "Definir una sola configuración de API por ambiente y documentar contra qué backend trabaja proud-river.",
+      "accion_sugerida": "Usar una sola ruta de la API para todas las llamadas del frontend, o renombrar «medfull-test-cus» si es en realidad producción; documentar contra qué datos trabaja cada ambiente.",
       "caracteristica_calidad": "Fiabilidad",
       "detectado_en": "IT-03",
       "casos": "CP-006, CP-027",
-      "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-RED-01_recorrido_medico.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-RED-01_recorrido_medico.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "En QA, parte de la app lee y escribe en el backend de producción. Los resultados de las pruebas no muestran un solo ambiente y una acción de prueba puede tocar datos reales.",
@@ -810,7 +810,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "",
       "estado": "Descartado",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-04 (24/11/2026): Aceptado: el servicio de chat (dsalud-comm-prod) no está disponible en QA; el equipo lo acepta como limitación del ambiente (25/11/2026). No está corregido. IT-10 (01/12/2026): Aceptado: el Chat sigue sin servicio; dsalud-comm-prod.azurewebsites.net no resuelve (ERR_NAME_NOT_RESOLVED). Limitación aceptada del ambiente. IT-11 (03/12/2026): Aceptado: el Chat sigue sin servicio; dsalud-comm-prod.azurewebsites.net no resuelve (ERR_NAME_NOT_RESOLVED). IT-12 (03/12/2026): Aceptado: el Chat sigue sin servicio («No se pudieron recuperar las conversaciones.»). IT-13 (07/12/2026): Aceptado: el Chat sigue sin servicio. Desde este build, además, la CSP bloquea la petición a dsalud-comm-prod antes de salir del navegador (ver HAL-052). IT-14 (10/12/2026): Aceptado: el Chat sigue sin servicio y la CSP sigue bloqueando la petición a dsalud-comm-prod antes de salir del navegador (ver HAL-052). IT-15 (14/12/2026): Aceptado: el Chat sigue sin servicio («No se pudieron recuperar las conversaciones» + «Reintentar») en las 18 rutas del médico; la CSP sigue bloqueando la petición a dsalud-comm-prod (ver HAL-052).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-04 (24/11/2026): Aceptado: el servicio de chat (dsalud-comm-prod) no está disponible en QA; el equipo lo acepta como limitación del ambiente (25/11/2026). No está corregido. IT-10 (01/12/2026): Aceptado: el Chat sigue sin servicio; dsalud-comm-prod.azurewebsites.net no resuelve (ERR_NAME_NOT_RESOLVED). Limitación aceptada del ambiente. IT-11 (03/12/2026): Aceptado: el Chat sigue sin servicio; dsalud-comm-prod.azurewebsites.net no resuelve (ERR_NAME_NOT_RESOLVED). IT-12 (03/12/2026): Aceptado: el Chat sigue sin servicio («No se pudieron recuperar las conversaciones.»). IT-13 (07/12/2026): Aceptado: el Chat sigue sin servicio. Desde este build, además, la CSP bloquea la petición a dsalud-comm-prod antes de salir del navegador (ver HAL-052). IT-14 (10/12/2026): Aceptado: el Chat sigue sin servicio y la CSP sigue bloqueando la petición a dsalud-comm-prod antes de salir del navegador (ver HAL-052). IT-15 (14/12/2026): Aceptado: el Chat sigue sin servicio («No se pudieron recuperar las conversaciones» + «Reintentar») en las 18 rutas del médico; la CSP sigue bloqueando la petición a dsalud-comm-prod (ver HAL-052). IT-16 (16/12/2026): Aceptado, pero el motivo cambió: la CSP ya permite dsalud-comm-prod y aun así la petición falla con ERR_NAME_NOT_RESOLVED; ahora se registra aparte como HAL-055 (el host no existe).",
       "sistema": "PWA Login Portal",
       "modulo": "Chat",
       "seccion_manual": "5",
@@ -832,7 +832,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-08 (30/11/2026): No probado: el frontend no cambió (mismo build) y no se revisó de dónde salen los totales de la tarjeta. IT-10 (01/12/2026): Persiste: la tarjeta «Disponibilidad» sigue mostrando «6 Total · 0 Nuevos» (horas agendadas) (revisión manual). IT-11 (03/12/2026): Persiste: la tarjeta «Disponibilidad» sigue mostrando «6 Total · 0 Nuevos», que son horas agendadas y no bloques de disponibilidad. IT-12 (03/12/2026): Persiste: la tarjeta «Disponibilidad» sigue mostrando «6 Total · 0 Nuevos», que son horas agendadas y no bloques de disponibilidad. IT-13 (07/12/2026): Persiste: la tarjeta «Disponibilidad» sigue con «6 Total · 0 Nuevos» (horas agendadas, no bloques). IT-14 (10/12/2026): Persiste: la tarjeta «Disponibilidad» sigue con «6 Total · 0 Nuevos» (horas agendadas, no bloques). IT-15 (14/12/2026): Persiste: la tarjeta «Disponibilidad» sigue con «6 Total · 0 Nuevos» y el texto «Nuevos» sigue en el código (captura de la suite y recorrido manual).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-08 (30/11/2026): No probado: el frontend no cambió (mismo build) y no se revisó de dónde salen los totales de la tarjeta. IT-10 (01/12/2026): Persiste: la tarjeta «Disponibilidad» sigue mostrando «6 Total · 0 Nuevos» (horas agendadas) (revisión manual). IT-11 (03/12/2026): Persiste: la tarjeta «Disponibilidad» sigue mostrando «6 Total · 0 Nuevos», que son horas agendadas y no bloques de disponibilidad. IT-12 (03/12/2026): Persiste: la tarjeta «Disponibilidad» sigue mostrando «6 Total · 0 Nuevos», que son horas agendadas y no bloques de disponibilidad. IT-13 (07/12/2026): Persiste: la tarjeta «Disponibilidad» sigue con «6 Total · 0 Nuevos» (horas agendadas, no bloques). IT-14 (10/12/2026): Persiste: la tarjeta «Disponibilidad» sigue con «6 Total · 0 Nuevos» (horas agendadas, no bloques). IT-15 (14/12/2026): Persiste: la tarjeta «Disponibilidad» sigue con «6 Total · 0 Nuevos» y el texto «Nuevos» sigue en el código (captura de la suite y recorrido manual). IT-16 (16/12/2026): No probado: requiere la sesión del médico (vencida); el texto «Ver Calendario»/«Ver Disponibilidad» sigue en el código. Pendiente de la corrida con el médico.",
       "sistema": "PWA Login Portal",
       "modulo": "Dashboard",
       "seccion_manual": "2",
@@ -854,7 +854,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: «Últimas Agendadas» sigue mostrando horas futuras. IT-08 (30/11/2026): Persiste: el dashboard sigue titulando «Últimas Agendadas» (suite). IT-10 (01/12/2026): Persiste: el dashboard sigue titulando «Últimas Agendadas» (suite). IT-11 (03/12/2026): Persiste: el dashboard sigue titulando «Últimas Agendadas» (suite y revisión manual). El desarrollador lo informó como corregido, pero sigue publicado el build index-CWtV5LlP del 01/12 y el texto está en su código. IT-12 (03/12/2026): Persiste: con el build nuevo el dashboard sigue titulando «Últimas Agendadas: Sin agendas próximas» y el estetoscopio sigue encima del texto. El texto está en el código publicado (prueba [HAL-014] falla). El desarrollador lo informó como corregido. IT-13 (07/12/2026): Persiste: sigue «Últimas Agendadas: Sin agendas próximas» con el estetoscopio encima del texto; el texto está en el código (prueba [HAL-014] falla). IT-14 (10/12/2026): Persiste: sigue «Últimas Agendadas: Sin agendas próximas» con el estetoscopio encima del texto; el texto está en el código (prueba [HAL-014] falla). IT-15 (14/12/2026): Persiste: sigue «Últimas Agendadas: Sin agendas próximas» con el estetoscopio encima del texto; el texto sigue en el código (prueba [HAL-014] falla).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: «Últimas Agendadas» sigue mostrando horas futuras. IT-08 (30/11/2026): Persiste: el dashboard sigue titulando «Últimas Agendadas» (suite). IT-10 (01/12/2026): Persiste: el dashboard sigue titulando «Últimas Agendadas» (suite). IT-11 (03/12/2026): Persiste: el dashboard sigue titulando «Últimas Agendadas» (suite y revisión manual). El desarrollador lo informó como corregido, pero sigue publicado el build index-CWtV5LlP del 01/12 y el texto está en su código. IT-12 (03/12/2026): Persiste: con el build nuevo el dashboard sigue titulando «Últimas Agendadas: Sin agendas próximas» y el estetoscopio sigue encima del texto. El texto está en el código publicado (prueba [HAL-014] falla). El desarrollador lo informó como corregido. IT-13 (07/12/2026): Persiste: sigue «Últimas Agendadas: Sin agendas próximas» con el estetoscopio encima del texto; el texto está en el código (prueba [HAL-014] falla). IT-14 (10/12/2026): Persiste: sigue «Últimas Agendadas: Sin agendas próximas» con el estetoscopio encima del texto; el texto está en el código (prueba [HAL-014] falla). IT-15 (14/12/2026): Persiste: sigue «Últimas Agendadas: Sin agendas próximas» con el estetoscopio encima del texto; el texto sigue en el código (prueba [HAL-014] falla). IT-16 (16/12/2026): Persiste en el código: el texto «Últimas Agendadas:» y «Sin agendas próximas» siguen en el build index-CZWxMnP3; la superposición visual no se revisó (requiere el médico).",
       "sistema": "PWA Login Portal",
       "modulo": "Dashboard",
       "seccion_manual": "2",
@@ -1030,7 +1030,7 @@ const DATOS = {
       "severidad": "Trivial",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: el panel derecho del login sigue vacío. IT-08 (30/11/2026): Persiste: el panel derecho del login sigue vacío. IT-10 (01/12/2026): Persiste: el panel derecho del login sigue vacío (evidencia de la suite). IT-11 (03/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-12 (03/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-13 (07/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-14 (10/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-15 (14/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (capturas de la suite).",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: el panel derecho del login sigue vacío. IT-08 (30/11/2026): Persiste: el panel derecho del login sigue vacío. IT-10 (01/12/2026): Persiste: el panel derecho del login sigue vacío (evidencia de la suite). IT-11 (03/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-12 (03/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-13 (07/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-14 (10/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-15 (14/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (capturas de la suite). IT-16 (16/12/2026): Persiste: el panel derecho del login (676 px) sigue siendo un bloque azul sin imagen ni texto (build index-CZWxMnP3).",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -1038,7 +1038,7 @@ const DATOS = {
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-03",
       "casos": "CP-001",
-      "evidencias": "../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png, ../evidencias/EV-IT15-LOGIN-01_pagina_login.png, ../evidencias/EV-IT15-RECUPERACION-01_pagina_recuperar_contrasena.png",
+      "evidencias": "../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png, ../evidencias/EV-IT15-LOGIN-01_pagina_login.png, ../evidencias/EV-IT15-RECUPERACION-01_pagina_recuperar_contrasena.png, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-LOGIN-01_panel_derecho.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1157,20 +1157,20 @@ const DATOS = {
     {
       "id": "HAL-028",
       "titulo": "Disponibilidad del facilitador pide médico «para ver sus pacientes»",
-      "descripcion": "Antes de elegir un médico, Calendario (Disponibilidad) muestra «Selecciona un médico para ver sus pacientes», el mismo texto de la Agenda, aunque esa vista muestra disponibilidad y no pacientes.",
+      "descripcion": "Antes de elegir un médico, Calendario (Disponibilidad) muestra «Selecciona un médico para ver sus pacientes», el mismo texto de la Agenda, aunque esa vista muestra disponibilidad y no pacientes. Desde el build index-CZWxMnP3 el facilitador entra con su propia cuenta elegida por defecto; lo esperado es que no haya ningún médico elegido hasta que la persona lo seleccione.",
       "tipo": "Defecto",
       "severidad": "Trivial",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: Disponibilidad del facilitador sigue diciendo «Selecciona un médico para ver sus pacientes». IT-08 (30/11/2026): No probado: el frontend no cambió (mismo build); la evidencia del facilitador ya tiene un médico elegido. IT-10 (01/12/2026): Persiste: con el facilitador, antes de elegir médico, Disponibilidad (Calendario) sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba nueva [HAL-028]). El desarrollador lo informó como corregido; el cambio no está en el build. IT-11 (03/12/2026): Persiste: Disponibilidad del facilitador, antes de elegir médico, sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba [HAL-028]). IT-12 (03/12/2026): Persiste: Disponibilidad del facilitador, antes de elegir médico, sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba [HAL-028] falla). IT-13 (07/12/2026): Persiste: sigue «Selecciona un médico para ver sus pacientes.» en Disponibilidad del facilitador (prueba [HAL-028] falla). IT-14 (10/12/2026): Persiste: el desarrollador lo informó como corregido, pero Disponibilidad del facilitador, antes de elegir médico, sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba [HAL-028] falla). El código tiene un solo texto para «sin médico elegido» (sidebar.select_doctor) y no cambió. IT-15 (14/12/2026): Persiste: Disponibilidad del facilitador, antes de elegir médico, sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba [HAL-028] falla); el texto sigue en el código.",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: Disponibilidad del facilitador sigue diciendo «Selecciona un médico para ver sus pacientes». IT-08 (30/11/2026): No probado: el frontend no cambió (mismo build); la evidencia del facilitador ya tiene un médico elegido. IT-10 (01/12/2026): Persiste: con el facilitador, antes de elegir médico, Disponibilidad (Calendario) sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba nueva [HAL-028]). El desarrollador lo informó como corregido; el cambio no está en el build. IT-11 (03/12/2026): Persiste: Disponibilidad del facilitador, antes de elegir médico, sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba [HAL-028]). IT-12 (03/12/2026): Persiste: Disponibilidad del facilitador, antes de elegir médico, sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba [HAL-028] falla). IT-13 (07/12/2026): Persiste: sigue «Selecciona un médico para ver sus pacientes.» en Disponibilidad del facilitador (prueba [HAL-028] falla). IT-14 (10/12/2026): Persiste: el desarrollador lo informó como corregido, pero Disponibilidad del facilitador, antes de elegir médico, sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba [HAL-028] falla). El código tiene un solo texto para «sin médico elegido» (sidebar.select_doctor) y no cambió. IT-15 (14/12/2026): Persiste: Disponibilidad del facilitador, antes de elegir médico, sigue diciendo «Selecciona un médico para ver sus pacientes.» (prueba [HAL-028] falla); el texto sigue en el código. IT-16 (16/12/2026): Cambió el comportamiento: el build index-CZWxMnP3 (15/12, 12:34 hora de Chile) agrega selectDefaultDoctor(): el facilitador entra con la primera fila de su lista ya elegida (su propia cuenta) en Disponibilidad y Agenda, y el mensaje «Selecciona un médico para ver sus pacientes» ya no aparece. Con ese médico elegido el calendario no muestra eventos. Se mantiene abierto: lo esperado es que ningún médico quede elegido al entrar y, si se mantiene la elección por defecto, no debe ser el propio facilitador (ver HAL-029); el texto debe decir «ver su disponibilidad». Reproducido con inicio de sesión real y en una ventana limpia.",
       "sistema": "PWA Login Portal",
       "modulo": "Disponibilidad",
       "seccion_manual": "3.3",
-      "accion_sugerida": "Usar «Selecciona un médico para ver su disponibilidad».",
+      "accion_sugerida": "No elegir ningún médico al entrar (quitar selectDefaultDoctor) o, si se mantiene, no elegir al propio facilitador; el texto del estado sin selección debe ser «Selecciona un médico para ver su disponibilidad».",
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-04",
       "casos": "CP-030",
-      "evidencias": "../evidencias/EV-IT04-FACILITADOR-05_configuracion.png, ../evidencias/EV-IT10-SEGURIDAD-01_build_codigo_encabezados.txt, ../evidencias/EV-IT10-FACILITADOR-05_disponibilidad_sin_medico.png, ../evidencias/EV-IT14-REVISION_HAL028-01_facilitador_disponibilidad_sin_medico.png, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-FACILITADOR-05_disponibilidad_sin_medico.png, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-05_configuracion.png, ../evidencias/EV-IT10-SEGURIDAD-01_build_codigo_encabezados.txt, ../evidencias/EV-IT10-FACILITADOR-05_disponibilidad_sin_medico.png, ../evidencias/EV-IT14-REVISION_HAL028-01_facilitador_disponibilidad_sin_medico.png, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-FACILITADOR-05_disponibilidad_sin_medico.png, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-FACILITADOR-05_agenda_medico_por_defecto.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1184,7 +1184,7 @@ const DATOS = {
       "severidad": "",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad). IT-08 (30/11/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia; el frontend no cambió. IT-10 (01/12/2026): Persiste: con el facilitador, en Agenda, su propia cuenta sigue apareciendo en la lista de médicos (1 botón) y, después de elegir un médico, ningún botón lo anuncia como elegido a un lector de pantalla (sin aria-pressed, aria-current ni aria-selected). Prueba nueva [HAL-029]; no se registran nombres. IT-11 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029]). IT-12 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029] falla). IT-13 (07/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-14 (10/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-15 (14/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla).",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad). IT-08 (30/11/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia; el frontend no cambió. IT-10 (01/12/2026): Persiste: con el facilitador, en Agenda, su propia cuenta sigue apareciendo en la lista de médicos (1 botón) y, después de elegir un médico, ningún botón lo anuncia como elegido a un lector de pantalla (sin aria-pressed, aria-current ni aria-selected). Prueba nueva [HAL-029]; no se registran nombres. IT-11 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029]). IT-12 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029] falla). IT-13 (07/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-14 (10/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-15 (14/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-16 (16/12/2026): Persiste: el facilitador sigue apareciendo en su propia lista de médicos (y ahora queda elegido por defecto, ver HAL-028); las filas no exponen aria-pressed ni aria-current.",
       "sistema": "PWA Login Portal",
       "modulo": "Agenda",
       "seccion_manual": "6.1",
@@ -1192,7 +1192,7 @@ const DATOS = {
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-04",
       "casos": "CP-029",
-      "evidencias": "../evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png, ../evidencias/EV-IT15-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1272,7 +1272,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-08 (30/11/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-10 (01/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-11 (03/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-12 (03/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (prueba CP-038 falla). IT-13 (07/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (CP-038 falla). IT-14 (10/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (CP-038 falla). IT-15 (14/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (IC, fecha de nacimiento, correo y contactos; CP-038 [HAL-033] falla). Además la app copia la sesión completa a localStorage (ver HAL-054).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-08 (30/11/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-10 (01/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-11 (03/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (suite). IT-12 (03/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (prueba CP-038 falla). IT-13 (07/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (CP-038 falla). IT-14 (10/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (CP-038 falla). IT-15 (14/12/2026): Persiste: sessionStorage sigue guardando refreshToken y datos personales (IC, fecha de nacimiento, correo y contactos; CP-038 [HAL-033] falla). Además la app copia la sesión completa a localStorage (ver HAL-054). IT-16 (16/12/2026): Persiste: sessionStorage.authState conserva el refresh token (persistAuthState, build index-CZWxMnP3).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1280,7 +1280,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-05",
       "casos": "CP-038",
-      "evidencias": "../evidencias/EV-IT05-SESION-01_estructura_authState.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "evidencias": "../evidencias/EV-IT05-SESION-01_estructura_authState.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "Cualquier script que corra en la página puede copiar el token y el refresh token y seguir usando la sesión desde otro equipo. También deja expuestos datos personales del usuario.",
@@ -1294,7 +1294,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: CORS * en la API (suite). IT-08 (30/11/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (suite). IT-10 (01/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (suite y revisión HTTP). IT-11 (03/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (suite y revisión HTTP). IT-12 (03/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (prueba [HAL-034] y revisión HTTP). IT-13 (07/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno. IT-14 (10/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (prueba [HAL-034] falla). IT-15 (14/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (prueba [HAL-034] falla).",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: CORS * en la API (suite). IT-08 (30/11/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (suite). IT-10 (01/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (suite y revisión HTTP). IT-11 (03/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (suite y revisión HTTP). IT-12 (03/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (prueba [HAL-034] y revisión HTTP). IT-13 (07/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno. IT-14 (10/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (prueba [HAL-034] falla). IT-15 (14/12/2026): Persiste: la API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno (prueba [HAL-034] falla). IT-16 (16/12/2026): Persiste: OPTIONS con un Origin ajeno responde 200 con Access-Control-Allow-Origin: * y permite el encabezado authorization.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1302,7 +1302,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-05",
       "casos": "CP-036",
-      "evidencias": "../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1316,7 +1316,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff (suite). IT-08 (30/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff; la API sigue con X-Powered-By (suite). IT-10 (01/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (suite y revisión HTTP). IT-11 (03/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff; http:// de la API responde 404 (suite y revisión HTTP). IT-12 (03/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (prueba [HAL-035] falla). IT-13 (07/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (prueba [HAL-035] falla). IT-14 (10/12/2026): Persiste: el 404 del sitio y las respuestas de la API sin token siguen sin nosniff (prueba [HAL-035] falla); además /favicon.ico responde 404 en cada carga. IT-15 (14/12/2026): Persiste: el 404 del sitio sigue sin nosniff, sin HSTS y sin CSP, igual que las respuestas de la API sin token (prueba [HAL-035] falla); /favicon.ico responde 404.",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff (suite). IT-08 (30/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff; la API sigue con X-Powered-By (suite). IT-10 (01/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (suite y revisión HTTP). IT-11 (03/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff; http:// de la API responde 404 (suite y revisión HTTP). IT-12 (03/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (prueba [HAL-035] falla). IT-13 (07/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (prueba [HAL-035] falla). IT-14 (10/12/2026): Persiste: el 404 del sitio y las respuestas de la API sin token siguen sin nosniff (prueba [HAL-035] falla); además /favicon.ico responde 404 en cada carga. IT-15 (14/12/2026): Persiste: el 404 del sitio sigue sin nosniff, sin HSTS y sin CSP, igual que las respuestas de la API sin token (prueba [HAL-035] falla); /favicon.ico responde 404. IT-16 (16/12/2026): Persiste: el 404 del sitio y el de la API siguen sin X-Content-Type-Options ni Strict-Transport-Security; la API sigue enviando X-Powered-By: ASP.NET.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1324,7 +1324,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-05",
       "casos": "CP-034",
-      "evidencias": "../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "evidencias": "../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1448,7 +1448,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): Persiste: el bundle index-C8kCgWpM sigue publicando identityClientSecret (suite; valor no leído). Severidad bajada de Crítica a Normal por decisión del responsable del testing, para priorizar las revisiones funcionales en QA. El impacto sigue por confirmar: vuelve a Crítica si se confirma que WebMedicClient admite client_credentials. IT-10 (01/12/2026): Persiste: el build nuevo sigue publicando identityClientSecret con valor (suite; valor no leído). Sigue en Normal con impacto por confirmar. IT-11 (03/12/2026): Persiste: el build publicado sigue trayendo identityClientSecret con valor (suite; valor no leído). IT-12 (03/12/2026): Persiste: el build nuevo sigue trayendo identityClientSecret con valor (prueba [HAL-041]; valor no leído). IT-13 (07/12/2026): Persiste: el build nuevo sigue publicando identityClientSecret con valor (prueba [HAL-041]; valor no copiado). IT-14 (10/12/2026): Persiste: el build nuevo sigue publicando identityClientSecret con valor (prueba [HAL-041] falla; valor no copiado). IT-15 (14/12/2026): Persiste: el build sigue publicando identityClientSecret con valor (prueba [HAL-041] falla; valor no copiado).",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): Persiste: el bundle index-C8kCgWpM sigue publicando identityClientSecret (suite; valor no leído). Severidad bajada de Crítica a Normal por decisión del responsable del testing, para priorizar las revisiones funcionales en QA. El impacto sigue por confirmar: vuelve a Crítica si se confirma que WebMedicClient admite client_credentials. IT-10 (01/12/2026): Persiste: el build nuevo sigue publicando identityClientSecret con valor (suite; valor no leído). Sigue en Normal con impacto por confirmar. IT-11 (03/12/2026): Persiste: el build publicado sigue trayendo identityClientSecret con valor (suite; valor no leído). IT-12 (03/12/2026): Persiste: el build nuevo sigue trayendo identityClientSecret con valor (prueba [HAL-041]; valor no leído). IT-13 (07/12/2026): Persiste: el build nuevo sigue publicando identityClientSecret con valor (prueba [HAL-041]; valor no copiado). IT-14 (10/12/2026): Persiste: el build nuevo sigue publicando identityClientSecret con valor (prueba [HAL-041] falla; valor no copiado). IT-15 (14/12/2026): Persiste: el build sigue publicando identityClientSecret con valor (prueba [HAL-041] falla; valor no copiado). IT-16 (16/12/2026): Persiste: identityClientSecret sigue en la configuración publicada (valor no copiado).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1456,7 +1456,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-07",
       "casos": "CP-039",
-      "evidencias": "../evidencias/EV-IT07-HAL-041_secreto_cliente_identidad.txt, ../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt, ../evidencias/EV-IT08-SEGURIDAD-01_build_encabezados_identidad.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "evidencias": "../evidencias/EV-IT07-HAL-041_secreto_cliente_identidad.txt, ../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt, ../evidencias/EV-IT08-SEGURIDAD-01_build_encabezados_identidad.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "id_anterior": "",
       "verificacion": "Impacto por confirmar",
       "fundamento": "Una app que corre en el navegador no puede guardar secretos: cualquiera que abra la página lee la clave y puede presentarse como la aplicación ante el servidor de identidad. Si ese cliente admite client_credentials, la clave daría acceso a las APIs sin usuario; eso no se ha comprobado. Severidad Normal desde IT-08 por decisión del responsable del testing (QA); el secreto es del servidor de identidad de producción, así que vuelve a Crítica si se confirma client_credentials.",
@@ -1470,7 +1470,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). IT-10 (01/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-11 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-12 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-13 (07/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). Cierre con la suite: la prueba automática nueva (proyecto escrituras) lo confirma y restaura CreatedAt. IT-14 (10/12/2026): Persiste: el desarrollador lo informó como corregido, pero PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró al valor original, verificado). En el código, el filtro updateProfile de la app incluye /CreatedAt, /UpdatedAt y /DeletedAt junto con los campos editables; ese filtro solo limita lo que envía la app, la protección debe estar en la API. IT-15 (14/12/2026): Persiste: el desarrollador lo informó como solucionado, pero con el build del 11/12 PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (200; cambió a 1999-12-31 y se restauró al valor original, verificado). La app ahora guarda el perfil en /Users/{id}/Test, que responde 403 a todo, incluso a un cambio permitido (ver HAL-053): ahí no se puede saber si se rechaza /CreatedAt, y el endpoint anterior sigue abierto. El filtro del cliente (updateProfile) sigue incluyendo /CreatedAt, /UpdatedAt y /DeletedAt. Segunda reprueba (10:34), mismo build: PATCH /Users/{id} acepta /CreatedAt también enviado solo, sin ningún campo permitido (200; cambió a 1999-12-31 y se restauró, verificado), así que un filtro de «al menos un campo permitido» no basta; /Users/{id}/Test sigue respondiendo 403 a las tres cargas. La suite lo confirma con la prueba [HAL-042] ampliada (falla).",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). IT-10 (01/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-11 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-12 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-13 (07/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). Cierre con la suite: la prueba automática nueva (proyecto escrituras) lo confirma y restaura CreatedAt. IT-14 (10/12/2026): Persiste: el desarrollador lo informó como corregido, pero PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró al valor original, verificado). En el código, el filtro updateProfile de la app incluye /CreatedAt, /UpdatedAt y /DeletedAt junto con los campos editables; ese filtro solo limita lo que envía la app, la protección debe estar en la API. IT-15 (14/12/2026): Persiste: el desarrollador lo informó como solucionado, pero con el build del 11/12 PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (200; cambió a 1999-12-31 y se restauró al valor original, verificado). La app ahora guarda el perfil en /Users/{id}/Test, que responde 403 a todo, incluso a un cambio permitido (ver HAL-053): ahí no se puede saber si se rechaza /CreatedAt, y el endpoint anterior sigue abierto. El filtro del cliente (updateProfile) sigue incluyendo /CreatedAt, /UpdatedAt y /DeletedAt. Segunda reprueba (10:34), mismo build: PATCH /Users/{id} acepta /CreatedAt también enviado solo, sin ningún campo permitido (200; cambió a 1999-12-31 y se restauró, verificado), así que un filtro de «al menos un campo permitido» no basta; /Users/{id}/Test sigue respondiendo 403 a las tres cargas. La suite lo confirma con la prueba [HAL-042] ampliada (falla). IT-16 (16/12/2026): Persiste: con la cuenta del facilitador, PATCH /admin/v2/api/Users/{id} replace /CreatedAt con el mismo valor responde 200 (no se cambió ningún dato; el cambio real se demostró en IT-15). PATCH …/Users/{id}/Test responde 400.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1478,7 +1478,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-07",
       "casos": "CP-049",
-      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT10-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT11-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT12-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-02_suite.txt, ../evidencias/EV-IT14-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT15-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT15-SEGURIDAD-01_build_y_endpoint.txt, ../evidencias/EV-IT15-ESCRITURAS-03_segunda_reprueba.txt, ../evidencias/EV-IT15-ESCRITURAS-02_suite.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "evidencias": "../evidencias/EV-IT07-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT09-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT10-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT11-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT12-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT13-ESCRITURAS-02_suite.txt, ../evidencias/EV-IT14-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT15-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT15-SEGURIDAD-01_build_y_endpoint.txt, ../evidencias/EV-IT15-ESCRITURAS-03_segunda_reprueba.txt, ../evidencias/EV-IT15-ESCRITURAS-02_suite.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "El backend aplica cualquier cambio que el usuario envíe sobre su propio registro, incluso en campos que solo el sistema debería tocar. Si lo mismo vale para roles o membresías, un usuario podría darse permisos; eso no se probó.",
@@ -1558,7 +1558,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): Persiste: /Account/Register sigue público con su formulario (suite). IT-10 (01/12/2026): Persiste: /Account/Register sigue público con el formulario de registro (suite y revisión HTTP). IT-11 (03/12/2026): Persiste: /Account/Register sigue público con el formulario de registro (suite y revisión HTTP). IT-12 (03/12/2026): Persiste: /Account/Register sigue público con el formulario de registro (prueba [HAL-046] falla). IT-13 (07/12/2026): Persiste: /Account/Register sigue público con el formulario (prueba [HAL-046] falla). IT-14 (10/12/2026): Persiste: /Account/Register sigue público con el formulario (prueba [HAL-046] falla). IT-15 (14/12/2026): Persiste: /Account/Register sigue público con el formulario (prueba [HAL-046] falla).",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): Persiste: /Account/Register sigue público con su formulario (suite). IT-10 (01/12/2026): Persiste: /Account/Register sigue público con el formulario de registro (suite y revisión HTTP). IT-11 (03/12/2026): Persiste: /Account/Register sigue público con el formulario de registro (suite y revisión HTTP). IT-12 (03/12/2026): Persiste: /Account/Register sigue público con el formulario de registro (prueba [HAL-046] falla). IT-13 (07/12/2026): Persiste: /Account/Register sigue público con el formulario (prueba [HAL-046] falla). IT-14 (10/12/2026): Persiste: /Account/Register sigue público con el formulario (prueba [HAL-046] falla). IT-15 (14/12/2026): Persiste: /Account/Register sigue público con el formulario (prueba [HAL-046] falla). IT-16 (16/12/2026): Persiste: GET /Account/Register responde 200 y un POST con JSON vacío responde 500 (no se creó ninguna cuenta).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1566,7 +1566,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-07",
       "casos": "CP-050",
-      "evidencias": "../evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png, ../evidencias/EV-IT07-IDENTIDAD-02_registro_error_415.png, ../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png, ../evidencias/EV-IT07-IDENTIDAD-02_registro_error_415.png, ../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "Hay un endpoint público que crea usuarios sin CAPTCHA ni sesión. Hoy falla con error 500; si se arregla tal como está, quedaría abierto a registros automáticos.",
@@ -1580,7 +1580,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): Persiste: sigue sin HSTS ni CSP, con X-Powered-By y los flujos implicit y password; ahora responde X-Frame-Options: SAMEORIGIN (suite). IT-10 (01/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By y anunciando implicit y password (suite y revisión HTTP). IT-11 (03/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By y anunciando implicit y password (suite y revisión HTTP). IT-12 (03/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By y anunciando implicit y password (prueba [HAL-047] falla). IT-13 (07/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By e implicit y password (prueba [HAL-047] falla). IT-14 (10/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By e implicit y password (prueba [HAL-047] falla). IT-15 (14/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By y los flujos implicit y password (prueba [HAL-047] falla).",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): Persiste: sigue sin HSTS ni CSP, con X-Powered-By y los flujos implicit y password; ahora responde X-Frame-Options: SAMEORIGIN (suite). IT-10 (01/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By y anunciando implicit y password (suite y revisión HTTP). IT-11 (03/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By y anunciando implicit y password (suite y revisión HTTP). IT-12 (03/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By y anunciando implicit y password (prueba [HAL-047] falla). IT-13 (07/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By e implicit y password (prueba [HAL-047] falla). IT-14 (10/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By e implicit y password (prueba [HAL-047] falla). IT-15 (14/12/2026): Persiste: el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By y los flujos implicit y password (prueba [HAL-047] falla). IT-16 (16/12/2026): Persiste: el servidor de identidad sigue sin HSTS, CSP ni X-Frame-Options, con X-Powered-By: ASP.NET y los grants implicit y password habilitados.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1588,7 +1588,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-07",
       "casos": "CP-050",
-      "evidencias": "../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "El servidor que entrega las sesiones de todos los usuarios no tiene las protecciones básicas del navegador y mantiene flujos de login que las guías actuales desaconsejan.",
@@ -1668,7 +1668,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-12 (03/12/2026), build index-nzmrJDJm, al revisar el código publicado y el tráfico del navegador. Prueba [HAL-051] (nueva) lo comprueba en el bundle sin enviar nada a Sentry. IT-13 (07/12/2026): Persiste: la configuración de Sentry no cambió (environment \"production\", Replay al 10 % y tres métricas de ejemplo; prueba [HAL-051] falla). Con la CSP nueva los envíos a sentry.io quedan bloqueados (ver HAL-052). IT-14 (10/12/2026): Persiste: la configuración de Sentry no cambió (environment \"production\", Replay al 10 % y tres métricas de ejemplo; prueba [HAL-051] falla). Los envíos a sentry.io siguen bloqueados por la CSP (ver HAL-052). IT-15 (14/12/2026): Persiste: la configuración de Sentry no cambió (environment \"production\", Replay al 10 % y las tres métricas de ejemplo; prueba [HAL-051] falla).",
+      "nota_estado": "Detectado en IT-12 (03/12/2026), build index-nzmrJDJm, al revisar el código publicado y el tráfico del navegador. Prueba [HAL-051] (nueva) lo comprueba en el bundle sin enviar nada a Sentry. IT-13 (07/12/2026): Persiste: la configuración de Sentry no cambió (environment \"production\", Replay al 10 % y tres métricas de ejemplo; prueba [HAL-051] falla). Con la CSP nueva los envíos a sentry.io quedan bloqueados (ver HAL-052). IT-14 (10/12/2026): Persiste: la configuración de Sentry no cambió (environment \"production\", Replay al 10 % y tres métricas de ejemplo; prueba [HAL-051] falla). Los envíos a sentry.io siguen bloqueados por la CSP (ver HAL-052). IT-15 (14/12/2026): Persiste: la configuración de Sentry no cambió (environment \"production\", Replay al 10 % y las tres métricas de ejemplo; prueba [HAL-051] falla). IT-16 (16/12/2026): Persiste: Sentry se inicia con environment «production», las tres métricas de ejemplo siguen en el código y los muestreos son 0,1. El envío a sentry.io ahora responde 200 (ver HAL-052).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1676,7 +1676,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-12",
       "casos": "CP-039",
-      "evidencias": "../evidencias/EV-IT12-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT13-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "evidencias": "../evidencias/EV-IT12-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT13-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "Los errores y métricas de QA quedan mezclados con los de producción en Sentry, y las métricas fijas no miden nada (ensucian paneles y alertas). La grabación de sesiones y la captura de consola envían a un tercero información de una aplicación médica: el enmascarado por defecto la reduce, pero el alcance debe ser una decisión explícita y documentada, sobre todo en la Ficha clínica.",
@@ -1689,16 +1689,16 @@ const DATOS = {
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "Alta",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-13 (07/12/2026), build index-BzsN5qPE, revisando la CSP, la consola y el tráfico con la sesión del médico. Prueba [HAL-052] (nueva) compara connect-src con los servicios configurados en el bundle. Cierre con la suite: fallan las dos pruebas nuevas, la pública (connect-src sin dsalud-comm-prod ni sentry.io) y la de la consola con sesión (28 bloqueos del Chat). IT-14 (10/12/2026): Persiste: el build del 10/12 mantiene la misma CSP; connect-src sigue sin dsalud-comm-prod y https://*.sentry.io sigue sin cubrir sentry.io (prueba [HAL-052] falla). La consola lo muestra en el login y el dashboard: «Connecting to 'https://sentry.io/api/…/envelope/…' violates … connect-src» y «Refused to connect», y el Chat dice «No se pudieron recuperar las conversaciones.». IT-15 (14/12/2026): Persiste: la CSP sigue sin dsalud-comm-prod y la consola muestra de 4 a 8 bloqueos por ruta (dsalud-comm-prod y sentry.io; las dos pruebas [HAL-052] fallan).",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-13 (07/12/2026), build index-BzsN5qPE, revisando la CSP, la consola y el tráfico con la sesión del médico. Prueba [HAL-052] (nueva) compara connect-src con los servicios configurados en el bundle. Cierre con la suite: fallan las dos pruebas nuevas, la pública (connect-src sin dsalud-comm-prod ni sentry.io) y la de la consola con sesión (28 bloqueos del Chat). IT-14 (10/12/2026): Persiste: el build del 10/12 mantiene la misma CSP; connect-src sigue sin dsalud-comm-prod y https://*.sentry.io sigue sin cubrir sentry.io (prueba [HAL-052] falla). La consola lo muestra en el login y el dashboard: «Connecting to 'https://sentry.io/api/…/envelope/…' violates … connect-src» y «Refused to connect», y el Chat dice «No se pudieron recuperar las conversaciones.». IT-15 (14/12/2026): Persiste: la CSP sigue sin dsalud-comm-prod y la consola muestra de 4 a 8 bloqueos por ruta (dsalud-comm-prod y sentry.io; las dos pruebas [HAL-052] fallan). IT-16 (16/12/2026): Verificado (parcial): la CSP del build index-CZWxMnP3 ya incluye https://dsalud-comm-prod.azurewebsites.net y https://sentry.io/*.sentry.io en connect-src; no hay bloqueos de CSP en el Chat y el envío a Sentry responde 200. El Chat sigue sin funcionar por otra causa (HAL-055).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
-      "accion_sugerida": "Agregar https://dsalud-comm-prod.azurewebsites.net (y wss:// si el Chat usa WebSocket) a connect-src, o el host de comunicaciones que corresponda a cada ambiente. Para Sentry, agregar https://sentry.io (o usar el host de ingesta o un tunnel). Revisar con la consola abierta todas las funciones, incluida la teleconsulta, antes de publicar cambios de CSP; se puede probar primero con Content-Security-Policy-Report-Only.",
+      "accion_sugerida": "Corregido en el build index-CZWxMnP3 (CSP con dsalud-comm-prod y sentry.io). El Chat sigue sin servicio por otra causa: ver HAL-055.",
       "caracteristica_calidad": "Adecuación funcional",
       "detectado_en": "IT-13",
       "casos": "CP-022, CP-039",
-      "evidencias": "../evidencias/EV-IT13-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT13-CHAT-01_chat.png, ../evidencias/EV-IT13-SUITE-02_cierre.txt, ../evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-RED-01_recorrido_medico.txt, ../evidencias/EV-IT15-DASHBOARD-02_tarjetas_chat_sin_servicio.png",
+      "evidencias": "../evidencias/EV-IT13-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT13-CHAT-01_chat.png, ../evidencias/EV-IT13-SUITE-02_cierre.txt, ../evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-RED-01_recorrido_medico.txt, ../evidencias/EV-IT15-DASHBOARD-02_tarjetas_chat_sin_servicio.png, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-CHAT-01_facilitador_chat.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "Hoy el Chat ya no tenía servicio en QA (HAL-012, aceptado), pero con esta CSP el Chat no funcionará aunque el servicio exista, también en producción si se publica la misma configuración. Sentry queda sin datos y la consola se llena de errores de bloqueo, lo que tapa errores reales al depurar.",
@@ -1712,7 +1712,7 @@ const DATOS = {
       "severidad": "Alta",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-15 (14/12/2026), build index-CXBUKIJD, al reprobar HAL-042 con la sesión del médico. El interruptor de Sonido se tocó 3 veces con el mismo resultado; el PATCH registrado fue /Users/{id}/Test [replace /IsNotificationSoundActive false] → 403. El valor del servidor no cambió (verificado). No se probó la cuenta del facilitador ni Información personal. Se agregó la prueba [HAL-053] (proyecto escrituras); la suite la corrió y falla. Segunda reprueba y suite: PATCH /Users/{id}/Test sigue respondiendo 403 a las tres cargas y la prueba [HAL-053] falla («No se pudo actualizar el perfil. Intenta nuevamente.»). Aclaración: medfullTestUrl no es una ruta sospechosa, es el backend de prueba de HAL-011; lo que falta explicar es solo /Users/{id}/Test.",
+      "nota_estado": "Detectado en IT-15 (14/12/2026), build index-CXBUKIJD, al reprobar HAL-042 con la sesión del médico. El interruptor de Sonido se tocó 3 veces con el mismo resultado; el PATCH registrado fue /Users/{id}/Test [replace /IsNotificationSoundActive false] → 403. El valor del servidor no cambió (verificado). No se probó la cuenta del facilitador ni Información personal. Se agregó la prueba [HAL-053] (proyecto escrituras); la suite la corrió y falla. Segunda reprueba y suite: PATCH /Users/{id}/Test sigue respondiendo 403 a las tres cargas y la prueba [HAL-053] falla («No se pudo actualizar el perfil. Intenta nuevamente.»). Aclaración: medfullTestUrl no es una ruta sospechosa, es el backend de prueba de HAL-011; lo que falta explicar es solo /Users/{id}/Test. IT-16 (16/12/2026): Persiste: updateProfile sigue enviando PATCH /Users/{id}/Test. Con el facilitador responde 400 (con el médico, 403 en IT-15) y la app muestra «No se pudo actualizar el perfil. Intenta nuevamente.»; el interruptor no cambia.",
       "sistema": "PWA Login Portal",
       "modulo": "Preferencias",
       "seccion_manual": "",
@@ -1720,7 +1720,7 @@ const DATOS = {
       "caracteristica_calidad": "Adecuación funcional",
       "detectado_en": "IT-15",
       "casos": "CP-048",
-      "evidencias": "../evidencias/EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png, ../evidencias/EV-IT15-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT15-SEGURIDAD-01_build_y_endpoint.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-ESCRITURA_PREF-01_sonido_cambiado.png, ../evidencias/EV-IT15-ESCRITURAS-02_suite.txt, ../evidencias/EV-IT15-ESCRITURAS-03_segunda_reprueba.txt",
+      "evidencias": "../evidencias/EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png, ../evidencias/EV-IT15-ESCRITURAS-01_registro.txt, ../evidencias/EV-IT15-SEGURIDAD-01_build_y_endpoint.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-ESCRITURA_PREF-01_sonido_cambiado.png, ../evidencias/EV-IT15-ESCRITURAS-02_suite.txt, ../evidencias/EV-IT15-ESCRITURAS-03_segunda_reprueba.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-PREFERENCIAS-01_facilitador_guardado.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "Es una regresión del build del 11/12: un cambio de endpoint dejó al médico sin poder guardar sus preferencias y, probablemente, su perfil (nombre, foto, firma). Además, el 403 en todo impide comprobar si el endpoint nuevo corrige HAL-042.",
@@ -1728,25 +1728,47 @@ const DATOS = {
     },
     {
       "id": "HAL-054",
-      "titulo": "Sin «Recordarme», la app copia la sesión completa a localStorage",
-      "descripcion": "El código del frontend (watchState del build index-CXBUKIJD) guarda authState en localStorage cada vez que cambia el estado de autenticación, sin mirar la opción «Recordarme» (remember). persistAuthState sí distingue (remember va a localStorage; si no, a sessionStorage y borra el otro), pero esa suscripción lo deshace. Con la cuenta de prueba del médico (remember = false) localStorage.authState existe junto a sessionStorage.authState, con el mismo accessToken y refreshToken y los datos personales del usuario (IC, fecha de nacimiento, correo, contactos); se borró y reapareció al abrir /perfil (no al recargar /dashboard ni /agenda). Resultado: aunque la persona no marque «Recordarme», la sesión sobrevive al cierre de la pestaña y del navegador y queda a la vista de cualquier script o de la siguiente persona que use el equipo. Extiende HAL-033 (la sesión completa al alcance de scripts). No se sabe si existía antes de este build: IT-05 solo inspeccionó sessionStorage.",
+      "titulo": "La app copia la sesión completa a localStorage aunque no se haya pedido recordarla",
+      "descripcion": "El código del frontend (watchState del build index-CXBUKIJD) guarda authState en localStorage cada vez que cambia el estado de autenticación, sin mirar la opción recordar la sesión (remember). persistAuthState sí distingue (remember va a localStorage; si no, a sessionStorage y borra el otro), pero esa suscripción lo deshace. Con la cuenta de prueba del médico (remember = false) localStorage.authState existe junto a sessionStorage.authState, con el mismo accessToken y refreshToken y los datos personales del usuario (IC, fecha de nacimiento, correo, contactos); se borró y reapareció al abrir /perfil (no al recargar /dashboard ni /agenda). Resultado: aunque la persona no marque recordar la sesión, la sesión sobrevive al cierre de la pestaña y del navegador y queda a la vista de cualquier script o de la siguiente persona que use el equipo. Extiende HAL-033 (la sesión completa al alcance de scripts). No se sabe si existía antes de este build: IT-05 solo inspeccionó sessionStorage.",
       "tipo": "Defecto",
       "severidad": "Normal",
       "prioridad": "Alta",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-15 (14/12/2026), build index-CXBUKIJD, al revisar el código y el almacenamiento del navegador con la sesión del médico. Reproducido con remember = false: localStorage.authState reaparece en 1,5 s tras abrir /perfil. No se probó si el cierre de sesión lo borra (cerraría la sesión de prueba). La prueba CP-038 [HAL-054] falló en la primera corrida por un error de la prueba (esperaba el encabezado «Perfil»); corregida, en la corrida corta falla por el hallazgo: localStorage.authState existe aunque no se marcó «Recordarme».",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-15 (14/12/2026), build index-CXBUKIJD, al revisar el código y el almacenamiento del navegador con la sesión del médico. Reproducido con remember = false: localStorage.authState reaparece en 1,5 s tras abrir /perfil. No se probó si el cierre de sesión lo borra (cerraría la sesión de prueba). La prueba CP-038 [HAL-054] falló en la primera corrida por un error de la prueba (esperaba el encabezado «Perfil»); corregida, en la corrida corta falla por el hallazgo: localStorage.authState existe aunque no se marcó recordar la sesión. IT-16 (16/12/2026): Verificado: en el build index-CZWxMnP3 solo persistAuthState escribe localStorage.authState y únicamente con remember = true; con el facilitador (remember = false) tras abrir /perfil, /agenda y /calendar la sesión queda solo en sessionStorage. Falta repetir CP-038 con la sesión del médico en la suite. Nota: la sesión no tiene una casilla recordar la sesión en el login; el hallazgo trataba de la copia en localStorage (la corrección de redacción está en el título).",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
-      "accion_sugerida": "En watchState, no escribir localStorage directamente: guardar siempre con persistAuthState (remember va a localStorage; si no, a sessionStorage y borrar la copia de localStorage). Guardar mainState solo si no trae datos de la sesión. Comprobar que cerrar sesión borra ambos almacenes. Prueba automática: CP-038 [HAL-054] de la suite.",
+      "accion_sugerida": "Corregido en el build index-CZWxMnP3: solo persistAuthState escribe localStorage.authState y solo con remember = true.",
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-15",
       "casos": "CP-038",
-      "evidencias": "../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "evidencias": "../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
-      "fundamento": "Sin marcar «Recordarme» el usuario espera que la sesión termine al cerrar el navegador; en equipos compartidos queda abierta con token, refresh token y datos personales. Es la misma exposición de HAL-033, pero persistente.",
+      "fundamento": "Sin marcar recordar la sesión el usuario espera que la sesión termine al cerrar el navegador; en equipos compartidos queda abierta con token, refresh token y datos personales. Es la misma exposición de HAL-033, pero persistente.",
       "corrige_en": "Frontend"
+    },
+    {
+      "id": "HAL-055",
+      "titulo": "El host del Chat (dsalud-comm-prod.azurewebsites.net) no existe",
+      "descripcion": "Con la CSP corregida (HAL-052), el navegador llega a pedir GET https://dsalud-comm-prod.azurewebsites.net/Chat/User/{id}/Windows y falla con net::ERR_NAME_NOT_RESOLVED; desde Node la resolución también falla (ENOTFOUND). Otros hosts del mismo grupo sí resuelven (dsalud-identity-prod, dsalud-ntf-prod, dsalud-files-prod). El Chat muestra la lista vacía («No hay pacientes para mostrar») y no se pueden abrir conversaciones. Probado el 16/12/2026 desde la red del tester, con el facilitador, build index-CZWxMnP3.",
+      "tipo": "Defecto",
+      "severidad": "Alta",
+      "prioridad": "Alta",
+      "estado": "Abierto",
+      "nota_estado": "Detectado en IT-16 (16/12/2026), build index-CZWxMnP3, al verificar la CSP de HAL-052: el bloqueo de la CSP desapareció y quedó a la vista que el host no resuelve. Antes (HAL-012) se aceptaba como limitación de QA, pero el equipo indica que solo existe producción.",
+      "sistema": "PWA Login Portal",
+      "modulo": "Chat",
+      "seccion_manual": "",
+      "accion_sugerida": "Confirmar la URL real del servicio de comunicaciones (communicationUrl en la configuración publicada) y corregirla o publicar el servicio con ese nombre; hasta entonces ocultar el Chat o mostrar un mensaje claro. Verificar: GET {communicationUrl}/Chat/User/{id}/Windows debe responder 200/401, no error de DNS.",
+      "caracteristica_calidad": "Fiabilidad",
+      "detectado_en": "IT-16",
+      "casos": "CP-022",
+      "evidencias": "../evidencias/EV-IT16-CHAT-01_facilitador_chat.png, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "id_anterior": "HAL-012",
+      "verificacion": "Confirmado",
+      "fundamento": "En producción el Chat no puede funcionar sin importar la CSP: ninguna conversación se puede abrir, y el panel reintenta pidiendo un host inexistente.",
+      "corrige_en": "Infraestructura (Azure)"
     }
   ],
   "ejecucion": [
@@ -5121,6 +5143,110 @@ const DATOS = {
       "hallazgos": "HAL-046, HAL-047",
       "evidencias": "../evidencias/EV-IT15-SUITE-01_resultados.txt",
       "nota": "Suite automática (14/12/2026, build index-CXBUKIJD). /Account/Register sigue público con el formulario, y el servidor de identidad sigue sin HSTS ni CSP, con X-Powered-By y los flujos implicit y password."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-001",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-022",
+      "evidencias": "../evidencias/EV-IT16-LOGIN-01_panel_derecho.png",
+      "nota": "Revisión manual (16/12/2026, build index-CZWxMnP3). El panel derecho del login sigue siendo un bloque azul vacío (HAL-022)."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-022",
+      "resultado": "Falla",
+      "hallazgos": "HAL-052, HAL-055",
+      "evidencias": "../evidencias/EV-IT16-CHAT-01_facilitador_chat.png",
+      "nota": "Revisión manual con el facilitador. La CSP ya permite el Chat (HAL-052 corregido) pero el host dsalud-comm-prod no resuelve (HAL-055); lista vacía «No hay pacientes para mostrar»."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-027",
+      "resultado": "Falla",
+      "hallazgos": "HAL-011",
+      "evidencias": "../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "nota": "Por código: dos rutas de API en producción, una llamada «test» (HAL-011)."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-029",
+      "resultado": "Falla",
+      "hallazgos": "HAL-029",
+      "evidencias": "../evidencias/EV-IT16-FACILITADOR-05_agenda_medico_por_defecto.png",
+      "nota": "El facilitador sigue en su propia lista, ahora elegido por defecto."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-030",
+      "resultado": "Falla",
+      "hallazgos": "HAL-028",
+      "evidencias": "../evidencias/EV-IT16-FACILITADOR-05_agenda_medico_por_defecto.png",
+      "nota": "Disponibilidad y Agenda abren con el primer médico (el propio facilitador) elegido; el mensaje de «sin médico» ya no aparece. Lo esperado es ninguno elegido."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-032",
+      "resultado": "Pasa",
+      "hallazgos": "HAL-052",
+      "evidencias": "../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "nota": "La CSP incluye dsalud-comm-prod y sentry.io en connect-src; sin bloqueos en la consola del Chat."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-034",
+      "resultado": "Falla",
+      "hallazgos": "HAL-035",
+      "evidencias": "../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "nota": "Los 404 del sitio y de la API siguen sin nosniff ni HSTS."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-036",
+      "resultado": "Falla",
+      "hallazgos": "HAL-034",
+      "evidencias": "../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "nota": "OPTIONS con Origin ajeno: 200 y Access-Control-Allow-Origin: *."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-038",
+      "resultado": "Falla",
+      "hallazgos": "HAL-033",
+      "evidencias": "../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "nota": "sessionStorage guarda el refresh token (HAL-033). HAL-054 ya no se reproduce con el facilitador (remember = false); falta repetir con el médico en la suite."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-039",
+      "resultado": "Falla",
+      "hallazgos": "HAL-041, HAL-051",
+      "evidencias": "../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "nota": "Secreto del cliente y métricas de ejemplo de Sentry siguen en el código."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-048",
+      "resultado": "Falla",
+      "hallazgos": "HAL-053",
+      "evidencias": "../evidencias/EV-IT16-PREFERENCIAS-01_facilitador_guardado.png",
+      "nota": "PATCH /Users/{id}/Test responde 400 con el facilitador; la app muestra «No se pudo actualizar el perfil»."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-049",
+      "resultado": "Falla",
+      "hallazgos": "HAL-042",
+      "evidencias": "../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "nota": "PATCH /Users/{id} sigue aceptando /CreatedAt (mismo valor, sin cambiar datos)."
+    },
+    {
+      "iteracion": "IT-16",
+      "caso": "CP-050",
+      "resultado": "Falla",
+      "hallazgos": "HAL-046, HAL-047",
+      "evidencias": "../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "nota": "Registro público 200/500 y servidor de identidad sin encabezados de seguridad."
     }
   ],
   "iteraciones": [
@@ -5303,6 +5429,18 @@ const DATOS = {
       "modo": "Lectura y escritura",
       "informe_original": "03_TESTING/iteraciones/IT-15_2026-12-14_revision_completa_build_11-12.md",
       "resumen": "Build index-CXBUKIJD (11/12, 18:21). HAL-042 persiste: PATCH /Users/{id} acepta /CreatedAt, también enviado solo; /Users/{id}/Test responde 403 a todo. Hallazgos nuevos: HAL-053 (Preferencias no guarda: regresión de este build) y HAL-054 (sin «Recordarme», la app copia la sesión completa a localStorage). HAL-024 queda corregido (Equipo médico con size=200, PrescriptionGroups con size=10; las dos pruebas pasan). Suite completa: 73 pruebas · 52 pasan, 17 fallan y 4 se omiten; 15 fallas son hallazgos abiertos y 2 fueron errores de las pruebas (HAL-054 esperaba un encabezado equivocado; la de Teleconsulta agotó los 45 s y dejó un bloque de prueba, borrado a mano). Corrida corta de confirmación (11:47): la Teleconsulta pasa completa con 120 s y HAL-054 falla por el hallazgo. 36 peticiones de escritura registradas (6 + 7 manuales de HAL-042 y HAL-053, 13 de la suite larga y 10 de la corta), todo restaurado o borrado; ninguna a /medfull/v2. Quedan 17 hallazgos activos, ninguno crítico."
+    },
+    {
+      "id": "IT-16",
+      "fecha": "2026-12-16",
+      "sistema": "PWA Login Portal",
+      "version": "build index-CZWxMnP3",
+      "ambiente": "Azure Static Web Apps (QA) con backends de dsaludprod",
+      "cuenta": "Cuenta de prueba del Facilitador y peticiones públicas (la sesión del médico había vencido)",
+      "alcance": "Revisión parcial del build publicado el 15/12 (12:34 hora de Chile): código publicado, encabezados, CORS, servidor de identidad, login público y cuenta del facilitador (chat, preferencias, agenda, disponibilidad, almacenamiento). No se ejecutó la suite ni se probó con el médico; los hallazgos verificados y descartados no se repitieron.",
+      "modo": "Solo lectura (una escritura de prueba sin cambios: PATCH de /CreatedAt con el mismo valor y un guardado de Preferencias que la API rechazó)",
+      "informe_original": "03_TESTING/iteraciones/IT-16_2026-12-16_revision_build_15-12.md",
+      "resumen": "Build index-CZWxMnP3. Corregidos: HAL-054 (la sesión ya no se copia a localStorage sin remember) y la CSP de HAL-052 (ya permite el Chat y Sentry). Nuevo: HAL-055, el host del Chat no existe (ERR_NAME_NOT_RESOLVED), que antes tapaba la CSP. HAL-028 cambió: el facilitador entra con su propia cuenta elegida por defecto; sigue abierto porque lo esperado es que no haya médico elegido. HAL-053 ahora responde 400 con el facilitador (403 con el médico en IT-15). HAL-011 se reformula: las dos rutas están en producción. Persisten HAL-022, 029, 033, 034, 035, 041, 042, 046, 047 y 051; HAL-013 y 014 quedan sin probar (falta el médico). Pendiente: renovar las sesiones y correr la suite completa."
     }
   ],
   "controles": [
@@ -6438,13 +6576,23 @@ const DATOS = {
       "no_ejecutado": 0,
       "fuera_alcance": 0,
       "bloqueado": 0
+    },
+    "IT-16": {
+      "total": 13,
+      "pasa": 1,
+      "obs": 1,
+      "parcial": 0,
+      "falla": 11,
+      "no_ejecutado": 0,
+      "fuera_alcance": 0,
+      "bloqueado": 0
     }
   },
   "sev_count": {
     "Menor": 21,
     "": 3,
     "Normal": 15,
-    "Alta": 5,
+    "Alta": 6,
     "Crítica": 1,
     "Trivial": 7
   },
@@ -6455,7 +6603,7 @@ const DATOS = {
     "Equipo médico": 1,
     "Ingresos": 2,
     "Global": 3,
-    "Chat": 1,
+    "Chat": 2,
     "Dashboard": 3,
     "Disponibilidad": 9,
     "Agenda": 3,
@@ -6491,7 +6639,7 @@ const DATOS = {
   },
   "caso_evidencias": {
     "CP-001": [
-      "03_TESTING/evidencias/EV-IT15-LOGIN-01_pagina_login.png"
+      "03_TESTING/evidencias/EV-IT16-LOGIN-01_panel_derecho.png"
     ],
     "CP-018": [
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
@@ -6520,26 +6668,23 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT15-AGENDA-02_detalle_hora.png"
     ],
     "CP-022": [
-      "03_TESTING/evidencias/EV-IT15-CHAT-01_chat.png",
-      "03_TESTING/evidencias/EV-IT15-RED-01_recorrido_medico.txt"
+      "03_TESTING/evidencias/EV-IT16-CHAT-01_facilitador_chat.png"
     ],
     "CP-023": [
       "03_TESTING/evidencias/EV-IT15-DOCUMENTOS-01_documentos.png",
       "03_TESTING/evidencias/EV-IT15-ALERTAS-01_alertas.png"
     ],
     "CP-027": [
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
-      "03_TESTING/evidencias/EV-IT15-RED-01_recorrido_medico.txt"
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "CP-028": [
       "03_TESTING/evidencias/EV-IT15-FACILITADOR-01_dashboard.png"
     ],
     "CP-029": [
-      "03_TESTING/evidencias/EV-IT15-FACILITADOR-02_agenda_medico.png"
+      "03_TESTING/evidencias/EV-IT16-FACILITADOR-05_agenda_medico_por_defecto.png"
     ],
     "CP-030": [
-      "03_TESTING/evidencias/EV-IT15-FACILITADOR-03_disponibilidad_medico.png",
-      "03_TESTING/evidencias/EV-IT15-FACILITADOR-05_disponibilidad_sin_medico.png"
+      "03_TESTING/evidencias/EV-IT16-FACILITADOR-05_agenda_medico_por_defecto.png"
     ],
     "CP-031": [
       "03_TESTING/evidencias/EV-IT15-FACILITADOR-04_configuracion.png"
@@ -6548,32 +6693,28 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-08_menu_usuario_popover.png"
     ],
     "CP-032": [
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
-      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt"
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "CP-033": [
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt"
     ],
     "CP-034": [
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
-      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt"
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "CP-035": [
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt"
     ],
     "CP-036": [
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "CP-037": [
       "03_TESTING/evidencias/EV-IT15-RECUPERACION-01_pagina_recuperar_contrasena.png"
     ],
     "CP-038": [
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
-      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt"
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "CP-039": [
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
-      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt"
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "CP-007": [
       "03_TESTING/evidencias/EV-IT15-PERFIL-01_seccion.png"
@@ -6636,18 +6777,13 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT15-ESCRITURAS-02_suite.txt"
     ],
     "CP-048": [
-      "03_TESTING/evidencias/EV-IT15-ESCRITURA_PREF-01_sonido_cambiado.png",
-      "03_TESTING/evidencias/EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png",
-      "03_TESTING/evidencias/EV-IT15-ESCRITURAS-02_suite.txt"
+      "03_TESTING/evidencias/EV-IT16-PREFERENCIAS-01_facilitador_guardado.png"
     ],
     "CP-049": [
-      "03_TESTING/evidencias/EV-IT15-ESCRITURAS-01_registro.txt",
-      "03_TESTING/evidencias/EV-IT15-ESCRITURAS-02_suite.txt",
-      "03_TESTING/evidencias/EV-IT15-ESCRITURAS-03_segunda_reprueba.txt",
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "CP-050": [
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ]
   },
   "hallazgo_evidencias": {
@@ -6685,7 +6821,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
       "03_TESTING/evidencias/EV-IT15-RED-01_recorrido_medico.txt",
-      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt"
+      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "HAL-012": [
       "03_TESTING/evidencias/EV-IT03-CHAT-01_sin_conversaciones.png",
@@ -6748,7 +6885,9 @@ const DATOS = {
     "HAL-022": [
       "03_TESTING/evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png",
       "03_TESTING/evidencias/EV-IT15-LOGIN-01_pagina_login.png",
-      "03_TESTING/evidencias/EV-IT15-RECUPERACION-01_pagina_recuperar_contrasena.png"
+      "03_TESTING/evidencias/EV-IT15-RECUPERACION-01_pagina_recuperar_contrasena.png",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "03_TESTING/evidencias/EV-IT16-LOGIN-01_panel_derecho.png"
     ],
     "HAL-023": [
       "03_TESTING/evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
@@ -6786,11 +6925,14 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT14-REVISION_HAL028-01_facilitador_disponibilidad_sin_medico.png",
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
       "03_TESTING/evidencias/EV-IT15-FACILITADOR-05_disponibilidad_sin_medico.png",
-      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt"
+      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "03_TESTING/evidencias/EV-IT16-FACILITADOR-05_agenda_medico_por_defecto.png"
     ],
     "HAL-029": [
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png",
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "HAL-030": [
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-01_dashboard.png",
@@ -6813,16 +6955,19 @@ const DATOS = {
     "HAL-033": [
       "03_TESTING/evidencias/EV-IT05-SESION-01_estructura_authState.txt",
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
-      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt"
+      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "HAL-034": [
       "03_TESTING/evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt",
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "HAL-035": [
       "03_TESTING/evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt",
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
-      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt"
+      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "HAL-036": [
       "03_TESTING/evidencias/EV-IT05-RECUPERACION-01_error_al_cargar_sin_recaptcha.png",
@@ -6861,7 +7006,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",
       "03_TESTING/evidencias/EV-IT08-SEGURIDAD-01_build_encabezados_identidad.txt",
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
-      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt"
+      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "HAL-042": [
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt",
@@ -6878,7 +7024,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT15-ESCRITURAS-03_segunda_reprueba.txt",
       "03_TESTING/evidencias/EV-IT15-ESCRITURAS-02_suite.txt",
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
-      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt"
+      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "HAL-043": [
       "03_TESTING/evidencias/EV-IT07-DISPONIBILIDAD-02_teleconsulta_guardar_sin_efecto.png",
@@ -6915,11 +7062,13 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT07-IDENTIDAD-01_registro_publico.png",
       "03_TESTING/evidencias/EV-IT07-IDENTIDAD-02_registro_error_415.png",
       "03_TESTING/evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "HAL-047": [
       "03_TESTING/evidencias/EV-IT07-IDENTIDAD-03_registro_diagnostico.txt",
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "HAL-048": [
       "03_TESTING/evidencias/EV-IT07-EXAMENES-01_grupo_creado.png",
@@ -6946,7 +7095,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT13-SEGURIDAD-01_build_encabezados.txt",
       "03_TESTING/evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt",
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
-      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt"
+      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ],
     "HAL-052": [
       "03_TESTING/evidencias/EV-IT13-SEGURIDAD-01_build_encabezados.txt",
@@ -6955,7 +7105,9 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT14-SEGURIDAD-01_build_encabezados.txt",
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
       "03_TESTING/evidencias/EV-IT15-RED-01_recorrido_medico.txt",
-      "03_TESTING/evidencias/EV-IT15-DASHBOARD-02_tarjetas_chat_sin_servicio.png"
+      "03_TESTING/evidencias/EV-IT15-DASHBOARD-02_tarjetas_chat_sin_servicio.png",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "03_TESTING/evidencias/EV-IT16-CHAT-01_facilitador_chat.png"
     ],
     "HAL-053": [
       "03_TESTING/evidencias/EV-IT15-REVISION_HAL053-01_preferencias_no_guarda.png",
@@ -6964,18 +7116,25 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
       "03_TESTING/evidencias/EV-IT15-ESCRITURA_PREF-01_sonido_cambiado.png",
       "03_TESTING/evidencias/EV-IT15-ESCRITURAS-02_suite.txt",
-      "03_TESTING/evidencias/EV-IT15-ESCRITURAS-03_segunda_reprueba.txt"
+      "03_TESTING/evidencias/EV-IT15-ESCRITURAS-03_segunda_reprueba.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
+      "03_TESTING/evidencias/EV-IT16-PREFERENCIAS-01_facilitador_guardado.png"
     ],
     "HAL-054": [
-      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt"
+      "03_TESTING/evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
+    ],
+    "HAL-055": [
+      "03_TESTING/evidencias/EV-IT16-CHAT-01_facilitador_chat.png",
+      "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
     ]
   },
   "totales": {
     "casos": 50,
-    "hallazgos": 52,
-    "ejecuciones": 411,
-    "iteraciones": 15,
-    "evidencias": 337
+    "hallazgos": 53,
+    "ejecuciones": 424,
+    "iteraciones": 16,
+    "evidencias": 341
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -7355,6 +7514,11 @@ const DATOS = {
     "EV-IT15-SEGURIDAD-01_build_y_endpoint.txt",
     "EV-IT15-SEGURIDAD-02_build_y_sesion.txt",
     "EV-IT15-SUITE-01_resultados.txt",
-    "EV-IT15-TIPOS_CONSULTA-01_seccion.png"
+    "EV-IT15-TIPOS_CONSULTA-01_seccion.png",
+    "EV-IT16-CHAT-01_facilitador_chat.png",
+    "EV-IT16-FACILITADOR-05_agenda_medico_por_defecto.png",
+    "EV-IT16-LOGIN-01_panel_derecho.png",
+    "EV-IT16-PREFERENCIAS-01_facilitador_guardado.png",
+    "EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt"
   ]
 };

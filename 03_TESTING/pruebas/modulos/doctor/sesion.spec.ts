@@ -6,7 +6,7 @@
  * tendrán que guardar e inyectar la sesión con el mecanismo nuevo.
  * La prueba solo informa nombres de campos; nunca imprime valores.
  *
- * Desde IT-16 (HAL-054): con la sesión abierta sin «Recordarme», la app también copia la sesión completa en
+ * Desde IT-16 (HAL-054): con la sesión abierta sin pedir recordarla (remember = false), la app también copiaba la sesión completa en
  * localStorage (el código escribe localStorage.authState en cada cambio del estado, sin mirar `remember`). La copia
  * aparece al abrir /perfil (la fixture inyecta la sesión solo en sessionStorage, así que la prueba es significativa).
  * El encabezado de /perfil es «Información personal» (la primera versión esperaba «Perfil» y falló por eso en la corrida de IT-15).
@@ -26,8 +26,8 @@ test.describe('Sesión', () => {
     expect(encontrados, 'Campos legibles por scripts en sessionStorage o localStorage').toEqual([]);
   });
   // Desde IT-16. Medido a mano con el build del 11/12: con remember=false, /perfil deja authState en localStorage
-  // (accessToken, refreshToken e IC); /agenda no. Si la sesión de prueba se guardó con «Recordarme», la copia es lo esperado.
-  test('CP-038 [HAL-054] Sin «Recordarme», la sesión no se copia a localStorage', async ({ page }) => {
+  // (accessToken, refreshToken e IC); /agenda no. Si la sesión de prueba se guardó con remember = true, la copia es lo esperado.
+  test('CP-038 [HAL-054] Si la sesión no se recuerda (remember = false), no se copia a localStorage', async ({ page }) => {
     await abrir(page, '/perfil', 'Información personal');
     await page.waitForTimeout(1500);
     const estado = await page.evaluate(() => {
@@ -35,7 +35,7 @@ test.describe('Sesión', () => {
       try { remember = JSON.parse(sessionStorage.getItem('authState') ?? '{}').remember; } catch { /* sin sesión legible */ }
       return { remember, enLocalStorage: localStorage.getItem('authState') !== null };
     });
-    test.skip(estado.remember === true, 'La sesión de prueba se abrió con «Recordarme»: la copia en localStorage es lo esperado');
-    expect(estado.enLocalStorage, 'localStorage.authState existe aunque no se marcó «Recordarme» (la sesión sobreviviría al cierre del navegador)').toBe(false);
+    test.skip(estado.remember === true, 'La sesión de prueba se abrió con remember = true: la copia en localStorage es lo esperado');
+    expect(estado.enLocalStorage, 'localStorage.authState existe aunque la sesión no se pidió recordar (la sesión sobreviviría al cierre del navegador)').toBe(false);
   });
 });
