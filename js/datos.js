@@ -1706,7 +1706,7 @@ const DATOS = {
     },
     {
       "id": "HAL-053",
-      "titulo": "Preferencias ya no guarda: la app envía el perfil a Users/{id}/Test y la API responde 403",
+      "titulo": "Preferencias ya no guarda: la app envía el perfil a Users/{id}/Test y la API lo rechaza (403 con el médico en IT-15, 400 en IT-16)",
       "descripcion": "El build index-CXBUKIJD (11/12/2026, 18:21) cambió updateProfile: ahora guarda el perfil con PATCH /admin/v2/api/Users/{id}/Test en vez de PATCH /Users/{id}. Con la cuenta de prueba del médico, ese endpoint responde 403 con cuerpo vacío a cualquier cambio, incluso a uno inofensivo (el mismo valor de IsNotificationSoundActive) y a uno que solo toca /CreatedAt, mientras la misma sesión lee al usuario sin problema (GET 200). En Configuración > Preferencias, al tocar «Sonido en notificaciones» aparece «No se pudo actualizar el perfil. Intenta nuevamente.» y el interruptor queda como estaba: ninguna preferencia se puede guardar. updateProfile es también la función de Información personal (nombre, foto, firma, código de ficha, zona horaria), que no se probó para no escribir datos personales. En IT-07 el mismo cambio respondía 200 con «Perfil se actualizó correctamente.».",
       "tipo": "Defecto",
       "severidad": "Alta",

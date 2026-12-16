@@ -49,7 +49,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 ## Backend (API)
 
-### HAL-053 · Preferencias ya no guarda: la app envía el perfil a Users/{id}/Test y la API responde 403
+### HAL-053 · Preferencias ya no guarda: la app envía el perfil a Users/{id}/Test y la API lo rechaza (403 con el médico en IT-15, 400 en IT-16)
 
 **Alta** · prioridad Alta · Confirmado · módulo Preferencias · detectado en IT-15 · corrigen: Frontend y Backend (API)
 
@@ -117,7 +117,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 ## Frontend
 
-### HAL-053 · Preferencias ya no guarda: la app envía el perfil a Users/{id}/Test y la API responde 403
+### HAL-053 · Preferencias ya no guarda: la app envía el perfil a Users/{id}/Test y la API lo rechaza (403 con el médico en IT-15, 400 en IT-16)
 
 **Alta** · prioridad Alta · Confirmado · módulo Preferencias · detectado en IT-15 · corrigen: Frontend y Backend (API)
 
