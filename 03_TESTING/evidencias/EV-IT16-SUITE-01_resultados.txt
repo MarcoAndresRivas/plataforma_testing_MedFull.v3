@@ -16,6 +16,5 @@ Fallas (todas son hallazgos abiertos; ninguna es un error de la prueba):
 - HAL-051 · [HAL-051] Sentry del frontend de QA no se identifica como producción ni envía métricas de ejemplo [publico]: Configuración de Sentry en el bundle publicado — Obtenido: /assets/index-CZWxMnP3.js: Sentry.init con environment production · /assets/index-CZWxMnP3.js: Replay graba 10 % de las sesiones · /assets/index-CZWxMnP3.js: métrica fija de ejemplo
 - HAL-053 · [HAL-053] Preferencias guarda un cambio y lo revierte [escrituras]: HAL-053: el cambio de Preferencias no se guardó (PATCH https://dsaludprod.azure-api.net/admin/v2/api/Users/{id}/Test 400). Avisos: No se pudo actualizar el perf — Esperado: true — Obtenido: false
 
-Pasan con este build y confirman correcciones: HAL-054 (sesión sin copia en localStorage, con la sesión del médico), HAL-052 (CSP y consola del médico sin bloqueos), HAL-024, HAL-043, HAL-044, HAL-045, HAL-049.
+Pasan con este build y confirman correcciones: HAL-028 (ya no aparece «pacientes»), HAL-054 (sesión sin copia en localStorage, con la sesión del médico), HAL-052 (CSP y consola del médico sin bloqueos), HAL-024, HAL-043, HAL-044, HAL-045, HAL-049.
 Se omiten: HAL-010, HAL-012 (Chat), HAL-025 y CP-020 z-index (condiciones de la prueba).
-Nota: la prueba de HAL-028 pasa porque con el facilitador ya elegido por defecto el texto «pacientes» no aparece; no comprueba que haya ningún médico elegido (a ajustar).

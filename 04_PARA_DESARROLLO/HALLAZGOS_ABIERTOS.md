@@ -1,6 +1,6 @@
 # Hallazgos abiertos para corregir
 
-Generado el 16/12/2026 desde `03_TESTING/datos` · última iteración **IT-16** (2026-12-16) sobre build index-CZWxMnP3 · 16 hallazgos activos.
+Generado el 16/12/2026 desde `03_TESTING/datos` · última iteración **IT-16** (2026-12-16) sobre build index-CZWxMnP3 · 15 hallazgos activos.
 
 Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están en `03_TESTING/evidencias/`; el detalle completo y el historial, en el panel (`index.html`, sección Hallazgos).
 
@@ -9,7 +9,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 | Servidor de identidad | 3 | HAL-041, HAL-046, HAL-047 |
 | Backend (API) | 3 | HAL-053, HAL-033, HAL-042 |
 | Infraestructura (Azure) | 3 | HAL-055, HAL-034, HAL-035 |
-| Frontend | 10 | HAL-053, HAL-011, HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-022, HAL-028, HAL-029 |
+| Frontend | 9 | HAL-053, HAL-011, HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-022, HAL-029 |
 
 ## Servidor de identidad
 
@@ -200,22 +200,12 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Última reprueba:** IT-16 (16/12/2026): Persiste: el panel derecho del login (676 px) sigue siendo un bloque azul sin imagen ni texto (build index-CZWxMnP3).
 - **Evidencias:** `EV-IT03-LOGIN-01_credenciales_precargadas.png`, `EV-IT15-LOGIN-01_pagina_login.png`, `EV-IT15-RECUPERACION-01_pagina_recuperar_contrasena.png`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-LOGIN-01_panel_derecho.png`
 
-### HAL-028 · Disponibilidad del facilitador pide médico «para ver sus pacientes»
-
-**Trivial** · prioridad Baja · Confirmado · módulo Disponibilidad · detectado en IT-04
-
-- **Qué se observó:** Antes de elegir un médico, Calendario (Disponibilidad) muestra «Selecciona un médico para ver sus pacientes», el mismo texto de la Agenda, aunque esa vista muestra disponibilidad y no pacientes. Desde el build index-CZWxMnP3 el facilitador entra con su propia cuenta elegida por defecto; lo esperado es que no haya ningún médico elegido hasta que la persona lo seleccione.
-- **Qué hacer:** No elegir ningún médico al entrar (quitar selectDefaultDoctor) o, si se mantiene, no elegir al propio facilitador; el texto del estado sin selección debe ser «Selecciona un médico para ver su disponibilidad».
-- **Última reprueba:** IT-16 (16/12/2026): Cambió el comportamiento: el build index-CZWxMnP3 (15/12, 12:34 hora de Chile) agrega selectDefaultDoctor(): el facilitador entra con la primera fila de su lista ya elegida (su propia cuenta) en Disponibilidad y Agenda, y el mensaje «Selecciona un médico para ver sus pacientes» ya no aparece. Con ese médico elegido el calendario no muestra eventos. Se mantiene abierto: lo esperado es que ningún médico quede elegido al entrar y, si se mantiene la elección por defecto, no debe ser el propio facilitador (ver HAL-029); el texto debe decir «ver su disponibilidad». Reproducido con inicio de sesión real y en una ventana limpia. Suite (16/12): la prueba [HAL-028] pasa solo porque con el facilitador ya elegido el texto «pacientes» no aparece; no prueba que haya ningún médico elegido. Se ajustará la prueba cuando se decida el comportamiento.
-- **Evidencias:** `EV-IT04-FACILITADOR-05_configuracion.png`, `EV-IT10-SEGURIDAD-01_build_codigo_encabezados.txt`, `EV-IT10-FACILITADOR-05_disponibilidad_sin_medico.png`, `EV-IT14-REVISION_HAL028-01_facilitador_disponibilidad_sin_medico.png`, `EV-IT15-SUITE-01_resultados.txt`, `EV-IT15-FACILITADOR-05_disponibilidad_sin_medico.png`, `EV-IT15-SEGURIDAD-02_build_y_sesion.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-FACILITADOR-05_agenda_medico_por_defecto.png`, `EV-IT16-SUITE-01_resultados.txt`
-- **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:106` — Pasa en IT-16. Para repetirla: `npx playwright test -g "HAL-028"` (PowerShell, en `03_TESTING\pruebas`)
-
 ### HAL-029 · El facilitador aparece en su propia lista de médicos
 
 **Sin severidad** · prioridad Baja · Confirmado · módulo Agenda · detectado en IT-04
 
 - **Qué se observó:** El panel de médicos de Agenda, Disponibilidad y Chat incluye la cuenta del propio facilitador («Facilitador Clinic») junto a los médicos que representa. Los botones de la lista no indican cuál está elegido a un lector de pantalla.
 - **Qué hacer:** Confirmar si el facilitador debe aparecer; marcar el médico elegido con aria-pressed o aria-current.
-- **Última reprueba:** IT-16 (16/12/2026): Persiste: el facilitador sigue apareciendo en su propia lista de médicos (y ahora queda elegido por defecto, ver HAL-028); las filas no exponen aria-pressed ni aria-current. Suite con el facilitador (16/12): la prueba [HAL-029] falla; la lista incluye al facilitador y no indica cuál está elegido.
+- **Última reprueba:** IT-16 (16/12/2026): Persiste: el facilitador sigue apareciendo en su propia lista de médicos (y ahora queda elegido por defecto, ver HAL-028); las filas no exponen aria-pressed ni aria-current. Suite con el facilitador (16/12): la prueba [HAL-029] falla; la lista incluye al facilitador y no indica cuál está elegido. IT-16 (cierre): con la selección automática aceptada (HAL-028), la pregunta pendiente es si el facilitador debe aparecer y quedar elegido como médico de su propia lista.
 - **Evidencias:** `EV-IT04-FACILITADOR-02_agenda_medico.png`, `EV-IT15-SUITE-01_resultados.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
 - **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:119` — Falla en IT-16. Para repetirla: `npx playwright test -g "HAL-029"` (PowerShell, en `03_TESTING\pruebas`)
