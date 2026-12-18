@@ -1,6 +1,6 @@
 # Hallazgos abiertos para corregir
 
-Generado el 16/12/2026 desde `03_TESTING/datos` · última iteración **IT-16** (2026-12-16) sobre build index-CZWxMnP3 · 15 hallazgos activos.
+Generado el 18/12/2026 desde `03_TESTING/datos` · última iteración **IT-17** (2026-12-18) sobre build index-CZWxMnP3 (sin cambios desde el 15/12) · 15 hallazgos activos.
 
 Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están en `03_TESTING/evidencias/`; el detalle completo y el historial, en el panel (`index.html`, sección Hallazgos).
 
@@ -20,8 +20,8 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué se observó:** La configuración del bundle index-C8kCgWpM.js incluye identityClientSecret junto a adminUrl y medfullUrl. Cualquiera que abra la página puede leer la clave del cliente WebMedicClient, y el login la envía en cada inicio y renovación de sesión. Confirmado: la clave es pública. Por confirmar: qué permite por sí sola; el servidor anuncia client_credentials en sus metadatos, pero no se verificó si este cliente lo tiene habilitado. No se copió el valor ni se probó usarlo.
 - **Por qué importa:** Una app que corre en el navegador no puede guardar secretos: cualquiera que abra la página lee la clave y puede presentarse como la aplicación ante el servidor de identidad. Si ese cliente admite client_credentials, la clave daría acceso a las APIs sin usuario; eso no se ha comprobado. Severidad Normal desde IT-08 por decisión del responsable del testing (QA); el secreto es del servidor de identidad de producción, así que vuelve a Crítica si se confirma client_credentials.
 - **Qué hacer:** Servidor de identidad: convertir WebMedicClient en cliente público con authorization_code + PKCE y revisar si tiene client_credentials. Frontend: cambiar el login a ese flujo y quitar el secreto de la configuración. Después, rotar el secreto.
-- **Última reprueba:** IT-16 (16/12/2026): Persiste: identityClientSecret sigue en la configuración publicada (valor no copiado).
-- **Evidencias recientes:** `EV-IT15-SEGURIDAD-02_build_y_sesion.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
+- **Última reprueba:** IT-17 (18/12/2026): Persiste: identityClientSecret sigue en la configuración publicada (valor no copiado).
+- **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`
 - **Prueba automática:** `modulos/publico/identidad.spec.ts:15` — Falla en IT-16. Para repetirla: `npx playwright test -g "HAL-041"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-046 · El registro público del servidor de identidad está roto y abierto
@@ -31,8 +31,8 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué se observó:** https://dsalud-identity-prod.azurewebsites.net/Account/Register es una plantilla de 2018 pública. Su formulario responde 415, por lo que el registro web no funciona; detrás, el mismo endpoint acepta JSON sin sesión ni antiforgery y responde 500 «error when registering» ante datos vacíos. No se ve CAPTCHA ni límites.
 - **Por qué importa:** Hay un endpoint público que crea usuarios sin CAPTCHA ni sesión. Hoy falla con error 500; si se arregla tal como está, quedaría abierto a registros automáticos.
 - **Qué hacer:** Quitar la página de registro si no se usa; si el registro de pacientes debe existir, protegerlo con CAPTCHA validado en el backend, límites por correo y origen, validación con 400 y verificación de correo.
-- **Última reprueba:** IT-16 (16/12/2026): Persiste: GET /Account/Register responde 200 y un POST vacío responde 500.
-- **Evidencias recientes:** `EV-IT15-SUITE-01_resultados.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
+- **Última reprueba:** IT-17 (18/12/2026): Persiste: GET /Account/Register responde 200 y un POST vacío responde 500.
+- **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`
 - **Prueba automática:** `modulos/publico/identidad.spec.ts:28` — Falla en IT-16. Para repetirla: `npx playwright test -g "HAL-046"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-047 · El servidor de identidad no tiene encabezados de seguridad y acepta flujos antiguos
@@ -42,8 +42,8 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué se observó:** dsalud-identity-prod responde sin Strict-Transport-Security, Content-Security-Policy ni X-Frame-Options, expone X-Powered-By: ASP.NET y Kestrel, usa jQuery 2.2.0 y Bootstrap 3.3.7, y anuncia los flujos implicit y password (desaconsejados). La cookie de TempData no es Secure ni HttpOnly.
 - **Por qué importa:** El servidor que entrega las sesiones de todos los usuarios no tiene las protecciones básicas del navegador y mantiene flujos de login que las guías actuales desaconsejan.
 - **Qué hacer:** Agregar HSTS, CSP y frame-ancestors, quitar X-Powered-By, actualizar o quitar las librerías de la plantilla y deshabilitar implicit y password si ningún cliente los necesita.
-- **Última reprueba:** IT-16 (16/12/2026): Persiste: sin HSTS, CSP ni X-Frame-Options, con X-Powered-By y los flujos implicit y password.
-- **Evidencias recientes:** `EV-IT15-SUITE-01_resultados.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
+- **Última reprueba:** IT-17 (18/12/2026): Persiste: sin HSTS, CSP ni X-Frame-Options en identidad; siguen los grants implicit y password.
+- **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`
 - **Prueba automática:** `modulos/publico/identidad.spec.ts:35` — Falla en IT-16. Para repetirla: `npx playwright test -g "HAL-047"` (PowerShell, en `03_TESTING\pruebas`)
 
 
@@ -92,7 +92,8 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué se observó:** GET https://dsalud-comm-prod.azurewebsites.net/Chat/User/{id}/Windows falla con ERR_NAME_NOT_RESOLVED; los otros hosts del grupo (identity, ntf, files) sí resuelven. El Chat queda con la lista vacía.
 - **Por qué importa:** En producción el Chat no puede funcionar sin importar la CSP: ninguna conversación se puede abrir, y el panel reintenta pidiendo un host inexistente.
 - **Qué hacer:** Confirmar la URL real del servicio de comunicaciones (communicationUrl en la configuración publicada) y corregirla o publicar el servicio con ese nombre; hasta entonces ocultar el Chat o mostrar un mensaje claro. Verificar: GET {communicationUrl}/Chat/User/{id}/Windows debe responder 200/401, no error de DNS.
-- **Evidencias recientes:** `EV-IT16-CHAT-01_facilitador_chat.png`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`
+- **Última reprueba:** IT-17 (18/12/2026): Persiste: NXDOMAIN para dsalud-comm-prod.azurewebsites.net.
+- **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`
 
 ### HAL-034 · La API acepta peticiones de cualquier origen (CORS *)
 
@@ -100,8 +101,8 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 - **Qué se observó:** Las respuestas y el preflight de dsaludprod.azure-api.net devuelven Access-Control-Allow-Origin: * y autorizan el encabezado authorization para un origen ajeno. Como la sesión usa tokens Bearer y no cookies, un sitio ajeno solo puede llamar a la API si obtiene el token (ver HAL-033).
 - **Qué hacer:** Restringir CORS en API Management a los orígenes de la aplicación (QA y producción).
-- **Última reprueba:** IT-16 (16/12/2026): Persiste: la API responde Access-Control-Allow-Origin: * a un origen ajeno (la prueba falla).
-- **Evidencias recientes:** `EV-IT15-SUITE-01_resultados.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
+- **Última reprueba:** IT-17 (18/12/2026): Persiste: Access-Control-Allow-Origin: * ante un origen ajeno.
+- **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`
 - **Prueba automática:** `modulos/publico/seguridad.spec.ts:51` — Falla en IT-16. Para repetirla: `npx playwright test -g "HAL-034"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-035 · Respuestas de error del sitio y de la API sin nosniff ni HSTS
@@ -110,8 +111,8 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 - **Qué se observó:** index.html, JS y CSS traen X-Content-Type-Options: nosniff y HSTS, pero las respuestas 404 del sitio (recurso inexistente, favicon) y las de la API no los traen. La API además expone X-Powered-By: ASP.NET y por http:// responde 404 en vez de redirigir.
 - **Qué hacer:** Frontend (casi listo): agregar los encabezados también a los 404 de archivos inexistentes (por ejemplo, una responseOverrides de 404 en staticwebapp.config.json que sirva una página con los encabezados). Backend (pendiente): política global en API Management con nosniff y HSTS, y quitar X-Powered-By.
-- **Última reprueba:** IT-16 (16/12/2026): Corregido en parte: el frontend ya trae nosniff y HSTS; siguen sin ellos el 404 de archivos inexistentes del sitio y todo el backend.
-- **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`
+- **Última reprueba:** IT-17 (18/12/2026): Persiste: sin cambios en frontend (404 de archivos) ni backend.
+- **Evidencias recientes:** `EV-IT16-SUITE-01_resultados.txt`, `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`
 - **Prueba automática:** `modulos/publico/seguridad.spec.ts:40` — Falla en IT-16. Para repetirla: `npx playwright test -g "HAL-035"` (PowerShell, en `03_TESTING\pruebas`)
 
 
@@ -135,8 +136,8 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué se observó:** En la misma sesión, el dashboard llama a /medfull/v2/api/MedicalCares/GetAgendaForDisplay y la Agenda a /medfull-test-cus/v2/api/.../AttendToday. El token lo emite dsalud-identity-prod y el chat apunta a dsalud-comm-prod. No queda claro con qué datos trabaja el ambiente. Ambas rutas están en el mismo servidor de producción; el equipo indica que no hay ambiente de desarrollo ni QA.
 - **Por qué importa:** En QA, parte de la app lee y escribe en el backend de producción. Los resultados de las pruebas no muestran un solo ambiente y una acción de prueba puede tocar datos reales.
 - **Qué hacer:** Usar una sola ruta de la API para todas las llamadas del frontend, o renombrar «medfull-test-cus» si es en realidad producción; documentar contra qué datos trabaja cada ambiente.
-- **Última reprueba:** IT-16 (16/12/2026): Persiste: medfullTestUrl sigue en el código (5 usos, ExamTypes entre ellos); ambas rutas están en producción. El desarrollador dice haberlo subido, pero el build no cambió.
-- **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`
+- **Última reprueba:** IT-17 (18/12/2026): Persiste: medfullTestUrl sigue en el código (5 usos).
+- **Evidencias recientes:** `EV-IT16-SUITE-01_resultados.txt`, `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`
 - **Prueba automática:** `modulos/doctor/global.spec.ts:22` — Falla en IT-16. Para repetirla: `npx playwright test -g "HAL-011"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-033 · La sesión completa (tokens y datos personales) queda en sessionStorage
@@ -157,8 +158,8 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué se observó:** La configuración del bundle index-C8kCgWpM.js incluye identityClientSecret junto a adminUrl y medfullUrl. Cualquiera que abra la página puede leer la clave del cliente WebMedicClient, y el login la envía en cada inicio y renovación de sesión. Confirmado: la clave es pública. Por confirmar: qué permite por sí sola; el servidor anuncia client_credentials en sus metadatos, pero no se verificó si este cliente lo tiene habilitado. No se copió el valor ni se probó usarlo.
 - **Por qué importa:** Una app que corre en el navegador no puede guardar secretos: cualquiera que abra la página lee la clave y puede presentarse como la aplicación ante el servidor de identidad. Si ese cliente admite client_credentials, la clave daría acceso a las APIs sin usuario; eso no se ha comprobado. Severidad Normal desde IT-08 por decisión del responsable del testing (QA); el secreto es del servidor de identidad de producción, así que vuelve a Crítica si se confirma client_credentials.
 - **Qué hacer:** Servidor de identidad: convertir WebMedicClient en cliente público con authorization_code + PKCE y revisar si tiene client_credentials. Frontend: cambiar el login a ese flujo y quitar el secreto de la configuración. Después, rotar el secreto.
-- **Última reprueba:** IT-16 (16/12/2026): Persiste: identityClientSecret sigue en la configuración publicada (valor no copiado).
-- **Evidencias recientes:** `EV-IT15-SEGURIDAD-02_build_y_sesion.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
+- **Última reprueba:** IT-17 (18/12/2026): Persiste: identityClientSecret sigue en la configuración publicada (valor no copiado).
+- **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`
 - **Prueba automática:** `modulos/publico/identidad.spec.ts:15` — Falla en IT-16. Para repetirla: `npx playwright test -g "HAL-041"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-013 · La tarjeta «Disponibilidad» del dashboard cuenta horas agendadas
@@ -206,6 +207,6 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 - **Qué se observó:** El panel de médicos de Agenda, Disponibilidad y Chat incluye la cuenta del propio facilitador («Facilitador Clinic») junto a los médicos que representa. Los botones de la lista no indican cuál está elegido a un lector de pantalla.
 - **Qué hacer:** Confirmar si el facilitador debe aparecer; marcar el médico elegido con aria-pressed o aria-current.
-- **Última reprueba:** IT-16 (16/12/2026): Persiste: el facilitador sigue en su propia lista y ahora queda elegido por defecto; falta decidir si debe aparecer.
-- **Evidencias recientes:** `EV-IT15-SUITE-01_resultados.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
+- **Última reprueba:** IT-17 (18/12/2026): Sin cambios: el build publicado es el mismo del 15/12 (index-CZWxMnP3); el arreglo que el desarrollador indica no está desplegado. En el código la cuenta propia sigue primera en la lista y elegida por defecto.
+- **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`
 - **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:119` — Falla en IT-16. Para repetirla: `npx playwright test -g "HAL-029"` (PowerShell, en `03_TESTING\pruebas`)

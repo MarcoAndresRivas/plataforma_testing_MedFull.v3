@@ -1,0 +1,20 @@
+EV-IT17-SEGURIDAD-01 · Build, infraestructura y backend sin sesión (18/12/2026, 11:25 hora de Chile)
+Peticiones directas sin credenciales; no se envió ni cambió ningún dato.
+
+1. Build publicado
+- https://proud-river-0dbcd9e0f.5.azurestaticapps.net/ sigue en assets/index-CZWxMnP3.js (Last-Modified 15/12/2026 16:16 GMT, el mismo de IT-16). No hay build nuevo.
+- HAL-029 en el código: doctorOptions sigue poniendo la cuenta propia primero (user.UserId) y selectDefaultDoctor sigue eligiendo doctorOptions[0] si el usuario es facilitador. El arreglo de HAL-029 no está desplegado.
+- HAL-011: medfullTestUrl sigue 5 veces en el código. HAL-041: identityClientSecret sigue en la configuración (valor [REDACTADO]). communicationUrl sigue en dsalud-comm-prod.azurewebsites.net.
+
+2. Infraestructura y backend (igual que en IT-16)
+| Comprobación | Resultado |
+|---|---|
+| nslookup dsalud-comm-prod.azurewebsites.net (8.8.8.8 y sistema) | NXDOMAIN (HAL-055) |
+| OPTIONS /admin/v2/api/Users con Origin ajeno | 200, Access-Control-Allow-Origin: * (HAL-034) |
+| 404 de la API medfull y admin | sin nosniff ni HSTS, X-Powered-By: ASP.NET (HAL-035) |
+| 404 de archivo inexistente del sitio | sin nosniff ni HSTS (HAL-035) |
+| Identidad GET /Account/Register | 200; POST con JSON vacío: 500 (HAL-046) |
+| Identidad: grants anunciados | authorization_code, client_credentials, refresh_token, implicit, password; sin HSTS ni CSP, X-Powered-By: ASP.NET (HAL-047) |
+
+3. No reprobado
+Las sesiones guardadas del médico y del facilitador vencieron el 17/12 (12:08 y 12:09 UTC). Quedan sin reprobar los hallazgos que necesitan sesión: HAL-013, 014, 022 (visual), 029 en pantalla, 033, 042, 051 y 053.

@@ -1,0 +1,88 @@
+# Guía para corregir los hallazgos abiertos
+
+Por cada hallazgo: qué cambiar (ejemplo) y cómo comprobarlo sin credenciales. Detalle completo en `HALLAZGOS_ABIERTOS.md`. Los comandos van en PowerShell, carpeta `03_TESTING/pruebas` del repositorio.
+
+Comprobación general tras desplegar: `npx playwright test --project=publico` (no necesita sesión).
+
+## HAL-029 — El facilitador aparece en su propia lista
+- Hoy: `doctorOptions` agrega primero la cuenta propia y `selectDefaultDoctor()` elige `doctorOptions[0]`.
+- Cambio: quitar la cuenta propia de `doctorOptions` (dejar solo `facilitatorDoctors`) o, si debe estar, no elegirla por defecto.
+- Verificar: el sitio debe servir un archivo `index-*.js` distinto de `index-CZWxMnP3.js`; luego ejecutar la suite con la sesión del facilitador.
+
+## HAL-055 — Chat apunta a un host que no existe
+- Hoy: `communicationUrl: "dsalud-comm-prod.azurewebsites.net"` no resuelve (NXDOMAIN).
+- Cambio: poner el host real del servicio de chat en la configuración y volver a construir.
+- Verificar: `nslookup <host nuevo>` debe devolver una IP.
+
+## HAL-053 — PATCH /Users/{id}/Test responde 400
+- Hoy: el mismo cuerpo JSON-patch funciona en `PATCH /Users/{id}` y falla en `/Users/{id}/Test`.
+- Cambio: que Preferencias use `PATCH /Users/{id}` (o corregir el parser de `/Test`).
+- Verificar: guardar una preferencia desde Preferencias; la petición debe responder 200.
+
+## HAL-042 — PATCH acepta rutas que no debería (`/CreatedAt`)
+- Cambio (C#): lista blanca de campos editables antes de aplicar el parche.
+```csharp
+var permitidos = new[] { "/Name", "/LastName", "/PhotoUrl", "/IsNotificationSoundActive" };
+if (patch.Operations.Any(o => !permitidos.Contains(o.path, StringComparer.OrdinalIgnoreCase)))
+    return BadRequest("Campo no editable");
+```
+- Verificar: un PATCH con `/CreatedAt` debe responder 400 y no cambiar el dato.
+
+## HAL-041 — `identityClientSecret` en el JavaScript público
+- Cambio: un cliente de navegador no puede guardar secretos. Usar Authorization Code + PKCE con cliente público (sin secreto) y rotar el secreto actual.
+- Verificar: buscar `identityClientSecret` en el `.js` publicado; no debe aparecer.
+
+## HAL-046 — /Account/Register público y falla con 500
+- Cambio: deshabilitar la ruta en producción (404) o exigir autenticación; validar el cuerpo para responder 400, no 500.
+- Verificar: `GET` y `POST` a `/Account/Register` en el servidor de identidad.
+
+## HAL-047 — Identidad sin encabezados y con grants antiguos
+- Cambio: agregar HSTS, CSP y X-Frame-Options; quitar `implicit` y `password` de los grants anunciados.
+```csharp
+app.UseHsts();
+app.Use(async (c, n) => { c.Response.Headers["X-Frame-Options"]="DENY";
+  c.Response.Headers["Content-Security-Policy"]="default-src 'self'"; await n(); });
+```
+- Verificar: `/.well-known/openid-configuration` no debe listar `implicit` ni `password`.
+
+## HAL-034 — CORS `*`
+- Cambio: en API Management, política `cors` solo con el origen del sitio.
+```xml
+<cors allow-credentials="false"><allowed-origins>
+  <origin>https://proud-river-0dbcd9e0f.5.azurestaticapps.net</origin></allowed-origins>
+  <allowed-methods><method>GET</method><method>POST</method><method>PATCH</method></allowed-methods>
+  <allowed-headers><header>*</header></allowed-headers></cors>
+```
+- Verificar: una petición OPTIONS con `Origin` ajeno no debe devolver `Access-Control-Allow-Origin: *`.
+
+## HAL-035 — Encabezados de seguridad en 404 y APIs
+- Sitio (`staticwebapp.config.json`):
+```json
+{ "globalHeaders": { "X-Content-Type-Options": "nosniff",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains" } }
+```
+- APIs: política `set-header` en API Management y quitar `X-Powered-By`.
+```xml
+<outbound><set-header name="X-Content-Type-Options" exists-action="override"><value>nosniff</value></set-header>
+<set-header name="Strict-Transport-Security" exists-action="override"><value>max-age=31536000</value></set-header>
+<set-header name="X-Powered-By" exists-action="delete" /></outbound>
+```
+- Verificar: un 404 de archivo inexistente debe traer `nosniff` y HSTS.
+
+## HAL-033 — Refresh token y datos personales en sessionStorage
+- Cambio: no guardar el refresh token en el navegador; usar cookie `HttpOnly; Secure; SameSite=Strict` emitida por el servidor, y guardar solo lo mínimo.
+- Verificar: tras iniciar sesión, `sessionStorage.authState` no debe contener `refreshToken`.
+
+## HAL-011 — `medfullTestUrl` en producción
+- Cambio: eliminar la constante y sus 5 usos (ExamTypes) del código de producción o apuntar a la URL real.
+- Verificar: buscar `medfullTestUrl` en el `.js` publicado.
+
+## HAL-051 — Sentry con entorno «production» y muestreo de prueba
+- Cambio: `environment` según el ambiente real y `tracesSampleRate` bajo (por ejemplo 0.1).
+- Verificar: la configuración publicada no debe mostrar tasas de muestreo de 1.0.
+
+## HAL-013, HAL-014, HAL-022 — Diseño y textos
+- HAL-013: decidir si el dashboard cuenta desde la agenda; si es así, rotular «Total de la agenda».
+- HAL-014: ocultar «Últimas Agendadas:» cuando diga «Sin agendas próximas».
+- HAL-022: reemplazar el bloque azul vacío del login por imagen o texto de marca.
+- Verificar: las capturas se repiten en la suite con sesión.
