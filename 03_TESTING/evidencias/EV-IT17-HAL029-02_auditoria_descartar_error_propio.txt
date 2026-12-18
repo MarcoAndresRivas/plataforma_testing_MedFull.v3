@@ -1,0 +1,13 @@
+EV-IT17-HAL029-02 · Auditoría: ¿HAL-029 persiste por error del tester? (18/12/2026, 13:30 hora de Chile)
+
+Posibles errores propios revisados:
+1. Sesión vencida o de otra cuenta: descartado. Inicio de sesión real del facilitador hecho por el usuario a las 12:53 (hora de Chile); la sesión vence el 19/12. Es la cuenta de prueba «Facilitador Clinic».
+2. Build o caché antiguo: descartado. Navegador limpio, sin service worker; carga assets/index-CZWxMnP3.js (mismo build). El desarrollador indica que no republicó el front.
+3. Prueba solo visual: se verificó también el dato. La lista del panel no viene de una llamada de la pantalla Agenda; sale de la sesión guardada al iniciar sesión (campo facilitatorDoctors).
+
+Resultado:
+- facilitatorDoctors (respuesta de inicio de sesión, backend): 2 médicos; NO incluye al facilitador.
+- La pantalla muestra 3 botones: la cuenta del facilitador + esos 2 médicos.
+- El código del front (doctorOptions) agrega la cuenta propia (user.UserId) delante de facilitatorDoctors y selectDefaultDoctor() elige el primer elemento.
+
+Conclusión: el backend ya entrega la lista sin el facilitador; la cuenta propia la agrega el front. Un arreglo de backend no puede cambiar esa pantalla: HAL-029 solo se corrige en el front (quitar la cuenta propia de doctorOptions o no elegirla por defecto). No es error de la prueba.

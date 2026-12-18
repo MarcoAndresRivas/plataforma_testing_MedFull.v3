@@ -5,9 +5,9 @@ Por cada hallazgo: qué cambiar (ejemplo) y cómo comprobarlo sin credenciales. 
 Comprobación general tras desplegar: `npx playwright test --project=publico` (no necesita sesión).
 
 ## HAL-029 — El facilitador aparece en su propia lista
-- Hoy: `doctorOptions` agrega primero la cuenta propia y `selectDefaultDoctor()` elige `doctorOptions[0]`.
+- Hoy: el backend ya devuelve `facilitatorDoctors` sin el facilitador (2 médicos), pero el front (`doctorOptions`) agrega primero la cuenta propia y `selectDefaultDoctor()` elige `doctorOptions[0]`. Por eso un cambio solo de backend no modifica la pantalla.
 - Cambio: quitar la cuenta propia de `doctorOptions` (dejar solo `facilitatorDoctors`) o, si debe estar, no elegirla por defecto.
-- Verificar: el sitio debe servir un archivo `index-*.js` distinto de `index-CZWxMnP3.js`; luego ejecutar la suite con la sesión del facilitador.
+- Verificar: el sitio debe servir un `index-*.js` distinto de `index-CZWxMnP3.js`; luego, la suite con sesión de facilitador.
 
 ## HAL-055 — Chat apunta a un host que no existe
 - Hoy: `communicationUrl: "dsalud-comm-prod.azurewebsites.net"` no resuelve (NXDOMAIN).
