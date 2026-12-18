@@ -3,7 +3,7 @@ Peticiones directas sin credenciales; no se envió ni cambió ningún dato.
 
 1. Build publicado
 - https://proud-river-0dbcd9e0f.5.azurestaticapps.net/ sigue en assets/index-CZWxMnP3.js (Last-Modified 15/12/2026 16:16 GMT, el mismo de IT-16). No hay build nuevo.
-- HAL-029 en el código: doctorOptions sigue poniendo la cuenta propia primero (user.UserId) y selectDefaultDoctor sigue eligiendo doctorOptions[0] si el usuario es facilitador. El arreglo de HAL-029 no está desplegado.
+- HAL-029 en el código: doctorOptions sigue poniendo la cuenta propia primero (user.UserId) y selectDefaultDoctor sigue eligiendo doctorOptions[0] si el usuario es facilitador. Con sesión de facilitador del 18/12 la lista sigue incluyendo su cuenta (ver EV-IT17-HAL029-01).
 - HAL-011: medfullTestUrl sigue 5 veces en el código. HAL-041: identityClientSecret sigue en la configuración (valor [REDACTADO]). communicationUrl sigue en dsalud-comm-prod.azurewebsites.net.
 
 2. Infraestructura y backend (igual que en IT-16)

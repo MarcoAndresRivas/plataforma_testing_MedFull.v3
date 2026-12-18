@@ -1184,7 +1184,7 @@ const DATOS = {
       "severidad": "",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad). IT-08 (30/11/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia; el frontend no cambió. IT-10 (01/12/2026): Persiste: con el facilitador, en Agenda, su propia cuenta sigue apareciendo en la lista de médicos (1 botón) y, después de elegir un médico, ningún botón lo anuncia como elegido a un lector de pantalla (sin aria-pressed, aria-current ni aria-selected). Prueba nueva [HAL-029]; no se registran nombres. IT-11 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029]). IT-12 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029] falla). IT-13 (07/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-14 (10/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-15 (14/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-16 (16/12/2026): Persiste: el facilitador sigue en su propia lista y ahora queda elegido por defecto; falta decidir si debe aparecer. IT-17 (18/12/2026): Sin cambios: el build publicado es el mismo del 15/12 (index-CZWxMnP3); el arreglo que el desarrollador indica no está desplegado. En el código la cuenta propia sigue primera en la lista y elegida por defecto.",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad). IT-08 (30/11/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia; el frontend no cambió. IT-10 (01/12/2026): Persiste: con el facilitador, en Agenda, su propia cuenta sigue apareciendo en la lista de médicos (1 botón) y, después de elegir un médico, ningún botón lo anuncia como elegido a un lector de pantalla (sin aria-pressed, aria-current ni aria-selected). Prueba nueva [HAL-029]; no se registran nombres. IT-11 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029]). IT-12 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029] falla). IT-13 (07/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-14 (10/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-15 (14/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-16 (16/12/2026): Persiste: el facilitador sigue en su propia lista y ahora queda elegido por defecto; falta decidir si debe aparecer. IT-17 (18/12/2026): Persiste: el desarrollador indica un arreglo de backend (sin republicar el front), pero con sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto, y ningún botón se anuncia como elegido (0 marcados).",
       "sistema": "PWA Login Portal",
       "modulo": "Agenda",
       "seccion_manual": "6.1",
@@ -1192,7 +1192,7 @@ const DATOS = {
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-04",
       "casos": "CP-029",
-      "evidencias": "../evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-SUITE-01_resultados.txt, ../evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-SUITE-01_resultados.txt, ../evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt, ../evidencias/EV-IT17-HAL029-01_lista_facilitador_con_sesion_nueva.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -5503,6 +5503,14 @@ const DATOS = {
       "hallazgos": "HAL-046, HAL-047",
       "evidencias": "../evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt",
       "nota": "Comprobación manual sin sesión (18/12/2026, build index-CZWxMnP3). Registro público 200/500 y servidor de identidad sin encabezados de seguridad; grants implicit y password."
+    },
+    {
+      "iteracion": "IT-17",
+      "caso": "CP-029",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-029",
+      "evidencias": "../evidencias/EV-IT17-HAL029-01_lista_facilitador_con_sesion_nueva.png",
+      "nota": "Con sesión de facilitador del 18/12: 5 botones en el panel, 1 es la cuenta del facilitador, elegida por defecto; 0 botones marcados para lector de pantalla."
     }
   ],
   "iteraciones": [
@@ -5704,11 +5712,11 @@ const DATOS = {
       "sistema": "PWA Login Portal",
       "version": "build index-CZWxMnP3 (sin cambios desde el 15/12)",
       "ambiente": "Azure Static Web Apps (QA) con backends de dsaludprod",
-      "cuenta": "Sin sesión (las sesiones guardadas vencieron el 17/12)",
-      "alcance": "Reprueba parcial pedida por el desarrollador (HAL-029): build publicado, código y comprobaciones públicas de infraestructura y backend. No se probó con médico ni facilitador.",
+      "cuenta": "Facilitador (sesión del 18/12); médico y público sin reprobar completo",
+      "alcance": "Reprueba parcial: HAL-029 con sesión de facilitador, build publicado, código y comprobaciones públicas de infraestructura y backend.",
       "modo": "Solo lectura",
       "informe_original": "03_TESTING/iteraciones/IT-17_2026-12-18_revision_sin_build_nuevo.md",
-      "resumen": "El desarrollador indicó haber corregido HAL-029, pero el sitio sigue en el build del 15/12 (index-CZWxMnP3): el cambio no está desplegado. La infraestructura y el backend no cambiaron: persisten HAL-011, 034, 035, 041, 046, 047 y 055. Sin reprobar por falta de sesión: HAL-013, 014, 022, 033, 042, 051 y 053. 15 hallazgos activos, ninguno crítico. Se agregó una guía para corregir con ejemplos y comandos de verificación."
+      "resumen": "El desarrollador indicó haber corregido HAL-029 en el backend, sin republicar el front (build index-CZWxMnP3 sin cambios). Con sesión de facilitador nueva (18/12) el problema persiste: su cuenta sigue en la lista y elegida por defecto. Infraestructura y backend sin cambios: persisten HAL-011, 034, 035, 041, 046, 047 y 055. Sin reprobar: HAL-013, 014, 022, 033, 042, 051 y 053. 15 hallazgos activos, ninguno crítico. Se agregó una guía para corregir con ejemplos y comandos de verificación."
     }
   ],
   "controles": [
@@ -6856,9 +6864,9 @@ const DATOS = {
       "bloqueado": 0
     },
     "IT-17": {
-      "total": 3,
+      "total": 4,
       "pasa": 0,
-      "obs": 0,
+      "obs": 1,
       "parcial": 0,
       "falla": 3,
       "no_ejecutado": 0,
@@ -6960,7 +6968,7 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT16-FACILITADOR-01_dashboard.png"
     ],
     "CP-029": [
-      "03_TESTING/evidencias/EV-IT16-FACILITADOR-02_agenda_medico.png"
+      "03_TESTING/evidencias/EV-IT17-HAL029-01_lista_facilitador_con_sesion_nueva.png"
     ],
     "CP-030": [
       "03_TESTING/evidencias/EV-IT16-FACILITADOR-03_disponibilidad_medico.png",
@@ -7225,7 +7233,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
       "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "03_TESTING/evidencias/EV-IT16-SUITE-01_resultados.txt",
-      "03_TESTING/evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt"
+      "03_TESTING/evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt",
+      "03_TESTING/evidencias/EV-IT17-HAL029-01_lista_facilitador_con_sesion_nueva.png"
     ],
     "HAL-030": [
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-01_dashboard.png",
@@ -7445,9 +7454,9 @@ const DATOS = {
   "totales": {
     "casos": 50,
     "hallazgos": 53,
-    "ejecuciones": 456,
+    "ejecuciones": 457,
     "iteraciones": 17,
-    "evidencias": 374
+    "evidencias": 375
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -7869,6 +7878,7 @@ const DATOS = {
     "EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
     "EV-IT16-SUITE-01_resultados.txt",
     "EV-IT16-TIPOS_CONSULTA-01_seccion.png",
+    "EV-IT17-HAL029-01_lista_facilitador_con_sesion_nueva.png",
     "EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt"
   ]
 };

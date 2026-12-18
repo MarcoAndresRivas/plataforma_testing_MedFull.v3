@@ -207,6 +207,6 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 - **Qué se observó:** El panel de médicos de Agenda, Disponibilidad y Chat incluye la cuenta del propio facilitador («Facilitador Clinic») junto a los médicos que representa. Los botones de la lista no indican cuál está elegido a un lector de pantalla.
 - **Qué hacer:** Confirmar si el facilitador debe aparecer; marcar el médico elegido con aria-pressed o aria-current.
-- **Última reprueba:** IT-17 (18/12/2026): Sin cambios: el build publicado es el mismo del 15/12 (index-CZWxMnP3); el arreglo que el desarrollador indica no está desplegado. En el código la cuenta propia sigue primera en la lista y elegida por defecto.
-- **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`
+- **Última reprueba:** IT-17 (18/12/2026): Persiste: el desarrollador indica un arreglo de backend (sin republicar el front), pero con sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto, y ningún botón se anuncia como elegido (0 marcados).
+- **Evidencias recientes:** `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT17-HAL029-01_lista_facilitador_con_sesion_nueva.png`
 - **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:119` — Falla en IT-16. Para repetirla: `npx playwright test -g "HAL-029"` (PowerShell, en `03_TESTING\pruebas`)
