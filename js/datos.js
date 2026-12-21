@@ -1846,10 +1846,7 @@ const DATOS = {
       "resultado": "No ejecutado",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "Requiere envío de correo real",
-      "null": [
-        " pendiente de autorización."
-      ]
+      "nota": "Requiere envío de correo real; pendiente de autorización."
     },
     {
       "iteracion": "IT-01",
@@ -1857,109 +1854,79 @@ const DATOS = {
       "resultado": "No ejecutado",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "Abre cliente de correo externo",
-      "null": [
-        " pendiente de autorización."
-      ]
+      "nota": "Abre cliente de correo externo; pendiente de autorización."
     },
     {
       "iteracion": "IT-01",
       "caso": "CP-006",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "",
-      "nota": "../../evidencias/EV-IT01-DASHBOARD-01_dashboard_carga.png",
-      "null": [
-        "Dashboard carga correctamente mostrando \"Base operacional\" y navegación principal."
-      ]
+      "evidencias": "../evidencias/EV-IT01-DASHBOARD-01_dashboard_carga.png",
+      "nota": "Dashboard carga correctamente mostrando \"Base operacional\" y navegación principal."
     },
     {
       "iteracion": "IT-01",
       "caso": "CP-007",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "",
-      "nota": "../../evidencias/EV-IT01-PERFIL-01_perfil_informacion_personal.png",
-      "null": [
-        "/perfil carga correctamente mostrando datos del facilitador (nombre, apellido, género, fecha de nacimiento, correo, LinkedIn, firma, E-TOKEN)."
-      ]
+      "evidencias": "../evidencias/EV-IT01-PERFIL-01_perfil_informacion_personal.png",
+      "nota": "/perfil carga correctamente mostrando datos del facilitador (nombre, apellido, género, fecha de nacimiento, correo, LinkedIn, firma, E-TOKEN)."
     },
     {
       "iteracion": "IT-01",
       "caso": "CP-008",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "",
-      "nota": "../../evidencias/EV-IT01-PREFERENCIAS-01_preferencias_usuario.png",
-      "null": [
-        "/perfil/preferencias carga correctamente mostrando Sonido en notificaciones, Abrir mensaje de chat, ¿Tienes E-Token?, Cambiar contraseña."
-      ]
+      "evidencias": "../evidencias/EV-IT01-PREFERENCIAS-01_preferencias_usuario.png",
+      "nota": "/perfil/preferencias carga correctamente mostrando Sonido en notificaciones, Abrir mensaje de chat, ¿Tienes E-Token?, Cambiar contraseña."
     },
     {
       "iteracion": "IT-01",
       "caso": "CP-009",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "",
-      "nota": "../../evidencias/EV-IT01-EQUIPO_MEDICO-01_equipo_medico.png",
-      "null": [
-        "/equipo-medico carga correctamente mostrando tabla con columnas Nombre, Rol, Principal, Participantes y botón Agregar equipo médico."
-      ]
+      "evidencias": "../evidencias/EV-IT01-EQUIPO_MEDICO-01_equipo_medico.png",
+      "nota": "/equipo-medico carga correctamente mostrando tabla con columnas Nombre, Rol, Principal, Participantes y botón Agregar equipo médico."
     },
     {
       "iteracion": "IT-01",
       "caso": "CP-010",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "",
-      "nota": "../../evidencias/EV-IT01-INGRESOS-01_ingresos_panel.png",
-      "null": [
-        "/ingresos carga correctamente mostrando Total recaudado $0, Pagado por Medfull $0, Pendiente de pago $0, filtro de fechas y tabla Sin Datos."
-      ]
+      "evidencias": "../evidencias/EV-IT01-INGRESOS-01_ingresos_panel.png",
+      "nota": "/ingresos carga correctamente mostrando Total recaudado $0, Pagado por Medfull $0, Pendiente de pago $0, filtro de fechas y tabla Sin Datos."
     },
     {
       "iteracion": "IT-01",
       "caso": "CP-011",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "",
-      "nota": "../../evidencias/EV-IT01-CALENDAR-01_calendario_doctor.png",
-      "null": [
-        "/calendar carga correctamente (perfil Doctor)."
-      ]
+      "evidencias": "../evidencias/EV-IT01-CALENDAR-01_calendario_doctor.png",
+      "nota": "/calendar carga correctamente (perfil Doctor)."
     },
     {
       "iteracion": "IT-01",
       "caso": "CP-012",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "",
-      "nota": "../../evidencias/EV-IT01-CONSULTATION_TYPES-01_tipos_consulta.png",
-      "null": [
-        "/consultation-types carga correctamente (perfil Doctor)."
-      ]
+      "evidencias": "../evidencias/EV-IT01-CONSULTATION_TYPES-01_tipos_consulta.png",
+      "nota": "/consultation-types carga correctamente (perfil Doctor)."
     },
     {
       "iteracion": "IT-01",
       "caso": "CP-013",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "",
-      "nota": "../../evidencias/EV-IT01-CONSULTATION_PRICES-01_precios_consulta.png",
-      "null": [
-        "/consultation-prices carga correctamente (perfil Doctor)."
-      ]
+      "evidencias": "../evidencias/EV-IT01-CONSULTATION_PRICES-01_precios_consulta.png",
+      "nota": "/consultation-prices carga correctamente (perfil Doctor)."
     },
     {
       "iteracion": "IT-01",
       "caso": "CP-014",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "",
-      "nota": "../../evidencias/EV-IT01-FORMULARIOS-01_formularios_atencion.png",
-      "null": [
-        "/formularios/atencion carga correctamente (perfil Doctor)."
-      ]
+      "evidencias": "../evidencias/EV-IT01-FORMULARIOS-01_formularios_atencion.png",
+      "nota": "/formularios/atencion carga correctamente (perfil Doctor)."
     },
     {
       "iteracion": "IT-01",
@@ -1974,12 +1941,8 @@ const DATOS = {
       "caso": "CP-016",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "",
-      "nota": "../../evidencias/EV-IT01-CERRAR_SESION-01_cerrar_sesion.png",
-      "null": [
-        "Cierre de sesión exitoso",
-        " redirección a /auth/login con formulario de login visible."
-      ]
+      "evidencias": "../evidencias/EV-IT01-CERRAR_SESION-01_cerrar_sesion.png",
+      "nota": "Cierre de sesión exitoso; redirección a /auth/login con formulario de login visible."
     },
     {
       "iteracion": "IT-01",
@@ -2003,10 +1966,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "/evidencias/EV-IT02-LOGIN-01_carga_pagina_login.png",
-      "null": [
-        "Formulario de login carga correctamente. Título muestra \"Bienvenido\" (clave i18n corregida vs IT-01)."
-      ]
+      "nota": "Formulario de login carga correctamente. Título muestra \"Bienvenido\" (clave i18n corregida vs IT-01)."
     },
     {
       "iteracion": "IT-02",
@@ -2014,10 +1974,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "/evidencias/EV-IT02-LOGIN-02_login_facilitador.png",
-      "null": [
-        "Autenticación exitosa con perfil Facilitador. Redirección a /dashboard."
-      ]
+      "nota": "Autenticación exitosa con perfil Facilitador. Redirección a /dashboard."
     },
     {
       "iteracion": "IT-02",
@@ -2025,10 +1982,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "/evidencias/EV-IT02-LOGIN-03_login_doctor.png",
-      "null": [
-        "Autenticación exitosa con perfil Doctor. Redirección a /dashboard."
-      ]
+      "nota": "Autenticación exitosa con perfil Doctor. Redirección a /dashboard."
     },
     {
       "iteracion": "IT-02",
@@ -2036,11 +1990,7 @@ const DATOS = {
       "resultado": "No ejecutado",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "",
-      "null": [
-        "Requiere envío de correo real",
-        " pendiente de autorización."
-      ]
+      "nota": "Requiere envío de correo real; pendiente de autorización."
     },
     {
       "iteracion": "IT-02",
@@ -2048,11 +1998,7 @@ const DATOS = {
       "resultado": "No ejecutado",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "",
-      "null": [
-        "Abre cliente de correo externo",
-        " pendiente de autorización."
-      ]
+      "nota": "Abre cliente de correo externo; pendiente de autorización."
     },
     {
       "iteracion": "IT-02",
@@ -2060,10 +2006,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "/evidencias/EV-IT02-DASHBOARD-01_dashboard_carga.png",
-      "null": [
-        "Dashboard carga correctamente sin errores de consola."
-      ]
+      "nota": "Dashboard carga correctamente sin errores de consola."
     },
     {
       "iteracion": "IT-02",
@@ -2071,10 +2014,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "/evidencias/EV-IT02-PERFIL-01_perfil_informacion_personal.png",
-      "null": [
-        "/profile carga correctamente mostrando información personal del usuario (corregido en IT-02)."
-      ]
+      "nota": "/profile carga correctamente mostrando información personal del usuario (corregido en IT-02)."
     },
     {
       "iteracion": "IT-02",
@@ -2082,10 +2022,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "/evidencias/EV-IT02-PREFERENCIAS-01_preferencias_usuario.png",
-      "null": [
-        "/profile/preferences carga correctamente mostrando preferencias del usuario (corregido en IT-02)."
-      ]
+      "nota": "/profile/preferences carga correctamente mostrando preferencias del usuario (corregido en IT-02)."
     },
     {
       "iteracion": "IT-02",
@@ -2093,10 +2030,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "/evidencias/EV-IT02-EQUIPO_MEDICO-01_equipo_medico.png",
-      "null": [
-        "/medical-team carga correctamente mostrando listado de equipos (corregido en IT-02)."
-      ]
+      "nota": "/medical-team carga correctamente mostrando listado de equipos (corregido en IT-02)."
     },
     {
       "iteracion": "IT-02",
@@ -2104,10 +2038,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "/evidencias/EV-IT02-INGRESOS-01_ingresos_panel.png",
-      "null": [
-        "/income carga correctamente mostrando indicadores de ingresos (corregido en IT-02)."
-      ]
+      "nota": "/income carga correctamente mostrando indicadores de ingresos (corregido en IT-02)."
     },
     {
       "iteracion": "IT-02",
@@ -2115,10 +2046,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "/evidencias/EV-IT02-CALENDAR-01_calendario_doctor.png",
-      "null": [
-        "/calendar carga correctamente con navegación por mes y día (perfil Doctor)."
-      ]
+      "nota": "/calendar carga correctamente con navegación por mes y día (perfil Doctor)."
     },
     {
       "iteracion": "IT-02",
@@ -2126,10 +2054,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "/evidencias/EV-IT02-CONSULTATION_TYPES-01_tipos_consulta.png",
-      "null": [
-        "/consultation-types carga correctamente con formulario de agregar tipo de consulta (perfil Doctor)."
-      ]
+      "nota": "/consultation-types carga correctamente con formulario de agregar tipo de consulta (perfil Doctor)."
     },
     {
       "iteracion": "IT-02",
@@ -2137,10 +2062,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "/evidencias/EV-IT02-CONSULTATION_PRICES-01_precios_consulta.png",
-      "null": [
-        "/consultation-prices carga correctamente (perfil Doctor)."
-      ]
+      "nota": "/consultation-prices carga correctamente (perfil Doctor)."
     },
     {
       "iteracion": "IT-02",
@@ -2148,10 +2070,7 @@ const DATOS = {
       "resultado": "Pasa",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "/evidencias/EV-IT02-FORMULARIOS-01_formularios_atencion.png",
-      "null": [
-        "/formularios/atencion carga correctamente con editor de formularios (perfil Doctor)."
-      ]
+      "nota": "/formularios/atencion carga correctamente con editor de formularios (perfil Doctor)."
     },
     {
       "iteracion": "IT-02",
@@ -2167,10 +2086,7 @@ const DATOS = {
       "resultado": "No ejecutado",
       "hallazgos": "",
       "evidencias": "",
-      "nota": "",
-      "null": [
-        "No se encontró botón de cierre de sesión visible en el menú durante este testeo."
-      ]
+      "nota": "No se encontró botón de cierre de sesión visible en el menú durante este testeo."
     },
     {
       "iteracion": "IT-02",
@@ -2185,7 +2101,7 @@ const DATOS = {
       "caso": "CP-018",
       "resultado": "Falla",
       "hallazgos": "HAL-001, HAL-005",
-      "evidencias": "/evidencias/EV-IT02-TITULO-01_titulo_pagina.png",
+      "evidencias": "",
       "nota": "Título de página muestra «Bienvenido» en login pero el desarrollador indica que los títulos de página en todas las rutas deben implementarse completamente (CP-018 pendiente)."
     },
     {
@@ -7342,18 +7258,42 @@ const DATOS = {
     "CP-001": [
       "03_TESTING/evidencias/EV-IT18-LOGIN-01_pagina_login.png"
     ],
-    "CP-018": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
-    ],
-    "CP-005": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
-    ],
     "CP-006": [
       "03_TESTING/evidencias/EV-IT18-DASHBOARD-01_tarjetas.png"
+    ],
+    "CP-007": [
+      "03_TESTING/evidencias/EV-IT18-PERFIL-01_seccion.png"
+    ],
+    "CP-008": [
+      "03_TESTING/evidencias/EV-IT18-PREFERENCIAS-01_seccion.png"
+    ],
+    "CP-009": [
+      "03_TESTING/evidencias/EV-IT18-EQUIPO_MEDICO-01_seccion.png"
+    ],
+    "CP-010": [
+      "03_TESTING/evidencias/EV-IT18-INGRESOS-01_seccion.png"
     ],
     "CP-011": [
       "03_TESTING/evidencias/EV-IT18-DISPONIBILIDAD-01_vista_mes.png",
       "03_TESTING/evidencias/EV-IT18-DISPONIBILIDAD-02_vista_semana.png",
+      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+    ],
+    "CP-012": [
+      "03_TESTING/evidencias/EV-IT18-TIPOS_CONSULTA-01_seccion.png"
+    ],
+    "CP-013": [
+      "03_TESTING/evidencias/EV-IT18-PRECIOS_CONSULTA-01_seccion.png"
+    ],
+    "CP-014": [
+      "03_TESTING/evidencias/EV-IT18-FORMULARIOS-01_seccion.png"
+    ],
+    "CP-016": [
+      "03_TESTING/evidencias/EV-IT01-CERRAR_SESION-01_cerrar_sesion.png"
+    ],
+    "CP-005": [
+      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+    ],
+    "CP-018": [
       "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
     ],
     "CP-019": [
@@ -7420,27 +7360,6 @@ const DATOS = {
     ],
     "CP-039": [
       "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
-    ],
-    "CP-007": [
-      "03_TESTING/evidencias/EV-IT18-PERFIL-01_seccion.png"
-    ],
-    "CP-008": [
-      "03_TESTING/evidencias/EV-IT18-PREFERENCIAS-01_seccion.png"
-    ],
-    "CP-009": [
-      "03_TESTING/evidencias/EV-IT18-EQUIPO_MEDICO-01_seccion.png"
-    ],
-    "CP-010": [
-      "03_TESTING/evidencias/EV-IT18-INGRESOS-01_seccion.png"
-    ],
-    "CP-012": [
-      "03_TESTING/evidencias/EV-IT18-TIPOS_CONSULTA-01_seccion.png"
-    ],
-    "CP-013": [
-      "03_TESTING/evidencias/EV-IT18-PRECIOS_CONSULTA-01_seccion.png"
-    ],
-    "CP-014": [
-      "03_TESTING/evidencias/EV-IT18-FORMULARIOS-01_seccion.png"
     ],
     "CP-024": [
       "03_TESTING/evidencias/EV-IT18-CUESTIONARIO-01_seccion.png"

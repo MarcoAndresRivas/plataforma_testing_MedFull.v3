@@ -2,39 +2,39 @@
 IT-01;CP-001;Pasa con observaciones;HAL-001, HAL-005;../../evidencias/EV-IT01-LOGIN-01_carga_pagina_login.png;Formulario de login carga correctamente (email, password, ¿Olvidó su contraseña?, Iniciar sesión, soporte@dreamsit.cl). Título muestra «🐴 titulo pagina» (clave i18n sin traducir).
 IT-01;CP-002;Pasa;;;Autenticación exitosa con perfil Facilitador. Redirección a /dashboard sin errores de consola.
 IT-01;CP-003;Pasa;;;Autenticación exitosa con perfil Doctor. Redirección a /dashboard sin errores de consola.
-IT-01;CP-004;No ejecutado;;;Requiere envío de correo real; pendiente de autorización.
-IT-01;CP-005;No ejecutado;;;Abre cliente de correo externo; pendiente de autorización.
-IT-01;CP-006;Pasa;;;../../evidencias/EV-IT01-DASHBOARD-01_dashboard_carga.png;"Dashboard carga correctamente mostrando ""Base operacional"" y navegación principal."
-IT-01;CP-007;Pasa;;;../../evidencias/EV-IT01-PERFIL-01_perfil_informacion_personal.png;/perfil carga correctamente mostrando datos del facilitador (nombre, apellido, género, fecha de nacimiento, correo, LinkedIn, firma, E-TOKEN).
-IT-01;CP-008;Pasa;;;../../evidencias/EV-IT01-PREFERENCIAS-01_preferencias_usuario.png;/perfil/preferencias carga correctamente mostrando Sonido en notificaciones, Abrir mensaje de chat, ¿Tienes E-Token?, Cambiar contraseña.
-IT-01;CP-009;Pasa;;;../../evidencias/EV-IT01-EQUIPO_MEDICO-01_equipo_medico.png;/equipo-medico carga correctamente mostrando tabla con columnas Nombre, Rol, Principal, Participantes y botón Agregar equipo médico.
-IT-01;CP-010;Pasa;;;../../evidencias/EV-IT01-INGRESOS-01_ingresos_panel.png;/ingresos carga correctamente mostrando Total recaudado $0, Pagado por Medfull $0, Pendiente de pago $0, filtro de fechas y tabla Sin Datos.
-IT-01;CP-011;Pasa;;;../../evidencias/EV-IT01-CALENDAR-01_calendario_doctor.png;/calendar carga correctamente (perfil Doctor).
-IT-01;CP-012;Pasa;;;../../evidencias/EV-IT01-CONSULTATION_TYPES-01_tipos_consulta.png;/consultation-types carga correctamente (perfil Doctor).
-IT-01;CP-013;Pasa;;;../../evidencias/EV-IT01-CONSULTATION_PRICES-01_precios_consulta.png;/consultation-prices carga correctamente (perfil Doctor).
-IT-01;CP-014;Pasa;;;../../evidencias/EV-IT01-FORMULARIOS-01_formularios_atencion.png;/formularios/atencion carga correctamente (perfil Doctor).
+IT-01;CP-004;No ejecutado;;;"Requiere envío de correo real; pendiente de autorización."
+IT-01;CP-005;No ejecutado;;;"Abre cliente de correo externo; pendiente de autorización."
+IT-01;CP-006;Pasa;;../evidencias/EV-IT01-DASHBOARD-01_dashboard_carga.png;"Dashboard carga correctamente mostrando ""Base operacional"" y navegación principal."
+IT-01;CP-007;Pasa;;../evidencias/EV-IT01-PERFIL-01_perfil_informacion_personal.png;/perfil carga correctamente mostrando datos del facilitador (nombre, apellido, género, fecha de nacimiento, correo, LinkedIn, firma, E-TOKEN).
+IT-01;CP-008;Pasa;;../evidencias/EV-IT01-PREFERENCIAS-01_preferencias_usuario.png;/perfil/preferencias carga correctamente mostrando Sonido en notificaciones, Abrir mensaje de chat, ¿Tienes E-Token?, Cambiar contraseña.
+IT-01;CP-009;Pasa;;../evidencias/EV-IT01-EQUIPO_MEDICO-01_equipo_medico.png;/equipo-medico carga correctamente mostrando tabla con columnas Nombre, Rol, Principal, Participantes y botón Agregar equipo médico.
+IT-01;CP-010;Pasa;;../evidencias/EV-IT01-INGRESOS-01_ingresos_panel.png;/ingresos carga correctamente mostrando Total recaudado $0, Pagado por Medfull $0, Pendiente de pago $0, filtro de fechas y tabla Sin Datos.
+IT-01;CP-011;Pasa;;../evidencias/EV-IT01-CALENDAR-01_calendario_doctor.png;/calendar carga correctamente (perfil Doctor).
+IT-01;CP-012;Pasa;;../evidencias/EV-IT01-CONSULTATION_TYPES-01_tipos_consulta.png;/consultation-types carga correctamente (perfil Doctor).
+IT-01;CP-013;Pasa;;../evidencias/EV-IT01-CONSULTATION_PRICES-01_precios_consulta.png;/consultation-prices carga correctamente (perfil Doctor).
+IT-01;CP-014;Pasa;;../evidencias/EV-IT01-FORMULARIOS-01_formularios_atencion.png;/formularios/atencion carga correctamente (perfil Doctor).
 IT-01;CP-015;Pasa con observaciones;HAL-004;;Menú de usuario se desplegó con opciones: Perfil, Ingresos, Notificaciones, Soporte, Cerrar sesión. Disparador muestra texto «F» en lugar de avatar (inconsistencia visual).
-IT-01;CP-016;Pasa;;;../../evidencias/EV-IT01-CERRAR_SESION-01_cerrar_sesion.png;Cierre de sesión exitoso; redirección a /auth/login con formulario de login visible.
+IT-01;CP-016;Pasa;;../evidencias/EV-IT01-CERRAR_SESION-01_cerrar_sesion.png;"Cierre de sesión exitoso; redirección a /auth/login con formulario de login visible."
 IT-01;CP-017;Pasa;;;Acceso a /dashboard sin sesión redirige correctamente a /auth/login (página pública).
 IT-01;CP-018;Falla;HAL-001, HAL-005;;Título de página es «🐴 titulo pagina» en todas las rutas, en lugar del nombre real de la aplicación.
-IT-02;CP-001;Pasa;;;/evidencias/EV-IT02-LOGIN-01_carga_pagina_login.png;"Formulario de login carga correctamente. Título muestra ""Bienvenido"" (clave i18n corregida vs IT-01)."
-IT-02;CP-002;Pasa;;;/evidencias/EV-IT02-LOGIN-02_login_facilitador.png;Autenticación exitosa con perfil Facilitador. Redirección a /dashboard.
-IT-02;CP-003;Pasa;;;/evidencias/EV-IT02-LOGIN-03_login_doctor.png;Autenticación exitosa con perfil Doctor. Redirección a /dashboard.
-IT-02;CP-004;No ejecutado;;;;Requiere envío de correo real; pendiente de autorización.
-IT-02;CP-005;No ejecutado;;;;Abre cliente de correo externo; pendiente de autorización.
-IT-02;CP-006;Pasa;;;/evidencias/EV-IT02-DASHBOARD-01_dashboard_carga.png;Dashboard carga correctamente sin errores de consola.
-IT-02;CP-007;Pasa;;;/evidencias/EV-IT02-PERFIL-01_perfil_informacion_personal.png;/profile carga correctamente mostrando información personal del usuario (corregido en IT-02).
-IT-02;CP-008;Pasa;;;/evidencias/EV-IT02-PREFERENCIAS-01_preferencias_usuario.png;/profile/preferences carga correctamente mostrando preferencias del usuario (corregido en IT-02).
-IT-02;CP-009;Pasa;;;/evidencias/EV-IT02-EQUIPO_MEDICO-01_equipo_medico.png;/medical-team carga correctamente mostrando listado de equipos (corregido en IT-02).
-IT-02;CP-010;Pasa;;;/evidencias/EV-IT02-INGRESOS-01_ingresos_panel.png;/income carga correctamente mostrando indicadores de ingresos (corregido en IT-02).
-IT-02;CP-011;Pasa;;;/evidencias/EV-IT02-CALENDAR-01_calendario_doctor.png;/calendar carga correctamente con navegación por mes y día (perfil Doctor).
-IT-02;CP-012;Pasa;;;/evidencias/EV-IT02-CONSULTATION_TYPES-01_tipos_consulta.png;/consultation-types carga correctamente con formulario de agregar tipo de consulta (perfil Doctor).
-IT-02;CP-013;Pasa;;;/evidencias/EV-IT02-CONSULTATION_PRICES-01_precios_consulta.png;/consultation-prices carga correctamente (perfil Doctor).
-IT-02;CP-014;Pasa;;;/evidencias/EV-IT02-FORMULARIOS-01_formularios_atencion.png;/formularios/atencion carga correctamente con editor de formularios (perfil Doctor).
+IT-02;CP-001;Pasa;;;"Formulario de login carga correctamente. Título muestra ""Bienvenido"" (clave i18n corregida vs IT-01)."
+IT-02;CP-002;Pasa;;;Autenticación exitosa con perfil Facilitador. Redirección a /dashboard.
+IT-02;CP-003;Pasa;;;Autenticación exitosa con perfil Doctor. Redirección a /dashboard.
+IT-02;CP-004;No ejecutado;;;"Requiere envío de correo real; pendiente de autorización."
+IT-02;CP-005;No ejecutado;;;"Abre cliente de correo externo; pendiente de autorización."
+IT-02;CP-006;Pasa;;;Dashboard carga correctamente sin errores de consola.
+IT-02;CP-007;Pasa;;;/profile carga correctamente mostrando información personal del usuario (corregido en IT-02).
+IT-02;CP-008;Pasa;;;/profile/preferences carga correctamente mostrando preferencias del usuario (corregido en IT-02).
+IT-02;CP-009;Pasa;;;/medical-team carga correctamente mostrando listado de equipos (corregido en IT-02).
+IT-02;CP-010;Pasa;;;/income carga correctamente mostrando indicadores de ingresos (corregido en IT-02).
+IT-02;CP-011;Pasa;;;/calendar carga correctamente con navegación por mes y día (perfil Doctor).
+IT-02;CP-012;Pasa;;;/consultation-types carga correctamente con formulario de agregar tipo de consulta (perfil Doctor).
+IT-02;CP-013;Pasa;;;/consultation-prices carga correctamente (perfil Doctor).
+IT-02;CP-014;Pasa;;;/formularios/atencion carga correctamente con editor de formularios (perfil Doctor).
 IT-02;CP-015;Pasa con observaciones;HAL-004;;"Menú de usuario se desplegó. Disparador sigue mostrando texto ""F"" en lugar de avatar (HAL-004 persiste)."
-IT-02;CP-016;No ejecutado;;;;No se encontró botón de cierre de sesión visible en el menú durante este testeo.
+IT-02;CP-016;No ejecutado;;;No se encontró botón de cierre de sesión visible en el menú durante este testeo.
 IT-02;CP-017;Pasa;;;Acceso a /dashboard sin sesión redirige correctamente a /auth/login (página pública).
-IT-02;CP-018;Falla;HAL-001, HAL-005;/evidencias/EV-IT02-TITULO-01_titulo_pagina.png;Título de página muestra «Bienvenido» en login pero el desarrollador indica que los títulos de página en todas las rutas deben implementarse completamente (CP-018 pendiente).
+IT-02;CP-018;Falla;HAL-001, HAL-005;;Título de página muestra «Bienvenido» en login pero el desarrollador indica que los títulos de página en todas las rutas deben implementarse completamente (CP-018 pendiente).
 IT-03;CP-001;Pasa con observaciones;HAL-010, HAL-022;../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt;Textos traducidos. El formulario viene relleno con la cuenta facilitador.
 IT-03;CP-002;No ejecutado;;;"No ejecutado en IT-03 (regresión acotada a los cambios del 24/11); queda cubierto por la suite automática."
 IT-03;CP-003;Pasa;;;El usuario ingresó con la cuenta Doctor.
