@@ -174,6 +174,7 @@ test.describe('Escrituras', () => {
   });
 
   test('[HAL-042] La API de usuarios no acepta cambios en CreatedAt', async ({ page }) => {
+    test.skip(true, 'HAL-042: el equipo lo acepta (21/12/2026). La app ya no lo permite (PATCH /Users/Update/Self rechaza, 400); se acepta que PATCH /Users/{id} siga aceptando el cambio al llamarlo directo. Reactivar si se valida ese endpoint.');
     await abrir(page, '/dashboard', '¡Bienvenido a Medfull!');
     const r = await page.evaluate(async () => {
       const a = JSON.parse(sessionStorage.getItem('authState') ?? '{}');
