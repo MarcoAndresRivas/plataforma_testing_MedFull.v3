@@ -54,8 +54,8 @@ app.Use(async (c, n) => { c.Response.Headers["X-Frame-Options"]="DENY";
 ```
 - Verificar: una petición OPTIONS con `Origin` ajeno no debe devolver `Access-Control-Allow-Origin: *`.
 
-## HAL-035 — Encabezados de seguridad en las APIs (prioridad baja)
-- Estado (IT-18): el sitio ya los trae, también en sus 404. Falta solo backend: ninguna respuesta de las APIs trae nosniff ni HSTS, y todas traen X-Powered-By.
+## HAL-057 — Encabezados de seguridad en las APIs (prioridad baja; separado de HAL-035)
+- Estado (IT-18): HAL-035 (el sitio) quedó verificado. Falta solo backend: ninguna respuesta de las APIs trae nosniff ni HSTS, y todas traen X-Powered-By.
 - Sitio (`staticwebapp.config.json`):
 ```json
 { "globalHeaders": { "X-Content-Type-Options": "nosniff",
@@ -67,7 +67,7 @@ app.Use(async (c, n) => { c.Response.Headers["X-Frame-Options"]="DENY";
 <set-header name="Strict-Transport-Security" exists-action="override"><value>max-age=31536000</value></set-header>
 <set-header name="X-Powered-By" exists-action="delete" /></outbound>
 ```
-- Verificar: un 404 de archivo inexistente debe traer `nosniff` y HSTS.
+- Verificar: `npx playwright test --project=publico -g "HAL-057"`, o cualquier respuesta de la API debe traer `nosniff` y HSTS.
 
 ## HAL-033 — Refresh token y datos personales en sessionStorage
 - Cambio: no guardar el refresh token en el navegador; usar cookie `HttpOnly; Secure; SameSite=Strict` emitida por el servidor, y guardar solo lo mínimo.

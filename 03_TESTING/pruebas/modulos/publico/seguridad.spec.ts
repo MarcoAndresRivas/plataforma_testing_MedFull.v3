@@ -37,15 +37,28 @@ test.describe('Seguridad', () => {
     expect(sinFraming, 'frame-ancestors en la CSP o X-Frame-Options').toBe(true);
   });
 
-  test('[HAL-035] Todas las respuestas traen nosniff, también las de error y la API', async ({ request }) => {
+  test('[HAL-035] Los 404 y las respuestas del sitio traen nosniff', async ({ request }) => {
     const html = await (await request.get('/')).text();
     const script = /src="(\/assets\/[^"]+\.js)"/.exec(html)?.[1] ?? '/';
     const sinNosniff: string[] = [];
-    for (const ruta of ['/', script, '/assets/no-existe.js', API]) {
+    for (const ruta of ['/', script, '/assets/no-existe.js']) {
       const r = await request.get(ruta, { maxRedirects: 0 });
       if ((r.headers()['x-content-type-options'] ?? '').toLowerCase() !== 'nosniff') sinNosniff.push(`${ruta} (${r.status()})`);
     }
-    expect(sinNosniff, 'Respuestas sin X-Content-Type-Options: nosniff').toEqual([]);
+    expect(sinNosniff, 'Respuestas del sitio sin X-Content-Type-Options: nosniff').toEqual([]);
+  });
+
+  // Desde IT-18: la parte de las APIs se separó de HAL-035 (prioridad baja).
+  test('[HAL-057] Las respuestas de las APIs traen nosniff y HSTS y no exponen X-Powered-By', async ({ request }) => {
+    const problemas: string[] = [];
+    for (const ruta of [API, 'https://dsaludprod.azure-api.net/medfull/v2/api/no-existe']) {
+      const r = await request.get(ruta, { maxRedirects: 0 });
+      const h = r.headers();
+      if ((h['x-content-type-options'] ?? '').toLowerCase() !== 'nosniff') problemas.push(`${ruta} sin nosniff (${r.status()})`);
+      if (!/max-age=\d+/.test(h['strict-transport-security'] ?? '')) problemas.push(`${ruta} sin HSTS (${r.status()})`);
+      if (h['x-powered-by']) problemas.push(`${ruta} expone X-Powered-By (${r.status()})`);
+    }
+    expect(problemas, 'Respuestas de las APIs sin los encabezados de seguridad').toEqual([]);
   });
 
   test('[HAL-034] La API no autoriza a un origen ajeno (CORS)', async ({ request }) => {

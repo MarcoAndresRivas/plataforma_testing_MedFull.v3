@@ -10,7 +10,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 | Backend (API) | 3 | HAL-033, HAL-042, HAL-056 |
 | Infraestructura (Azure) | 2 | HAL-055, HAL-034 |
 | Frontend | 8 | HAL-011, HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-022, HAL-029 |
-| Backend (API Management) | 1 | HAL-035 |
+| Backend (API Management) | 1 | HAL-057 |
 
 ## Servidor de identidad
 
@@ -192,12 +192,13 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 ## Backend (API Management)
 
-### HAL-035 · Las respuestas de las APIs no traen nosniff ni HSTS (el sitio ya los trae)
+### HAL-057 · Las respuestas de las APIs no traen nosniff ni HSTS y exponen X-Powered-By
 
 **Menor** · prioridad Baja · Confirmado · módulo Seguridad · detectado en IT-05
 
-- **Qué se observó:** El sitio ya responde con X-Content-Type-Options: nosniff, HSTS, X-Frame-Options y CSP, también en sus 404. Las dos APIs (admin y medfull) no traen nosniff ni HSTS en ninguna respuesta (200, 401 ni 404) y exponen X-Powered-By: ASP.NET; por http:// la API responde 404 en vez de redirigir. Es de impacto bajo: son respuestas JSON.
-- **Qué hacer:** Solo backend, prioridad baja: política global en API Management (set-header en la salida) con nosniff y HSTS, y quitar X-Powered-By. El frontend ya está corregido.
-- **Última reprueba:** IT-18 (21/12/2026): Corregido en parte: el sitio ya cumple (nosniff, HSTS, X-Frame-Options y CSP en sus 404). Faltan solo las APIs: sin nosniff ni HSTS en respuestas 200, 401 y 404 de admin y medfull, y con X-Powered-By (comprobado con sesión del médico). Impacto bajo; es la parte de backend ya conocida.
-- **Evidencias recientes:** `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/publico/seguridad.spec.ts:40` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-035"` (PowerShell, en `03_TESTING\pruebas`)
+- **Qué se observó:** Las dos APIs (admin y medfull) no traen X-Content-Type-Options: nosniff ni Strict-Transport-Security en ninguna respuesta (200, 401 ni 404) y exponen X-Powered-By: ASP.NET. Por http:// la API responde 404 en vez de redirigir. Impacto bajo: son respuestas JSON.
+- **Por qué importa:** Es la parte de backend que HAL-035 dejó pendiente desde IT-05; se separó para cerrar la del sitio.
+- **Qué hacer:** Política global en API Management (set-header en la salida) con nosniff y HSTS, y quitar X-Powered-By. Cierre: la prueba [HAL-057] pasa.
+- **Última reprueba:** IT-18 (21/12/2026): Persiste: sin nosniff ni HSTS en respuestas 200, 401 y 404 de admin y medfull, y con X-Powered-By (comprobado con sesión del médico).
+- **Evidencias recientes:** `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`, `EV-IT05-SEGURIDAD-01_encabezados_http.txt`
+- **Prueba automática:** `modulos/publico/seguridad.spec.ts:40` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-057"` (PowerShell, en `03_TESTING\pruebas`)

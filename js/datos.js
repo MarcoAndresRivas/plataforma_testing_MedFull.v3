@@ -1310,17 +1310,17 @@ const DATOS = {
     },
     {
       "id": "HAL-035",
-      "titulo": "Las respuestas de las APIs no traen nosniff ni HSTS (el sitio ya los trae)",
-      "descripcion": "El sitio ya responde con X-Content-Type-Options: nosniff, HSTS, X-Frame-Options y CSP, también en sus 404. Las dos APIs (admin y medfull) no traen nosniff ni HSTS en ninguna respuesta (200, 401 ni 404) y exponen X-Powered-By: ASP.NET; por http:// la API responde 404 en vez de redirigir. Es de impacto bajo: son respuestas JSON.",
+      "titulo": "Respuestas de error del sitio sin nosniff ni HSTS",
+      "descripcion": "Los 404 del sitio (recurso inexistente, favicon) no traían X-Content-Type-Options: nosniff ni HSTS. La parte de las APIs se separó en HAL-057.",
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "Baja",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff (suite). IT-08 (30/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff; la API sigue con X-Powered-By (suite). IT-10 (01/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (suite y revisión HTTP). IT-11 (03/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff; http:// de la API responde 404 (suite y revisión HTTP). IT-12 (03/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (prueba [HAL-035] falla). IT-13 (07/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (prueba [HAL-035] falla). IT-14 (10/12/2026): Persiste: el 404 del sitio y las respuestas de la API sin token siguen sin nosniff (prueba [HAL-035] falla); además /favicon.ico responde 404 en cada carga. IT-15 (14/12/2026): Persiste: el 404 del sitio sigue sin nosniff, sin HSTS y sin CSP, igual que las respuestas de la API sin token (prueba [HAL-035] falla); /favicon.ico responde 404. IT-16 (16/12/2026): Corregido en parte: el frontend ya trae nosniff y HSTS; siguen sin ellos el 404 de archivos inexistentes del sitio y todo el backend. IT-17 (18/12/2026): Persiste: sin cambios en frontend (404 de archivos) ni backend. IT-18 (21/12/2026): Corregido en parte: el sitio ya cumple (nosniff, HSTS, X-Frame-Options y CSP en sus 404). Faltan solo las APIs: sin nosniff ni HSTS en respuestas 200, 401 y 404 de admin y medfull, y con X-Powered-By (comprobado con sesión del médico). Impacto bajo; es la parte de backend ya conocida.",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff (suite). IT-08 (30/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff; la API sigue con X-Powered-By (suite). IT-10 (01/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (suite y revisión HTTP). IT-11 (03/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff; http:// de la API responde 404 (suite y revisión HTTP). IT-12 (03/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (prueba [HAL-035] falla). IT-13 (07/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (prueba [HAL-035] falla). IT-14 (10/12/2026): Persiste: el 404 del sitio y las respuestas de la API sin token siguen sin nosniff (prueba [HAL-035] falla); además /favicon.ico responde 404 en cada carga. IT-15 (14/12/2026): Persiste: el 404 del sitio sigue sin nosniff, sin HSTS y sin CSP, igual que las respuestas de la API sin token (prueba [HAL-035] falla); /favicon.ico responde 404. IT-16 (16/12/2026): Corregido en parte: el frontend ya trae nosniff y HSTS; siguen sin ellos el 404 de archivos inexistentes del sitio y todo el backend. IT-17 (18/12/2026): Persiste: sin cambios en frontend (404 de archivos) ni backend. IT-18 (21/12/2026): Verificado: el 404 del sitio trae nosniff, HSTS, X-Frame-Options y CSP. Lo de las APIs pasó a HAL-057.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
-      "accion_sugerida": "Solo backend, prioridad baja: política global en API Management (set-header en la salida) con nosniff y HSTS, y quitar X-Powered-By. El frontend ya está corregido.",
+      "accion_sugerida": "Corregido en el sitio: los 404 traen nosniff, HSTS, X-Frame-Options y CSP. Lo pendiente de las APIs está en HAL-057.",
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-05",
       "casos": "CP-034",
@@ -1328,7 +1328,7 @@ const DATOS = {
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
-      "corrige_en": "Backend (API Management)"
+      "corrige_en": "Infraestructura (Azure)"
     },
     {
       "id": "HAL-036",
@@ -1791,6 +1791,28 @@ const DATOS = {
       "verificacion": "Confirmado",
       "fundamento": "Un 500 con datos internos delata detalles de la implementación y mezcla un error de entrada del usuario con una falla del servidor.",
       "corrige_en": "Backend (API)"
+    },
+    {
+      "id": "HAL-057",
+      "titulo": "Las respuestas de las APIs no traen nosniff ni HSTS y exponen X-Powered-By",
+      "descripcion": "Las dos APIs (admin y medfull) no traen X-Content-Type-Options: nosniff ni Strict-Transport-Security en ninguna respuesta (200, 401 ni 404) y exponen X-Powered-By: ASP.NET. Por http:// la API responde 404 en vez de redirigir. Impacto bajo: son respuestas JSON.",
+      "tipo": "Defecto",
+      "severidad": "Menor",
+      "prioridad": "Baja",
+      "estado": "Abierto",
+      "nota_estado": "Separado de HAL-035 en IT-18 (21/12/2026), cuando el sitio quedó corregido. IT-18 (21/12/2026): Persiste: sin nosniff ni HSTS en respuestas 200, 401 y 404 de admin y medfull, y con X-Powered-By (comprobado con sesión del médico).",
+      "sistema": "PWA Login Portal",
+      "modulo": "Seguridad",
+      "seccion_manual": "",
+      "accion_sugerida": "Política global en API Management (set-header en la salida) con nosniff y HSTS, y quitar X-Powered-By. Cierre: la prueba [HAL-057] pasa.",
+      "caracteristica_calidad": "Seguridad",
+      "detectado_en": "IT-05",
+      "casos": "CP-034",
+      "evidencias": "../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt, ../evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt",
+      "id_anterior": "HAL-035",
+      "verificacion": "Confirmado",
+      "fundamento": "Es la parte de backend que HAL-035 dejó pendiente desde IT-05; se separó para cerrar la del sitio.",
+      "corrige_en": "Backend (API Management)"
     }
   ],
   "ejecucion": [
@@ -5754,9 +5776,9 @@ const DATOS = {
       "iteracion": "IT-18",
       "caso": "CP-034",
       "resultado": "Pasa con observaciones",
-      "hallazgos": "HAL-035",
+      "hallazgos": "HAL-035, HAL-057",
       "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
-      "nota": "El 404 del sitio ya trae nosniff, HSTS, X-Frame-Options y CSP; la API sigue sin nosniff en sus respuestas de error (la prueba falla solo por la API). (21/12/2026, build index-Dy8TqNaj)."
+      "nota": "El 404 del sitio trae nosniff, HSTS, X-Frame-Options y CSP (HAL-035 verificado); la API sigue sin nosniff ni HSTS (HAL-057) (21/12/2026, build index-Dy8TqNaj)."
     },
     {
       "iteracion": "IT-18",
@@ -6086,7 +6108,7 @@ const DATOS = {
       "alcance": "Suite completa con escrituras (73 pruebas) más reprueba manual dirigida de HAL-053, HAL-042 y HAL-029 y comprobaciones de infraestructura y backend.",
       "modo": "Escrituras con cuenta de prueba (restauradas)",
       "informe_original": "03_TESTING/iteraciones/IT-18_2026-12-21_revision_build_Dy8TqNaj.md",
-      "resumen": "Build nuevo (index-Dy8TqNaj). Suite: 73 pruebas, 58 pasan, 11 fallan, 4 se omiten. HAL-053 corregido y verificado (la app guarda con PATCH /Users/Update/Self). HAL-042: el endpoint nuevo ya no cambia CreatedAt, pero /Users/{id} sí. HAL-035: el sitio ya trae sus encabezados; faltan las APIs. HAL-029 persiste (la cuenta propia la agrega el front). Hallazgo nuevo HAL-056. 15 hallazgos activos, ninguno crítico."
+      "resumen": "Build nuevo (index-Dy8TqNaj). Suite: 73 pruebas, 58 pasan, 11 fallan, 4 se omiten. HAL-053 corregido y verificado (la app guarda con PATCH /Users/Update/Self). HAL-042: el endpoint nuevo ya no cambia CreatedAt, pero /Users/{id} sí. HAL-035 verificado (el sitio ya trae sus encabezados); lo de las APIs pasa a HAL-057 (prioridad baja). HAL-029 persiste (la cuenta propia la agrega el front). Hallazgos nuevos: HAL-056 y HAL-057 (separado de HAL-035). 15 hallazgos activos, ninguno crítico."
     }
   ],
   "controles": [
@@ -6367,7 +6389,7 @@ const DATOS = {
       "accion_criterio_cierre": "HSTS también en el servidor de identidad y en la API; que el equipo confirme la duración acordada. La prueba CP-033 vigila el sitio.",
       "requiere": "Confirmación del equipo (duración acordada)",
       "casos": "CP-033",
-      "hallazgos": "HAL-035, HAL-047",
+      "hallazgos": "HAL-035, HAL-057, HAL-047",
       "revisado_en": "IT-07"
     },
     {
@@ -6407,7 +6429,7 @@ const DATOS = {
       "accion_criterio_cierre": "Aplicar nosniff a las respuestas de error y en una política global de API Management. Cierre: la prueba [HAL-035] pasa.",
       "requiere": "Corrección del equipo",
       "casos": "CP-034",
-      "hallazgos": "HAL-035",
+      "hallazgos": "HAL-035, HAL-057",
       "revisado_en": "IT-05"
     },
     {
@@ -6801,14 +6823,14 @@ const DATOS = {
     {
       "hallazgo": "HAL-035",
       "caso": "",
-      "prueba": "[HAL-035] Todas las respuestas traen nosniff, también las de error y la API",
+      "prueba": "[HAL-035] Los 404 y las respuestas del sitio traen nosniff",
       "archivo": "modulos/publico/seguridad.spec.ts",
       "linea": "40",
       "proyecto": "publico",
       "iteracion": "IT-18",
       "fecha": "2026-12-21",
-      "resultado": "Falla",
-      "detalle": "Respuestas sin X-Content-Type-Options: nosniff — Obtenido: https://dsaludprod.azure-api.net/admin/v2/api/Services?types=1 (401)",
+      "resultado": "Pasa",
+      "detalle": "Las rutas del sitio traen nosniff; la corrida del 21/12 solo falló por la ruta de la API (ahora en HAL-057).",
       "comando": "npx playwright test -g \"HAL-035\""
     },
     {
@@ -7070,6 +7092,19 @@ const DATOS = {
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-054\""
+    },
+    {
+      "hallazgo": "HAL-057",
+      "caso": "",
+      "prueba": "[HAL-057] Las respuestas de las APIs traen nosniff y HSTS y no exponen X-Powered-By",
+      "archivo": "modulos/publico/seguridad.spec.ts",
+      "linea": "40",
+      "proyecto": "publico",
+      "iteracion": "IT-18",
+      "fecha": "2026-12-21",
+      "resultado": "Falla",
+      "detalle": "Respuestas sin X-Content-Type-Options: nosniff — Obtenido: https://dsaludprod.azure-api.net/admin/v2/api/Services?types=1 (401)",
+      "comando": "npx playwright test -g \"HAL-057\""
     }
   ],
   "it_stats": {
@@ -7255,7 +7290,7 @@ const DATOS = {
     }
   },
   "sev_count": {
-    "Menor": 22,
+    "Menor": 23,
     "": 3,
     "Normal": 15,
     "Alta": 6,
@@ -7275,7 +7310,7 @@ const DATOS = {
     "Agenda": 3,
     "Documentos": 2,
     "Configuración": 4,
-    "Seguridad": 14,
+    "Seguridad": 15,
     "Ficha clínica": 3
   },
   "mod_c_count": {
@@ -7848,11 +7883,15 @@ const DATOS = {
     ],
     "HAL-056": [
       "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt"
+    ],
+    "HAL-057": [
+      "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "03_TESTING/evidencias/EV-IT05-SEGURIDAD-01_encabezados_http.txt"
     ]
   },
   "totales": {
     "casos": 50,
-    "hallazgos": 54,
+    "hallazgos": 55,
     "ejecuciones": 499,
     "iteraciones": 18,
     "evidencias": 409

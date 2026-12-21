@@ -12,8 +12,8 @@
 - **HAL-053 corregido y verificado.** La app ahora guarda el perfil con `PATCH /Users/Update/Self` (200). En Preferencias, «Sonido en notificaciones» guarda con el aviso «El perfil se actualizó correctamente» y el valor se restauró (`EV-IT18-HAL053-01_preferencias_guarda.png`).
 - **HAL-042 persiste en parte.** El endpoint nuevo no cambia `CreatedAt`; `/Users/{id}` sí (200, también solo) y se restauró. La lista de rutas del front incluye `/CreatedAt`, `/UpdatedAt` y `/DeletedAt`.
 - **HAL-029 persiste.** El backend entrega 2 médicos sin el facilitador, pero el front agrega la cuenta propia y la elige por defecto (`EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png`). Falta revisar el código del backend.
-- **HAL-035 corregido en parte.** El sitio ya cumple (también en sus 404); faltan solo las APIs (prioridad baja).
-- **Nuevo: HAL-056.** Un PATCH con una ruta inexistente responde 500 con el objeto del usuario.
+- **HAL-035 verificado.** El sitio ya cumple (también en sus 404). La parte de las APIs pasó a **HAL-057** (prioridad baja).
+- **Nuevos: HAL-056 y HAL-057 (separado de HAL-035).** HAL-056: Un PATCH con una ruta inexistente responde 500 con el objeto del usuario.
 - Sin cambios: HAL-011, 034, 041, 046, 047, 051 y 055.
 - Con la suite: HAL-014 y HAL-033 persisten; HAL-013 y HAL-022 son de diseño y no cambian.
 
