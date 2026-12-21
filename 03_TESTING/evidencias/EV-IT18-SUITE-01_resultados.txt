@@ -4,7 +4,7 @@ Corrida completa con escrituras (inicio 2026-12-21T15:54:53Z UTC, 736 s): 73 pru
 Aviso: durante la corrida se hicieron pruebas manuales de escritura con la misma cuenta de prueba (sonido de notificaciones y CreatedAt, restauradas). No afectaron los resultados de HAL-053, que pasa.
 
 Fallas:
-- HAL-011 · CP-027: el frontend llama al backend de producción (medfull/GetAgendaForDisplay).
+- HAL-011 · CP-027: el frontend llama a /medfull y /medfull-test-cus. Aclarado después por el equipo: ambos son producción (esachs y atención domiciliaria); no es un defecto de ambiente. Se reencuadra como observación de nombre del alias (prioridad baja) y la prueba se omite por premisa desactualizada.
 - HAL-014: «Últimas Agendadas:» sigue apareciendo (esperado 0, obtenido 1).
 - HAL-029: la cuenta del facilitador aparece en la lista (1 botón) y 0 botones marcados para lector de pantalla.
 - HAL-033 · CP-038: sessionStorage guarda refreshToken, IC y BirthDate.

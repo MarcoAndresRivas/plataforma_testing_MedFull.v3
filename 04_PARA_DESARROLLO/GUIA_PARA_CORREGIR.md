@@ -73,9 +73,10 @@ app.Use(async (c, n) => { c.Response.Headers["X-Frame-Options"]="DENY";
 - Cambio: no guardar el refresh token en el navegador; usar cookie `HttpOnly; Secure; SameSite=Strict` emitida por el servidor, y guardar solo lo mínimo.
 - Verificar: tras iniciar sesión, `sessionStorage.authState` no debe contener `refreshToken`.
 
-## HAL-011 — `medfullTestUrl` en producción
-- Cambio: eliminar la constante y sus 5 usos (ExamTypes) del código de producción o apuntar a la URL real.
-- Verificar: buscar `medfullTestUrl` en el `.js` publicado.
+## HAL-011 — Nombre del alias «medfull-test-cus» (observación, prioridad baja)
+- Aclarado por el equipo: /medfull y /medfull-test-cus son dos APIs de producción (esachs y atención domiciliaria). No es un ambiente de prueba.
+- Opcional: renombrar el alias o documentar que ambos son producción. Sin cambio de código de la app.
+
 
 ## HAL-051 — Sentry con entorno «production» y muestreo de prueba
 - Cambio: `environment` según el ambiente real y `tracesSampleRate` bajo (por ejemplo 0.1).

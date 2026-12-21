@@ -9,7 +9,8 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 | Servidor de identidad | 3 | HAL-041, HAL-046, HAL-047 |
 | Backend (API) | 3 | HAL-033, HAL-042, HAL-056 |
 | Infraestructura (Azure) | 2 | HAL-055, HAL-034 |
-| Frontend | 8 | HAL-011, HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-022, HAL-029 |
+| Frontend | 7 | HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-022, HAL-029 |
+| Infraestructura (Azure) / Documentación | 1 | HAL-011 |
 | Backend (API Management) | 1 | HAL-057 |
 
 ## Servidor de identidad
@@ -107,17 +108,6 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 ## Frontend
 
-### HAL-011 · El frontend usa dos rutas de la API en producción, una llamada «test»
-
-**Normal** · prioridad Alta · Confirmado · módulo Global · detectado en IT-03
-
-- **Qué se observó:** En la misma sesión, el dashboard llama a /medfull/v2/api/MedicalCares/GetAgendaForDisplay y la Agenda a /medfull-test-cus/v2/api/.../AttendToday. El token lo emite dsalud-identity-prod y el chat apunta a dsalud-comm-prod. No queda claro con qué datos trabaja el ambiente. Ambas rutas están en el mismo servidor de producción; el equipo indica que no hay ambiente de desarrollo ni QA.
-- **Por qué importa:** En QA, parte de la app lee y escribe en el backend de producción. Los resultados de las pruebas no muestran un solo ambiente y una acción de prueba puede tocar datos reales.
-- **Qué hacer:** Usar una sola ruta de la API para todas las llamadas del frontend, o renombrar «medfull-test-cus» si es en realidad producción; documentar contra qué datos trabaja cada ambiente.
-- **Última reprueba:** IT-18 (21/12/2026): Persiste: medfullTestUrl sigue en el build nuevo (5 usos).
-- **Evidencias recientes:** `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/doctor/global.spec.ts:22` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-011"` (PowerShell, en `03_TESTING\pruebas`)
-
 ### HAL-033 · La sesión completa (tokens y datos personales) queda en sessionStorage
 
 **Normal** · prioridad Alta · Confirmado · módulo Seguridad · detectado en IT-05 · corrigen: Frontend y Backend (API)
@@ -188,6 +178,20 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Última reprueba:** IT-18 (21/12/2026): Persiste: con el build nuevo y sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto; el backend ya la entrega sin él (2 médicos). Falta revisar el código del backend.
 - **Evidencias recientes:** `EV-IT17-HAL029-02_auditoria_descartar_error_propio.txt`, `EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
 - **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:119` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-029"` (PowerShell, en `03_TESTING\pruebas`)
+
+
+## Infraestructura (Azure) / Documentación
+
+### HAL-011 · El alias «medfull-test-cus» tiene nombre engañoso (es una segunda API de producción)
+
+**Menor** · prioridad Baja · Confirmado · módulo Global · detectado en IT-03
+
+- **Qué se observó:** El frontend usa dos aliases de la API en producción: /medfull (trabajo con esachs) y /medfull-test-cus (plataforma de atención domiciliaria). El equipo aclara que ambos son producción: medfull-test-cus no apunta a otro ambiente; el nombre quedó así en API Manager tras una migración (us-east a central-us) y el desacople de MedfullCore en dos APIs para balancear carga. No es un defecto de ambiente; queda como observación de nombre y documentación. (La correspondencia de cada alias con su base de datos no es verificable desde fuera; se toma de lo informado por el equipo.)
+- **Por qué importa:** El nombre «test» en un alias de producción se presta a confusión al leer el código o el tráfico; por eso se marcó. Aclarado el diseño por el equipo, el único residuo es de claridad, no de datos ni de ambiente.
+- **Qué hacer:** Opcional (prioridad baja): renombrar el alias «medfull-test-cus» para que no parezca un ambiente de prueba, o dejar documentado en el repositorio que ambos aliases son producción (esachs y atención domiciliaria). No hay cambio de código de la app pendiente.
+- **Última reprueba:** IT-18 (21/12/2026): Persiste: medfullTestUrl sigue en el build nuevo (5 usos).
+- **Evidencias recientes:** `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
+- **Prueba automática:** `modulos/doctor/global.spec.ts:22` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-011"` (PowerShell, en `03_TESTING\pruebas`)
 
 
 ## Backend (API Management)

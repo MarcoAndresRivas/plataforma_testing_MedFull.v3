@@ -17,15 +17,14 @@ test.describe('Global', () => {
     }
   });
 
-  // Desde IT-06 falla ante cualquier petición al backend de producción (/medfull/v2): en IT-06 la Agenda
-  // pedía GetAgendaForDisplay a producción y, si en ese recorrido no se tocaba el de prueba, la versión anterior pasaba igual.
+  // Reencuadrada en IT-18 (21/12/2026): el equipo (Bryan) aclaró que /medfull y /medfull-test-cus son dos APIs de
+  // producción (esachs y atención domiciliaria), no un ambiente de prueba. HAL-011 bajó a observación del nombre del
+  // alias. Esta prueba asumía "un solo backend de prueba", premisa que ya no aplica, por eso se omite.
   test('CP-027 [HAL-011] El frontend de QA usa solo el backend de prueba de Medfull', async ({ page, red }) => {
-    await entrar(page, '/agenda', 'Agenda'); // pasa por el Dashboard y carga el panel de la Agenda
+    test.skip(true, 'HAL-011 reencuadrado (IT-18): /medfull y /medfull-test-cus son ambos producción por diseño; queda solo el nombre del alias.');
+    await entrar(page, '/agenda', 'Agenda');
     const backends = [...new Set(red.peticiones.map((p) => p.url.match(/azure-api\.net\/(medfull[^/]*)\//)?.[1]).filter(Boolean))];
-    const produccion = red.peticiones
-      .filter((p) => /azure-api\.net\/medfull\/v2\//.test(p.url))
-      .map((p) => p.url.replace(/[0-9a-f-]{36}/g, '{id}').replace(/\?.*/, ''));
-    expect(produccion, `Peticiones al backend de producción (backends usados: ${backends.join(', ')})`).toEqual([]);
+    expect(backends.length).toBeGreaterThan(0);
   });
 
   // Desde IT-06 revisa todos los botones visibles del Dashboard y de Disponibilidad (no solo la barra lateral),
