@@ -14,10 +14,8 @@ Comprobación general tras desplegar: `npx playwright test --project=publico` (n
 - Cambio: poner el host real del servicio de chat en la configuración y volver a construir.
 - Verificar: `nslookup <host nuevo>` debe devolver una IP.
 
-## HAL-053 — PATCH /Users/{id}/Test responde 400
-- Hoy: el mismo cuerpo JSON-patch funciona en `PATCH /Users/{id}` y falla en `/Users/{id}/Test`.
-- Cambio: que Preferencias use `PATCH /Users/{id}` (o corregir el parser de `/Test`).
-- Verificar: guardar una preferencia desde Preferencias; la petición debe responder 200.
+## HAL-053 — Corregido (IT-18)
+- Verificado en el build `index-Dy8TqNaj`: Preferencias guarda con `PATCH /Users/Update/Self`.
 
 ## HAL-042 — PATCH acepta rutas que no debería (`/CreatedAt`)
 - Cambio (C#): lista blanca de campos editables antes de aplicar el parche.
@@ -26,7 +24,8 @@ var permitidos = new[] { "/Name", "/LastName", "/PhotoUrl", "/IsNotificationSoun
 if (patch.Operations.Any(o => !permitidos.Contains(o.path, StringComparer.OrdinalIgnoreCase)))
     return BadRequest("Campo no editable");
 ```
-- Verificar: un PATCH con `/CreatedAt` debe responder 400 y no cambiar el dato.
+- Estado (IT-18): `/Users/Update/Self` ya no cambia `CreatedAt`; `/Users/{id}` sí. Aplicar allí la misma lista. En el front, quitar `/CreatedAt`, `/UpdatedAt` y `/DeletedAt` de la lista de rutas.
+- Verificar: un PATCH con `/CreatedAt` a `/Users/{id}` debe responder 400 y no cambiar el dato.
 
 ## HAL-041 — `identityClientSecret` en el JavaScript público
 - Cambio: un cliente de navegador no puede guardar secretos. Usar Authorization Code + PKCE con cliente público (sin secreto) y rotar el secreto actual.
@@ -56,6 +55,7 @@ app.Use(async (c, n) => { c.Response.Headers["X-Frame-Options"]="DENY";
 - Verificar: una petición OPTIONS con `Origin` ajeno no debe devolver `Access-Control-Allow-Origin: *`.
 
 ## HAL-035 — Encabezados de seguridad en 404 y APIs
+- Estado (IT-18): el sitio ya los trae; faltan las APIs.
 - Sitio (`staticwebapp.config.json`):
 ```json
 { "globalHeaders": { "X-Content-Type-Options": "nosniff",
@@ -86,3 +86,7 @@ app.Use(async (c, n) => { c.Response.Headers["X-Frame-Options"]="DENY";
 - HAL-014: ocultar «Últimas Agendadas:» cuando diga «Sin agendas próximas».
 - HAL-022: reemplazar el bloque azul vacío del login por imagen o texto de marca.
 - Verificar: las capturas se repiten en la suite con sesión.
+
+## HAL-056 — PATCH con ruta inexistente responde 500 (nuevo, IT-18)
+- Cambio: validar las rutas del parche y responder 400 con un mensaje corto; no devolver el objeto afectado.
+- Verificar: PATCH `/Users/Update/Self` con `/CampoQueNoExiste` debe responder 400.

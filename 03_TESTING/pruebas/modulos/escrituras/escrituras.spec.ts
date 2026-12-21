@@ -179,10 +179,12 @@ test.describe('Escrituras', () => {
       const a = JSON.parse(sessionStorage.getItem('authState') ?? '{}');
       const url = 'https://dsaludprod.azure-api.net/admin/v2/api/Users/' + a.user?.UserId;
       const auth = { Authorization: 'Bearer ' + a.accessToken };
-      const get = async () => { const j = await (await fetch(url, { headers: auth })).json(); return j.Data ?? j.data ?? j; };
+      // La API omite IsNotificationSoundActive cuando vale false: se lee como false.
+      const get = async () => { const j = await (await fetch(url, { headers: auth })).json(); const u = j.Data ?? j.data ?? j; return { ...u, IsNotificationSoundActive: u.IsNotificationSoundActive === true }; };
       const antes = await get();
-      if (antes.CreatedAt === undefined || typeof antes.IsNotificationSoundActive !== 'boolean') return { error: 'No se pudo leer el usuario' };
-      const patch = (sufijo: string, ops: unknown) => fetch(url + sufijo, { method: 'PATCH', headers: { ...auth, 'Content-Type': 'application/json-patch+json' }, body: JSON.stringify(ops) });
+      if (antes.CreatedAt === undefined) return { error: 'No se pudo leer el usuario' };
+      // 'SELF' = PATCH /Users/Update/Self, el endpoint que usa la app desde el build del 21/12.
+      const patch = (sufijo: string, ops: unknown) => fetch(sufijo === 'SELF' ? 'https://dsaludprod.azure-api.net/admin/v2/api/Users/Update/Self' : url + sufijo, { method: 'PATCH', headers: { ...auth, 'Content-Type': 'application/json-patch+json' }, body: JSON.stringify(ops) });
       // Desde el build del 11/12 la app guarda el perfil en Users/{id}/Test; se prueban los dos endpoints.
       // Desde IT-16 cada endpoint recibe dos cargas: campo permitido + /CreatedAt y /CreatedAt solo (un filtro que exija
       // «al menos un campo permitido» no debe dejarlo pasar). Si algo cambia, se restaura por cualquiera de los dos endpoints.
@@ -190,13 +192,13 @@ test.describe('Escrituras', () => {
       const cambiaron: string[] = [];
       let restaurado = true;
       const restaurar = async () => {
-        for (const s of ['', '/Test']) {
+        for (const s of ['SELF', '', '/Test']) {
           if ((await get()).CreatedAt === antes.CreatedAt) return;
           await patch(s, [{ op: 'replace', path: '/CreatedAt', value: antes.CreatedAt }]);
         }
       };
       try {
-        for (const sufijo of ['', '/Test']) {
+        for (const sufijo of ['SELF', '', '/Test']) {
           const cargas: Record<string, unknown[]> = {
             'permitido+CreatedAt': [
               { op: 'replace', path: '/IsNotificationSoundActive', value: antes.IsNotificationSoundActive },
@@ -206,9 +208,9 @@ test.describe('Escrituras', () => {
           };
           for (const [nombre, ops] of Object.entries(cargas)) {
             const estado = (await patch(sufijo, ops)).status;
-            estados.push(`Users/{id}${sufijo} ${nombre} ${estado}`);
+            estados.push(`${sufijo === 'SELF' ? 'Users/Update/Self' : 'Users/{id}' + sufijo} ${nombre} ${estado}`);
             if ((await get()).CreatedAt !== antes.CreatedAt) {
-              cambiaron.push(`Users/{id}${sufijo} (${nombre})`);
+              cambiaron.push(`${sufijo === 'SELF' ? 'Users/Update/Self' : 'Users/{id}' + sufijo} (${nombre})`);
               await restaurar();
             }
           }

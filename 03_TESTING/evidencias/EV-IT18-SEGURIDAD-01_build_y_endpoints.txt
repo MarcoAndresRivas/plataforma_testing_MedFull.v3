@@ -1,0 +1,32 @@
+EV-IT18-SEGURIDAD-01 · Build nuevo, endpoint de perfil y comprobaciones de backend (21/12/2026, 13:00 a 13:30 hora de Chile)
+Sin copiar tokens, claves ni cookies. Escrituras solo con la cuenta de prueba del médico; todo se restauró en el mismo paso (verificado).
+
+1. Build publicado
+- Nuevo: assets/index-Dy8TqNaj.js (+ index-BPidhVJn.css), Last-Modified lunes 21/12/2026 15:43 GMT (12:43 hora de Chile). Antes: index-CZWxMnP3.
+- updateProfile ahora hace PATCH /Users/Update/Self (ya no /Users/{id}/Test) y filtra las rutas con una lista (/IC, /Name, /LastName, /SecondLastName, /Gender, /BirthDate, /CountryId, /PhotoId, /SignatureId, /MedicalRecordCode, /LinKedInUrl, /WorldTimeZoneId, /IsAutomaticOpenChat, /IsNotificationSoundActive, /HasEToken, /AutoSaveForm, /SawWelcomeMessage, /CreatedAt, /UpdatedAt, /DeletedAt). La lista del front incluye los tres campos de auditoría.
+- Sin cambios en el código: doctorOptions/selectDefaultDoctor (HAL-029), medfullTestUrl (5 usos, HAL-011), communicationUrl dsalud-comm-prod (HAL-055), identityClientSecret (HAL-041), Sentry environment "production" y métricas de ejemplo (HAL-051).
+
+2. HAL-053 (Preferencias)
+- Sin sesión: PATCH /Users/Update/Self responde 401 con WWW-Authenticate: Bearer (existe); una ruta inexistente responde 404.
+- Con sesión del médico: tocar «Sonido en notificaciones» envía PATCH /Users/Update/Self y responde 200; aviso «El perfil se actualizó correctamente.»; al volver a tocar, otro 200 y el valor queda como estaba (false). Dos PATCH, ambos 200.
+- Nota: la API omite IsNotificationSoundActive cuando vale false; la prueba [HAL-042] de la suite exige un booleano y debe leer «ausente» como false.
+- /Users/{id}/Test (endpoint antiguo, ya sin uso en la app) sigue respondiendo 400 a todo.
+
+3. HAL-042 (CreatedAt), mismas cargas de la suite, restaurado al final (restaurado: true)
+| Endpoint | permitido+CreatedAt | solo CreatedAt |
+|---|---|---|
+| /Users/Update/Self (nuevo) | 200, CreatedAt sin cambio | 400 |
+| /Users/{id} (anterior) | 200, CreatedAt CAMBIÓ | 200, CreatedAt CAMBIÓ |
+| /Users/{id}/Test | 400 | 400 |
+- El endpoint nuevo no deja cambiar CreatedAt; el anterior, que sigue publicado, sí.
+
+4. Hallazgo nuevo (HAL-056): PATCH con una ruta que no existe (/CampoQueNoExiste) en /Users/Update/Self responde 500; el cuerpo trae FailedOperation y AffectedObject (el registro del usuario) en lugar de un 400 con un mensaje simple.
+
+5. HAL-029 con sesión de facilitador del 21/12 (login 12:53): backend (facilitatorDoctors) trae 2 médicos y no incluye al facilitador; la pantalla muestra 3 botones, uno es la cuenta del facilitador, elegida por defecto; 0 botones marcados para lector de pantalla. Carga index-Dy8TqNaj.js.
+
+6. Servidor y APIs (sin sesión)
+- Sitio, 404 de archivo inexistente: ahora con X-Content-Type-Options: nosniff, Strict-Transport-Security max-age=31536000; includeSubDomains, X-Frame-Options: DENY y Content-Security-Policy (HAL-035, parte del sitio, corregida).
+- API medfull, 404: sin nosniff ni HSTS; X-Powered-By: ASP.NET (HAL-035, parte backend, persiste).
+- OPTIONS /admin/v2/api/Users con Origin ajeno: 200, Access-Control-Allow-Origin: * (HAL-034).
+- Identidad: /Account/Register 200, POST con JSON vacío 500; sin HSTS ni CSP; X-Powered-By; grants implicit y password anunciados (HAL-046, HAL-047).
+- dsalud-comm-prod.azurewebsites.net: no resuelve (HAL-055). La Agenda y Preferencias muestran «No se pudieron recuperar las conversaciones.».
