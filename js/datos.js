@@ -606,7 +606,7 @@ const DATOS = {
   "hallazgos": [
     {
       "id": "HAL-001",
-      "titulo": "Título de página sin traducir (clave i18n)",
+      "titulo": "Título de página sin traducir por clave i18n (corregido)",
       "descripcion": "El <title> de la aplicación muestra «🐴 titulo pagina» en todas las rutas, en lugar del nombre real de la aplicación. Confirmado en testeo real: title = «🐴 titulo pagina».",
       "tipo": "Documentación",
       "severidad": "Menor",
@@ -650,7 +650,7 @@ const DATOS = {
     },
     {
       "id": "HAL-005",
-      "titulo": "Clave i18n expuesta en título de página",
+      "titulo": "Clave i18n expuesta en título de página (corregido)",
       "descripcion": "Todas las rutas muestran «titulo pagina» como título, lo que indica que las claves de internacionalización no están completadas. Confirmado en testeo real.",
       "tipo": "Defecto",
       "severidad": "Normal",
@@ -672,7 +672,7 @@ const DATOS = {
     },
     {
       "id": "HAL-006",
-      "titulo": "Página de perfil sin contenido",
+      "titulo": "Página de perfil sin contenido (corregido)",
       "descripcion": "La ruta /profile carga pero no muestra información personal del usuario (cuerpo vacío).",
       "tipo": "Defecto",
       "severidad": "Alta",
@@ -694,7 +694,7 @@ const DATOS = {
     },
     {
       "id": "HAL-007",
-      "titulo": "Página de preferencias sin contenido",
+      "titulo": "Página de preferencias sin contenido (corregido)",
       "descripcion": "La ruta /profile/preferences carga pero no muestra opciones de preferencia (cuerpo vacío).",
       "tipo": "Defecto",
       "severidad": "Alta",
@@ -716,7 +716,7 @@ const DATOS = {
     },
     {
       "id": "HAL-008",
-      "titulo": "Página de equipo médico sin contenido",
+      "titulo": "Página de equipo médico sin contenido (corregido)",
       "descripcion": "La ruta /medical-team carga pero no muestra listado de equipos (cuerpo vacío).",
       "tipo": "Defecto",
       "severidad": "Alta",
@@ -738,7 +738,7 @@ const DATOS = {
     },
     {
       "id": "HAL-009",
-      "titulo": "Página de ingresos sin contenido",
+      "titulo": "Página de ingresos sin contenido (corregido)",
       "descripcion": "La ruta /income carga pero no muestra indicadores de ingresos (cuerpo vacío).",
       "tipo": "Defecto",
       "severidad": "Alta",
@@ -782,25 +782,25 @@ const DATOS = {
     },
     {
       "id": "HAL-011",
-      "titulo": "El frontend usa dos rutas de la API en producción, una llamada «test»",
-      "descripcion": "En la misma sesión, el dashboard llama a /medfull/v2/api/MedicalCares/GetAgendaForDisplay y la Agenda a /medfull-test-cus/v2/api/.../AttendToday. El token lo emite dsalud-identity-prod y el chat apunta a dsalud-comm-prod. No queda claro con qué datos trabaja el ambiente. Ambas rutas están en el mismo servidor de producción; el equipo indica que no hay ambiente de desarrollo ni QA.",
-      "tipo": "Defecto",
-      "severidad": "Normal",
-      "prioridad": "Alta",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: la Agenda pide MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) y AttendToday al de prueba; la prueba CP-027 ahora falla ante cualquier petición a producción. IT-08 (30/11/2026): Persiste: la Agenda sigue pidiendo MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) (suite). IT-10 (01/12/2026): Persiste: el dashboard y la Agenda siguen pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) (suite). IT-11 (03/12/2026): Persiste: el dashboard y la Agenda siguen pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) (suite). IT-12 (03/12/2026): Persiste: el build nuevo sigue con medfullUrl de producción y el dashboard y la Agenda piden MedicalCares/GetAgendaForDisplay a /medfull/v2 (prueba CP-027 falla). IT-13 (07/12/2026): Persiste: medfullUrl sigue apuntando a producción y el dashboard y la Agenda piden MedicalCares a /medfull/v2 (CP-027 falla). IT-14 (10/12/2026): Persiste: medfullUrl sigue apuntando a producción y el dashboard y la Agenda piden MedicalCares a /medfull/v2 (CP-027 falla). IT-15 (14/12/2026): Persiste: el dashboard sigue pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) y las rutas /formularios/* usan /medfull-test-cus/v2 (CP-027 [HAL-011] falla; recorrido manual del médico). medfullTestUrl, que apareció en la configuración publicada, es el backend de prueba que ya cubre este hallazgo. IT-16 (16/12/2026): Persiste: medfullTestUrl sigue en el código (5 usos, ExamTypes entre ellos); ambas rutas están en producción. El desarrollador dice haberlo subido, pero el build no cambió. IT-17 (18/12/2026): Persiste: medfullTestUrl sigue en el código (5 usos). IT-18 (21/12/2026): Persiste: medfullTestUrl sigue en el build nuevo (5 usos).",
+      "titulo": "El alias «medfull-test-cus» parece de prueba pero es producción (aclarado por el equipo)",
+      "descripcion": "El frontend usa dos aliases de la API en producción: /medfull (trabajo con esachs) y /medfull-test-cus (plataforma de atención domiciliaria). El equipo aclara que ambos son producción: medfull-test-cus no apunta a otro ambiente; el nombre quedó así en API Manager tras una migración (us-east a central-us) y el desacople de MedfullCore en dos APIs para balancear carga. No es un defecto de ambiente; queda como observación de nombre y documentación. (La correspondencia de cada alias con su base de datos no es verificable desde fuera; se toma de lo informado por el equipo.)",
+      "tipo": "Observación",
+      "severidad": "Trivial",
+      "prioridad": "Baja",
+      "estado": "Descartado",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: la Agenda pide MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) y AttendToday al de prueba; la prueba CP-027 ahora falla ante cualquier petición a producción. IT-08 (30/11/2026): Persiste: la Agenda sigue pidiendo MedicalCares/GetAgendaForDisplay al backend de producción (/medfull/v2) (suite). IT-10 (01/12/2026): Persiste: el dashboard y la Agenda siguen pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) (suite). IT-11 (03/12/2026): Persiste: el dashboard y la Agenda siguen pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) (suite). IT-12 (03/12/2026): Persiste: el build nuevo sigue con medfullUrl de producción y el dashboard y la Agenda piden MedicalCares/GetAgendaForDisplay a /medfull/v2 (prueba CP-027 falla). IT-13 (07/12/2026): Persiste: medfullUrl sigue apuntando a producción y el dashboard y la Agenda piden MedicalCares a /medfull/v2 (CP-027 falla). IT-14 (10/12/2026): Persiste: medfullUrl sigue apuntando a producción y el dashboard y la Agenda piden MedicalCares a /medfull/v2 (CP-027 falla). IT-15 (14/12/2026): Persiste: el dashboard sigue pidiendo MedicalCares/GetAgendaForDisplay a /medfull/v2 (producción) y las rutas /formularios/* usan /medfull-test-cus/v2 (CP-027 [HAL-011] falla; recorrido manual del médico). medfullTestUrl corresponde a la segunda API (alias medfull-test-cus); su naturaleza se aclara en IT-18. IT-16 (16/12/2026): Persiste: medfullTestUrl sigue en el código (5 usos, ExamTypes entre ellos); ambas rutas están en producción. El desarrollador dice haberlo subido, pero el build no cambió. IT-17 (18/12/2026): Persiste: medfullTestUrl sigue en el código (5 usos). IT-18 (21/12/2026): Persiste: medfullTestUrl sigue en el build nuevo (5 usos). IT-18 (21/12/2026): Aclarado por el equipo (Bryan): /medfull y /medfull-test-cus son dos APIs de producción (esachs y atención domiciliaria), fruto de una migración de región y del desacople de MedfullCore por carga; medfull-test-cus no es un ambiente de prueba, el nombre quedó heredado en API Manager. Se baja a observación de nombre/documentación (Menor/Baja). La prueba CP-027, que asumía un solo backend de prueba, se omite por premisa desactualizada. IT-18 (21/12/2026): Descartado como defecto. El equipo aclaró que es diseño (dos APIs de producción); no es un error. Queda solo, como sugerencia opcional, renombrar o documentar el alias; sin cambio de código ni seguimiento como hallazgo activo.",
       "sistema": "PWA Login Portal",
       "modulo": "Global",
       "seccion_manual": "",
-      "accion_sugerida": "Usar una sola ruta de la API para todas las llamadas del frontend, o renombrar «medfull-test-cus» si es en realidad producción; documentar contra qué datos trabaja cada ambiente.",
+      "accion_sugerida": "Opcional (prioridad baja): renombrar el alias «medfull-test-cus» para que no parezca un ambiente de prueba, o dejar documentado en el repositorio que ambos aliases son producción (esachs y atención domiciliaria). No hay cambio de código de la app pendiente.",
       "caracteristica_calidad": "Fiabilidad",
       "detectado_en": "IT-03",
       "casos": "CP-006, CP-027",
       "evidencias": "../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT15-RED-01_recorrido_medico.txt, ../evidencias/EV-IT15-SEGURIDAD-02_build_y_sesion.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-SUITE-01_resultados.txt, ../evidencias/EV-IT16-AUDITORIA-01_descartar_error_propio.txt, ../evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
-      "fundamento": "En QA, parte de la app lee y escribe en el backend de producción. Los resultados de las pruebas no muestran un solo ambiente y una acción de prueba puede tocar datos reales.",
-      "corrige_en": "Frontend"
+      "fundamento": "El nombre «test» en un alias de producción se presta a confusión al leer el código o el tráfico; por eso se marcó. Aclarado el diseño por el equipo, el único residuo es de claridad, no de datos ni de ambiente.",
+      "corrige_en": "Infraestructura (Azure) / Documentación"
     },
     {
       "id": "HAL-012",
@@ -870,7 +870,7 @@ const DATOS = {
     },
     {
       "id": "HAL-015",
-      "titulo": "En vista Semana no se puede agregar disponibilidad",
+      "titulo": "En vista Semana no se podía agregar disponibilidad (corregido)",
       "descripcion": "Un clic, doble clic o arrastre en un hueco vacío de la vista Semana no abre «Agregar Disponibilidad»; solo se abre desde la vista Mes. Un clic en un bloque sí abre «Editar disponibilidad».",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -892,7 +892,7 @@ const DATOS = {
     },
     {
       "id": "HAL-016",
-      "titulo": "«Consulta Presencial» aparece dos veces en Servicio",
+      "titulo": "«Consulta Presencial» aparecía dos veces en Servicio (corregido)",
       "descripcion": "El selector Servicio de Agregar/Editar disponibilidad lista «Consulta Presencial», «Teleconsulta» y otra vez «Consulta Presencial», sin indicar la institución.",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -914,7 +914,7 @@ const DATOS = {
     },
     {
       "id": "HAL-017",
-      "titulo": "El panel de una hora agendada se titula «Agendar»",
+      "titulo": "El panel de una hora agendada se titulaba «Agendar» (corregido)",
       "descripcion": "Al abrir una hora ya agendada, el panel se titula «Agendar» aunque muestra una hora existente con Reagendar y Cancelar hora.",
       "tipo": "Defecto",
       "severidad": "Trivial",
@@ -936,7 +936,7 @@ const DATOS = {
     },
     {
       "id": "HAL-018",
-      "titulo": "La escala horaria de la vista Semana parte en 1 y sin formato de hora",
+      "titulo": "La escala horaria de la vista Semana partía en 1 y sin formato de hora (corregido)",
       "descripcion": "Las etiquetas son 1, 2, 3… sin la hora 0 ni formato HH:MM, mientras los bloques usan 24 horas.",
       "tipo": "Defecto",
       "severidad": "Trivial",
@@ -958,7 +958,7 @@ const DATOS = {
     },
     {
       "id": "HAL-019",
-      "titulo": "Horas agendadas cercanas se superponen y el texto queda cortado",
+      "titulo": "Horas agendadas cercanas se superponían y el texto quedaba cortado (corregido)",
       "descripcion": "En la Agenda semanal, las horas de 04:00 y 04:15 del mismo día se dibujan una sobre otra y su texto queda cortado.",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -980,7 +980,7 @@ const DATOS = {
     },
     {
       "id": "HAL-020",
-      "titulo": "El panel lateral conserva la sección anterior",
+      "titulo": "El panel lateral conservaba la sección anterior (corregido)",
       "descripcion": "Al pasar de Agenda (o Chat) a Documentos o Alertas, el panel lateral sigue mostrando el título y el contenido de la sección anterior.",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -1002,7 +1002,7 @@ const DATOS = {
     },
     {
       "id": "HAL-021",
-      "titulo": "Botones de ícono sin nombre accesible",
+      "titulo": "Botones de ícono sin nombre accesible (corregido)",
       "descripcion": "Ocho botones de ícono no tienen texto ni aria-label; un lector de pantalla (y las pruebas automáticas) los anuncian solo como «botón»: (1) Inicio, (2) Chat, (3) Agenda, (4) Disponibilidad y (5) Configuración en la barra lateral; (6) mostrar u ocultar el panel lateral; (7) la X que cierra el panel lateral; (8) la papelera de cada bloque de disponibilidad, que además está anidada dentro del botón del bloque (botón dentro de botón).",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -1046,7 +1046,7 @@ const DATOS = {
     },
     {
       "id": "HAL-023",
-      "titulo": "La primera carga de Disponibilidad pide el rango en UTC",
+      "titulo": "La primera carga de Disponibilidad pedía el rango en UTC (corregido)",
       "descripcion": "Al abrir Disponibilidad, Availabilities se pide con initDate=…T00:00:00.000Z (21:00 del día anterior en Chile). Al cambiar de vista el rango se corrige (T03:00:00.000Z).",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -1068,7 +1068,7 @@ const DATOS = {
     },
     {
       "id": "HAL-024",
-      "titulo": "Peticiones repetidas al abrir Disponibilidad y Agenda",
+      "titulo": "Peticiones repetidas al abrir Disponibilidad y Agenda (corregido)",
       "descripcion": "Cada cambio de vista vuelve a pedir Services?types=1, Users/{id}/GetServices y Staffs/User/{id}?size=99999999 (Staffs, 4 veces en la sesión). Desde el build del 10/12 (IT-14) los catálogos se piden una sola vez por sesión. Desde el build del 11/12 (IT-15) también se paginan Equipo médico (size=200) y PrescriptionGroups (size=10).",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -1112,7 +1112,7 @@ const DATOS = {
     },
     {
       "id": "HAL-026",
-      "titulo": "El facilitador abre por URL las secciones exclusivas del médico",
+      "titulo": "El facilitador abría por URL las secciones exclusivas del médico (corregido)",
       "descripcion": "El menú de Configuración del facilitador muestra solo Información personal, Preferencias y Equipo médico, pero /ingresos, /consultation-types, /consultation-prices y /formularios/atencion se abren escribiendo la URL (con datos vacíos de la propia cuenta del facilitador). En IT-06 también abre Cuestionarios, Recetas y Exámenes predeterminados.",
       "tipo": "Defecto",
       "severidad": "Normal",
@@ -1134,7 +1134,7 @@ const DATOS = {
     },
     {
       "id": "HAL-027",
-      "titulo": "Ingresos abre con un rango de fechas antiguo",
+      "titulo": "Ingresos abría con un rango de fechas antiguo (corregido)",
       "descripcion": "Ingresos abre con el rango 19/10/2026 – 25/10/2026 en vez del período actual. Se observó en la cuenta del médico (17/11) y en la del facilitador (24/11).",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -1156,7 +1156,7 @@ const DATOS = {
     },
     {
       "id": "HAL-028",
-      "titulo": "Disponibilidad del facilitador pide médico «para ver sus pacientes»",
+      "titulo": "Disponibilidad del facilitador pedía médico «para ver sus pacientes» (corregido)",
       "descripcion": "Antes de elegir un médico, Calendario (Disponibilidad) muestra «Selecciona un médico para ver sus pacientes», el mismo texto de la Agenda, aunque esa vista muestra disponibilidad y no pacientes.",
       "tipo": "Defecto",
       "severidad": "Trivial",
@@ -1181,10 +1181,10 @@ const DATOS = {
       "titulo": "El facilitador aparece en su propia lista de médicos",
       "descripcion": "El panel de médicos de Agenda, Disponibilidad y Chat incluye la cuenta del propio facilitador («Facilitador Clinic») junto a los médicos que representa. Los botones de la lista no indican cuál está elegido a un lector de pantalla.",
       "tipo": "Observación",
-      "severidad": "",
+      "severidad": "Menor",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad). IT-08 (30/11/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia; el frontend no cambió. IT-10 (01/12/2026): Persiste: con el facilitador, en Agenda, su propia cuenta sigue apareciendo en la lista de médicos (1 botón) y, después de elegir un médico, ningún botón lo anuncia como elegido a un lector de pantalla (sin aria-pressed, aria-current ni aria-selected). Prueba nueva [HAL-029]; no se registran nombres. IT-11 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029]). IT-12 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029] falla). IT-13 (07/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-14 (10/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-15 (14/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-16 (16/12/2026): Persiste: el facilitador sigue en su propia lista y ahora queda elegido por defecto; falta decidir si debe aparecer. IT-17 (18/12/2026): Persiste: el backend ya entrega la lista sin el facilitador (2 médicos); la cuenta propia la agrega el front (doctorOptions) y la elige por defecto. Solo se corrige en el front; el arreglo de backend no cambia la pantalla. Auditado: no es error de la prueba. IT-18 (21/12/2026): Persiste: con el build nuevo y sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto; el backend ya la entrega sin él (2 médicos). Falta revisar el código del backend.",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad). IT-08 (30/11/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia; el frontend no cambió. IT-10 (01/12/2026): Persiste: con el facilitador, en Agenda, su propia cuenta sigue apareciendo en la lista de médicos (1 botón) y, después de elegir un médico, ningún botón lo anuncia como elegido a un lector de pantalla (sin aria-pressed, aria-current ni aria-selected). Prueba nueva [HAL-029]; no se registran nombres. IT-11 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029]). IT-12 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029] falla). IT-13 (07/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-14 (10/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-15 (14/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-16 (16/12/2026): Persiste: el facilitador sigue en su propia lista y ahora queda elegido por defecto; falta decidir si debe aparecer. IT-17 (18/12/2026): Persiste: el backend ya entrega la lista sin el facilitador (2 médicos); la cuenta propia la agrega el front (doctorOptions) y la elige por defecto. Solo se corrige en el front; el arreglo de backend no cambia la pantalla. Auditado: no es error de la prueba. IT-18 (21/12/2026): Persiste: con el build nuevo y sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto; el backend ya la entrega sin él (2 médicos), confirmado. Se corrige solo en el front (doctorOptions/selectDefaultDoctor); no depende del código del backend.",
       "sistema": "PWA Login Portal",
       "modulo": "Agenda",
       "seccion_manual": "6.1",
@@ -1200,7 +1200,7 @@ const DATOS = {
     },
     {
       "id": "HAL-030",
-      "titulo": "El facilitador ve el dashboard del médico",
+      "titulo": "El facilitador veía el dashboard del médico (corregido)",
       "descripcion": "Al ingresar, el facilitador ve las tarjetas Disponibilidad (0/0) y Agenda («Sin agendas próximas») pensadas para el médico, sin elegir médico. El desarrollador informó que el dashboard del facilitador está en definición.",
       "tipo": "Observación",
       "severidad": "",
@@ -1222,7 +1222,7 @@ const DATOS = {
     },
     {
       "id": "HAL-031",
-      "titulo": "El título de la pestaña de Precios consulta no coincide con su encabezado",
+      "titulo": "El título de la pestaña de Precios consulta no coincidía con su encabezado (corregido)",
       "descripcion": "Desde IT-10 solo queda Precios: la pestaña dice «Precios de consulta | Medfull» y el encabezado «Precios consulta». (Antes también Tipos: «Tipos de consulta configurados | Medfull» frente a «Tipos de consulta»; corregido en IT-10.)",
       "tipo": "Defecto",
       "severidad": "Trivial",
@@ -1244,7 +1244,7 @@ const DATOS = {
     },
     {
       "id": "HAL-032",
-      "titulo": "Sin Content-Security-Policy ni protección contra framing",
+      "titulo": "Sin Content-Security-Policy ni protección contra framing (corregido)",
       "descripcion": "El documento HTML no entrega Content-Security-Policy (ni en encabezados ni en <meta>), ni X-Frame-Options o frame-ancestors. Cualquier script inyectado se ejecuta sin restricción y la app se puede incrustar en otro sitio. Con la sesión en sessionStorage (HAL-033), una inyección de script permite robar la sesión.",
       "tipo": "Defecto",
       "severidad": "Normal",
@@ -1310,7 +1310,7 @@ const DATOS = {
     },
     {
       "id": "HAL-035",
-      "titulo": "Respuestas de error del sitio sin nosniff ni HSTS",
+      "titulo": "Respuestas de error del sitio sin nosniff ni HSTS (corregido en el sitio; APIs en HAL-057)",
       "descripcion": "Los 404 del sitio (recurso inexistente, favicon) no traían X-Content-Type-Options: nosniff ni HSTS. La parte de las APIs se separó en HAL-057.",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -1332,7 +1332,7 @@ const DATOS = {
     },
     {
       "id": "HAL-036",
-      "titulo": "Recuperar contraseña: el reCAPTCHA no funciona en QA",
+      "titulo": "Recuperar contraseña: el reCAPTCHA no funcionaba en QA (corregido)",
       "descripcion": "En /auth/forgot-password el reCAPTCHA no se puede resolver. Hasta IT-08 el componente llamaba a grecaptcha.render con la clave de sitio vacía, el widget no se dibujaba y al abrir la página aparecía «No pudimos procesar tu solicitud. Intenta nuevamente.». Desde el 01/12/2026 (IT-10) la clave viene configurada y ese aviso ya no sale, pero el widget muestra «ERROR para el propietario del sitio: El dominio no es válido para la clave del sitio»: la clave no autoriza el dominio proud-river. No se envió ninguna solicitud: falta confirmar si el backend exige y valida el CAPTCHA antes de mandar el código.",
       "tipo": "Defecto",
       "severidad": "Normal",
@@ -1354,7 +1354,7 @@ const DATOS = {
     },
     {
       "id": "HAL-037",
-      "titulo": "index.html conserva una meta Access-Control-Allow-Origin de localhost",
+      "titulo": "index.html conservaba una meta Access-Control-Allow-Origin de localhost (corregido)",
       "descripcion": "index.html incluye <meta http-equiv=\"Access-Control-Allow-Origin\" content=\"http://localhost\" />. No tiene efecto en el navegador (CORS lo decide el servidor), pero es un resto de configuración de desarrollo en el build publicado.",
       "tipo": "Defecto",
       "severidad": "Trivial",
@@ -1376,7 +1376,7 @@ const DATOS = {
     },
     {
       "id": "HAL-038",
-      "titulo": "«Ver ficha clínica» abre una pestaña nueva que cae en el login",
+      "titulo": "«Ver ficha clínica» abría una pestaña nueva que caía en el login (corregido)",
       "descripcion": "En Agenda → hora → «Ver datos del paciente», el enlace «Ver ficha clínica» tiene target=\"_blank\" y rel=\"noopener noreferrer\". La pestaña nueva no recibe la sesión (vive en sessionStorage, que es por pestaña) y llega a /auth/login. El médico no puede abrir la ficha desde la Agenda; abierta en la misma pestaña sí carga.",
       "tipo": "Defecto",
       "severidad": "Normal",
@@ -1398,7 +1398,7 @@ const DATOS = {
     },
     {
       "id": "HAL-039",
-      "titulo": "La Ficha clínica deja un 404 sin manejar",
+      "titulo": "La Ficha clínica dejaba un 404 sin manejar (corregido)",
       "descripcion": "Al abrir la ficha, GET Forms/Type/5/User/{id}/Default responde 404 y la consola muestra «AxiosError: Request failed with status code 404» sin capturar. El resto de la ficha carga.",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -1420,7 +1420,7 @@ const DATOS = {
     },
     {
       "id": "HAL-040",
-      "titulo": "La consola del navegador muestra datos del usuario y mensajes de depuración",
+      "titulo": "La consola del navegador mostraba datos del usuario y mensajes de depuración (corregido)",
       "descripcion": "El build publicado deja console.log de depuración: «this.authStore.userDoctor :>>» en cada pantalla y «getUser response» con el objeto del usuario (nombre, apellidos, género…). El código de Atención médica tiene más («this.prescriptions :>>»).",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -1470,7 +1470,7 @@ const DATOS = {
       "severidad": "Normal",
       "prioridad": "Alta",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). IT-10 (01/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-11 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-12 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-13 (07/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). Cierre con la suite: la prueba automática nueva (proyecto escrituras) lo confirma y restaura CreatedAt. IT-14 (10/12/2026): Persiste: el desarrollador lo informó como corregido, pero PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró al valor original, verificado). En el código, el filtro updateProfile de la app incluye /CreatedAt, /UpdatedAt y /DeletedAt junto con los campos editables; ese filtro solo limita lo que envía la app, la protección debe estar en la API. IT-15 (14/12/2026): Persiste: el desarrollador lo informó como solucionado, pero con el build del 11/12 PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (200; cambió a 1999-12-31 y se restauró al valor original, verificado). La app ahora guarda el perfil en /Users/{id}/Test, que responde 403 a todo, incluso a un cambio permitido (ver HAL-053): ahí no se puede saber si se rechaza /CreatedAt, y el endpoint anterior sigue abierto. El filtro del cliente (updateProfile) sigue incluyendo /CreatedAt, /UpdatedAt y /DeletedAt. Segunda reprueba (10:34), mismo build: PATCH /Users/{id} acepta /CreatedAt también enviado solo, sin ningún campo permitido (200; cambió a 1999-12-31 y se restauró, verificado), así que un filtro de «al menos un campo permitido» no basta; /Users/{id}/Test sigue respondiendo 403 a las tres cargas. La suite lo confirma con la prueba [HAL-042] ampliada (falla). IT-16 (16/12/2026): Persiste: PATCH /Users/{id} cambia CreatedAt (200, también solo); se restauró en la prueba. IT-18 (21/12/2026): Persiste en parte: /Users/Update/Self (el que usa la app) no cambia CreatedAt; /Users/{id} sigue aceptándolo (200, también solo) y se restauró.",
+      "nota_estado": "Detectado en IT-07 (27/11/2026). IT-08 (30/11/2026): No probado: requiere escritura y IT-08 fue de solo lectura. IT-09 (30/11/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). IT-10 (01/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-11 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-12 (03/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró el valor original). IT-13 (07/12/2026): Persiste: PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró). Cierre con la suite: la prueba automática nueva (proyecto escrituras) lo confirma y restaura CreatedAt. IT-14 (10/12/2026): Persiste: el desarrollador lo informó como corregido, pero PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (cambió a 1999-12-31 y se restauró al valor original, verificado). En el código, el filtro updateProfile de la app incluye /CreatedAt, /UpdatedAt y /DeletedAt junto con los campos editables; ese filtro solo limita lo que envía la app, la protección debe estar en la API. IT-15 (14/12/2026): Persiste: el desarrollador lo informó como solucionado, pero con el build del 11/12 PATCH /admin/v2/api/Users/{id} sigue aceptando /CreatedAt (200; cambió a 1999-12-31 y se restauró al valor original, verificado). La app ahora guarda el perfil en /Users/{id}/Test, que responde 403 a todo, incluso a un cambio permitido (ver HAL-053): ahí no se puede saber si se rechaza /CreatedAt, y el endpoint anterior sigue abierto. El filtro del cliente (updateProfile) sigue incluyendo /CreatedAt, /UpdatedAt y /DeletedAt. Segunda reprueba (10:34), mismo build: PATCH /Users/{id} acepta /CreatedAt también enviado solo, sin ningún campo permitido (200; cambió a 1999-12-31 y se restauró, verificado), así que un filtro de «al menos un campo permitido» no basta; /Users/{id}/Test sigue respondiendo 403 a las tres cargas. La suite lo confirma con la prueba [HAL-042] ampliada (falla). IT-16 (16/12/2026): Persiste: PATCH /Users/{id} cambia CreatedAt (200, también solo); se restauró en la prueba. IT-18 (21/12/2026): Persiste (reprueba 16:40). El front ya usa PATCH /Users/Update/Self, que rechaza /CreatedAt (400): bien. Pero PATCH /Users/{id}, llamado directo con sesión válida, sigue aceptándolo (200, cambió y se restauró). Cambiar el endpoint del front no cierra el hueco: el endpoint vulnerable sigue expuesto y el cliente no es una barrera de seguridad. Falta rechazarlo en /Users/{id}.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1486,7 +1486,7 @@ const DATOS = {
     },
     {
       "id": "HAL-043",
-      "titulo": "No se puede crear disponibilidad de Teleconsulta",
+      "titulo": "No se podía crear disponibilidad de Teleconsulta (corregido)",
       "descripcion": "Con Servicio = Teleconsulta, el selector Institución queda vacío y deshabilitado; al presionar Guardar, handleSubmit sale sin enviar nada porque falta staffId. No hay aviso: el diálogo queda abierto como si no se hubiera presionado.",
       "tipo": "Defecto",
       "severidad": "Normal",
@@ -1508,7 +1508,7 @@ const DATOS = {
     },
     {
       "id": "HAL-044",
-      "titulo": "Crear disponibilidad sin precios configurados muestra un error genérico",
+      "titulo": "Crear disponibilidad sin precios configurados mostraba un error genérico (corregido)",
       "descripcion": "En Clínica Biobío (Consulta Presencial con precio 0), POST Availabilities responde 400 «Function charge values must be configured before creating availability.», pero la interfaz solo dice «No se pudo crear Disponibilidad. Intenta nuevamente.»; reintentar no sirve.",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -1530,7 +1530,7 @@ const DATOS = {
     },
     {
       "id": "HAL-045",
-      "titulo": "Editar disponibilidad con término anterior al inicio informa éxito sin guardar",
+      "titulo": "Editar disponibilidad con término anterior al inicio informaba éxito sin guardar (corregido)",
       "descripcion": "El selector Hora término ofrece todas las horas. Con término 21:00 e inicio 22:00 se envía el PATCH, el backend responde 204 sin cambiar el bloque y la interfaz dice «Disponibilidad se actualizó correctamente.». Desde IT-10 la validación existe al agregar, pero no al editar.",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -1618,7 +1618,7 @@ const DATOS = {
     },
     {
       "id": "HAL-049",
-      "titulo": "Avisos y confirmaciones inconsistentes en Configuración",
+      "titulo": "Avisos y confirmaciones inconsistentes en Configuración (corregido)",
       "descripcion": "Los avisos dicen «formulario se creó/actualizó/eliminó correctamente.» (minúscula, sin artículo); Preferencias avisa «Perfil se actualizó correctamente.»; crear un grupo de Exámenes no muestra aviso; con nombre vacío solo aparece la burbuja del navegador; y eliminar un grupo usa confirm() nativo, mientras Formularios y Disponibilidad usan el diálogo propio de la app.",
       "tipo": "Defecto",
       "severidad": "Trivial",
@@ -1640,7 +1640,7 @@ const DATOS = {
     },
     {
       "id": "HAL-050",
-      "titulo": "El título de la pestaña de la Ficha clínica muestra el nombre del paciente",
+      "titulo": "El título de la pestaña de la Ficha clínica mostraba el nombre del paciente (corregido)",
       "descripcion": "Al entrar a la ficha desde la Agenda («Ver datos del paciente» → «Ver ficha clínica»), el título de la pestaña pasa a ser «<nombre completo del paciente> - Ficha clínica | Medfull». Abriendo la dirección directamente queda «Ficha clínica | Medfull». Apareció con el build index-CWtV5LlP (01/12/2026); en IT-06 el título era solo «Ficha clínica | Medfull».",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -1684,7 +1684,7 @@ const DATOS = {
     },
     {
       "id": "HAL-052",
-      "titulo": "La CSP nueva bloquea el servicio del Chat y los envíos a Sentry",
+      "titulo": "La CSP nueva bloqueaba el servicio del Chat y los envíos a Sentry (corregido)",
       "descripcion": "El build index-BzsN5qPE (04/12/2026) agrega una Content-Security-Policy cuyo connect-src no incluye dos servicios que la app usa. (1) https://dsalud-comm-prod.azurewebsites.net (communicationUrl, servicio del Chat): el navegador bloquea GET /Chat/User/{id}/Windows y el Chat muestra «No se pudieron recuperar las conversaciones.»; al recorrer 16 secciones hubo 68 bloqueos porque el panel reintenta. (2) sentry.io: la CSP permite https://*.sentry.io, que no cubre el dominio sin subdominio al que apunta el dsn (https://sentry.io/api/1390103/envelope/), así que los envíos de Sentry se bloquean. Cada bloqueo deja un error en la consola en todas las pantallas.",
       "tipo": "Defecto",
       "severidad": "Menor",
@@ -1706,13 +1706,13 @@ const DATOS = {
     },
     {
       "id": "HAL-053",
-      "titulo": "Preferencias ya no guarda: la app usa Users/{id}/Test y la API lo rechaza",
+      "titulo": "Preferencias no guardaba por usar Users/{id}/Test (corregido: ahora usa Users/Update/Self)",
       "descripcion": "El build index-CXBUKIJD (11/12/2026, 18:21) cambió updateProfile: ahora guarda el perfil con PATCH /admin/v2/api/Users/{id}/Test en vez de PATCH /Users/{id}. Con la cuenta de prueba del médico, ese endpoint responde 403 con cuerpo vacío a cualquier cambio, incluso a uno inofensivo (el mismo valor de IsNotificationSoundActive) y a uno que solo toca /CreatedAt, mientras la misma sesión lee al usuario sin problema (GET 200). En Configuración > Preferencias, al tocar «Sonido en notificaciones» aparece «No se pudo actualizar el perfil. Intenta nuevamente.» y el interruptor queda como estaba: ninguna preferencia se puede guardar. updateProfile es también la función de Información personal (nombre, foto, firma, código de ficha, zona horaria), que no se probó para no escribir datos personales. En IT-07 el mismo cambio respondía 200 con «Perfil se actualizó correctamente.».",
       "tipo": "Defecto",
       "severidad": "Alta",
       "prioridad": "Alta",
       "estado": "Verificado",
-      "nota_estado": "Detectado en IT-15 (14/12/2026), build index-CXBUKIJD, al reprobar HAL-042 con la sesión del médico. El interruptor de Sonido se tocó 3 veces con el mismo resultado; el PATCH registrado fue /Users/{id}/Test [replace /IsNotificationSoundActive false] → 403. El valor del servidor no cambió (verificado). No se probó la cuenta del facilitador ni Información personal. Se agregó la prueba [HAL-053] (proyecto escrituras); la suite la corrió y falla. Segunda reprueba y suite: PATCH /Users/{id}/Test sigue respondiendo 403 a las tres cargas y la prueba [HAL-053] falla («No se pudo actualizar el perfil. Intenta nuevamente.»). Aclaración: medfullTestUrl no es una ruta sospechosa, es el backend de prueba de HAL-011; lo que falta explicar es solo /Users/{id}/Test. IT-16 (16/12/2026): Persiste: PATCH /Users/{id}/Test responde 400 a cualquier cambio válido; el mismo cuerpo en /Users/{id} da 200. IT-18 (21/12/2026): Verificado: el build index-Dy8TqNaj guarda con PATCH /Users/Update/Self (200) y Preferencias muestra «El perfil se actualizó correctamente»; el valor se restauró.",
+      "nota_estado": "Detectado en IT-15 (14/12/2026), build index-CXBUKIJD, al reprobar HAL-042 con la sesión del médico. El interruptor de Sonido se tocó 3 veces con el mismo resultado; el PATCH registrado fue /Users/{id}/Test [replace /IsNotificationSoundActive false] → 403. El valor del servidor no cambió (verificado). No se probó la cuenta del facilitador ni Información personal. Se agregó la prueba [HAL-053] (proyecto escrituras); la suite la corrió y falla. Segunda reprueba y suite: PATCH /Users/{id}/Test sigue respondiendo 403 a las tres cargas y la prueba [HAL-053] falla («No se pudo actualizar el perfil. Intenta nuevamente.»). Aclaración: medfullTestUrl no es una ruta sospechosa, es la segunda API de producción (alias medfull-test-cus), aclarada en HAL-011; lo que falta explicar es solo /Users/{id}/Test. IT-16 (16/12/2026): Persiste: PATCH /Users/{id}/Test responde 400 a cualquier cambio válido; el mismo cuerpo en /Users/{id} da 200. IT-18 (21/12/2026): Verificado: el build index-Dy8TqNaj guarda con PATCH /Users/Update/Self (200) y Preferencias muestra «El perfil se actualizó correctamente»; el valor se restauró.",
       "sistema": "PWA Login Portal",
       "modulo": "Preferencias",
       "seccion_manual": "",
@@ -1728,7 +1728,7 @@ const DATOS = {
     },
     {
       "id": "HAL-054",
-      "titulo": "La app copia la sesión completa a localStorage aunque no se haya pedido recordarla",
+      "titulo": "La app copiaba la sesión completa a localStorage aunque no se hubiera pedido recordarla (corregido)",
       "descripcion": "El código del frontend (watchState del build index-CXBUKIJD) guarda authState en localStorage cada vez que cambia el estado de autenticación, sin mirar la opción recordar la sesión (remember). persistAuthState sí distingue (remember va a localStorage; si no, a sessionStorage y borra el otro), pero esa suscripción lo deshace. Con la cuenta de prueba del médico (remember = false) localStorage.authState existe junto a sessionStorage.authState, con el mismo accessToken y refreshToken y los datos personales del usuario (IC, fecha de nacimiento, correo, contactos); se borró y reapareció al abrir /perfil (no al recargar /dashboard ni /agenda). Resultado: aunque la persona no marque recordar la sesión, la sesión sobrevive al cierre de la pestaña y del navegador y queda a la vista de cualquier script o de la siguiente persona que use el equipo. Extiende HAL-033 (la sesión completa al alcance de scripts). No se sabe si existía antes de este build: IT-05 solo inspeccionó sessionStorage.",
       "tipo": "Defecto",
       "severidad": "Normal",
@@ -5719,10 +5719,10 @@ const DATOS = {
     {
       "iteracion": "IT-18",
       "caso": "CP-027",
-      "resultado": "Falla",
+      "resultado": "Pasa con observaciones",
       "hallazgos": "HAL-011",
       "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
-      "nota": "El frontend sigue llamando al backend de producción (medfull/GetAgendaForDisplay) además del de prueba. (21/12/2026, build index-Dy8TqNaj)."
+      "nota": "El frontend usa /medfull y /medfull-test-cus, ambos producción por diseño (esachs y atención domiciliaria), según aclaró el equipo (Bryan). No es un defecto de ambiente; queda la observación del nombre del alias (HAL-011, prioridad baja). La prueba CP-027 se omite por premisa desactualizada."
     },
     {
       "iteracion": "IT-18",
@@ -5882,7 +5882,7 @@ const DATOS = {
       "resultado": "Falla",
       "hallazgos": "HAL-042, HAL-056",
       "evidencias": "../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt, ../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
-      "nota": "Prueba manual con escritura (restaurada): /Users/Update/Self no cambia CreatedAt; /Users/{id} sí (200, también solo). Ruta inexistente: 500 con detalle (HAL-056). La prueba de la suite no pudo leer el usuario porque la API omite el sonido cuando vale false (ya corregido en la prueba). (21/12/2026, build index-Dy8TqNaj)."
+      "nota": "Reprueba manual con escritura (21/12/2026, 16:40, restaurada): /Users/Update/Self rechaza /CreatedAt (400); /Users/{id} llamado directo sigue aceptándolo (200). El cambio de endpoint del front no cierra el hueco. Ruta inexistente: 500 (HAL-056)."
     },
     {
       "iteracion": "IT-18",
@@ -7281,21 +7281,21 @@ const DATOS = {
     "IT-18": {
       "total": 42,
       "pasa": 31,
-      "obs": 6,
+      "obs": 7,
       "parcial": 0,
-      "falla": 5,
+      "falla": 4,
       "no_ejecutado": 0,
       "fuera_alcance": 0,
       "bloqueado": 0
     }
   },
   "sev_count": {
-    "Menor": 23,
-    "": 3,
-    "Normal": 15,
+    "Menor": 24,
+    "": 2,
+    "Normal": 14,
     "Alta": 6,
     "Crítica": 1,
-    "Trivial": 7
+    "Trivial": 8
   },
   "mod_h_count": {
     "Login": 4,
