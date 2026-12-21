@@ -1,13 +1,13 @@
 # Hallazgos abiertos para corregir
 
-Generado el 21/12/2026 desde `03_TESTING/datos` · última iteración **IT-18** (2026-12-21) sobre build index-Dy8TqNaj (publicado el 21/12, 12:43 hora de Chile) · 14 hallazgos activos.
+Generado el 21/12/2026 desde `03_TESTING/datos` · última iteración **IT-18** (2026-12-21) sobre build index-Dy8TqNaj (publicado el 21/12, 12:43 hora de Chile) · 13 hallazgos activos.
 
 Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están en `03_TESTING/evidencias/`; el detalle completo y el historial, en el panel (`index.html`, sección Hallazgos).
 
 | Quién corrige | Hallazgos | IDs |
 |---|---|---|
 | Servidor de identidad | 3 | HAL-041, HAL-046, HAL-047 |
-| Backend (API) | 3 | HAL-033, HAL-042, HAL-056 |
+| Backend (API) | 2 | HAL-033, HAL-056 |
 | Infraestructura (Azure) | 2 | HAL-055, HAL-034 |
 | Frontend | 7 | HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-029, HAL-022 |
 | Backend (API Management) | 1 | HAL-057 |
@@ -60,17 +60,6 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Última reprueba:** IT-16 (16/12/2026): Persiste: sessionStorage sigue guardando el refresh token y datos personales (la prueba falla).
 - **Evidencias recientes:** `EV-IT15-SEGURIDAD-02_build_y_sesion.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
 - **Prueba automática:** `modulos/doctor/sesion.spec.ts:19` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-033"` (PowerShell, en `03_TESTING\pruebas`)
-
-### HAL-042 · La API de usuarios acepta cambiar campos de auditoría (CreatedAt)
-
-**Normal** · prioridad Alta · Confirmado · módulo Seguridad · detectado en IT-07
-
-- **Qué se observó:** PATCH /admin/v2/api/Users/{id} acepta JSON Patch sobre cualquier ruta: un cambio que mezcla un campo permitido (IsNotificationSoundActive) y uno de auditoría (CreatedAt) respondió 200 y CreatedAt quedó en 1999-12-31. Se restauró. No se probaron roles, identificadores ni membresías, que podrían estar igual de expuestos.
-- **Por qué importa:** El backend aplica cualquier cambio que el usuario envíe sobre su propio registro, incluso en campos que solo el sistema debería tocar. Si lo mismo vale para roles o membresías, un usuario podría darse permisos; eso no se probó.
-- **Qué hacer:** Aplicar la misma lista de rutas editables de /Users/Update/Self en PATCH /Users/{id} (o cerrarlo al titular) y rechazar /CreatedAt, /UpdatedAt y /DeletedAt; el front también los incluye en su lista y debe quitarlos.
-- **Última reprueba:** IT-18 (21/12/2026): Persiste; reprobado a las 16:40 y de nuevo a las 17:56 tras el reporte de corrección de Jordhan. El front ya usa PATCH /Users/Update/Self, que rechaza /CreatedAt (400): bien. Pero PATCH /Users/{id}, llamado directo con sesión válida, sigue aceptándolo (200, cambió y se restauró). Cambiar el endpoint del front no cierra el hueco: el endpoint vulnerable sigue expuesto y el cliente no es una barrera de seguridad. Falta rechazarlo en /Users/{id}.
-- **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/escrituras/escrituras.spec.ts:176` — Falla en IT-18. Para repetirla: `powershell -ExecutionPolicy Bypass -File .\ejecutar_pruebas.ps1 -Escrituras -Solo "HAL-042"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-056 · PATCH de perfil con una ruta inexistente responde 500 y muestra el objeto del usuario
 
