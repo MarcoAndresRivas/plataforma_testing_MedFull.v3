@@ -1,0 +1,21 @@
+EV-IT18-SUITE-01 · Resultados de la suite automática (21/12/2026, build index-Dy8TqNaj)
+
+Corrida completa con escrituras (inicio 2026-12-21T15:54:53Z UTC, 736 s): 73 pruebas · 58 pasan · 11 fallan · 4 se omiten.
+Aviso: durante la corrida se hicieron pruebas manuales de escritura con la misma cuenta de prueba (sonido de notificaciones y CreatedAt, restauradas). No afectaron los resultados de HAL-053, que pasa.
+
+Fallas:
+- HAL-011 · CP-027: el frontend llama al backend de producción (medfull/GetAgendaForDisplay).
+- HAL-014: «Últimas Agendadas:» sigue apareciendo (esperado 0, obtenido 1).
+- HAL-029: la cuenta del facilitador aparece en la lista (1 botón) y 0 botones marcados para lector de pantalla.
+- HAL-033 · CP-038: sessionStorage guarda refreshToken, IC y BirthDate.
+- HAL-034: Access-Control-Allow-Origin: * ante un origen ajeno.
+- HAL-035: solo la API responde sin nosniff (401 en /admin/v2/api/Services); el sitio ya cumple.
+- HAL-041: el bundle /assets/index-Dy8TqNaj.js publica identityClientSecret con valor (no mostrado).
+- HAL-046: /Account/Register responde 200 con el formulario.
+- HAL-047: faltan HSTS y CSP, X-Powered-By ASP.NET y se anuncian implicit y password.
+- HAL-051: Sentry con environment «production», Replay al 10 % y métricas de ejemplo.
+- HAL-042: la prueba no pudo leer el usuario (la API omite IsNotificationSoundActive cuando vale false). Error de la prueba, ya corregido; el hallazgo se verificó a mano (EV-IT18-SEGURIDAD-01).
+
+Pasa: HAL-053 (Preferencias guarda con PATCH /Users/Update/Self), HAL-052, HAL-054, HAL-024, 043, 044, 045, 049.
+Se omiten: HAL-010, HAL-012, HAL-025 y CP-020.
+Escrituras: 10, ninguna cortada hacia producción (EV-IT18-ESCRITURAS-02_suite.txt).

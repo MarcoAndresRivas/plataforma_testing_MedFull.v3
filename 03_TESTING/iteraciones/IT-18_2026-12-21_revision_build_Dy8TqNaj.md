@@ -6,7 +6,7 @@
 | Aplicación | https://proud-river-0dbcd9e0f.5.azurestaticapps.net |
 | Versión | build `index-Dy8TqNaj` (Last-Modified 21/12/2026 15:43 GMT), nuevo respecto de `index-CZWxMnP3` |
 | Cuentas | Médico y facilitador de prueba, sesiones del 21/12 |
-| Alcance | Reprueba dirigida de HAL-053, HAL-042 y HAL-029 y comprobaciones de infraestructura y backend. No se corrió la suite completa |
+| Alcance | Suite completa con escrituras (73 pruebas: 58 pasan, 11 fallan, 4 se omiten) y reprueba manual dirigida de HAL-053, HAL-042 y HAL-029 |
 
 ## 1. Resumen
 - **HAL-053 corregido y verificado.** La app ahora guarda el perfil con `PATCH /Users/Update/Self` (200). En Preferencias, «Sonido en notificaciones» guarda con el aviso «El perfil se actualizó correctamente» y el valor se restauró (`EV-IT18-HAL053-01_preferencias_guarda.png`).
@@ -15,14 +15,14 @@
 - **HAL-035 mejora.** El sitio ya trae `nosniff`, HSTS, `X-Frame-Options` y CSP en sus 404; las APIs no.
 - **Nuevo: HAL-056.** Un PATCH con una ruta inexistente responde 500 con el objeto del usuario.
 - Sin cambios: HAL-011, 034, 041, 046, 047, 051 y 055.
-- Sin reprobar (falta la suite completa): HAL-013, 014, 022 y 033.
+- Con la suite: HAL-014 y HAL-033 persisten; HAL-013 y HAL-022 son de diseño y no cambian.
 
 ## 2. Detalle
-Ver `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`.
+Suite: `EV-IT18-SUITE-01_resultados.txt`. Pruebas manuales: `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`.
 
 ## 3. Pendiente
-- Suite completa de IT-18. PowerShell, carpeta `C:\Users\ALESKADATA\OneDrive\Desktop\PROYECTOS\MEDFULL\plataforma_testing_MedFull.v3\03_TESTING\pruebas`:
+- Volver a correr solo la prueba de HAL-042 (ya corregida). PowerShell, carpeta `C:\Users\ALESKADATA\OneDrive\Desktop\PROYECTOS\MEDFULL\plataforma_testing_MedFull.v3\03_TESTING\pruebas`:
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\ejecutar_pruebas.ps1 -Iteracion IT-18 -Escrituras
+$env:QA_ESCRITURAS=1; npx playwright test --project=escrituras -g "HAL-042"
 ```
 - Acceso de lectura al backend para cerrar HAL-029.
