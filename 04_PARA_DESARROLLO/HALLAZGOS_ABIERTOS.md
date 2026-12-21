@@ -1,6 +1,6 @@
 # Hallazgos abiertos para corregir
 
-Generado el 21/12/2026 desde `03_TESTING/datos` · última iteración **IT-18** (2026-12-21) sobre build index-Dy8TqNaj (publicado el 21/12, 12:43 hora de Chile) · 15 hallazgos activos.
+Generado el 21/12/2026 desde `03_TESTING/datos` · última iteración **IT-18** (2026-12-21) sobre build index-Dy8TqNaj (publicado el 21/12, 12:43 hora de Chile) · 14 hallazgos activos.
 
 Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están en `03_TESTING/evidencias/`; el detalle completo y el historial, en el panel (`index.html`, sección Hallazgos).
 
@@ -11,7 +11,6 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 | Infraestructura (Azure) | 2 | HAL-055, HAL-034 |
 | Frontend | 7 | HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-029, HAL-022 |
 | Backend (API Management) | 1 | HAL-057 |
-| Infraestructura (Azure) / Documentación | 1 | HAL-011 |
 
 ## Servidor de identidad
 
@@ -192,17 +191,3 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Última reprueba:** IT-18 (21/12/2026): Persiste: sin nosniff ni HSTS en respuestas 200, 401 y 404 de admin y medfull, y con X-Powered-By (comprobado con sesión del médico).
 - **Evidencias recientes:** `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`, `EV-IT05-SEGURIDAD-01_encabezados_http.txt`
 - **Prueba automática:** `modulos/publico/seguridad.spec.ts:40` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-057"` (PowerShell, en `03_TESTING\pruebas`)
-
-
-## Infraestructura (Azure) / Documentación
-
-### HAL-011 · El alias «medfull-test-cus» tiene nombre engañoso (es una segunda API de producción)
-
-**Trivial** · prioridad Baja · Confirmado · módulo Global · detectado en IT-03
-
-- **Qué se observó:** El frontend usa dos aliases de la API en producción: /medfull (trabajo con esachs) y /medfull-test-cus (plataforma de atención domiciliaria). El equipo aclara que ambos son producción: medfull-test-cus no apunta a otro ambiente; el nombre quedó así en API Manager tras una migración (us-east a central-us) y el desacople de MedfullCore en dos APIs para balancear carga. No es un defecto de ambiente; queda como observación de nombre y documentación. (La correspondencia de cada alias con su base de datos no es verificable desde fuera; se toma de lo informado por el equipo.)
-- **Por qué importa:** El nombre «test» en un alias de producción se presta a confusión al leer el código o el tráfico; por eso se marcó. Aclarado el diseño por el equipo, el único residuo es de claridad, no de datos ni de ambiente.
-- **Qué hacer:** Opcional (prioridad baja): renombrar el alias «medfull-test-cus» para que no parezca un ambiente de prueba, o dejar documentado en el repositorio que ambos aliases son producción (esachs y atención domiciliaria). No hay cambio de código de la app pendiente.
-- **Última reprueba:** IT-18 (21/12/2026): Persiste: medfullTestUrl sigue en el build nuevo (5 usos).
-- **Evidencias recientes:** `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/doctor/global.spec.ts:22` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-011"` (PowerShell, en `03_TESTING\pruebas`)
