@@ -8,8 +8,9 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 |---|---|---|
 | Servidor de identidad | 3 | HAL-041, HAL-046, HAL-047 |
 | Backend (API) | 3 | HAL-033, HAL-042, HAL-056 |
-| Infraestructura (Azure) | 3 | HAL-055, HAL-034, HAL-035 |
+| Infraestructura (Azure) | 2 | HAL-055, HAL-034 |
 | Frontend | 8 | HAL-011, HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-022, HAL-029 |
+| Backend (API Management) | 1 | HAL-035 |
 
 ## Servidor de identidad
 
@@ -103,16 +104,6 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Evidencias recientes:** `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
 - **Prueba automática:** `modulos/publico/seguridad.spec.ts:51` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-034"` (PowerShell, en `03_TESTING\pruebas`)
 
-### HAL-035 · Respuestas de error del sitio y de la API sin nosniff ni HSTS
-
-**Menor** · prioridad Baja · Confirmado · módulo Seguridad · detectado en IT-05
-
-- **Qué se observó:** index.html, JS y CSS traen X-Content-Type-Options: nosniff y HSTS, pero las respuestas 404 del sitio (recurso inexistente, favicon) y las de la API no los traen. La API además expone X-Powered-By: ASP.NET y por http:// responde 404 en vez de redirigir.
-- **Qué hacer:** Frontend (casi listo): agregar los encabezados también a los 404 de archivos inexistentes (por ejemplo, una responseOverrides de 404 en staticwebapp.config.json que sirva una página con los encabezados). Backend (pendiente): política global en API Management con nosniff y HSTS, y quitar X-Powered-By.
-- **Última reprueba:** IT-18 (21/12/2026): Persiste en parte: el sitio ya responde 404 con nosniff, HSTS, X-Frame-Options y CSP; las APIs siguen sin nosniff ni HSTS y con X-Powered-By.
-- **Evidencias recientes:** `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/publico/seguridad.spec.ts:40` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-035"` (PowerShell, en `03_TESTING\pruebas`)
-
 
 ## Frontend
 
@@ -197,3 +188,16 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Última reprueba:** IT-18 (21/12/2026): Persiste: con el build nuevo y sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto; el backend ya la entrega sin él (2 médicos). Falta revisar el código del backend.
 - **Evidencias recientes:** `EV-IT17-HAL029-02_auditoria_descartar_error_propio.txt`, `EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
 - **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:119` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-029"` (PowerShell, en `03_TESTING\pruebas`)
+
+
+## Backend (API Management)
+
+### HAL-035 · Las respuestas de las APIs no traen nosniff ni HSTS (el sitio ya los trae)
+
+**Menor** · prioridad Baja · Confirmado · módulo Seguridad · detectado en IT-05
+
+- **Qué se observó:** El sitio ya responde con X-Content-Type-Options: nosniff, HSTS, X-Frame-Options y CSP, también en sus 404. Las dos APIs (admin y medfull) no traen nosniff ni HSTS en ninguna respuesta (200, 401 ni 404) y exponen X-Powered-By: ASP.NET; por http:// la API responde 404 en vez de redirigir. Es de impacto bajo: son respuestas JSON.
+- **Qué hacer:** Solo backend, prioridad baja: política global en API Management (set-header en la salida) con nosniff y HSTS, y quitar X-Powered-By. El frontend ya está corregido.
+- **Última reprueba:** IT-18 (21/12/2026): Corregido en parte: el sitio ya cumple (nosniff, HSTS, X-Frame-Options y CSP en sus 404). Faltan solo las APIs: sin nosniff ni HSTS en respuestas 200, 401 y 404 de admin y medfull, y con X-Powered-By (comprobado con sesión del médico). Impacto bajo; es la parte de backend ya conocida.
+- **Evidencias recientes:** `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
+- **Prueba automática:** `modulos/publico/seguridad.spec.ts:40` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-035"` (PowerShell, en `03_TESTING\pruebas`)

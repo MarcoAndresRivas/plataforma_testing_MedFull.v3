@@ -54,8 +54,8 @@ app.Use(async (c, n) => { c.Response.Headers["X-Frame-Options"]="DENY";
 ```
 - Verificar: una petición OPTIONS con `Origin` ajeno no debe devolver `Access-Control-Allow-Origin: *`.
 
-## HAL-035 — Encabezados de seguridad en 404 y APIs
-- Estado (IT-18): el sitio ya los trae; faltan las APIs.
+## HAL-035 — Encabezados de seguridad en las APIs (prioridad baja)
+- Estado (IT-18): el sitio ya los trae, también en sus 404. Falta solo backend: ninguna respuesta de las APIs trae nosniff ni HSTS, y todas traen X-Powered-By.
 - Sitio (`staticwebapp.config.json`):
 ```json
 { "globalHeaders": { "X-Content-Type-Options": "nosniff",

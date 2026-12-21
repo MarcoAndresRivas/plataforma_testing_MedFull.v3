@@ -1310,17 +1310,17 @@ const DATOS = {
     },
     {
       "id": "HAL-035",
-      "titulo": "Respuestas de error del sitio y de la API sin nosniff ni HSTS",
-      "descripcion": "index.html, JS y CSS traen X-Content-Type-Options: nosniff y HSTS, pero las respuestas 404 del sitio (recurso inexistente, favicon) y las de la API no los traen. La API además expone X-Powered-By: ASP.NET y por http:// responde 404 en vez de redirigir.",
+      "titulo": "Las respuestas de las APIs no traen nosniff ni HSTS (el sitio ya los trae)",
+      "descripcion": "El sitio ya responde con X-Content-Type-Options: nosniff, HSTS, X-Frame-Options y CSP, también en sus 404. Las dos APIs (admin y medfull) no traen nosniff ni HSTS en ninguna respuesta (200, 401 ni 404) y exponen X-Powered-By: ASP.NET; por http:// la API responde 404 en vez de redirigir. Es de impacto bajo: son respuestas JSON.",
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff (suite). IT-08 (30/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff; la API sigue con X-Powered-By (suite). IT-10 (01/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (suite y revisión HTTP). IT-11 (03/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff; http:// de la API responde 404 (suite y revisión HTTP). IT-12 (03/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (prueba [HAL-035] falla). IT-13 (07/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (prueba [HAL-035] falla). IT-14 (10/12/2026): Persiste: el 404 del sitio y las respuestas de la API sin token siguen sin nosniff (prueba [HAL-035] falla); además /favicon.ico responde 404 en cada carga. IT-15 (14/12/2026): Persiste: el 404 del sitio sigue sin nosniff, sin HSTS y sin CSP, igual que las respuestas de la API sin token (prueba [HAL-035] falla); /favicon.ico responde 404. IT-16 (16/12/2026): Corregido en parte: el frontend ya trae nosniff y HSTS; siguen sin ellos el 404 de archivos inexistentes del sitio y todo el backend. IT-17 (18/12/2026): Persiste: sin cambios en frontend (404 de archivos) ni backend. IT-18 (21/12/2026): Persiste en parte: el sitio ya responde 404 con nosniff, HSTS, X-Frame-Options y CSP; las APIs siguen sin nosniff ni HSTS y con X-Powered-By.",
+      "nota_estado": "Detectado en IT-05 (27/11/2026). IT-06 (27/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff (suite). IT-08 (30/11/2026): Persiste: el 404 del sitio y la API siguen sin nosniff; la API sigue con X-Powered-By (suite). IT-10 (01/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (suite y revisión HTTP). IT-11 (03/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff; http:// de la API responde 404 (suite y revisión HTTP). IT-12 (03/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (prueba [HAL-035] falla). IT-13 (07/12/2026): Persiste: el 404 del sitio y las respuestas de la API siguen sin nosniff (prueba [HAL-035] falla). IT-14 (10/12/2026): Persiste: el 404 del sitio y las respuestas de la API sin token siguen sin nosniff (prueba [HAL-035] falla); además /favicon.ico responde 404 en cada carga. IT-15 (14/12/2026): Persiste: el 404 del sitio sigue sin nosniff, sin HSTS y sin CSP, igual que las respuestas de la API sin token (prueba [HAL-035] falla); /favicon.ico responde 404. IT-16 (16/12/2026): Corregido en parte: el frontend ya trae nosniff y HSTS; siguen sin ellos el 404 de archivos inexistentes del sitio y todo el backend. IT-17 (18/12/2026): Persiste: sin cambios en frontend (404 de archivos) ni backend. IT-18 (21/12/2026): Corregido en parte: el sitio ya cumple (nosniff, HSTS, X-Frame-Options y CSP en sus 404). Faltan solo las APIs: sin nosniff ni HSTS en respuestas 200, 401 y 404 de admin y medfull, y con X-Powered-By (comprobado con sesión del médico). Impacto bajo; es la parte de backend ya conocida.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
-      "accion_sugerida": "Frontend (casi listo): agregar los encabezados también a los 404 de archivos inexistentes (por ejemplo, una responseOverrides de 404 en staticwebapp.config.json que sirva una página con los encabezados). Backend (pendiente): política global en API Management con nosniff y HSTS, y quitar X-Powered-By.",
+      "accion_sugerida": "Solo backend, prioridad baja: política global en API Management (set-header en la salida) con nosniff y HSTS, y quitar X-Powered-By. El frontend ya está corregido.",
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-05",
       "casos": "CP-034",
@@ -1328,7 +1328,7 @@ const DATOS = {
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
-      "corrige_en": "Infraestructura (Azure)"
+      "corrige_en": "Backend (API Management)"
     },
     {
       "id": "HAL-036",

@@ -27,6 +27,7 @@ Sin copiar tokens, claves ni cookies. Escrituras solo con la cuenta de prueba de
 6. Servidor y APIs (sin sesión)
 - Sitio, 404 de archivo inexistente: ahora con X-Content-Type-Options: nosniff, Strict-Transport-Security max-age=31536000; includeSubDomains, X-Frame-Options: DENY y Content-Security-Policy (HAL-035, parte del sitio, corregida).
 - API medfull, 404: sin nosniff ni HSTS; X-Powered-By: ASP.NET (HAL-035, parte backend, persiste).
+- Con sesión del médico, respuestas de las APIs: admin 200 (Users/{id}, Services), medfull 200 (GetAgendaForDisplay), admin 404 y admin 401: ninguna trae nosniff ni HSTS y todas traen X-Powered-By: ASP.NET. La falta afecta a todas las respuestas de las dos APIs, no solo a los errores. Impacto bajo (JSON).
 - OPTIONS /admin/v2/api/Users con Origin ajeno: 200, Access-Control-Allow-Origin: * (HAL-034).
 - Identidad: /Account/Register 200, POST con JSON vacío 500; sin HSTS ni CSP; X-Powered-By; grants implicit y password anunciados (HAL-046, HAL-047).
 - dsalud-comm-prod.azurewebsites.net: no resuelve (HAL-055). La Agenda y Preferencias muestran «No se pudieron recuperar las conversaciones.».
