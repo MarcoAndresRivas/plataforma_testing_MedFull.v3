@@ -9,9 +9,9 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 | Servidor de identidad | 3 | HAL-041, HAL-046, HAL-047 |
 | Backend (API) | 3 | HAL-033, HAL-042, HAL-056 |
 | Infraestructura (Azure) | 2 | HAL-055, HAL-034 |
-| Frontend | 7 | HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-022, HAL-029 |
-| Infraestructura (Azure) / Documentación | 1 | HAL-011 |
+| Frontend | 7 | HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-029, HAL-022 |
 | Backend (API Management) | 1 | HAL-057 |
+| Infraestructura (Azure) / Documentación | 1 | HAL-011 |
 
 ## Servidor de identidad
 
@@ -160,6 +160,16 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Evidencias recientes:** `EV-IT15-DASHBOARD-02_tarjetas_chat_sin_servicio.png`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT16-DASHBOARD-01_tarjetas.png`
 - **Prueba automática:** `modulos/doctor/dashboard.spec.ts:24` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-014"` (PowerShell, en `03_TESTING\pruebas`)
 
+### HAL-029 · El facilitador aparece en su propia lista de médicos
+
+**Menor** · prioridad Baja · Confirmado · módulo Agenda · detectado en IT-04
+
+- **Qué se observó:** El panel de médicos de Agenda, Disponibilidad y Chat incluye la cuenta del propio facilitador («Facilitador Clinic») junto a los médicos que representa. Los botones de la lista no indican cuál está elegido a un lector de pantalla.
+- **Qué hacer:** En el front, quitar la cuenta propia de doctorOptions o no elegirla por defecto (selectDefaultDoctor).
+- **Última reprueba:** IT-18 (21/12/2026): Persiste: con el build nuevo y sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto; el backend ya la entrega sin él (2 médicos), confirmado. Se corrige solo en el front (doctorOptions/selectDefaultDoctor); no depende del código del backend.
+- **Evidencias recientes:** `EV-IT17-HAL029-02_auditoria_descartar_error_propio.txt`, `EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
+- **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:119` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-029"` (PowerShell, en `03_TESTING\pruebas`)
+
 ### HAL-022 · El panel derecho del login es un bloque azul vacío
 
 **Trivial** · prioridad Baja · Confirmado · módulo Login · detectado en IT-03
@@ -168,30 +178,6 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** Agregar la imagen o el contenido previsto, o quitar el panel.
 - **Última reprueba:** IT-16 (16/12/2026): Persiste: el panel derecho del login sigue siendo un bloque azul vacío.
 - **Evidencias recientes:** `EV-IT15-RECUPERACION-01_pagina_recuperar_contrasena.png`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-LOGIN-01_panel_derecho.png`
-
-### HAL-029 · El facilitador aparece en su propia lista de médicos
-
-**Sin severidad** · prioridad Baja · Confirmado · módulo Agenda · detectado en IT-04
-
-- **Qué se observó:** El panel de médicos de Agenda, Disponibilidad y Chat incluye la cuenta del propio facilitador («Facilitador Clinic») junto a los médicos que representa. Los botones de la lista no indican cuál está elegido a un lector de pantalla.
-- **Qué hacer:** En el front, quitar la cuenta propia de doctorOptions o no elegirla por defecto (selectDefaultDoctor).
-- **Última reprueba:** IT-18 (21/12/2026): Persiste: con el build nuevo y sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto; el backend ya la entrega sin él (2 médicos). Falta revisar el código del backend.
-- **Evidencias recientes:** `EV-IT17-HAL029-02_auditoria_descartar_error_propio.txt`, `EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:119` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-029"` (PowerShell, en `03_TESTING\pruebas`)
-
-
-## Infraestructura (Azure) / Documentación
-
-### HAL-011 · El alias «medfull-test-cus» tiene nombre engañoso (es una segunda API de producción)
-
-**Menor** · prioridad Baja · Confirmado · módulo Global · detectado en IT-03
-
-- **Qué se observó:** El frontend usa dos aliases de la API en producción: /medfull (trabajo con esachs) y /medfull-test-cus (plataforma de atención domiciliaria). El equipo aclara que ambos son producción: medfull-test-cus no apunta a otro ambiente; el nombre quedó así en API Manager tras una migración (us-east a central-us) y el desacople de MedfullCore en dos APIs para balancear carga. No es un defecto de ambiente; queda como observación de nombre y documentación. (La correspondencia de cada alias con su base de datos no es verificable desde fuera; se toma de lo informado por el equipo.)
-- **Por qué importa:** El nombre «test» en un alias de producción se presta a confusión al leer el código o el tráfico; por eso se marcó. Aclarado el diseño por el equipo, el único residuo es de claridad, no de datos ni de ambiente.
-- **Qué hacer:** Opcional (prioridad baja): renombrar el alias «medfull-test-cus» para que no parezca un ambiente de prueba, o dejar documentado en el repositorio que ambos aliases son producción (esachs y atención domiciliaria). No hay cambio de código de la app pendiente.
-- **Última reprueba:** IT-18 (21/12/2026): Persiste: medfullTestUrl sigue en el build nuevo (5 usos).
-- **Evidencias recientes:** `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/doctor/global.spec.ts:22` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-011"` (PowerShell, en `03_TESTING\pruebas`)
 
 
 ## Backend (API Management)
@@ -206,3 +192,17 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Última reprueba:** IT-18 (21/12/2026): Persiste: sin nosniff ni HSTS en respuestas 200, 401 y 404 de admin y medfull, y con X-Powered-By (comprobado con sesión del médico).
 - **Evidencias recientes:** `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`, `EV-IT05-SEGURIDAD-01_encabezados_http.txt`
 - **Prueba automática:** `modulos/publico/seguridad.spec.ts:40` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-057"` (PowerShell, en `03_TESTING\pruebas`)
+
+
+## Infraestructura (Azure) / Documentación
+
+### HAL-011 · El alias «medfull-test-cus» tiene nombre engañoso (es una segunda API de producción)
+
+**Trivial** · prioridad Baja · Confirmado · módulo Global · detectado en IT-03
+
+- **Qué se observó:** El frontend usa dos aliases de la API en producción: /medfull (trabajo con esachs) y /medfull-test-cus (plataforma de atención domiciliaria). El equipo aclara que ambos son producción: medfull-test-cus no apunta a otro ambiente; el nombre quedó así en API Manager tras una migración (us-east a central-us) y el desacople de MedfullCore en dos APIs para balancear carga. No es un defecto de ambiente; queda como observación de nombre y documentación. (La correspondencia de cada alias con su base de datos no es verificable desde fuera; se toma de lo informado por el equipo.)
+- **Por qué importa:** El nombre «test» en un alias de producción se presta a confusión al leer el código o el tráfico; por eso se marcó. Aclarado el diseño por el equipo, el único residuo es de claridad, no de datos ni de ambiente.
+- **Qué hacer:** Opcional (prioridad baja): renombrar el alias «medfull-test-cus» para que no parezca un ambiente de prueba, o dejar documentado en el repositorio que ambos aliases son producción (esachs y atención domiciliaria). No hay cambio de código de la app pendiente.
+- **Última reprueba:** IT-18 (21/12/2026): Persiste: medfullTestUrl sigue en el build nuevo (5 usos).
+- **Evidencias recientes:** `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
+- **Prueba automática:** `modulos/doctor/global.spec.ts:22` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-011"` (PowerShell, en `03_TESTING\pruebas`)
