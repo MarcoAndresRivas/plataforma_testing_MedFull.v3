@@ -79,7 +79,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué se observó:** En /admin/v2/api/Users/Update/Self, un parche con una ruta que no existe (por ejemplo /CampoQueNoExiste) responde 500; el cuerpo incluye FailedOperation (la operación enviada) y AffectedObject (el registro del usuario) en vez de un 400 con un mensaje simple.
 - **Por qué importa:** Un 500 con datos internos delata detalles de la implementación y mezcla un error de entrada del usuario con una falla del servidor.
 - **Qué hacer:** En el backend, validar la ruta del parche en /Users/{id} y responder 400 con un mensaje corto; no devolver el objeto afectado (como ya hace /Users/Update/Self).
-- **Última reprueba:** IT-19 (22/12/2026): Verificado en el build index-7Yhf3HjR. PATCH /Users/Update/Self (el endpoint de la app) con una ruta inexistente ahora responde 400 limpio, sin FailedOperation ni el objeto del usuario. El endpoint anterior /Users/{id} todavía responde 500 con el objeto, pero es el mismo endpoint heredado que el equipo aceptó en HAL-042.
+- **Última reprueba:** IT-19 (22/12/2026): En el build index-7Yhf3HjR, /Users/Update/Self ya responde 400 limpio (hecho). Falta /Users/{id}, que con una ruta inexistente todavía responde 500 y devuelve el objeto del usuario. El equipo decide corregirlo (no se da por aceptado). Para pasar: /Users/{id} debe responder 400 limpio, sin el objeto.
 - **Evidencias recientes:** `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`, `EV-IT19-HAL056-01_patch_ruta_inexistente.txt`
 
 

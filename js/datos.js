@@ -1778,7 +1778,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Media",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-18 (21/12/2026), build index-Dy8TqNaj, con la sesión del médico de prueba. Prueba manual de solo lectura sobre el propio registro; no cambió ningún dato. IT-19 (22/12/2026): Verificado en el build index-7Yhf3HjR. PATCH /Users/Update/Self (el endpoint de la app) con una ruta inexistente ahora responde 400 limpio, sin FailedOperation ni el objeto del usuario. El endpoint anterior /Users/{id} todavía responde 500 con el objeto, pero es el mismo endpoint heredado que el equipo aceptó en HAL-042. IT-19 (22/12/2026): Reabierto para corregir el endpoint heredado (no se da por aceptado). Hecho: /Users/Update/Self responde 400 limpio. Falta: /Users/{id} con una ruta inexistente todavía responde 500 con el objeto del usuario. Para pasar: que /Users/{id} responda 400 limpio, sin el objeto.",
+      "nota_estado": "Detectado en IT-18 (21/12/2026), build index-Dy8TqNaj, con la sesión del médico de prueba. Prueba manual de solo lectura sobre el propio registro; no cambió ningún dato. IT-19 (22/12/2026): En el build index-7Yhf3HjR, /Users/Update/Self ya responde 400 limpio (hecho). Falta /Users/{id}, que con una ruta inexistente todavía responde 500 y devuelve el objeto del usuario. El equipo decide corregirlo (no se da por aceptado). Para pasar: /Users/{id} debe responder 400 limpio, sin el objeto.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
