@@ -144,8 +144,8 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 - **Qué se observó:** El panel de médicos de Agenda, Disponibilidad y Chat incluye la cuenta del propio facilitador («Facilitador Clinic») junto a los médicos que representa. Los botones de la lista no indican cuál está elegido a un lector de pantalla.
 - **Qué hacer:** En el front, quitar la cuenta propia de doctorOptions o no elegirla por defecto (selectDefaultDoctor).
-- **Última reprueba:** IT-18 (21/12/2026): Persiste: con el build nuevo y sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto; el backend ya la entrega sin él (2 médicos), confirmado. Se corrige solo en el front (doctorOptions/selectDefaultDoctor); no depende del código del backend.
-- **Evidencias recientes:** `EV-IT17-HAL029-02_auditoria_descartar_error_propio.txt`, `EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
+- **Última reprueba:** IT-19 (22/12/2026): Persiste en el build nuevo index-f4MFZ1ug. Con sesión de facilitador: la lista de Agenda muestra la cuenta del propio facilitador y queda elegida por defecto (0 botones marcados para lector de pantalla). El backend entrega 2 médicos, sin el facilitador; el código del front (doctorOptions/selectDefaultDoctor) sigue igual. Jordhan reporta corregido, pero el arreglo no está en lo publicado.
+- **Evidencias recientes:** `EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`, `EV-IT19-HAL029-01_facilitador_en_lista_f4MFZ1ug.png`
 - **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:119` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-029"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-022 · El panel derecho del login es un bloque azul vacío

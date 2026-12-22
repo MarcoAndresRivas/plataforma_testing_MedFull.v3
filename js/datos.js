@@ -1184,7 +1184,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad). IT-08 (30/11/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia; el frontend no cambió. IT-10 (01/12/2026): Persiste: con el facilitador, en Agenda, su propia cuenta sigue apareciendo en la lista de médicos (1 botón) y, después de elegir un médico, ningún botón lo anuncia como elegido a un lector de pantalla (sin aria-pressed, aria-current ni aria-selected). Prueba nueva [HAL-029]; no se registran nombres. IT-11 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029]). IT-12 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029] falla). IT-13 (07/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-14 (10/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-15 (14/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-16 (16/12/2026): Persiste: el facilitador sigue en su propia lista y ahora queda elegido por defecto; falta decidir si debe aparecer. IT-17 (18/12/2026): Persiste: el backend ya entrega la lista sin el facilitador (2 médicos); la cuenta propia la agrega el front (doctorOptions) y la elige por defecto. Solo se corrige en el front; el arreglo de backend no cambia la pantalla. Auditado: no es error de la prueba. IT-18 (21/12/2026): Persiste: con el build nuevo y sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto; el backend ya la entrega sin él (2 médicos), confirmado. Se corrige solo en el front (doctorOptions/selectDefaultDoctor); no depende del código del backend.",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad). IT-08 (30/11/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia; el frontend no cambió. IT-10 (01/12/2026): Persiste: con el facilitador, en Agenda, su propia cuenta sigue apareciendo en la lista de médicos (1 botón) y, después de elegir un médico, ningún botón lo anuncia como elegido a un lector de pantalla (sin aria-pressed, aria-current ni aria-selected). Prueba nueva [HAL-029]; no se registran nombres. IT-11 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029]). IT-12 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029] falla). IT-13 (07/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-14 (10/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-15 (14/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-16 (16/12/2026): Persiste: el facilitador sigue en su propia lista y ahora queda elegido por defecto; falta decidir si debe aparecer. IT-17 (18/12/2026): Persiste: el backend ya entrega la lista sin el facilitador (2 médicos); la cuenta propia la agrega el front (doctorOptions) y la elige por defecto. Solo se corrige en el front; el arreglo de backend no cambia la pantalla. Auditado: no es error de la prueba. IT-18 (21/12/2026): Persiste: con el build nuevo y sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto; el backend ya la entrega sin él (2 médicos), confirmado. Se corrige solo en el front (doctorOptions/selectDefaultDoctor); no depende del código del backend. IT-19 (22/12/2026): Persiste en el build nuevo index-f4MFZ1ug. Con sesión de facilitador: la lista de Agenda muestra la cuenta del propio facilitador y queda elegida por defecto (0 botones marcados para lector de pantalla). El backend entrega 2 médicos, sin el facilitador; el código del front (doctorOptions/selectDefaultDoctor) sigue igual. Jordhan reporta corregido, pero el arreglo no está en lo publicado.",
       "sistema": "PWA Login Portal",
       "modulo": "Agenda",
       "seccion_manual": "6.1",
@@ -1192,7 +1192,7 @@ const DATOS = {
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-04",
       "casos": "CP-029",
-      "evidencias": "../evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-SUITE-01_resultados.txt, ../evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt, ../evidencias/EV-IT17-HAL029-01_lista_facilitador_con_sesion_nueva.png, ../evidencias/EV-IT17-HAL029-02_auditoria_descartar_error_propio.txt, ../evidencias/EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-SUITE-01_resultados.txt, ../evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt, ../evidencias/EV-IT17-HAL029-01_lista_facilitador_con_sesion_nueva.png, ../evidencias/EV-IT17-HAL029-02_auditoria_descartar_error_propio.txt, ../evidencias/EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt, ../evidencias/EV-IT19-HAL029-01_facilitador_en_lista_f4MFZ1ug.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -7932,7 +7932,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT17-HAL029-01_lista_facilitador_con_sesion_nueva.png",
       "03_TESTING/evidencias/EV-IT17-HAL029-02_auditoria_descartar_error_propio.txt",
       "03_TESTING/evidencias/EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png",
-      "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt"
+      "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "03_TESTING/evidencias/EV-IT19-HAL029-01_facilitador_en_lista_f4MFZ1ug.png"
     ],
     "HAL-030": [
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-01_dashboard.png",
@@ -8172,7 +8173,7 @@ const DATOS = {
     "hallazgos": 55,
     "ejecuciones": 541,
     "iteraciones": 19,
-    "evidencias": 441
+    "evidencias": 442
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -8659,6 +8660,7 @@ const DATOS = {
     "EV-IT19-FACILITADOR-05_disponibilidad_sin_medico.png",
     "EV-IT19-FICHA_CLINICA-01_ficha.png",
     "EV-IT19-FORMULARIOS-01_seccion.png",
+    "EV-IT19-HAL029-01_facilitador_en_lista_f4MFZ1ug.png",
     "EV-IT19-HAL055-01_url_chat_corregida.txt",
     "EV-IT19-INGRESOS-01_seccion.png",
     "EV-IT19-LOGIN-01_pagina_login.png",
