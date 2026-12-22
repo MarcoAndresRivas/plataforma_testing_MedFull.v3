@@ -81,6 +81,36 @@ async function borrarBloquesQA(page: Page, etiqueta: string) {
 }
 
 test.describe('Escrituras', () => {
+  // Red de seguridad (desde IT-19): si la limpieza dentro de una prueba se corta (p. ej. por tiempo en la corrida
+  // larga), este afterEach borra por API cualquier bloque de disponibilidad de prueba que haya quedado, para no
+  // dejar datos en producción. La suite corre en serie (workers: 1), así que ningún bloque de las 22:00 pertenece a
+  // otra prueba en curso. Convención de la suite: los bloques de prueba empiezan a las 22:00 (hora local). Es
+  // best-effort: envuelto en try/catch, nunca hace fallar la prueba.
+  test.afterEach(async ({ page }) => {
+    try {
+      if (!page.url().startsWith('http')) await page.goto('/calendar');
+      const auth = await page.evaluate(() => sessionStorage.getItem('authState'));
+      if (!auth) return;
+      const { accessToken, user } = JSON.parse(auth);
+      if (!accessToken || !user?.UserId) return;
+      const api = 'https://dsaludprod.azure-api.net/admin/v2/api';
+      const headers = { Authorization: `Bearer ${accessToken}` };
+      const dia = 86_400_000;
+      const init = new Date(Date.now() - dia).toISOString();
+      const fin = new Date(Date.now() + 120 * dia).toISOString();
+      const r = await page.request.get(`${api}/Availabilities?userId=${user.UserId}&initDate=${init}&endDate=${fin}`, { headers });
+      if (!r.ok()) return;
+      const bloques = await r.json();
+      for (const b of Array.isArray(bloques) ? bloques : []) {
+        if (/T22:00:00/.test(b.InitDate ?? '') && b.AvailabilityId) {
+          await page.request.fetch(`${api}/Availabilities/${b.AvailabilityId}`, { method: 'DELETE', headers }).catch(() => {});
+        }
+      }
+    } catch {
+      /* la limpieza es best-effort; no debe hacer fallar la prueba */
+    }
+  });
+
   test('[HAL-043] [HAL-045] CP-020 Disponibilidad Teleconsulta: crear, editar y eliminar', async ({ page, escrituras }, info) => {
     // Desde IT-15: en la corrida larga (73 pruebas) la prueba llegó a los 45 s antes del guardado válido y dejó el bloque 22:00 - 22:45; el borrado del «finally» también se corta con el tiempo.
     test.setTimeout(120_000);
