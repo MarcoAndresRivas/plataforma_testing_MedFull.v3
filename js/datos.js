@@ -5821,7 +5821,7 @@ const DATOS = {
       "caso": "CP-001",
       "resultado": "Pasa con observaciones",
       "hallazgos": "HAL-022",
-      "evidencias": "../evidencias/EV-IT18-LOGIN-01_pagina_login.png",
+      "evidencias": "../evidencias/EV-IT19-LOGIN-01_pagina_login.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). El login carga con sus textos; el panel derecho sigue siendo un bloque azul vacío (HAL-022). HAL-010 no se revisa (prueba omitida)."
     },
     {
@@ -5829,7 +5829,7 @@ const DATOS = {
       "caso": "CP-005",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). El enlace de soporte abre un correo."
     },
     {
@@ -5837,7 +5837,7 @@ const DATOS = {
       "caso": "CP-006",
       "resultado": "Pasa con observaciones",
       "hallazgos": "HAL-013, HAL-014",
-      "evidencias": "../evidencias/EV-IT18-DASHBOARD-01_tarjetas.png",
+      "evidencias": "../evidencias/EV-IT19-DASHBOARD-01_tarjetas.png",
       "nota": "Tarjetas y enlaces bien. «Últimas Agendadas:» sigue apareciendo con «Sin agendas próximas» (HAL-014, la prueba falla). HAL-013 sin cambios (diseño). (22/12/2026, build index-f4MFZ1ug)."
     },
     {
@@ -5845,7 +5845,7 @@ const DATOS = {
       "caso": "CP-007",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-PERFIL-01_seccion.png",
+      "evidencias": "../evidencias/EV-IT19-PERFIL-01_seccion.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Información personal abre sin errores de servidor."
     },
     {
@@ -5853,7 +5853,7 @@ const DATOS = {
       "caso": "CP-008",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-PREFERENCIAS-01_seccion.png",
+      "evidencias": "../evidencias/EV-IT19-PREFERENCIAS-01_seccion.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Preferencias abre sin errores de servidor (guardar un cambio falla: CP-048)."
     },
     {
@@ -5861,7 +5861,7 @@ const DATOS = {
       "caso": "CP-009",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-EQUIPO_MEDICO-01_seccion.png",
+      "evidencias": "../evidencias/EV-IT19-EQUIPO_MEDICO-01_seccion.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Equipo médico abre sin errores de servidor."
     },
     {
@@ -5869,7 +5869,7 @@ const DATOS = {
       "caso": "CP-010",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-INGRESOS-01_seccion.png",
+      "evidencias": "../evidencias/EV-IT19-INGRESOS-01_seccion.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Ingresos abre sin errores de servidor."
     },
     {
@@ -5877,7 +5877,7 @@ const DATOS = {
       "caso": "CP-011",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-DISPONIBILIDAD-01_vista_mes.png, ../evidencias/EV-IT18-DISPONIBILIDAD-02_vista_semana.png, ../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT19-DISPONIBILIDAD-01_vista_mes.png, ../evidencias/EV-IT19-DISPONIBILIDAD-02_vista_semana.png, ../evidencias/EV-IT19-SUITE-01_resultados.txt",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Calendario carga y cambia de vista; Equipo médico se pide con size=200 y los catálogos una sola vez (HAL-024 corregido)."
     },
     {
@@ -5885,7 +5885,7 @@ const DATOS = {
       "caso": "CP-013",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-PRECIOS_CONSULTA-01_seccion.png",
+      "evidencias": "../evidencias/EV-IT19-PRECIOS_CONSULTA-01_seccion.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Precios consulta abre sin errores de servidor y su pestaña coincide con el encabezado."
     },
     {
@@ -5893,7 +5893,7 @@ const DATOS = {
       "caso": "CP-014",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-FORMULARIOS-01_seccion.png",
+      "evidencias": "../evidencias/EV-IT19-FORMULARIOS-01_seccion.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Formularios de atención abre sin errores de servidor."
     },
     {
@@ -5901,7 +5901,7 @@ const DATOS = {
       "caso": "CP-018",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Cada ruta tiene su título «<Sección> | Medfull» (también las 18 rutas del recorrido manual)."
     },
     {
@@ -5909,7 +5909,7 @@ const DATOS = {
       "caso": "CP-019",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-DISPONIBILIDAD-03_agregar.png",
+      "evidencias": "../evidencias/EV-IT19-DISPONIBILIDAD-03_agregar.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). «Agregar Disponibilidad» abre con todos sus campos y se cancela."
     },
     {
@@ -5925,7 +5925,7 @@ const DATOS = {
       "caso": "CP-021",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-AGENDA-01_horas_agendadas.png, ../evidencias/EV-IT18-AGENDA-02_detalle_hora.png",
+      "evidencias": "../evidencias/EV-IT19-AGENDA-01_horas_agendadas.png, ../evidencias/EV-IT19-AGENDA-02_detalle_hora.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). La Agenda muestra solo horas agendadas y el detalle de una hora."
     },
     {
@@ -5933,7 +5933,7 @@ const DATOS = {
       "caso": "CP-022",
       "resultado": "Pasa con observaciones",
       "hallazgos": "HAL-012, HAL-055",
-      "evidencias": "../evidencias/EV-IT18-CHAT-01_chat.png, ../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT19-CHAT-01_chat.png, ../evidencias/EV-IT19-SUITE-01_resultados.txt",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Pestañas Chat y Grupos bien. El Chat sigue sin conversaciones, pero ya no por la CSP (HAL-052 corregido): el host dsalud-comm-prod no resuelve (HAL-055)."
     },
     {
@@ -5941,7 +5941,7 @@ const DATOS = {
       "caso": "CP-023",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-DOCUMENTOS-01_documentos.png, ../evidencias/EV-IT18-ALERTAS-01_alertas.png",
+      "evidencias": "../evidencias/EV-IT19-DOCUMENTOS-01_documentos.png, ../evidencias/EV-IT19-ALERTAS-01_alertas.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Documentos y Alertas cargan. El panel lateral sigue a la sección activa."
     },
     {
@@ -5949,7 +5949,7 @@ const DATOS = {
       "caso": "CP-024",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-CUESTIONARIO-01_seccion.png",
+      "evidencias": "../evidencias/EV-IT19-CUESTIONARIO-01_seccion.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Cuestionario de atención abre sin errores de servidor."
     },
     {
@@ -5957,7 +5957,7 @@ const DATOS = {
       "caso": "CP-025",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-RECETAS-01_seccion.png",
+      "evidencias": "../evidencias/EV-IT19-RECETAS-01_seccion.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Recetas predeterminadas abre sin errores de servidor."
     },
     {
@@ -5965,7 +5965,7 @@ const DATOS = {
       "caso": "CP-026",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-EXAMENES-01_seccion.png",
+      "evidencias": "../evidencias/EV-IT19-EXAMENES-01_seccion.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Exámenes predeterminados abre sin errores de servidor."
     },
     {
@@ -5973,7 +5973,7 @@ const DATOS = {
       "caso": "CP-027",
       "resultado": "Pasa con observaciones",
       "hallazgos": "HAL-011",
-      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt",
       "nota": "El frontend usa /medfull y /medfull-test-cus, ambos producción por diseño (esachs y atención domiciliaria), según aclaró el equipo (Bryan). No es un defecto de ambiente; queda la observación del nombre del alias (HAL-011, prioridad baja). La prueba CP-027 se omite por premisa desactualizada."
     },
     {
@@ -5981,7 +5981,7 @@ const DATOS = {
       "caso": "CP-028",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-FACILITADOR-01_dashboard.png",
+      "evidencias": "../evidencias/EV-IT19-FACILITADOR-01_dashboard.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). El facilitador ingresa y ve su dashboard."
     },
     {
@@ -5989,7 +5989,7 @@ const DATOS = {
       "caso": "CP-029",
       "resultado": "Pasa con observaciones",
       "hallazgos": "HAL-029",
-      "evidencias": "../evidencias/EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png, ../evidencias/EV-IT18-FACILITADOR-02_agenda_medico.png, ../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png, ../evidencias/EV-IT19-FACILITADOR-02_agenda_medico.png, ../evidencias/EV-IT19-SUITE-01_resultados.txt",
       "nota": "El backend entrega 2 médicos y el panel muestra 3: el front agrega la cuenta del facilitador, elegida por defecto; 0 botones marcados para un lector de pantalla (la prueba [HAL-029] falla). (22/12/2026, build index-f4MFZ1ug)."
     },
     {
@@ -5997,7 +5997,7 @@ const DATOS = {
       "caso": "CP-030",
       "resultado": "Pasa",
       "hallazgos": "HAL-028",
-      "evidencias": "../evidencias/EV-IT18-FACILITADOR-03_disponibilidad_medico.png, ../evidencias/EV-IT18-FACILITADOR-05_disponibilidad_sin_medico.png",
+      "evidencias": "../evidencias/EV-IT19-FACILITADOR-03_disponibilidad_medico.png, ../evidencias/EV-IT19-FACILITADOR-05_disponibilidad_sin_medico.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Disponibilidad abre con el primer médico ya elegido y ya no dice «Selecciona un médico para ver sus pacientes» (HAL-028 verificado; la selección automática se acepta)."
     },
     {
@@ -6005,7 +6005,7 @@ const DATOS = {
       "caso": "CP-031",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-FACILITADOR-04_configuracion.png",
+      "evidencias": "../evidencias/EV-IT19-FACILITADOR-04_configuracion.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Menú con Información personal, Preferencias y Equipo médico; las secciones exclusivas del médico no se abren por URL (HAL-026 corregido)."
     },
     {
@@ -6013,7 +6013,7 @@ const DATOS = {
       "caso": "CP-032",
       "resultado": "Pasa",
       "hallazgos": "HAL-052",
-      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). La CSP incluye dsalud-comm-prod y sentry.io en connect-src y la consola del médico no muestra bloqueos (HAL-052 verificado)."
     },
     {
@@ -6021,7 +6021,7 @@ const DATOS = {
       "caso": "CP-033",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). http:// redirige a https:// y el sitio entrega HSTS."
     },
     {
@@ -6029,7 +6029,7 @@ const DATOS = {
       "caso": "CP-034",
       "resultado": "Pasa con observaciones",
       "hallazgos": "HAL-035, HAL-057",
-      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
       "nota": "El 404 del sitio trae nosniff, HSTS, X-Frame-Options y CSP (HAL-035 verificado); la API sigue sin nosniff ni HSTS (HAL-057) (22/12/2026, build index-f4MFZ1ug)."
     },
     {
@@ -6037,7 +6037,7 @@ const DATOS = {
       "caso": "CP-035",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). La API responde 401 sin token."
     },
     {
@@ -6045,7 +6045,7 @@ const DATOS = {
       "caso": "CP-036",
       "resultado": "Pasa con observaciones",
       "hallazgos": "HAL-034",
-      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
       "nota": "La API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno. (22/12/2026, build index-f4MFZ1ug)."
     },
     {
@@ -6053,7 +6053,7 @@ const DATOS = {
       "caso": "CP-037",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-RECUPERACION-01_pagina_recuperar_contrasena.png",
+      "evidencias": "../evidencias/EV-IT19-RECUPERACION-01_pagina_recuperar_contrasena.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). El reCAPTCHA funciona y no hay avisos de error (sin enviar)."
     },
     {
@@ -6061,7 +6061,7 @@ const DATOS = {
       "caso": "CP-038",
       "resultado": "Falla",
       "hallazgos": "HAL-033",
-      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt",
       "nota": "sessionStorage sigue guardando refreshToken, IC y BirthDate. (22/12/2026, build index-f4MFZ1ug)."
     },
     {
@@ -6069,7 +6069,7 @@ const DATOS = {
       "caso": "CP-039",
       "resultado": "Falla",
       "hallazgos": "HAL-041, HAL-051",
-      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt",
       "nota": "El bundle index-f4MFZ1ug sigue publicando identityClientSecret con valor (no mostrado) y Sentry con environment «production», Replay al 10 % y métricas de ejemplo. (22/12/2026, build index-f4MFZ1ug)."
     },
     {
@@ -6077,7 +6077,7 @@ const DATOS = {
       "caso": "CP-040",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-FICHA_CLINICA-01_ficha.png",
+      "evidencias": "../evidencias/EV-IT19-FICHA_CLINICA-01_ficha.png",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). La Ficha clínica abre en la misma pestaña, con su título y sin errores sin manejar."
     },
     {
@@ -6085,7 +6085,7 @@ const DATOS = {
       "caso": "CP-042",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt",
       "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Sin mensajes de depuración ni datos del usuario (HAL-040 sigue corregido)."
     },
     {
@@ -6093,7 +6093,7 @@ const DATOS = {
       "caso": "CP-043",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-ESCRITURA_FORM-01_sin_datos_de_prueba.png, ../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
+      "evidencias": "../evidencias/EV-IT19-ESCRITURA_FORM-01_sin_datos_de_prueba.png, ../evidencias/EV-IT19-ESCRITURAS-02_suite.txt",
       "nota": "Prueba con escritura (22/12/2026), todo «PRUEBA QA IT-19» y borrado en la misma prueba. Formulario creado y eliminado con avisos y confirmación propios de la app."
     },
     {
@@ -6101,7 +6101,7 @@ const DATOS = {
       "caso": "CP-045",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
+      "evidencias": "../evidencias/EV-IT19-ESCRITURAS-02_suite.txt",
       "nota": "Prueba con escritura (22/12/2026), todo «PRUEBA QA IT-19» y borrado en la misma prueba. Grupo de Exámenes creado y eliminado con avisos y confirmación propios de la app."
     },
     {
@@ -6109,7 +6109,7 @@ const DATOS = {
       "caso": "CP-046",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-ESCRITURA_DISP-03_presencial_sin_precio.png, ../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
+      "evidencias": "../evidencias/EV-IT18-ESCRITURA_DISP-03_presencial_sin_precio.png, ../evidencias/EV-IT19-ESCRITURAS-02_suite.txt",
       "nota": "Prueba con escritura (22/12/2026). Consulta Presencial sin precio avisa y no crea el bloque (400). Teleconsulta: crea (POST 200), edita (PATCH 200) y borra (DELETE 200) en la corrida completa, sin bloques sobrantes."
     },
     {
@@ -6117,7 +6117,7 @@ const DATOS = {
       "caso": "CP-047",
       "resultado": "Pasa",
       "hallazgos": "",
-      "evidencias": "../evidencias/EV-IT18-ESCRITURA_DISP-02_termino_antes_de_inicio.png, ../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
+      "evidencias": "../evidencias/EV-IT19-ESCRITURA_DISP-02_termino_antes_de_inicio.png, ../evidencias/EV-IT19-ESCRITURAS-02_suite.txt",
       "nota": "Prueba con escritura (22/12/2026). Con término anterior al inicio avisa «La hora de término debe ser posterior a la hora de inicio.» y no envía nada; con término válido se guarda (PATCH 200)."
     },
     {
@@ -6125,7 +6125,7 @@ const DATOS = {
       "caso": "CP-048",
       "resultado": "Pasa",
       "hallazgos": "HAL-053",
-      "evidencias": "../evidencias/EV-IT18-HAL053-01_preferencias_guarda.png, ../evidencias/EV-IT18-ESCRITURA_PREF-01_sonido_cambiado.png, ../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
+      "evidencias": "../evidencias/EV-IT18-HAL053-01_preferencias_guarda.png, ../evidencias/EV-IT19-ESCRITURA_PREF-01_sonido_cambiado.png, ../evidencias/EV-IT19-ESCRITURAS-02_suite.txt",
       "nota": "Prueba con escritura. Al tocar «Sonido en notificaciones» la app envía PATCH /Users/Update/Self y responde 200; aviso «El perfil se actualizó correctamente»; se restauró. La prueba [HAL-053] pasa. (22/12/2026, build index-f4MFZ1ug)."
     },
     {
@@ -6133,7 +6133,7 @@ const DATOS = {
       "caso": "CP-049",
       "resultado": "Falla",
       "hallazgos": "HAL-042, HAL-056",
-      "evidencias": "../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt, ../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
+      "evidencias": "../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt, ../evidencias/EV-IT19-ESCRITURAS-02_suite.txt",
       "nota": "Reprueba manual con escritura (22/12/2026, 16:40, restaurada): /Users/Update/Self rechaza /CreatedAt (400); /Users/{id} llamado directo sigue aceptándolo (200). El cambio de endpoint del front no cierra el hueco. Ruta inexistente: 500 (HAL-056)."
     },
     {
@@ -6141,7 +6141,7 @@ const DATOS = {
       "caso": "CP-050",
       "resultado": "Falla",
       "hallazgos": "HAL-046, HAL-047",
-      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
       "nota": "/Account/Register responde 200 y un POST vacío 500; el servidor de identidad sigue sin HSTS ni CSP y anuncia implicit y password. (22/12/2026, build index-f4MFZ1ug)."
     }
   ],
@@ -7614,132 +7614,132 @@ const DATOS = {
   },
   "caso_evidencias": {
     "CP-001": [
-      "03_TESTING/evidencias/EV-IT18-LOGIN-01_pagina_login.png"
+      "03_TESTING/evidencias/EV-IT19-LOGIN-01_pagina_login.png"
     ],
     "CP-006": [
-      "03_TESTING/evidencias/EV-IT18-DASHBOARD-01_tarjetas.png"
+      "03_TESTING/evidencias/EV-IT19-DASHBOARD-01_tarjetas.png"
     ],
     "CP-007": [
-      "03_TESTING/evidencias/EV-IT18-PERFIL-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT19-PERFIL-01_seccion.png"
     ],
     "CP-008": [
-      "03_TESTING/evidencias/EV-IT18-PREFERENCIAS-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT19-PREFERENCIAS-01_seccion.png"
     ],
     "CP-009": [
-      "03_TESTING/evidencias/EV-IT18-EQUIPO_MEDICO-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT19-EQUIPO_MEDICO-01_seccion.png"
     ],
     "CP-010": [
-      "03_TESTING/evidencias/EV-IT18-INGRESOS-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT19-INGRESOS-01_seccion.png"
     ],
     "CP-011": [
-      "03_TESTING/evidencias/EV-IT18-DISPONIBILIDAD-01_vista_mes.png",
-      "03_TESTING/evidencias/EV-IT18-DISPONIBILIDAD-02_vista_semana.png",
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-DISPONIBILIDAD-01_vista_mes.png",
+      "03_TESTING/evidencias/EV-IT19-DISPONIBILIDAD-02_vista_semana.png",
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
     ],
     "CP-012": [
       "03_TESTING/evidencias/EV-IT19-HAL055-01_url_chat_corregida.txt"
     ],
     "CP-013": [
-      "03_TESTING/evidencias/EV-IT18-PRECIOS_CONSULTA-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT19-PRECIOS_CONSULTA-01_seccion.png"
     ],
     "CP-014": [
-      "03_TESTING/evidencias/EV-IT18-FORMULARIOS-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT19-FORMULARIOS-01_seccion.png"
     ],
     "CP-016": [
       "03_TESTING/evidencias/EV-IT01-CERRAR_SESION-01_cerrar_sesion.png"
     ],
     "CP-005": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
     ],
     "CP-018": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
     ],
     "CP-019": [
-      "03_TESTING/evidencias/EV-IT18-DISPONIBILIDAD-03_agregar.png"
+      "03_TESTING/evidencias/EV-IT19-DISPONIBILIDAD-03_agregar.png"
     ],
     "CP-020": [
       "03_TESTING/evidencias/EV-IT19-ESCRITURAS-02_suite.txt"
     ],
     "CP-021": [
-      "03_TESTING/evidencias/EV-IT18-AGENDA-01_horas_agendadas.png",
-      "03_TESTING/evidencias/EV-IT18-AGENDA-02_detalle_hora.png"
+      "03_TESTING/evidencias/EV-IT19-AGENDA-01_horas_agendadas.png",
+      "03_TESTING/evidencias/EV-IT19-AGENDA-02_detalle_hora.png"
     ],
     "CP-022": [
-      "03_TESTING/evidencias/EV-IT18-CHAT-01_chat.png",
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-CHAT-01_chat.png",
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
     ],
     "CP-023": [
-      "03_TESTING/evidencias/EV-IT18-DOCUMENTOS-01_documentos.png",
-      "03_TESTING/evidencias/EV-IT18-ALERTAS-01_alertas.png"
+      "03_TESTING/evidencias/EV-IT19-DOCUMENTOS-01_documentos.png",
+      "03_TESTING/evidencias/EV-IT19-ALERTAS-01_alertas.png"
     ],
     "CP-027": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
     ],
     "CP-028": [
-      "03_TESTING/evidencias/EV-IT18-FACILITADOR-01_dashboard.png"
+      "03_TESTING/evidencias/EV-IT19-FACILITADOR-01_dashboard.png"
     ],
     "CP-029": [
       "03_TESTING/evidencias/EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png",
-      "03_TESTING/evidencias/EV-IT18-FACILITADOR-02_agenda_medico.png",
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-FACILITADOR-02_agenda_medico.png",
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
     ],
     "CP-030": [
-      "03_TESTING/evidencias/EV-IT18-FACILITADOR-03_disponibilidad_medico.png",
-      "03_TESTING/evidencias/EV-IT18-FACILITADOR-05_disponibilidad_sin_medico.png"
+      "03_TESTING/evidencias/EV-IT19-FACILITADOR-03_disponibilidad_medico.png",
+      "03_TESTING/evidencias/EV-IT19-FACILITADOR-05_disponibilidad_sin_medico.png"
     ],
     "CP-031": [
-      "03_TESTING/evidencias/EV-IT18-FACILITADOR-04_configuracion.png"
+      "03_TESTING/evidencias/EV-IT19-FACILITADOR-04_configuracion.png"
     ],
     "CP-015": [
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-08_menu_usuario_popover.png"
     ],
     "CP-032": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
     ],
     "CP-033": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
     ],
     "CP-034": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt",
       "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt"
     ],
     "CP-035": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
     ],
     "CP-036": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt",
       "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt"
     ],
     "CP-037": [
-      "03_TESTING/evidencias/EV-IT18-RECUPERACION-01_pagina_recuperar_contrasena.png"
+      "03_TESTING/evidencias/EV-IT19-RECUPERACION-01_pagina_recuperar_contrasena.png"
     ],
     "CP-038": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
     ],
     "CP-039": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
     ],
     "CP-024": [
-      "03_TESTING/evidencias/EV-IT18-CUESTIONARIO-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT19-CUESTIONARIO-01_seccion.png"
     ],
     "CP-025": [
-      "03_TESTING/evidencias/EV-IT18-RECETAS-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT19-RECETAS-01_seccion.png"
     ],
     "CP-026": [
-      "03_TESTING/evidencias/EV-IT18-EXAMENES-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT19-EXAMENES-01_seccion.png"
     ],
     "CP-040": [
-      "03_TESTING/evidencias/EV-IT18-FICHA_CLINICA-01_ficha.png"
+      "03_TESTING/evidencias/EV-IT19-FICHA_CLINICA-01_ficha.png"
     ],
     "CP-042": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
     ],
     "CP-041": [
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
     ],
     "CP-043": [
-      "03_TESTING/evidencias/EV-IT18-ESCRITURA_FORM-01_sin_datos_de_prueba.png",
-      "03_TESTING/evidencias/EV-IT18-ESCRITURAS-02_suite.txt"
+      "03_TESTING/evidencias/EV-IT19-ESCRITURA_FORM-01_sin_datos_de_prueba.png",
+      "03_TESTING/evidencias/EV-IT19-ESCRITURAS-02_suite.txt"
     ],
     "CP-044": [
       "03_TESTING/evidencias/EV-IT07-RECETAS-01_grupo_creado.png",
@@ -7747,27 +7747,27 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT07-ESCRITURAS-01_registro.txt"
     ],
     "CP-045": [
-      "03_TESTING/evidencias/EV-IT18-ESCRITURAS-02_suite.txt"
+      "03_TESTING/evidencias/EV-IT19-ESCRITURAS-02_suite.txt"
     ],
     "CP-046": [
       "03_TESTING/evidencias/EV-IT18-ESCRITURA_DISP-03_presencial_sin_precio.png",
-      "03_TESTING/evidencias/EV-IT18-ESCRITURAS-02_suite.txt"
+      "03_TESTING/evidencias/EV-IT19-ESCRITURAS-02_suite.txt"
     ],
     "CP-047": [
-      "03_TESTING/evidencias/EV-IT18-ESCRITURA_DISP-02_termino_antes_de_inicio.png",
-      "03_TESTING/evidencias/EV-IT18-ESCRITURAS-02_suite.txt"
+      "03_TESTING/evidencias/EV-IT19-ESCRITURA_DISP-02_termino_antes_de_inicio.png",
+      "03_TESTING/evidencias/EV-IT19-ESCRITURAS-02_suite.txt"
     ],
     "CP-048": [
       "03_TESTING/evidencias/EV-IT18-HAL053-01_preferencias_guarda.png",
-      "03_TESTING/evidencias/EV-IT18-ESCRITURA_PREF-01_sonido_cambiado.png",
-      "03_TESTING/evidencias/EV-IT18-ESCRITURAS-02_suite.txt"
+      "03_TESTING/evidencias/EV-IT19-ESCRITURA_PREF-01_sonido_cambiado.png",
+      "03_TESTING/evidencias/EV-IT19-ESCRITURAS-02_suite.txt"
     ],
     "CP-049": [
       "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
-      "03_TESTING/evidencias/EV-IT18-ESCRITURAS-02_suite.txt"
+      "03_TESTING/evidencias/EV-IT19-ESCRITURAS-02_suite.txt"
     ],
     "CP-050": [
-      "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt",
       "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt"
     ]
   },
@@ -8172,7 +8172,7 @@ const DATOS = {
     "hallazgos": 55,
     "ejecuciones": 541,
     "iteraciones": 19,
-    "evidencias": 409
+    "evidencias": 441
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -8634,8 +8634,40 @@ const DATOS = {
     "EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
     "EV-IT18-SUITE-01_resultados.txt",
     "EV-IT18-TIPOS_CONSULTA-01_seccion.png",
+    "EV-IT19-AGENDA-01_horas_agendadas.png",
+    "EV-IT19-AGENDA-02_detalle_hora.png",
+    "EV-IT19-ALERTAS-01_alertas.png",
+    "EV-IT19-CHAT-01_chat.png",
+    "EV-IT19-CUESTIONARIO-01_seccion.png",
+    "EV-IT19-DASHBOARD-01_tarjetas.png",
+    "EV-IT19-DISPONIBILIDAD-01_vista_mes.png",
+    "EV-IT19-DISPONIBILIDAD-02_vista_semana.png",
+    "EV-IT19-DISPONIBILIDAD-03_agregar.png",
+    "EV-IT19-DOCUMENTOS-01_documentos.png",
+    "EV-IT19-EQUIPO_MEDICO-01_seccion.png",
     "EV-IT19-ESCRITURAS-02_suite.txt",
+    "EV-IT19-ESCRITURA_DISP-01_editar_semana.png",
+    "EV-IT19-ESCRITURA_DISP-01_presencial_sin_precio.png",
+    "EV-IT19-ESCRITURA_DISP-02_termino_antes_de_inicio.png",
+    "EV-IT19-ESCRITURA_FORM-01_sin_datos_de_prueba.png",
+    "EV-IT19-ESCRITURA_PREF-01_sonido_cambiado.png",
+    "EV-IT19-EXAMENES-01_seccion.png",
+    "EV-IT19-FACILITADOR-01_dashboard.png",
+    "EV-IT19-FACILITADOR-02_agenda_medico.png",
+    "EV-IT19-FACILITADOR-03_disponibilidad_medico.png",
+    "EV-IT19-FACILITADOR-04_configuracion.png",
+    "EV-IT19-FACILITADOR-05_disponibilidad_sin_medico.png",
+    "EV-IT19-FICHA_CLINICA-01_ficha.png",
+    "EV-IT19-FORMULARIOS-01_seccion.png",
     "EV-IT19-HAL055-01_url_chat_corregida.txt",
-    "EV-IT19-SUITE-01_resultados.txt"
+    "EV-IT19-INGRESOS-01_seccion.png",
+    "EV-IT19-LOGIN-01_pagina_login.png",
+    "EV-IT19-PERFIL-01_seccion.png",
+    "EV-IT19-PRECIOS_CONSULTA-01_seccion.png",
+    "EV-IT19-PREFERENCIAS-01_seccion.png",
+    "EV-IT19-RECETAS-01_seccion.png",
+    "EV-IT19-RECUPERACION-01_pagina_recuperar_contrasena.png",
+    "EV-IT19-SUITE-01_resultados.txt",
+    "EV-IT19-TIPOS_CONSULTA-01_seccion.png"
   ]
 };
