@@ -203,8 +203,9 @@ test.describe('Escrituras', () => {
     expect(avisos.join(' | '), 'HAL-044: aviso de precios').toMatch(/Configura los precios de consulta/i);
   });
 
+  // Reactivada en IT-19 (22/12/2026): el equipo decidió corregir /Users/{id} en vez de aceptarlo. La prueba debe pasar
+  // cuando ese endpoint valide los campos y rechace /CreatedAt con 400.
   test('[HAL-042] La API de usuarios no acepta cambios en CreatedAt', async ({ page }) => {
-    test.skip(true, 'HAL-042: el equipo lo acepta (21/12/2026). La app ya no lo permite (PATCH /Users/Update/Self rechaza, 400); se acepta que PATCH /Users/{id} siga aceptando el cambio al llamarlo directo. Reactivar si se valida ese endpoint.');
     await abrir(page, '/dashboard', '¡Bienvenido a Medfull!');
     const r = await page.evaluate(async () => {
       const a = JSON.parse(sessionStorage.getItem('authState') ?? '{}');
