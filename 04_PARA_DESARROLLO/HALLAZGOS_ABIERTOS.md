@@ -1,13 +1,13 @@
 # Hallazgos abiertos para corregir
 
-Generado el 22/12/2026 desde `03_TESTING/datos` · última iteración **IT-19** (2026-12-22) sobre build index-f4MFZ1ug (publicado 21/12 22:16 GMT) · 10 hallazgos activos.
+Generado el 22/12/2026 desde `03_TESTING/datos` · última iteración **IT-19** (2026-12-22) sobre build index-f4MFZ1ug (publicado 21/12 22:16 GMT) · 12 hallazgos activos.
 
 Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están en `03_TESTING/evidencias/`; el detalle completo y el historial, en el panel (`index.html`, sección Hallazgos).
 
 | Quién corrige | Hallazgos | IDs |
 |---|---|---|
 | Servidor de identidad | 3 | HAL-041, HAL-046, HAL-047 |
-| Backend (API) | 1 | HAL-033 |
+| Backend (API) | 3 | HAL-033, HAL-042, HAL-056 |
 | Infraestructura (Azure) | 1 | HAL-034 |
 | Frontend | 6 | HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-029 |
 | Backend (API Management) | 1 | HAL-057 |
@@ -60,6 +60,27 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Última reprueba:** IT-16 (16/12/2026): Persiste: sessionStorage sigue guardando el refresh token y datos personales (la prueba falla).
 - **Evidencias recientes:** `EV-IT15-SEGURIDAD-02_build_y_sesion.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
 - **Prueba automática:** `modulos/doctor/sesion.spec.ts:19` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-033"` (PowerShell, en `03_TESTING\pruebas`)
+
+### HAL-042 · La API de usuarios (endpoint /Users/{id}) acepta cambiar campos de auditoría (CreatedAt)
+
+**Normal** · prioridad Alta · Confirmado · módulo Seguridad · detectado en IT-07
+
+- **Qué se observó:** PATCH /admin/v2/api/Users/{id} acepta JSON Patch sobre cualquier ruta: un cambio que mezcla un campo permitido (IsNotificationSoundActive) y uno de auditoría (CreatedAt) respondió 200 y CreatedAt quedó en 1999-12-31. Se restauró. No se probaron roles, identificadores ni membresías, que podrían estar igual de expuestos.
+- **Por qué importa:** El backend aplica cualquier cambio que el usuario envíe sobre su propio registro, incluso en campos que solo el sistema debería tocar. Si lo mismo vale para roles o membresías, un usuario podría darse permisos; eso no se probó.
+- **Qué hacer:** En el backend, validar los campos de PATCH /Users/{id} con una lista blanca (como ya hace /Users/Update/Self) y rechazar /CreatedAt, /UpdatedAt y /DeletedAt (e idealmente identidad, roles y membresías) con 400.
+- **Última reprueba:** IT-19 (22/12/2026): Reabierto. El equipo decide corregirlo en vez de aceptarlo. Hecho: /Users/Update/Self (el endpoint de la app) rechaza /CreatedAt con 400. Falta: /Users/{id}, llamado directo, todavía responde 200 y cambia el dato (reprobado 17:56). Para pasar: que /Users/{id} valide los campos y responda 400 a /CreatedAt sin cambiar nada.
+- **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
+- **Prueba automática:** `modulos/escrituras/escrituras.spec.ts:176` — Omitida en IT-19. Para repetirla: `powershell -ExecutionPolicy Bypass -File .\ejecutar_pruebas.ps1 -Escrituras -Solo "HAL-042"` (PowerShell, en `03_TESTING\pruebas`)
+
+### HAL-056 · PATCH de perfil con una ruta inexistente responde 500 y muestra el objeto del usuario
+
+**Menor** · prioridad Media · Confirmado · módulo Seguridad · detectado en IT-18
+
+- **Qué se observó:** En /admin/v2/api/Users/Update/Self, un parche con una ruta que no existe (por ejemplo /CampoQueNoExiste) responde 500; el cuerpo incluye FailedOperation (la operación enviada) y AffectedObject (el registro del usuario) en vez de un 400 con un mensaje simple.
+- **Por qué importa:** Un 500 con datos internos delata detalles de la implementación y mezcla un error de entrada del usuario con una falla del servidor.
+- **Qué hacer:** En el backend, validar la ruta del parche en /Users/{id} y responder 400 con un mensaje corto; no devolver el objeto afectado (como ya hace /Users/Update/Self).
+- **Última reprueba:** IT-19 (22/12/2026): Verificado en el build index-7Yhf3HjR. PATCH /Users/Update/Self (el endpoint de la app) con una ruta inexistente ahora responde 400 limpio, sin FailedOperation ni el objeto del usuario. El endpoint anterior /Users/{id} todavía responde 500 con el objeto, pero es el mismo endpoint heredado que el equipo aceptó en HAL-042.
+- **Evidencias recientes:** `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`, `EV-IT19-HAL056-01_patch_ruta_inexistente.txt`
 
 
 ## Infraestructura (Azure)

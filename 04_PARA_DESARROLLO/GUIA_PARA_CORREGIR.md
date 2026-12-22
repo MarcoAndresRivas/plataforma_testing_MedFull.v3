@@ -24,7 +24,7 @@ var permitidos = new[] { "/Name", "/LastName", "/PhotoUrl", "/IsNotificationSoun
 if (patch.Operations.Any(o => !permitidos.Contains(o.path, StringComparer.OrdinalIgnoreCase)))
     return BadRequest("Campo no editable");
 ```
-- Estado (IT-18): `/Users/Update/Self` ya no cambia `CreatedAt`; `/Users/{id}` sí. Aplicar allí la misma lista. En el front, quitar `/CreatedAt`, `/UpdatedAt` y `/DeletedAt` de la lista de rutas.
+- Estado (IT-19): `/Users/Update/Self` ya rechaza `/CreatedAt` (400). Falta `/Users/{id}`, que llamado directo sigue aceptándolo (200). Aplicar allí la misma lista blanca. Verificar: `PATCH /Users/{id}` con `/CreatedAt` debe dar 400 y no cambiar el dato.
 - Verificar: un PATCH con `/CreatedAt` a `/Users/{id}` debe responder 400 y no cambiar el dato.
 
 ## HAL-041 — `identityClientSecret` en el JavaScript público
@@ -88,6 +88,7 @@ app.Use(async (c, n) => { c.Response.Headers["X-Frame-Options"]="DENY";
 - HAL-022: reemplazar el bloque azul vacío del login por imagen o texto de marca.
 - Verificar: las capturas se repiten en la suite con sesión.
 
-## HAL-056 — PATCH con ruta inexistente responde 500 (nuevo, IT-18)
-- Cambio: validar las rutas del parche y responder 400 con un mensaje corto; no devolver el objeto afectado.
-- Verificar: PATCH `/Users/Update/Self` con `/CampoQueNoExiste` debe responder 400.
+## HAL-056 — PATCH con ruta inexistente responde 500 y muestra el objeto
+- Estado (IT-19): `/Users/Update/Self` ya responde 400 limpio. Falta `/Users/{id}`, que con una ruta inexistente sigue respondiendo 500 y devolviendo el objeto del usuario.
+- Cambio: validar la ruta del parche en `/Users/{id}` y responder 400 con un mensaje corto; no devolver el objeto afectado.
+- Verificar: `PATCH /Users/{id}` con `/NoExiste` debe responder 400 limpio, sin el objeto.
