@@ -760,13 +760,13 @@ const DATOS = {
     },
     {
       "id": "HAL-010",
-      "titulo": "Credenciales del facilitador precargadas en el login",
+      "titulo": "Credenciales del facilitador precargadas en el login (corregido)",
       "descripcion": "El formulario de inicio de sesión se abre relleno con el correo y la contraseña de la cuenta facilitador. Los valores están en el código público del frontend (login-DSmn3cYx.js, initialValues).",
       "tipo": "Defecto",
       "severidad": "Crítica",
       "prioridad": "Alta",
-      "estado": "Descartado",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-04 (24/11/2026): Aceptado: el login sigue viniendo relleno con la cuenta facilitador; el equipo acepta el riesgo en el ambiente QA con cuentas de prueba (25/11/2026). No está corregido. IT-05 (27/11/2026): Persiste: el chunk login-Cpg53cvx.js del build index-C8kCgWpM sigue trayendo initialValues con la cuenta facilitador. Sigue como riesgo aceptado para QA. IT-10 (01/12/2026): Aceptado: el archivo login-ClpIiz_E.js del build index-CWtV5LlP sigue trayendo initialValues con correo y contraseña, y el login abre con los dos campos llenos (valores no copiados). Sigue como riesgo aceptado para QA; reactivar antes de producción. IT-11 (03/12/2026): Aceptado: el login sigue abriendo con correo y contraseña precargados (valores no copiados). Sigue como riesgo aceptado para QA; reactivar antes de producción. IT-12 (03/12/2026): Aceptado: el login sigue abriendo con correo y contraseña precargados (valores no copiados; la captura los tapa). Sigue como riesgo aceptado para QA; reactivar antes de producción. IT-13 (07/12/2026): Aceptado: el login (ahora en /auth/login) sigue abriendo con correo y contraseña llenos (valores no leídos). Sigue como riesgo aceptado para QA; reactivar antes de producción. IT-14 (10/12/2026): Aceptado: el login (/auth/login) sigue abriendo con la cuenta del facilitador llena (valores no leídos). Efecto visto en esta iteración: al guardar la sesión del médico con «npm run login» quedó guardada la cuenta del facilitador y hubo que repetir el login borrando lo relleno. Sigue como riesgo aceptado para QA; reactivar antes de producción. IT-15 (14/12/2026): Aceptado: la prueba [HAL-010] se omite por el riesgo aceptado (25/11/2026); la captura de la suite tapa los campos y no se leyeron sus valores.",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-04 (24/11/2026): Aceptado: el login sigue viniendo relleno con la cuenta facilitador; el equipo acepta el riesgo en el ambiente QA con cuentas de prueba (25/11/2026). No está corregido. IT-05 (27/11/2026): Persiste: el chunk login-Cpg53cvx.js del build index-C8kCgWpM sigue trayendo initialValues con la cuenta facilitador. Sigue como riesgo aceptado para QA. IT-10 (01/12/2026): Aceptado: el archivo login-ClpIiz_E.js del build index-CWtV5LlP sigue trayendo initialValues con correo y contraseña, y el login abre con los dos campos llenos (valores no copiados). Sigue como riesgo aceptado para QA; reactivar antes de producción. IT-11 (03/12/2026): Aceptado: el login sigue abriendo con correo y contraseña precargados (valores no copiados). Sigue como riesgo aceptado para QA; reactivar antes de producción. IT-12 (03/12/2026): Aceptado: el login sigue abriendo con correo y contraseña precargados (valores no copiados; la captura los tapa). Sigue como riesgo aceptado para QA; reactivar antes de producción. IT-13 (07/12/2026): Aceptado: el login (ahora en /auth/login) sigue abriendo con correo y contraseña llenos (valores no leídos). Sigue como riesgo aceptado para QA; reactivar antes de producción. IT-14 (10/12/2026): Aceptado: el login (/auth/login) sigue abriendo con la cuenta del facilitador llena (valores no leídos). Efecto visto en esta iteración: al guardar la sesión del médico con «npm run login» quedó guardada la cuenta del facilitador y hubo que repetir el login borrando lo relleno. Sigue como riesgo aceptado para QA; reactivar antes de producción. IT-15 (14/12/2026): Aceptado: la prueba [HAL-010] se omite por el riesgo aceptado (25/11/2026); la captura de la suite tapa los campos y no se leyeron sus valores. IT-19 (22/12/2026): Corregido en el build index-7Yhf3HjR. El formulario de login ya no viene con credenciales precargadas (campos con placeholder vacío). Antes estaba descartado como riesgo aceptado; ahora está resuelto.",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -774,7 +774,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-03",
       "casos": "CP-001, CP-039",
-      "evidencias": "../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt",
+      "evidencias": "../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png, ../evidencias/EV-IT03-RED-01_backends_y_credenciales.txt, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT19-LOGIN-01_sin_credenciales_panel_con_marca.png",
       "id_anterior": "",
       "verificacion": "",
       "fundamento": "",
@@ -1024,13 +1024,13 @@ const DATOS = {
     },
     {
       "id": "HAL-022",
-      "titulo": "El panel derecho del login es un bloque azul vacío",
+      "titulo": "El panel derecho del login es un bloque azul vacío (corregido)",
       "descripcion": "La mitad derecha del login es un rectángulo azul sin imagen ni texto.",
       "tipo": "Defecto",
       "severidad": "Trivial",
       "prioridad": "Baja",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: el panel derecho del login sigue vacío. IT-08 (30/11/2026): Persiste: el panel derecho del login sigue vacío. IT-10 (01/12/2026): Persiste: el panel derecho del login sigue vacío (evidencia de la suite). IT-11 (03/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-12 (03/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-13 (07/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-14 (10/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-15 (14/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (capturas de la suite). IT-16 (16/12/2026): Persiste: el panel derecho del login sigue siendo un bloque azul vacío.",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-03 (24/11/2026). IT-06 (27/11/2026): Persiste: el panel derecho del login sigue vacío. IT-08 (30/11/2026): Persiste: el panel derecho del login sigue vacío. IT-10 (01/12/2026): Persiste: el panel derecho del login sigue vacío (evidencia de la suite). IT-11 (03/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-12 (03/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-13 (07/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-14 (10/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (evidencia de la suite). IT-15 (14/12/2026): Persiste: el panel derecho del login y de Recuperar contraseña sigue siendo un bloque azul vacío (capturas de la suite). IT-16 (16/12/2026): Persiste: el panel derecho del login sigue siendo un bloque azul vacío. IT-19 (22/12/2026): Corregido en el build index-7Yhf3HjR. El panel derecho del login ya muestra la imagen y la marca MedFull, no un bloque azul vacío.",
       "sistema": "PWA Login Portal",
       "modulo": "Login",
       "seccion_manual": "1",
@@ -1038,7 +1038,7 @@ const DATOS = {
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-03",
       "casos": "CP-001",
-      "evidencias": "../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png, ../evidencias/EV-IT15-LOGIN-01_pagina_login.png, ../evidencias/EV-IT15-RECUPERACION-01_pagina_recuperar_contrasena.png, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-LOGIN-01_panel_derecho.png",
+      "evidencias": "../evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png, ../evidencias/EV-IT15-LOGIN-01_pagina_login.png, ../evidencias/EV-IT15-RECUPERACION-01_pagina_recuperar_contrasena.png, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-LOGIN-01_panel_derecho.png, ../evidencias/EV-IT19-LOGIN-01_sin_credenciales_panel_con_marca.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -1184,7 +1184,7 @@ const DATOS = {
       "severidad": "Menor",
       "prioridad": "Baja",
       "estado": "Abierto",
-      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad). IT-08 (30/11/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia; el frontend no cambió. IT-10 (01/12/2026): Persiste: con el facilitador, en Agenda, su propia cuenta sigue apareciendo en la lista de médicos (1 botón) y, después de elegir un médico, ningún botón lo anuncia como elegido a un lector de pantalla (sin aria-pressed, aria-current ni aria-selected). Prueba nueva [HAL-029]; no se registran nombres. IT-11 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029]). IT-12 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029] falla). IT-13 (07/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-14 (10/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-15 (14/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-16 (16/12/2026): Persiste: el facilitador sigue en su propia lista y ahora queda elegido por defecto; falta decidir si debe aparecer. IT-17 (18/12/2026): Persiste: el backend ya entrega la lista sin el facilitador (2 médicos); la cuenta propia la agrega el front (doctorOptions) y la elige por defecto. Solo se corrige en el front; el arreglo de backend no cambia la pantalla. Auditado: no es error de la prueba. IT-18 (21/12/2026): Persiste: con el build nuevo y sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto; el backend ya la entrega sin él (2 médicos), confirmado. Se corrige solo en el front (doctorOptions/selectDefaultDoctor); no depende del código del backend. IT-19 (22/12/2026): Persiste en el build nuevo index-f4MFZ1ug. Con sesión de facilitador: la lista de Agenda muestra la cuenta del propio facilitador y queda elegida por defecto (0 botones marcados para lector de pantalla). El backend entrega 2 médicos, sin el facilitador; el código del front (doctorOptions/selectDefaultDoctor) sigue igual. Jordhan reporta corregido, pero el arreglo no está en lo publicado.",
+      "nota_estado": "Detectado en IT-04 (24/11/2026). IT-06 (27/11/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos (Agenda y Disponibilidad). IT-08 (30/11/2026): No probado: la lista de médicos del facilitador queda tapada en la evidencia; el frontend no cambió. IT-10 (01/12/2026): Persiste: con el facilitador, en Agenda, su propia cuenta sigue apareciendo en la lista de médicos (1 botón) y, después de elegir un médico, ningún botón lo anuncia como elegido a un lector de pantalla (sin aria-pressed, aria-current ni aria-selected). Prueba nueva [HAL-029]; no se registran nombres. IT-11 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029]). IT-12 (03/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y el médico elegido no se anuncia a un lector de pantalla (prueba [HAL-029] falla). IT-13 (07/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-14 (10/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-15 (14/12/2026): Persiste: la cuenta del facilitador sigue en su lista de médicos y la elección no se anuncia (prueba [HAL-029] falla). IT-16 (16/12/2026): Persiste: el facilitador sigue en su propia lista y ahora queda elegido por defecto; falta decidir si debe aparecer. IT-17 (18/12/2026): Persiste: el backend ya entrega la lista sin el facilitador (2 médicos); la cuenta propia la agrega el front (doctorOptions) y la elige por defecto. Solo se corrige en el front; el arreglo de backend no cambia la pantalla. Auditado: no es error de la prueba. IT-18 (21/12/2026): Persiste: con el build nuevo y sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto; el backend ya la entrega sin él (2 médicos), confirmado. Se corrige solo en el front (doctorOptions/selectDefaultDoctor); no depende del código del backend. IT-19 (22/12/2026): Persiste en el build nuevo index-f4MFZ1ug. Con sesión de facilitador: la lista de Agenda muestra la cuenta del propio facilitador y queda elegida por defecto (0 botones marcados para lector de pantalla). El backend entrega 2 médicos, sin el facilitador; el código del front (doctorOptions/selectDefaultDoctor) sigue igual. Jordhan reporta corregido, pero el arreglo no está en lo publicado. IT-19 (22/12/2026): Corregido en parte en el build index-7Yhf3HjR. La cuenta del facilitador YA NO aparece en la lista de médicos (doctorOptions ahora solo lista facilitatorDoctors) y no se autoselecciona al facilitador. Queda pendiente la 2a parte: el médico elegido sigue sin anunciarse a un lector de pantalla (0 botones con aria-pressed/current/selected). La prueba [HAL-029] sigue fallando solo por esa parte de accesibilidad.",
       "sistema": "PWA Login Portal",
       "modulo": "Agenda",
       "seccion_manual": "6.1",
@@ -1192,7 +1192,7 @@ const DATOS = {
       "caracteristica_calidad": "Usabilidad",
       "detectado_en": "IT-04",
       "casos": "CP-029",
-      "evidencias": "../evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-SUITE-01_resultados.txt, ../evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt, ../evidencias/EV-IT17-HAL029-01_lista_facilitador_con_sesion_nueva.png, ../evidencias/EV-IT17-HAL029-02_auditoria_descartar_error_propio.txt, ../evidencias/EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt, ../evidencias/EV-IT19-HAL029-01_facilitador_en_lista_f4MFZ1ug.png",
+      "evidencias": "../evidencias/EV-IT04-FACILITADOR-02_agenda_medico.png, ../evidencias/EV-IT15-SUITE-01_resultados.txt, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-SUITE-01_resultados.txt, ../evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt, ../evidencias/EV-IT17-HAL029-01_lista_facilitador_con_sesion_nueva.png, ../evidencias/EV-IT17-HAL029-02_auditoria_descartar_error_propio.txt, ../evidencias/EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt, ../evidencias/EV-IT19-HAL029-01_facilitador_en_lista_f4MFZ1ug.png, ../evidencias/EV-IT19-HAL029-02_facilitador_fuera_de_lista_7Yhf3HjR.png",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "",
@@ -5989,8 +5989,8 @@ const DATOS = {
       "caso": "CP-029",
       "resultado": "Pasa con observaciones",
       "hallazgos": "HAL-029",
-      "evidencias": "../evidencias/EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png, ../evidencias/EV-IT19-FACILITADOR-02_agenda_medico.png, ../evidencias/EV-IT19-SUITE-01_resultados.txt",
-      "nota": "El backend entrega 2 médicos y el panel muestra 3: el front agrega la cuenta del facilitador, elegida por defecto; 0 botones marcados para un lector de pantalla (la prueba [HAL-029] falla). (22/12/2026, build index-f4MFZ1ug)."
+      "evidencias": "../evidencias/EV-IT19-HAL029-02_facilitador_fuera_de_lista_7Yhf3HjR.png",
+      "nota": "Build index-7Yhf3HjR (22/12/2026): el facilitador ya no aparece en su lista ni se autoselecciona (corregido); queda que el médico elegido no se anuncia a lector de pantalla (aria)."
     },
     {
       "iteracion": "IT-19",
@@ -6372,7 +6372,7 @@ const DATOS = {
       "alcance": "Suite completa con escrituras (74 pruebas) sobre el build nuevo, más verificación de HAL-055 (URL del chat).",
       "modo": "Escrituras con cuenta de prueba (restauradas; un bloque que la suite no alcanzó a borrar se eliminó a mano)",
       "informe_original": "03_TESTING/iteraciones/IT-19_2026-12-22_verificacion_HAL-055.md",
-      "resumen": "Build nuevo index-f4MFZ1ug. HAL-055 verificado (URL del chat corregida). Suite: 74 pruebas, 57 pasan, 11 fallan, 6 se omiten; las fallas son hallazgos ya abiertos, sin novedades. CP-020 (Teleconsulta) funciona (crear/editar/borrar 200); la prueba falló solo porque su limpieza se cortó por tiempo y dejó un bloque, que se eliminó a mano. Ningún hallazgo nuevo."
+      "resumen": "Build nuevo index-f4MFZ1ug. HAL-055 verificado (URL del chat corregida). Suite: 74 pruebas, 57 pasan, 11 fallan, 6 se omiten; las fallas son hallazgos ya abiertos, sin novedades. CP-020 (Teleconsulta) funciona (crear/editar/borrar 200); la prueba falló solo porque su limpieza se cortó por tiempo y dejó un bloque, que se eliminó a mano. Ningún hallazgo nuevo. Más tarde el 22/12 se publicó index-7Yhf3HjR con fixes: HAL-010 y HAL-022 verificados; HAL-029 corregido en parte (el facilitador ya no aparece; falta el aria del médico elegido)."
     }
   ],
   "controles": [
@@ -7679,9 +7679,7 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT19-FACILITADOR-01_dashboard.png"
     ],
     "CP-029": [
-      "03_TESTING/evidencias/EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png",
-      "03_TESTING/evidencias/EV-IT19-FACILITADOR-02_agenda_medico.png",
-      "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT19-HAL029-02_facilitador_fuera_de_lista_7Yhf3HjR.png"
     ],
     "CP-030": [
       "03_TESTING/evidencias/EV-IT19-FACILITADOR-03_disponibilidad_medico.png",
@@ -7800,7 +7798,8 @@ const DATOS = {
     "HAL-010": [
       "03_TESTING/evidencias/EV-IT03-LOGIN-01_credenciales_precargadas.png",
       "03_TESTING/evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
-      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt"
+      "03_TESTING/evidencias/EV-IT15-SUITE-01_resultados.txt",
+      "03_TESTING/evidencias/EV-IT19-LOGIN-01_sin_credenciales_panel_con_marca.png"
     ],
     "HAL-011": [
       "03_TESTING/evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
@@ -7880,7 +7879,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT15-LOGIN-01_pagina_login.png",
       "03_TESTING/evidencias/EV-IT15-RECUPERACION-01_pagina_recuperar_contrasena.png",
       "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
-      "03_TESTING/evidencias/EV-IT16-LOGIN-01_panel_derecho.png"
+      "03_TESTING/evidencias/EV-IT16-LOGIN-01_panel_derecho.png",
+      "03_TESTING/evidencias/EV-IT19-LOGIN-01_sin_credenciales_panel_con_marca.png"
     ],
     "HAL-023": [
       "03_TESTING/evidencias/EV-IT03-RED-01_backends_y_credenciales.txt",
@@ -7933,7 +7933,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT17-HAL029-02_auditoria_descartar_error_propio.txt",
       "03_TESTING/evidencias/EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png",
       "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
-      "03_TESTING/evidencias/EV-IT19-HAL029-01_facilitador_en_lista_f4MFZ1ug.png"
+      "03_TESTING/evidencias/EV-IT19-HAL029-01_facilitador_en_lista_f4MFZ1ug.png",
+      "03_TESTING/evidencias/EV-IT19-HAL029-02_facilitador_fuera_de_lista_7Yhf3HjR.png"
     ],
     "HAL-030": [
       "03_TESTING/evidencias/EV-IT04-FACILITADOR-01_dashboard.png",
@@ -8173,7 +8174,7 @@ const DATOS = {
     "hallazgos": 55,
     "ejecuciones": 541,
     "iteraciones": 19,
-    "evidencias": 442
+    "evidencias": 444
   },
   "archivos_evidencia": [
     "EV-IT01-ALERTAS-01_modulo_alertas.png",
@@ -8661,9 +8662,11 @@ const DATOS = {
     "EV-IT19-FICHA_CLINICA-01_ficha.png",
     "EV-IT19-FORMULARIOS-01_seccion.png",
     "EV-IT19-HAL029-01_facilitador_en_lista_f4MFZ1ug.png",
+    "EV-IT19-HAL029-02_facilitador_fuera_de_lista_7Yhf3HjR.png",
     "EV-IT19-HAL055-01_url_chat_corregida.txt",
     "EV-IT19-INGRESOS-01_seccion.png",
     "EV-IT19-LOGIN-01_pagina_login.png",
+    "EV-IT19-LOGIN-01_sin_credenciales_panel_con_marca.png",
     "EV-IT19-PERFIL-01_seccion.png",
     "EV-IT19-PRECIOS_CONSULTA-01_seccion.png",
     "EV-IT19-PREFERENCIAS-01_seccion.png",
