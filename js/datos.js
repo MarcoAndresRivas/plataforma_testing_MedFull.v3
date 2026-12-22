@@ -1772,13 +1772,13 @@ const DATOS = {
     },
     {
       "id": "HAL-056",
-      "titulo": "PATCH de perfil con una ruta inexistente responde 500 y muestra el objeto del usuario",
+      "titulo": "PATCH de perfil con una ruta inexistente responde 500 y muestra el objeto del usuario (corregido)",
       "descripcion": "En /admin/v2/api/Users/Update/Self, un parche con una ruta que no existe (por ejemplo /CampoQueNoExiste) responde 500; el cuerpo incluye FailedOperation (la operación enviada) y AffectedObject (el registro del usuario) en vez de un 400 con un mensaje simple.",
       "tipo": "Defecto",
       "severidad": "Menor",
       "prioridad": "Media",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-18 (21/12/2026), build index-Dy8TqNaj, con la sesión del médico de prueba. Prueba manual de solo lectura sobre el propio registro; no cambió ningún dato.",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-18 (21/12/2026), build index-Dy8TqNaj, con la sesión del médico de prueba. Prueba manual de solo lectura sobre el propio registro; no cambió ningún dato. IT-19 (22/12/2026): Verificado en el build index-7Yhf3HjR. PATCH /Users/Update/Self (el endpoint de la app) con una ruta inexistente ahora responde 400 limpio, sin FailedOperation ni el objeto del usuario. El endpoint anterior /Users/{id} todavía responde 500 con el objeto, pero es el mismo endpoint heredado que el equipo aceptó en HAL-042.",
       "sistema": "PWA Login Portal",
       "modulo": "Seguridad",
       "seccion_manual": "",
@@ -1786,7 +1786,7 @@ const DATOS = {
       "caracteristica_calidad": "Seguridad",
       "detectado_en": "IT-18",
       "casos": "CP-049",
-      "evidencias": "../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "evidencias": "../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt, ../evidencias/EV-IT19-HAL056-01_patch_ruta_inexistente.txt",
       "id_anterior": "",
       "verificacion": "Confirmado",
       "fundamento": "Un 500 con datos internos delata detalles de la implementación y mezcla un error de entrada del usuario con una falla del servidor.",
@@ -6143,6 +6143,14 @@ const DATOS = {
       "hallazgos": "HAL-046, HAL-047",
       "evidencias": "../evidencias/EV-IT19-SUITE-01_resultados.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
       "nota": "/Account/Register responde 200 y un POST vacío 500; el servidor de identidad sigue sin HSTS ni CSP y anuncia implicit y password. (22/12/2026, build index-f4MFZ1ug)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-049b",
+      "resultado": "Pasa",
+      "hallazgos": "HAL-056",
+      "evidencias": "../evidencias/EV-IT19-HAL056-01_patch_ruta_inexistente.txt",
+      "nota": "Build index-7Yhf3HjR (22/12/2026): PATCH /Users/Update/Self con ruta inexistente responde 400 limpio (corregido). /Users/{id} sigue dando 500 con el objeto (endpoint heredado, aceptado en HAL-042)."
     }
   ],
   "iteraciones": [
@@ -7553,8 +7561,8 @@ const DATOS = {
       "bloqueado": 0
     },
     "IT-19": {
-      "total": 42,
-      "pasa": 29,
+      "total": 43,
+      "pasa": 30,
       "obs": 9,
       "parcial": 0,
       "falla": 4,
@@ -7767,6 +7775,9 @@ const DATOS = {
     "CP-050": [
       "03_TESTING/evidencias/EV-IT19-SUITE-01_resultados.txt",
       "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt"
+    ],
+    "CP-049b": [
+      "03_TESTING/evidencias/EV-IT19-HAL056-01_patch_ruta_inexistente.txt"
     ]
   },
   "hallazgo_evidencias": {
@@ -8162,7 +8173,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT19-HAL055-01_url_chat_corregida.txt"
     ],
     "HAL-056": [
-      "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt"
+      "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "03_TESTING/evidencias/EV-IT19-HAL056-01_patch_ruta_inexistente.txt"
     ],
     "HAL-057": [
       "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
@@ -8172,7 +8184,7 @@ const DATOS = {
   "totales": {
     "casos": 50,
     "hallazgos": 55,
-    "ejecuciones": 541,
+    "ejecuciones": 542,
     "iteraciones": 19,
     "evidencias": 444
   },
@@ -8664,6 +8676,7 @@ const DATOS = {
     "EV-IT19-HAL029-01_facilitador_en_lista_f4MFZ1ug.png",
     "EV-IT19-HAL029-02_facilitador_fuera_de_lista_7Yhf3HjR.png",
     "EV-IT19-HAL055-01_url_chat_corregida.txt",
+    "EV-IT19-HAL056-01_patch_ruta_inexistente.txt",
     "EV-IT19-INGRESOS-01_seccion.png",
     "EV-IT19-LOGIN-01_pagina_login.png",
     "EV-IT19-LOGIN-01_sin_credenciales_panel_con_marca.png",

@@ -1,0 +1,5 @@
+EV-IT19-HAL056-01 · Verificación de HAL-056 (22/12/2026, build index-7Yhf3HjR)
+Prueba con la sesión del médico de prueba. PATCH con una ruta que no existe (/CampoQueNoExiste); no cambia ningún dato (la operación falla).
+
+- PATCH /admin/v2/api/Users/Update/Self (endpoint de la app): responde 400 (Bad Request) limpio, sin FailedOperation ni el objeto del usuario. CORREGIDO (era el endpoint del hallazgo).
+- PATCH /admin/v2/api/Users/{id} (endpoint anterior): sigue respondiendo 500 con FailedOperation y AffectedObject (el registro del usuario). Es el mismo endpoint heredado que el equipo aceptó en HAL-042.

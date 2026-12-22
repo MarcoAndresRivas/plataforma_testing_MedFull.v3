@@ -1,13 +1,13 @@
 # Hallazgos abiertos para corregir
 
-Generado el 22/12/2026 desde `03_TESTING/datos` · última iteración **IT-19** (2026-12-22) sobre build index-f4MFZ1ug (publicado 21/12 22:16 GMT) · 11 hallazgos activos.
+Generado el 22/12/2026 desde `03_TESTING/datos` · última iteración **IT-19** (2026-12-22) sobre build index-f4MFZ1ug (publicado 21/12 22:16 GMT) · 10 hallazgos activos.
 
 Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están en `03_TESTING/evidencias/`; el detalle completo y el historial, en el panel (`index.html`, sección Hallazgos).
 
 | Quién corrige | Hallazgos | IDs |
 |---|---|---|
 | Servidor de identidad | 3 | HAL-041, HAL-046, HAL-047 |
-| Backend (API) | 2 | HAL-033, HAL-056 |
+| Backend (API) | 1 | HAL-033 |
 | Infraestructura (Azure) | 1 | HAL-034 |
 | Frontend | 6 | HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-029 |
 | Backend (API Management) | 1 | HAL-057 |
@@ -60,15 +60,6 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Última reprueba:** IT-16 (16/12/2026): Persiste: sessionStorage sigue guardando el refresh token y datos personales (la prueba falla).
 - **Evidencias recientes:** `EV-IT15-SEGURIDAD-02_build_y_sesion.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
 - **Prueba automática:** `modulos/doctor/sesion.spec.ts:19` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-033"` (PowerShell, en `03_TESTING\pruebas`)
-
-### HAL-056 · PATCH de perfil con una ruta inexistente responde 500 y muestra el objeto del usuario
-
-**Menor** · prioridad Media · Confirmado · módulo Seguridad · detectado en IT-18
-
-- **Qué se observó:** En /admin/v2/api/Users/Update/Self, un parche con una ruta que no existe (por ejemplo /CampoQueNoExiste) responde 500; el cuerpo incluye FailedOperation (la operación enviada) y AffectedObject (el registro del usuario) en vez de un 400 con un mensaje simple.
-- **Por qué importa:** Un 500 con datos internos delata detalles de la implementación y mezcla un error de entrada del usuario con una falla del servidor.
-- **Qué hacer:** Validar las rutas antes de aplicar el parche y responder 400 con un mensaje corto; no devolver el objeto afectado en errores.
-- **Evidencias recientes:** `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
 
 
 ## Infraestructura (Azure)
