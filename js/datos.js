@@ -1750,13 +1750,13 @@ const DATOS = {
     },
     {
       "id": "HAL-055",
-      "titulo": "El host del Chat (dsalud-comm-prod.azurewebsites.net) no existe",
+      "titulo": "El host del Chat no existía: error de URL del pipeline (corregido)",
       "descripcion": "GET https://dsalud-comm-prod.azurewebsites.net/Chat/User/{id}/Windows falla con ERR_NAME_NOT_RESOLVED; los otros hosts del grupo (identity, ntf, files) sí resuelven. El Chat queda con la lista vacía.",
       "tipo": "Defecto",
       "severidad": "Alta",
       "prioridad": "Alta",
-      "estado": "Abierto",
-      "nota_estado": "Detectado en IT-16 (16/12/2026), build index-CZWxMnP3: al corregirse la CSP (HAL-052) se vio que el host del Chat no existe (NXDOMAIN con tres resolvers distintos). IT-17 (18/12/2026): Persiste: NXDOMAIN para dsalud-comm-prod.azurewebsites.net. IT-18 (21/12/2026): Persiste: el host del chat no resuelve; Agenda y Preferencias muestran «No se pudieron recuperar las conversaciones».",
+      "estado": "Verificado",
+      "nota_estado": "Detectado en IT-16 (16/12/2026), build index-CZWxMnP3: al corregirse la CSP (HAL-052) se vio que el host del Chat no existe (NXDOMAIN con tres resolvers distintos). IT-17 (18/12/2026): Persiste: NXDOMAIN para dsalud-comm-prod.azurewebsites.net. IT-18 (21/12/2026): Persiste: el host del chat no resuelve; Agenda y Preferencias muestran «No se pudieron recuperar las conversaciones». IT-19 (22/12/2026): Verificado. Build nuevo index-f4MFZ1ug; communicationUrl ahora apunta a dsaludprod.azure-api.net/communication/v2/api, que resuelve (20.232.81.80); el host anterior seguía NXDOMAIN. Corregido el error de URL del pipeline. Salvedad: la carga de conversaciones no se reprobó end-to-end (la sesión venció); el defecto del host está resuelto.",
       "sistema": "PWA Login Portal",
       "modulo": "Chat",
       "seccion_manual": "",
@@ -1764,7 +1764,7 @@ const DATOS = {
       "caracteristica_calidad": "Fiabilidad",
       "detectado_en": "IT-16",
       "casos": "CP-022",
-      "evidencias": "../evidencias/EV-IT16-CHAT-01_facilitador_chat.png, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-AUDITORIA-01_descartar_error_propio.txt, ../evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "evidencias": "../evidencias/EV-IT16-CHAT-01_facilitador_chat.png, ../evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt, ../evidencias/EV-IT16-AUDITORIA-01_descartar_error_propio.txt, ../evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt, ../evidencias/EV-IT19-HAL055-01_url_chat_corregida.txt",
       "id_anterior": "HAL-012",
       "verificacion": "Confirmado",
       "fundamento": "En producción el Chat no puede funcionar sin importar la CSP: ninguna conversación se puede abrir, y el panel reintenta pidiendo un host inexistente.",
@@ -5807,6 +5807,14 @@ const DATOS = {
       "hallazgos": "HAL-046, HAL-047",
       "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
       "nota": "/Account/Register responde 200 y un POST vacío 500; el servidor de identidad sigue sin HSTS ni CSP y anuncia implicit y password. (21/12/2026, build index-Dy8TqNaj)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-012",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-055",
+      "evidencias": "../evidencias/EV-IT19-HAL055-01_url_chat_corregida.txt",
+      "nota": "Build index-f4MFZ1ug (22/12/2026): el host del chat ahora resuelve (dsaludprod.azure-api.net); error de URL corregido. Falta confirmar la carga de conversaciones con sesión."
     }
   ],
   "iteraciones": [
@@ -6025,6 +6033,18 @@ const DATOS = {
       "modo": "Escrituras con cuenta de prueba (restauradas)",
       "informe_original": "03_TESTING/iteraciones/IT-18_2026-12-21_revision_build_Dy8TqNaj.md",
       "resumen": "Build nuevo (index-Dy8TqNaj). Suite: 73 pruebas, 58 pasan, 11 fallan, 4 se omiten. HAL-053 corregido y verificado (la app guarda con PATCH /Users/Update/Self). HAL-042: el endpoint nuevo ya no cambia CreatedAt, pero /Users/{id} sí. HAL-035 verificado (el sitio ya trae sus encabezados); lo de las APIs pasa a HAL-057 (prioridad baja). HAL-029 persiste (la cuenta propia la agrega el front). Hallazgos nuevos: HAL-056 y HAL-057 (separado de HAL-035). 15 hallazgos activos, ninguno crítico."
+    },
+    {
+      "id": "IT-19",
+      "fecha": "2026-12-22",
+      "sistema": "PWA Login Portal",
+      "version": "build index-f4MFZ1ug (publicado 21/12 22:16 GMT)",
+      "ambiente": "Azure Static Web Apps (QA) con backends de dsaludprod",
+      "cuenta": "Sin sesión (la sesión del médico venció a las 15:53 UTC)",
+      "alcance": "Verificación dirigida de HAL-055 (URL del chat) en el build nuevo, por DNS y código publicado. No se corrió la suite ni se probó con sesión.",
+      "modo": "Solo lectura",
+      "informe_original": "03_TESTING/iteraciones/IT-19_2026-12-22_verificacion_HAL-055.md",
+      "resumen": "HAL-055 verificado: el communicationUrl ya no apunta a un host inexistente; ahora usa dsaludprod.azure-api.net/communication/v2/api, que resuelve. Era un error de URL del pipeline, corregido. Pendiente: confirmar end-to-end la carga de conversaciones con una sesión nueva. Hay un build nuevo (index-f4MFZ1ug) que conviene reprobar completo."
     }
   ],
   "controles": [
@@ -7203,6 +7223,16 @@ const DATOS = {
       "no_ejecutado": 0,
       "fuera_alcance": 0,
       "bloqueado": 0
+    },
+    "IT-19": {
+      "total": 1,
+      "pasa": 0,
+      "obs": 1,
+      "parcial": 0,
+      "falla": 0,
+      "no_ejecutado": 0,
+      "fuera_alcance": 0,
+      "bloqueado": 0
     }
   },
   "sev_count": {
@@ -7279,7 +7309,7 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT18-SUITE-01_resultados.txt"
     ],
     "CP-012": [
-      "03_TESTING/evidencias/EV-IT18-TIPOS_CONSULTA-01_seccion.png"
+      "03_TESTING/evidencias/EV-IT19-HAL055-01_url_chat_corregida.txt"
     ],
     "CP-013": [
       "03_TESTING/evidencias/EV-IT18-PRECIOS_CONSULTA-01_seccion.png"
@@ -7798,7 +7828,8 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt",
       "03_TESTING/evidencias/EV-IT16-AUDITORIA-01_descartar_error_propio.txt",
       "03_TESTING/evidencias/EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt",
-      "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt"
+      "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "03_TESTING/evidencias/EV-IT19-HAL055-01_url_chat_corregida.txt"
     ],
     "HAL-056": [
       "03_TESTING/evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt"
@@ -7811,8 +7842,8 @@ const DATOS = {
   "totales": {
     "casos": 50,
     "hallazgos": 55,
-    "ejecuciones": 499,
-    "iteraciones": 18,
+    "ejecuciones": 500,
+    "iteraciones": 19,
     "evidencias": 409
   },
   "archivos_evidencia": [
@@ -8274,6 +8305,7 @@ const DATOS = {
     "EV-IT18-RECUPERACION-01_pagina_recuperar_contrasena.png",
     "EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
     "EV-IT18-SUITE-01_resultados.txt",
-    "EV-IT18-TIPOS_CONSULTA-01_seccion.png"
+    "EV-IT18-TIPOS_CONSULTA-01_seccion.png",
+    "EV-IT19-HAL055-01_url_chat_corregida.txt"
   ]
 };

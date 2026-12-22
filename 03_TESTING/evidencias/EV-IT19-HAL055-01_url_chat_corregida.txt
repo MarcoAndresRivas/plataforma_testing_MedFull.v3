@@ -1,0 +1,14 @@
+EV-IT19-HAL055-01 · Verificación de HAL-055 (22/12/2026, 15:02 hora de Chile)
+Comprobación sin sesión (DNS y build publicado).
+
+Build publicado: assets/index-f4MFZ1ug.js (Last-Modified 21/12/2026 22:16 GMT), nuevo respecto de index-Dy8TqNaj.
+communicationUrl en el build:
+  - Antes: dsalud-comm-prod.azurewebsites.net  -> NXDOMAIN (no existía)  [el defecto de HAL-055]
+  - Ahora: dsaludprod.azure-api.net/communication/v2/api
+
+DNS (8.8.8.8):
+  - dsaludprod.azure-api.net -> resuelve (20.232.81.80), el gateway responde.
+  - dsalud-comm-prod.azurewebsites.net -> sigue NXDOMAIN.
+
+Conclusión: el error de URL del pipeline está corregido; el host del chat ahora existe y resuelve.
+Salvedad: no se reprobó end-to-end que las conversaciones carguen, porque la sesión del médico venció (2026-12-22 15:53 UTC). La carga de conversaciones puede confirmarse con una sesión nueva. La disponibilidad del chat en QA es HAL-012, aceptado por el equipo.

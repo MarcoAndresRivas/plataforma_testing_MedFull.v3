@@ -1,6 +1,6 @@
 # Hallazgos abiertos para corregir
 
-Generado el 21/12/2026 desde `03_TESTING/datos` · última iteración **IT-18** (2026-12-21) sobre build index-Dy8TqNaj (publicado el 21/12, 12:43 hora de Chile) · 13 hallazgos activos.
+Generado el 22/12/2026 desde `03_TESTING/datos` · última iteración **IT-19** (2026-12-22) sobre build index-f4MFZ1ug (publicado 21/12 22:16 GMT) · 12 hallazgos activos.
 
 Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están en `03_TESTING/evidencias/`; el detalle completo y el historial, en el panel (`index.html`, sección Hallazgos).
 
@@ -8,7 +8,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 |---|---|---|
 | Servidor de identidad | 3 | HAL-041, HAL-046, HAL-047 |
 | Backend (API) | 2 | HAL-033, HAL-056 |
-| Infraestructura (Azure) | 2 | HAL-055, HAL-034 |
+| Infraestructura (Azure) | 1 | HAL-034 |
 | Frontend | 7 | HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-029, HAL-022 |
 | Backend (API Management) | 1 | HAL-057 |
 
@@ -72,16 +72,6 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 
 
 ## Infraestructura (Azure)
-
-### HAL-055 · El host del Chat (dsalud-comm-prod.azurewebsites.net) no existe
-
-**Alta** · prioridad Alta · Confirmado · módulo Chat · detectado en IT-16
-
-- **Qué se observó:** GET https://dsalud-comm-prod.azurewebsites.net/Chat/User/{id}/Windows falla con ERR_NAME_NOT_RESOLVED; los otros hosts del grupo (identity, ntf, files) sí resuelven. El Chat queda con la lista vacía.
-- **Por qué importa:** En producción el Chat no puede funcionar sin importar la CSP: ninguna conversación se puede abrir, y el panel reintenta pidiendo un host inexistente.
-- **Qué hacer:** Confirmar la URL real del servicio de comunicaciones (communicationUrl en la configuración publicada) y corregirla o publicar el servicio con ese nombre; hasta entonces ocultar el Chat o mostrar un mensaje claro. Verificar: GET {communicationUrl}/Chat/User/{id}/Windows debe responder 200/401, no error de DNS.
-- **Última reprueba:** IT-18 (21/12/2026): Persiste: el host del chat no resuelve; Agenda y Preferencias muestran «No se pudieron recuperar las conversaciones».
-- **Evidencias recientes:** `EV-IT16-AUDITORIA-01_descartar_error_propio.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
 
 ### HAL-034 · La API acepta peticiones de cualquier origen (CORS *)
 
