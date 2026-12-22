@@ -23,7 +23,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** Servidor de identidad: convertir WebMedicClient en cliente público con authorization_code + PKCE y revisar si tiene client_credentials. Frontend: cambiar el login a ese flujo y quitar el secreto de la configuración. Después, rotar el secreto.
 - **Última reprueba:** IT-18 (21/12/2026): Persiste: identityClientSecret sigue en la configuración publicada (valor no copiado).
 - **Evidencias recientes:** `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/publico/identidad.spec.ts:15` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-041"` (PowerShell, en `03_TESTING\pruebas`)
+- **Prueba automática:** `modulos/publico/identidad.spec.ts:15` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-041"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-046 · El registro público del servidor de identidad está roto y abierto
 
@@ -34,7 +34,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** Quitar la página de registro si no se usa; si el registro de pacientes debe existir, protegerlo con CAPTCHA validado en el backend, límites por correo y origen, validación con 400 y verificación de correo.
 - **Última reprueba:** IT-18 (21/12/2026): Persiste: /Account/Register responde 200 y un POST vacío responde 500.
 - **Evidencias recientes:** `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/publico/identidad.spec.ts:28` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-046"` (PowerShell, en `03_TESTING\pruebas`)
+- **Prueba automática:** `modulos/publico/identidad.spec.ts:28` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-046"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-047 · El servidor de identidad no tiene encabezados de seguridad y acepta flujos antiguos
 
@@ -45,7 +45,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** Agregar HSTS, CSP y frame-ancestors, quitar X-Powered-By, actualizar o quitar las librerías de la plantilla y deshabilitar implicit y password si ningún cliente los necesita.
 - **Última reprueba:** IT-18 (21/12/2026): Persiste: sin HSTS ni CSP en identidad; siguen los grants implicit y password.
 - **Evidencias recientes:** `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/publico/identidad.spec.ts:35` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-047"` (PowerShell, en `03_TESTING\pruebas`)
+- **Prueba automática:** `modulos/publico/identidad.spec.ts:35` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-047"` (PowerShell, en `03_TESTING\pruebas`)
 
 
 ## Backend (API)
@@ -59,7 +59,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** Dejar el refresh token fuera del alcance de scripts (cookie HttpOnly, Secure y SameSite emitida por el backend, o un backend-for-frontend), acortar la vida del access token y no guardar datos personales que la interfaz no necesita.
 - **Última reprueba:** IT-16 (16/12/2026): Persiste: sessionStorage sigue guardando el refresh token y datos personales (la prueba falla).
 - **Evidencias recientes:** `EV-IT15-SEGURIDAD-02_build_y_sesion.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
-- **Prueba automática:** `modulos/doctor/sesion.spec.ts:19` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-033"` (PowerShell, en `03_TESTING\pruebas`)
+- **Prueba automática:** `modulos/doctor/sesion.spec.ts:19` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-033"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-056 · PATCH de perfil con una ruta inexistente responde 500 y muestra el objeto del usuario
 
@@ -81,7 +81,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** Restringir CORS en API Management a los orígenes de la aplicación (QA y producción).
 - **Última reprueba:** IT-18 (21/12/2026): Persiste: Access-Control-Allow-Origin: * ante un origen ajeno.
 - **Evidencias recientes:** `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/publico/seguridad.spec.ts:51` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-034"` (PowerShell, en `03_TESTING\pruebas`)
+- **Prueba automática:** `modulos/publico/seguridad.spec.ts:64` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-034"` (PowerShell, en `03_TESTING\pruebas`)
 
 
 ## Frontend
@@ -95,7 +95,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** Dejar el refresh token fuera del alcance de scripts (cookie HttpOnly, Secure y SameSite emitida por el backend, o un backend-for-frontend), acortar la vida del access token y no guardar datos personales que la interfaz no necesita.
 - **Última reprueba:** IT-16 (16/12/2026): Persiste: sessionStorage sigue guardando el refresh token y datos personales (la prueba falla).
 - **Evidencias recientes:** `EV-IT15-SEGURIDAD-02_build_y_sesion.txt`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`
-- **Prueba automática:** `modulos/doctor/sesion.spec.ts:19` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-033"` (PowerShell, en `03_TESTING\pruebas`)
+- **Prueba automática:** `modulos/doctor/sesion.spec.ts:19` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-033"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-041 · El código público del frontend trae el identityClientSecret
 
@@ -106,7 +106,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** Servidor de identidad: convertir WebMedicClient en cliente público con authorization_code + PKCE y revisar si tiene client_credentials. Frontend: cambiar el login a ese flujo y quitar el secreto de la configuración. Después, rotar el secreto.
 - **Última reprueba:** IT-18 (21/12/2026): Persiste: identityClientSecret sigue en la configuración publicada (valor no copiado).
 - **Evidencias recientes:** `EV-IT16-SUITE-01_resultados.txt`, `EV-IT17-SEGURIDAD-01_infraestructura_y_build.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/publico/identidad.spec.ts:15` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-041"` (PowerShell, en `03_TESTING\pruebas`)
+- **Prueba automática:** `modulos/publico/identidad.spec.ts:15` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-041"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-013 · La tarjeta «Disponibilidad» del dashboard cuenta horas agendadas
 
@@ -126,7 +126,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** Tomar environment de la configuración de cada ambiente (qa, staging, production). Quitar las métricas de ejemplo. Decidir si se necesita la grabación de sesiones en una app con datos de salud; si se mantiene, dejar explícito el enmascarado (maskAllText, maskAllInputs, blockAllMedia), excluir la Ficha clínica y documentarlo. Limitar la captura de consola a errores.
 - **Última reprueba:** IT-18 (21/12/2026): Persiste: Sentry sigue con environment «production» y métricas de ejemplo en el build nuevo.
 - **Evidencias recientes:** `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/publico/identidad.spec.ts:49` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-051"` (PowerShell, en `03_TESTING\pruebas`)
+- **Prueba automática:** `modulos/publico/identidad.spec.ts:49` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-051"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-014 · «Últimas Agendadas» muestra horas futuras y la imagen tapa el texto
 
@@ -136,7 +136,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** Cambiar a «Próximas horas» y llevar la imagen detrás del contenido.
 - **Última reprueba:** IT-16 (16/12/2026): Persiste: la tarjeta Agenda sigue diciendo «Últimas Agendadas:» junto a «Sin agendas próximas» (la prueba falla).
 - **Evidencias recientes:** `EV-IT15-DASHBOARD-02_tarjetas_chat_sin_servicio.png`, `EV-IT16-SUITE-01_resultados.txt`, `EV-IT16-DASHBOARD-01_tarjetas.png`
-- **Prueba automática:** `modulos/doctor/dashboard.spec.ts:24` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-014"` (PowerShell, en `03_TESTING\pruebas`)
+- **Prueba automática:** `modulos/doctor/dashboard.spec.ts:24` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-014"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-029 · El facilitador aparece en su propia lista de médicos
 
@@ -146,7 +146,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** En el front, quitar la cuenta propia de doctorOptions o no elegirla por defecto (selectDefaultDoctor).
 - **Última reprueba:** IT-18 (21/12/2026): Persiste: con el build nuevo y sesión de facilitador nueva la lista sigue incluyendo su cuenta, elegida por defecto; el backend ya la entrega sin él (2 médicos), confirmado. Se corrige solo en el front (doctorOptions/selectDefaultDoctor); no depende del código del backend.
 - **Evidencias recientes:** `EV-IT17-HAL029-02_auditoria_descartar_error_propio.txt`, `EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`
-- **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:119` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-029"` (PowerShell, en `03_TESTING\pruebas`)
+- **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:119` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-029"` (PowerShell, en `03_TESTING\pruebas`)
 
 ### HAL-022 · El panel derecho del login es un bloque azul vacío
 
@@ -169,4 +169,4 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué hacer:** Política global en API Management (set-header en la salida) con nosniff y HSTS, y quitar X-Powered-By. Cierre: la prueba [HAL-057] pasa.
 - **Última reprueba:** IT-18 (21/12/2026): Persiste: sin nosniff ni HSTS en respuestas 200, 401 y 404 de admin y medfull, y con X-Powered-By (comprobado con sesión del médico).
 - **Evidencias recientes:** `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`, `EV-IT05-SEGURIDAD-01_encabezados_http.txt`
-- **Prueba automática:** `modulos/publico/seguridad.spec.ts:40` — Falla en IT-18. Para repetirla: `npx playwright test -g "HAL-057"` (PowerShell, en `03_TESTING\pruebas`)
+- **Prueba automática:** `modulos/publico/seguridad.spec.ts:52` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-057"` (PowerShell, en `03_TESTING\pruebas`)

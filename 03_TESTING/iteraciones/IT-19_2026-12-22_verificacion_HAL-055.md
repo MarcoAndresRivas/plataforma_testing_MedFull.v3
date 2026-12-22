@@ -19,3 +19,11 @@ npm run login
 npm run login:facilitador
 powershell -ExecutionPolicy Bypass -File .\ejecutar_pruebas.ps1 -Iteracion IT-19 -Escrituras
 ```
+
+
+## Suite completa (build index-f4MFZ1ug)
+Se corrió la suite con escrituras: **74 pruebas, 57 pasan, 11 fallan, 6 se omiten** (`EV-IT19-SUITE-01_resultados.txt`).
+- Las 11 fallas son hallazgos **ya abiertos** (HAL-041, 046, 047, 051, 057, 034, 014, 033, 029). **Ningún hallazgo nuevo.**
+- **CP-020 (HAL-043/045):** crear, editar y borrar Teleconsulta funcionan (POST/PATCH/DELETE 200). La prueba falló porque su limpieza final se cortó por tiempo en la corrida larga y dejó un bloque 22:00 del 24/12; se eliminó a mano por API. **No es regresión.**
+- **Dato de prueba en producción:** el bloque que quedó se eliminó; el día quedó limpio.
+- **Mejora pendiente de la suite:** limpiar los bloques de CP-020 por API en un afterEach, para no depender de la interfaz ni del tiempo.

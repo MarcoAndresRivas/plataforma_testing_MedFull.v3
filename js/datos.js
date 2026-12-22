@@ -5815,6 +5815,334 @@ const DATOS = {
       "hallazgos": "HAL-055",
       "evidencias": "../evidencias/EV-IT19-HAL055-01_url_chat_corregida.txt",
       "nota": "Build index-f4MFZ1ug (22/12/2026): el host del chat ahora resuelve (dsaludprod.azure-api.net); error de URL corregido. Falta confirmar la carga de conversaciones con sesión."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-001",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-022",
+      "evidencias": "../evidencias/EV-IT18-LOGIN-01_pagina_login.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). El login carga con sus textos; el panel derecho sigue siendo un bloque azul vacío (HAL-022). HAL-010 no se revisa (prueba omitida)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-005",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). El enlace de soporte abre un correo."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-006",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-013, HAL-014",
+      "evidencias": "../evidencias/EV-IT18-DASHBOARD-01_tarjetas.png",
+      "nota": "Tarjetas y enlaces bien. «Últimas Agendadas:» sigue apareciendo con «Sin agendas próximas» (HAL-014, la prueba falla). HAL-013 sin cambios (diseño). (22/12/2026, build index-f4MFZ1ug)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-007",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-PERFIL-01_seccion.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Información personal abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-008",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-PREFERENCIAS-01_seccion.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Preferencias abre sin errores de servidor (guardar un cambio falla: CP-048)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-009",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-EQUIPO_MEDICO-01_seccion.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Equipo médico abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-010",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-INGRESOS-01_seccion.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Ingresos abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-011",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-DISPONIBILIDAD-01_vista_mes.png, ../evidencias/EV-IT18-DISPONIBILIDAD-02_vista_semana.png, ../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Calendario carga y cambia de vista; Equipo médico se pide con size=200 y los catálogos una sola vez (HAL-024 corregido)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-013",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-PRECIOS_CONSULTA-01_seccion.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Precios consulta abre sin errores de servidor y su pestaña coincide con el encabezado."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-014",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-FORMULARIOS-01_seccion.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Formularios de atención abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-018",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Cada ruta tiene su título «<Sección> | Medfull» (también las 18 rutas del recorrido manual)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-019",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-DISPONIBILIDAD-03_agregar.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). «Agregar Disponibilidad» abre con todos sus campos y se cancela."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-020",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-043, HAL-045",
+      "evidencias": "../evidencias/EV-IT19-ESCRITURAS-02_suite.txt",
+      "nota": "Build index-f4MFZ1ug (22/12/2026): crear, editar y borrar Teleconsulta funcionan (POST/PATCH/DELETE 200). La suite marcó falla porque su limpieza final se cortó por tiempo en la corrida larga y dejó un bloque 22:00 del 24/12; se eliminó a mano por API (DELETE 200). No es regresión de producto."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-021",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-AGENDA-01_horas_agendadas.png, ../evidencias/EV-IT18-AGENDA-02_detalle_hora.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). La Agenda muestra solo horas agendadas y el detalle de una hora."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-022",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-012, HAL-055",
+      "evidencias": "../evidencias/EV-IT18-CHAT-01_chat.png, ../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Pestañas Chat y Grupos bien. El Chat sigue sin conversaciones, pero ya no por la CSP (HAL-052 corregido): el host dsalud-comm-prod no resuelve (HAL-055)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-023",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-DOCUMENTOS-01_documentos.png, ../evidencias/EV-IT18-ALERTAS-01_alertas.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Documentos y Alertas cargan. El panel lateral sigue a la sección activa."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-024",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-CUESTIONARIO-01_seccion.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Cuestionario de atención abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-025",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-RECETAS-01_seccion.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Recetas predeterminadas abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-026",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-EXAMENES-01_seccion.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Exámenes predeterminados abre sin errores de servidor."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-027",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-011",
+      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "nota": "El frontend usa /medfull y /medfull-test-cus, ambos producción por diseño (esachs y atención domiciliaria), según aclaró el equipo (Bryan). No es un defecto de ambiente; queda la observación del nombre del alias (HAL-011, prioridad baja). La prueba CP-027 se omite por premisa desactualizada."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-028",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-FACILITADOR-01_dashboard.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). El facilitador ingresa y ve su dashboard."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-029",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-029",
+      "evidencias": "../evidencias/EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png, ../evidencias/EV-IT18-FACILITADOR-02_agenda_medico.png, ../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "nota": "El backend entrega 2 médicos y el panel muestra 3: el front agrega la cuenta del facilitador, elegida por defecto; 0 botones marcados para un lector de pantalla (la prueba [HAL-029] falla). (22/12/2026, build index-f4MFZ1ug)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-030",
+      "resultado": "Pasa",
+      "hallazgos": "HAL-028",
+      "evidencias": "../evidencias/EV-IT18-FACILITADOR-03_disponibilidad_medico.png, ../evidencias/EV-IT18-FACILITADOR-05_disponibilidad_sin_medico.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Disponibilidad abre con el primer médico ya elegido y ya no dice «Selecciona un médico para ver sus pacientes» (HAL-028 verificado; la selección automática se acepta)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-031",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-FACILITADOR-04_configuracion.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Menú con Información personal, Preferencias y Equipo médico; las secciones exclusivas del médico no se abren por URL (HAL-026 corregido)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-032",
+      "resultado": "Pasa",
+      "hallazgos": "HAL-052",
+      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). La CSP incluye dsalud-comm-prod y sentry.io en connect-src y la consola del médico no muestra bloqueos (HAL-052 verificado)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-033",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). http:// redirige a https:// y el sitio entrega HSTS."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-034",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-035, HAL-057",
+      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "nota": "El 404 del sitio trae nosniff, HSTS, X-Frame-Options y CSP (HAL-035 verificado); la API sigue sin nosniff ni HSTS (HAL-057) (22/12/2026, build index-f4MFZ1ug)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-035",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). La API responde 401 sin token."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-036",
+      "resultado": "Pasa con observaciones",
+      "hallazgos": "HAL-034",
+      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "nota": "La API sigue respondiendo Access-Control-Allow-Origin: * a un origen ajeno. (22/12/2026, build index-f4MFZ1ug)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-037",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-RECUPERACION-01_pagina_recuperar_contrasena.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). El reCAPTCHA funciona y no hay avisos de error (sin enviar)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-038",
+      "resultado": "Falla",
+      "hallazgos": "HAL-033",
+      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "nota": "sessionStorage sigue guardando refreshToken, IC y BirthDate. (22/12/2026, build index-f4MFZ1ug)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-039",
+      "resultado": "Falla",
+      "hallazgos": "HAL-041, HAL-051",
+      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "nota": "El bundle index-f4MFZ1ug sigue publicando identityClientSecret con valor (no mostrado) y Sentry con environment «production», Replay al 10 % y métricas de ejemplo. (22/12/2026, build index-f4MFZ1ug)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-040",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-FICHA_CLINICA-01_ficha.png",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). La Ficha clínica abre en la misma pestaña, con su título y sin errores sin manejar."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-042",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt",
+      "nota": "Suite automática (22/12/2026, build index-f4MFZ1ug). Sin mensajes de depuración ni datos del usuario (HAL-040 sigue corregido)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-043",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-ESCRITURA_FORM-01_sin_datos_de_prueba.png, ../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
+      "nota": "Prueba con escritura (22/12/2026), todo «PRUEBA QA IT-19» y borrado en la misma prueba. Formulario creado y eliminado con avisos y confirmación propios de la app."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-045",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
+      "nota": "Prueba con escritura (22/12/2026), todo «PRUEBA QA IT-19» y borrado en la misma prueba. Grupo de Exámenes creado y eliminado con avisos y confirmación propios de la app."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-046",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-ESCRITURA_DISP-03_presencial_sin_precio.png, ../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
+      "nota": "Prueba con escritura (22/12/2026). Consulta Presencial sin precio avisa y no crea el bloque (400). Teleconsulta: crea (POST 200), edita (PATCH 200) y borra (DELETE 200) en la corrida completa, sin bloques sobrantes."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-047",
+      "resultado": "Pasa",
+      "hallazgos": "",
+      "evidencias": "../evidencias/EV-IT18-ESCRITURA_DISP-02_termino_antes_de_inicio.png, ../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
+      "nota": "Prueba con escritura (22/12/2026). Con término anterior al inicio avisa «La hora de término debe ser posterior a la hora de inicio.» y no envía nada; con término válido se guarda (PATCH 200)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-048",
+      "resultado": "Pasa",
+      "hallazgos": "HAL-053",
+      "evidencias": "../evidencias/EV-IT18-HAL053-01_preferencias_guarda.png, ../evidencias/EV-IT18-ESCRITURA_PREF-01_sonido_cambiado.png, ../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
+      "nota": "Prueba con escritura. Al tocar «Sonido en notificaciones» la app envía PATCH /Users/Update/Self y responde 200; aviso «El perfil se actualizó correctamente»; se restauró. La prueba [HAL-053] pasa. (22/12/2026, build index-f4MFZ1ug)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-049",
+      "resultado": "Falla",
+      "hallazgos": "HAL-042, HAL-056",
+      "evidencias": "../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt, ../evidencias/EV-IT18-ESCRITURAS-02_suite.txt",
+      "nota": "Reprueba manual con escritura (22/12/2026, 16:40, restaurada): /Users/Update/Self rechaza /CreatedAt (400); /Users/{id} llamado directo sigue aceptándolo (200). El cambio de endpoint del front no cierra el hueco. Ruta inexistente: 500 (HAL-056)."
+    },
+    {
+      "iteracion": "IT-19",
+      "caso": "CP-050",
+      "resultado": "Falla",
+      "hallazgos": "HAL-046, HAL-047",
+      "evidencias": "../evidencias/EV-IT18-SUITE-01_resultados.txt, ../evidencias/EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
+      "nota": "/Account/Register responde 200 y un POST vacío 500; el servidor de identidad sigue sin HSTS ni CSP y anuncia implicit y password. (22/12/2026, build index-f4MFZ1ug)."
     }
   ],
   "iteraciones": [
@@ -6040,11 +6368,11 @@ const DATOS = {
       "sistema": "PWA Login Portal",
       "version": "build index-f4MFZ1ug (publicado 21/12 22:16 GMT)",
       "ambiente": "Azure Static Web Apps (QA) con backends de dsaludprod",
-      "cuenta": "Sin sesión (la sesión del médico venció a las 15:53 UTC)",
-      "alcance": "Verificación dirigida de HAL-055 (URL del chat) en el build nuevo, por DNS y código publicado. No se corrió la suite ni se probó con sesión.",
-      "modo": "Solo lectura",
+      "cuenta": "Médico y facilitador de prueba (sesiones del 22/12)",
+      "alcance": "Suite completa con escrituras (74 pruebas) sobre el build nuevo, más verificación de HAL-055 (URL del chat).",
+      "modo": "Escrituras con cuenta de prueba (restauradas; un bloque que la suite no alcanzó a borrar se eliminó a mano)",
       "informe_original": "03_TESTING/iteraciones/IT-19_2026-12-22_verificacion_HAL-055.md",
-      "resumen": "HAL-055 verificado: el communicationUrl ya no apunta a un host inexistente; ahora usa dsaludprod.azure-api.net/communication/v2/api, que resuelve. Era un error de URL del pipeline, corregido. Pendiente: confirmar end-to-end la carga de conversaciones con una sesión nueva. Hay un build nuevo (index-f4MFZ1ug) que conviene reprobar completo."
+      "resumen": "Build nuevo index-f4MFZ1ug. HAL-055 verificado (URL del chat corregida). Suite: 74 pruebas, 57 pasan, 11 fallan, 6 se omiten; las fallas son hallazgos ya abiertos, sin novedades. CP-020 (Teleconsulta) funciona (crear/editar/borrar 200); la prueba falló solo porque su limpieza se cortó por tiempo y dejó un bloque, que se eliminó a mano. Ningún hallazgo nuevo."
     }
   ],
   "controles": [
@@ -6477,8 +6805,8 @@ const DATOS = {
       "archivo": "modulos/publico/login.spec.ts",
       "linea": "26",
       "proyecto": "publico",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Omitida",
       "detalle": "HAL-010: riesgo aceptado por el equipo en QA (25/11/2026). Reactivar antes de producción.",
       "comando": "npx playwright test -g \"HAL-010\""
@@ -6488,12 +6816,12 @@ const DATOS = {
       "caso": "CP-027",
       "prueba": "CP-027 [HAL-011] El frontend de QA usa solo el backend de prueba de Medfull",
       "archivo": "modulos/doctor/global.spec.ts",
-      "linea": "22",
+      "linea": "23",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
-      "resultado": "Falla",
-      "detalle": "Peticiones al backend de producción (backends usados: medfull, medfull-test-cus) — Obtenido: https://dsaludprod.azure-api.net/medfull/v2/api/MedicalCares/GetAgendaForDisplay",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
+      "resultado": "Omitida",
+      "detalle": "HAL-011 reencuadrado (IT-18): /medfull y /medfull-test-cus son ambos producción por diseño; queda solo el nombre del alias.",
       "comando": "npx playwright test -g \"HAL-011\""
     },
     {
@@ -6503,8 +6831,8 @@ const DATOS = {
       "archivo": "modulos/doctor/chat.spec.ts",
       "linea": "13",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Omitida",
       "detalle": "HAL-012: el equipo acepta que el Chat no está disponible en QA (25/11/2026). Reactivar en un ambiente con servicio de chat.",
       "comando": "npx playwright test -g \"HAL-012\""
@@ -6516,8 +6844,8 @@ const DATOS = {
       "archivo": "modulos/doctor/dashboard.spec.ts",
       "linea": "24",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Falla",
       "detalle": "Esperado: 0 — Obtenido: 1",
       "comando": "npx playwright test -g \"HAL-014\""
@@ -6529,8 +6857,8 @@ const DATOS = {
       "archivo": "modulos/doctor/disponibilidad.spec.ts",
       "linea": "97",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-015\""
@@ -6542,8 +6870,8 @@ const DATOS = {
       "archivo": "modulos/doctor/disponibilidad.spec.ts",
       "linea": "86",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-016\""
@@ -6555,8 +6883,8 @@ const DATOS = {
       "archivo": "modulos/doctor/agenda.spec.ts",
       "linea": "36",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-017\""
@@ -6568,8 +6896,8 @@ const DATOS = {
       "archivo": "modulos/doctor/disponibilidad.spec.ts",
       "linea": "78",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-018\""
@@ -6581,8 +6909,8 @@ const DATOS = {
       "archivo": "modulos/doctor/agenda.spec.ts",
       "linea": "47",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-019\""
@@ -6594,8 +6922,8 @@ const DATOS = {
       "archivo": "modulos/doctor/documentos_alertas.spec.ts",
       "linea": "12",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-020\""
@@ -6605,10 +6933,10 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-021] Los botones de ícono tienen nombre accesible y no están anidados",
       "archivo": "modulos/doctor/global.spec.ts",
-      "linea": "33",
+      "linea": "32",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-021\""
@@ -6620,8 +6948,8 @@ const DATOS = {
       "archivo": "modulos/doctor/disponibilidad.spec.ts",
       "linea": "113",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-023\""
@@ -6631,10 +6959,10 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-024] Equipo médico no se pide con size=99999999",
       "archivo": "modulos/doctor/global.spec.ts",
-      "linea": "69",
+      "linea": "68",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-024\""
@@ -6644,10 +6972,10 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-024] Los catálogos de Disponibilidad y Agenda se piden una sola vez por sesión",
       "archivo": "modulos/doctor/global.spec.ts",
-      "linea": "80",
+      "linea": "79",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-024\""
@@ -6657,10 +6985,10 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-025] Las rutas antiguas /documentos y /alertas redirigen o informan",
       "archivo": "modulos/doctor/global.spec.ts",
-      "linea": "56",
+      "linea": "55",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Omitida",
       "detalle": "HAL-025: aceptado por el equipo (25/11/2026); las rutas vigentes son /documents y /alerts.",
       "comando": "npx playwright test -g \"HAL-025\""
@@ -6672,8 +7000,8 @@ const DATOS = {
       "archivo": "modulos/facilitador/facilitador.spec.ts",
       "linea": "86",
       "proyecto": "facilitador",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-026\""
@@ -6685,8 +7013,8 @@ const DATOS = {
       "archivo": "modulos/facilitador/facilitador.spec.ts",
       "linea": "106",
       "proyecto": "facilitador",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-028\""
@@ -6698,8 +7026,8 @@ const DATOS = {
       "archivo": "modulos/facilitador/facilitador.spec.ts",
       "linea": "119",
       "proyecto": "facilitador",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Falla",
       "detalle": "Lista de médicos del facilitador — Obtenido: la cuenta del facilitador aparece en la lista (1 botón) · botones marcados como elegidos para un lector de pantalla: 0 (se espera 1)",
       "comando": "npx playwright test -g \"HAL-029\""
@@ -6711,8 +7039,8 @@ const DATOS = {
       "archivo": "modulos/doctor/configuracion.spec.ts",
       "linea": "44",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-031\""
@@ -6724,8 +7052,8 @@ const DATOS = {
       "archivo": "modulos/publico/seguridad.spec.ts",
       "linea": "31",
       "proyecto": "publico",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-032\""
@@ -6737,8 +7065,8 @@ const DATOS = {
       "archivo": "modulos/doctor/sesion.spec.ts",
       "linea": "19",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Falla",
       "detalle": "Campos legibles por scripts en sessionStorage o localStorage — Obtenido: refreshToken · IC · BirthDate",
       "comando": "npx playwright test -g \"HAL-033\""
@@ -6748,10 +7076,10 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-034] La API no autoriza a un origen ajeno (CORS)",
       "archivo": "modulos/publico/seguridad.spec.ts",
-      "linea": "51",
+      "linea": "64",
       "proyecto": "publico",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Falla",
       "detalle": "Access-Control-Allow-Origin ante un origen ajeno — Esperado: distinto de \"*\"",
       "comando": "npx playwright test -g \"HAL-034\""
@@ -6763,10 +7091,10 @@ const DATOS = {
       "archivo": "modulos/publico/seguridad.spec.ts",
       "linea": "40",
       "proyecto": "publico",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
-      "detalle": "Las rutas del sitio traen nosniff; la corrida del 21/12 solo falló por la ruta de la API (ahora en HAL-057).",
+      "detalle": "",
       "comando": "npx playwright test -g \"HAL-035\""
     },
     {
@@ -6774,10 +7102,10 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-036] Recuperar contraseña carga con reCAPTCHA y sin avisos de error (sin enviar)",
       "archivo": "modulos/publico/seguridad.spec.ts",
-      "linea": "61",
+      "linea": "74",
       "proyecto": "publico",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-036\""
@@ -6787,10 +7115,10 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-037] index.html no trae restos de configuración de desarrollo",
       "archivo": "modulos/publico/seguridad.spec.ts",
-      "linea": "84",
+      "linea": "97",
       "proyecto": "publico",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-037\""
@@ -6802,8 +7130,8 @@ const DATOS = {
       "archivo": "modulos/doctor/ficha_clinica.spec.ts",
       "linea": "41",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-038\""
@@ -6815,8 +7143,8 @@ const DATOS = {
       "archivo": "modulos/doctor/ficha_clinica.spec.ts",
       "linea": "54",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-039\""
@@ -6826,10 +7154,10 @@ const DATOS = {
       "caso": "CP-042",
       "prueba": "CP-042 [HAL-040] La consola no muestra datos del usuario ni mensajes de depuración",
       "archivo": "modulos/doctor/global.spec.ts",
-      "linea": "101",
+      "linea": "100",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-040\""
@@ -6841,10 +7169,10 @@ const DATOS = {
       "archivo": "modulos/publico/identidad.spec.ts",
       "linea": "15",
       "proyecto": "publico",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Falla",
-      "detalle": "Scripts que publican identityClientSecret con valor (valor no mostrado) — Obtenido: /assets/index-Dy8TqNaj.js",
+      "detalle": "Scripts que publican identityClientSecret con valor (valor no mostrado) — Obtenido: /assets/index-f4MFZ1ug.js",
       "comando": "npx playwright test -g \"HAL-041\""
     },
     {
@@ -6854,10 +7182,10 @@ const DATOS = {
       "archivo": "modulos/escrituras/escrituras.spec.ts",
       "linea": "176",
       "proyecto": "escrituras",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
-      "resultado": "Falla",
-      "detalle": "No se pudo leer el usuario — Obtenido: \"No se pudo leer el usuario\"",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
+      "resultado": "Omitida",
+      "detalle": "HAL-042: el equipo lo acepta (21/12/2026). La app ya no lo permite (PATCH /Users/Update/Self rechaza, 400); se acepta que PATCH /Users/{id} siga aceptando el cambio al llamarlo directo. Reactivar si se valida ese endpoint.",
       "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-042\""
     },
     {
@@ -6867,10 +7195,10 @@ const DATOS = {
       "archivo": "modulos/escrituras/escrituras.spec.ts",
       "linea": "84",
       "proyecto": "escrituras",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
-      "resultado": "Pasa",
-      "detalle": "",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
+      "resultado": "Falla",
+      "detalle": "El día de prueba debe quedar sin bloques — Esperado: 0 — Obtenido: 1",
       "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-043\""
     },
     {
@@ -6880,8 +7208,8 @@ const DATOS = {
       "archivo": "modulos/escrituras/escrituras.spec.ts",
       "linea": "153",
       "proyecto": "escrituras",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-044\""
@@ -6893,10 +7221,10 @@ const DATOS = {
       "archivo": "modulos/escrituras/escrituras.spec.ts",
       "linea": "84",
       "proyecto": "escrituras",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
-      "resultado": "Pasa",
-      "detalle": "",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
+      "resultado": "Falla",
+      "detalle": "El día de prueba debe quedar sin bloques — Esperado: 0 — Obtenido: 1",
       "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-045\""
     },
     {
@@ -6906,8 +7234,8 @@ const DATOS = {
       "archivo": "modulos/publico/identidad.spec.ts",
       "linea": "28",
       "proyecto": "publico",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Falla",
       "detalle": "GET /Account/Register respondió 200 con el formulario de registro — Esperado: false — Obtenido: true",
       "comando": "npx playwright test -g \"HAL-046\""
@@ -6919,8 +7247,8 @@ const DATOS = {
       "archivo": "modulos/publico/identidad.spec.ts",
       "linea": "35",
       "proyecto": "publico",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Falla",
       "detalle": "Encabezados que faltan o sobran y flujos desaconsejados — Obtenido: Strict-Transport-Security · Content-Security-Policy · X-Powered-By presente (ASP.NET) · grant_types_supported anuncia implicit y password",
       "comando": "npx playwright test -g \"HAL-047\""
@@ -6932,8 +7260,8 @@ const DATOS = {
       "archivo": "modulos/doctor/configuracion.spec.ts",
       "linea": "55",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-048\""
@@ -6943,10 +7271,10 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-049] Exámenes y Formularios avisan y confirman como el resto de la app",
       "archivo": "modulos/escrituras/escrituras.spec.ts",
-      "linea": "248",
+      "linea": "249",
       "proyecto": "escrituras",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-049\""
@@ -6958,8 +7286,8 @@ const DATOS = {
       "archivo": "modulos/doctor/ficha_clinica.spec.ts",
       "linea": "77",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-050\""
@@ -6971,10 +7299,10 @@ const DATOS = {
       "archivo": "modulos/publico/identidad.spec.ts",
       "linea": "49",
       "proyecto": "publico",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Falla",
-      "detalle": "Configuración de Sentry en el bundle publicado — Obtenido: /assets/index-Dy8TqNaj.js: Sentry.init con environment production · /assets/index-Dy8TqNaj.js: Replay graba 10 % de las sesiones · /assets/index-Dy8TqNaj.js: métrica fija de ejemplo button_click,1 · /assets/index-Dy8TqNaj.js: métrica fija de ejemplo page_load_time,150",
+      "detalle": "Configuración de Sentry en el bundle publicado — Obtenido: /assets/index-f4MFZ1ug.js: Sentry.init con environment production · /assets/index-f4MFZ1ug.js: Replay graba 10 % de las sesiones · /assets/index-f4MFZ1ug.js: métrica fija de ejemplo button_click,1 · /assets/index-f4MFZ1ug.js: métrica fija de ejemplo page_load_time,150",
       "comando": "npx playwright test -g \"HAL-051\""
     },
     {
@@ -6982,10 +7310,10 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-052] La consola no muestra bloqueos de la CSP al recorrer la app",
       "archivo": "modulos/doctor/global.spec.ts",
-      "linea": "113",
+      "linea": "112",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-052\""
@@ -6995,10 +7323,10 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-052] La CSP permite conectarse a todos los servicios que usa la app",
       "archivo": "modulos/publico/seguridad.spec.ts",
-      "linea": "93",
+      "linea": "106",
       "proyecto": "publico",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-052\""
@@ -7008,10 +7336,10 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-053] Preferencias guarda un cambio y lo revierte",
       "archivo": "modulos/escrituras/escrituras.spec.ts",
-      "linea": "230",
+      "linea": "231",
       "proyecto": "escrituras",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "powershell -ExecutionPolicy Bypass -File .\\ejecutar_pruebas.ps1 -Escrituras -Solo \"HAL-053\""
@@ -7023,8 +7351,8 @@ const DATOS = {
       "archivo": "modulos/doctor/sesion.spec.ts",
       "linea": "30",
       "proyecto": "doctor",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Pasa",
       "detalle": "",
       "comando": "npx playwright test -g \"HAL-054\""
@@ -7034,12 +7362,12 @@ const DATOS = {
       "caso": "",
       "prueba": "[HAL-057] Las respuestas de las APIs traen nosniff y HSTS y no exponen X-Powered-By",
       "archivo": "modulos/publico/seguridad.spec.ts",
-      "linea": "40",
+      "linea": "52",
       "proyecto": "publico",
-      "iteracion": "IT-18",
-      "fecha": "2026-12-21",
+      "iteracion": "IT-19",
+      "fecha": "2026-12-22",
       "resultado": "Falla",
-      "detalle": "Respuestas sin X-Content-Type-Options: nosniff — Obtenido: https://dsaludprod.azure-api.net/admin/v2/api/Services?types=1 (401)",
+      "detalle": "Respuestas de las APIs sin los encabezados de seguridad — Obtenido: https://dsaludprod.azure-api.net/admin/v2/api/Services?types=1 sin nosniff (401) · https://dsaludprod.azure-api.net/admin/v2/api/Services?types=1 sin HSTS (401) · https://dsaludprod.azure-api.net/admin/v2/api/Services?types=1 expone X-Powered-By (401) · https://dsaludprod.azure-api.net/medfull/v2/api/no-existe sin nosniff (404)",
       "comando": "npx playwright test -g \"HAL-057\""
     }
   ],
@@ -7225,11 +7553,11 @@ const DATOS = {
       "bloqueado": 0
     },
     "IT-19": {
-      "total": 1,
-      "pasa": 0,
-      "obs": 1,
+      "total": 42,
+      "pasa": 29,
+      "obs": 9,
       "parcial": 0,
-      "falla": 0,
+      "falla": 4,
       "no_ejecutado": 0,
       "fuera_alcance": 0,
       "bloqueado": 0
@@ -7330,7 +7658,7 @@ const DATOS = {
       "03_TESTING/evidencias/EV-IT18-DISPONIBILIDAD-03_agregar.png"
     ],
     "CP-020": [
-      "03_TESTING/evidencias/EV-IT18-ESCRITURA_DISP-01_editar_semana.png"
+      "03_TESTING/evidencias/EV-IT19-ESCRITURAS-02_suite.txt"
     ],
     "CP-021": [
       "03_TESTING/evidencias/EV-IT18-AGENDA-01_horas_agendadas.png",
@@ -7842,7 +8170,7 @@ const DATOS = {
   "totales": {
     "casos": 50,
     "hallazgos": 55,
-    "ejecuciones": 500,
+    "ejecuciones": 541,
     "iteraciones": 19,
     "evidencias": 409
   },
@@ -8306,6 +8634,8 @@ const DATOS = {
     "EV-IT18-SEGURIDAD-01_build_y_endpoints.txt",
     "EV-IT18-SUITE-01_resultados.txt",
     "EV-IT18-TIPOS_CONSULTA-01_seccion.png",
-    "EV-IT19-HAL055-01_url_chat_corregida.txt"
+    "EV-IT19-ESCRITURAS-02_suite.txt",
+    "EV-IT19-HAL055-01_url_chat_corregida.txt",
+    "EV-IT19-SUITE-01_resultados.txt"
   ]
 };

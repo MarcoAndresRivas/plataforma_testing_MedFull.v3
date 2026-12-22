@@ -1,0 +1,21 @@
+EV-IT19-SUITE-01 · Resultados de la suite automática (22/12/2026, build index-f4MFZ1ug)
+
+Corrida completa con escrituras (inicio 2026-12-22T18:15:31Z UTC, 793 s): 74 pruebas · 57 pasan · 11 fallan · 6 se omiten.
+
+Fallas, todas de hallazgos ya abiertos (ningún hallazgo nuevo):
+- HAL-041 · el bundle publica identityClientSecret.
+- HAL-046 · /Account/Register público; POST vacío 500.
+- HAL-047 · identidad sin HSTS/CSP; grants implicit y password.
+- HAL-051 · Sentry environment «production» y métricas de ejemplo.
+- HAL-057 · las APIs no traen nosniff ni HSTS.
+- HAL-034 · Access-Control-Allow-Origin: * ante origen ajeno.
+- HAL-014 · «Últimas Agendadas» con horas futuras.
+- HAL-033 · sessionStorage guarda refreshToken y datos personales.
+- HAL-029 · la lista del facilitador lo incluye y no marca el elegido.
+- CP-020 (HAL-043/045) · crear, editar y borrar Teleconsulta funcionan (POST/PATCH/DELETE 200). La prueba marcó falla porque su limpieza final se cortó por tiempo en la corrida larga y dejó un bloque 22:00 del 24/12; se eliminó a mano por API (DELETE 200). No es regresión.
+- «Estado limpio» · detectó ese bloque 22:00 que quedó; ya se eliminó, el día quedó sin bloques.
+
+Omitidas (6): HAL-010, HAL-012, HAL-011 (CP-027), HAL-025, HAL-042 (aceptados/por diseño) y CP-020 z-index.
+Verificado aparte en IT-19: HAL-055 (URL del chat corregida).
+
+Nota de mejora para la suite: la limpieza de CP-020 depende de la interfaz y se corta por tiempo en la corrida larga; conviene limpiar los bloques de prueba por API en un afterEach para no dejar datos en producción.
