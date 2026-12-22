@@ -24,7 +24,9 @@ var permitidos = new[] { "/Name", "/LastName", "/PhotoUrl", "/IsNotificationSoun
 if (patch.Operations.Any(o => !permitidos.Contains(o.path, StringComparer.OrdinalIgnoreCase)))
     return BadRequest("Campo no editable");
 ```
-- Estado (IT-19): `/Users/Update/Self` ya rechaza `/CreatedAt` (400). Falta `/Users/{id}`, que llamado directo sigue aceptándolo (200). Aplicar allí la misma lista blanca. Verificar: `PATCH /Users/{id}` con `/CreatedAt` debe dar 400 y no cambiar el dato.
+- Estado (IT-19): `/Users/Update/Self` ya rechaza `/CreatedAt` (400). Falta `/Users/{id}`, que llamado directo sigue aceptándolo (200).
+- Enfoque (confirmado con el equipo): basta **rechazar keys protegidas** en `/Users/{id}` (`/CreatedAt`, `/UpdatedAt`, `/DeletedAt`, identidad, roles, membresías) con 400. **No** restringir quién edita: ese servicio lo usan varios profesionales en esachs para editar pacientes, y debe seguir funcionando.
+- Verificar: `PATCH /Users/{id}` con `/CreatedAt` debe dar 400 y no cambiar el dato; un PATCH con un campo normal de paciente debe seguir funcionando.
 - Verificar: un PATCH con `/CreatedAt` a `/Users/{id}` debe responder 400 y no cambiar el dato.
 
 ## HAL-041 — `identityClientSecret` en el JavaScript público
