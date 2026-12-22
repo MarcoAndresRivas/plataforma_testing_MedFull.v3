@@ -1,6 +1,6 @@
 # Hallazgos abiertos para corregir
 
-Generado el 22/12/2026 desde `03_TESTING/datos` · última iteración **IT-19** (2026-12-22) sobre build index-f4MFZ1ug (publicado 21/12 22:16 GMT) · 12 hallazgos activos.
+Generado el 22/12/2026 desde `03_TESTING/datos` · última iteración **IT-19** (2026-12-22) sobre build index-f4MFZ1ug (publicado 21/12 22:16 GMT) · 11 hallazgos activos.
 
 Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están en `03_TESTING/evidencias/`; el detalle completo y el historial, en el panel (`index.html`, sección Hallazgos).
 
@@ -9,7 +9,7 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 | Servidor de identidad | 3 | HAL-041, HAL-046, HAL-047 |
 | Backend (API) | 2 | HAL-033, HAL-056 |
 | Infraestructura (Azure) | 1 | HAL-034 |
-| Frontend | 7 | HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-029, HAL-022 |
+| Frontend | 6 | HAL-033, HAL-041, HAL-013, HAL-051, HAL-014, HAL-029 |
 | Backend (API Management) | 1 | HAL-057 |
 
 ## Servidor de identidad
@@ -145,17 +145,8 @@ Un hallazgo que corrigen dos equipos aparece en los dos. Las evidencias están e
 - **Qué se observó:** El panel de médicos de Agenda, Disponibilidad y Chat incluye la cuenta del propio facilitador («Facilitador Clinic») junto a los médicos que representa. Los botones de la lista no indican cuál está elegido a un lector de pantalla.
 - **Qué hacer:** En el front, quitar la cuenta propia de doctorOptions o no elegirla por defecto (selectDefaultDoctor).
 - **Última reprueba:** IT-19 (22/12/2026): Persiste en el build nuevo index-f4MFZ1ug. Con sesión de facilitador: la lista de Agenda muestra la cuenta del propio facilitador y queda elegida por defecto (0 botones marcados para lector de pantalla). El backend entrega 2 médicos, sin el facilitador; el código del front (doctorOptions/selectDefaultDoctor) sigue igual. Jordhan reporta corregido, pero el arreglo no está en lo publicado.
-- **Evidencias recientes:** `EV-IT18-HAL029-01_lista_facilitador_build_nuevo.png`, `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`, `EV-IT19-HAL029-01_facilitador_en_lista_f4MFZ1ug.png`
+- **Evidencias recientes:** `EV-IT18-SEGURIDAD-01_build_y_endpoints.txt`, `EV-IT19-HAL029-01_facilitador_en_lista_f4MFZ1ug.png`, `EV-IT19-HAL029-02_facilitador_fuera_de_lista_7Yhf3HjR.png`
 - **Prueba automática:** `modulos/facilitador/facilitador.spec.ts:119` — Falla en IT-19. Para repetirla: `npx playwright test -g "HAL-029"` (PowerShell, en `03_TESTING\pruebas`)
-
-### HAL-022 · El panel derecho del login es un bloque azul vacío
-
-**Trivial** · prioridad Baja · Confirmado · módulo Login · detectado en IT-03
-
-- **Qué se observó:** La mitad derecha del login es un rectángulo azul sin imagen ni texto.
-- **Qué hacer:** Agregar la imagen o el contenido previsto, o quitar el panel.
-- **Última reprueba:** IT-16 (16/12/2026): Persiste: el panel derecho del login sigue siendo un bloque azul vacío.
-- **Evidencias recientes:** `EV-IT15-RECUPERACION-01_pagina_recuperar_contrasena.png`, `EV-IT16-SEGURIDAD-01_build_encabezados_y_codigo.txt`, `EV-IT16-LOGIN-01_panel_derecho.png`
 
 
 ## Backend (API Management)
